@@ -158,7 +158,7 @@ word compositions and differences itself.  The final run reported
 length up to 3 on each side and points with coordinates in `[0,49)`.
 
 The same verifier's unbounded 1D query returned `status: "unsat"` in
-`0.06210327200824395` s.  This is a Z3 result for this restricted 1D affine
+`0.06191134103573859` s.  This is a Z3 result for this restricted 1D affine
 class, not a formal unsat proof certificate and not a statement about Collatz.
 
 Regression tests command and result:

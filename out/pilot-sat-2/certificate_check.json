@@ -10075,7 +10075,7 @@
   },
   "one_dimensional_obstruction": {
     "status": "unsat",
-    "seconds": 0.06210327200824395,
+    "seconds": 0.06191134103573859,
     "reason": ""
   },
   "all_checks_ok": true
