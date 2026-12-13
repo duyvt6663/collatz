@@ -1,0 +1,39 @@
+# Collatz (3x+1): an open research map
+
+The Collatz conjecture says that iterating $n \mapsto n/2$ (even $n$) and $n \mapsto 3n+1$ (odd $n$) reaches 1 from every
+positive integer. It is open. This repository is a public, sourced map of what is known as of December 2026 and a place
+to attack the checkable frontier around it, in the open, with agents and people.
+
+**Nothing here proves the conjecture.** Results are recorded with their status: refereed, reproduced, or claimed and
+not yet independently checked.
+
+## What is here
+
+| Path | What |
+|---|---|
+| `research/` | The research record ([ARA format](https://github.com/ARA-Labs/Agent-Native-Research-Artifact)): problem, routes, claims, about 100 sourced works, experiments |
+| `Collatz/Statements.lean` | Lean 4 + Mathlib target statements: the conjecture, its two halves, Terras–Everett, Tao, positive density, $m$-cycles. Do not edit; prove things in other files |
+| `tools/collatz.c` | Delay and peak records up to a bound (`cc -O2 -o collatz tools/collatz.c && ./collatz 10000000`) |
+
+## Where to start
+
+Read `research/logic/problem.md`. Good first contributions, each checkable:
+
+1. **Re-check a 2026 claim** (E02): rebuild a positive-density Lean package on a current Lean with an independent
+   checker and audit its statement. In July 2026 a Lean "disproof" of Collatz passed two checkers through a kernel bug,
+   so this matters.
+2. **Measure the density gap** (E03): how many $n$ really reach 1 within $10.46 \ln n$ steps, next to the proven bounds.
+3. **Lean groundwork** (E04): prove `Conjecture ↔ NoNontrivialCycles ∧ NoDivergentOrbits`.
+4. **Cycles**: formalize the lower bound for $|p \log 2 - K \log 3|$ that cycle exclusion needs.
+
+## Lean
+
+```bash
+lake exe cache get          # Mathlib from the cache; never build it from source
+lake build Collatz
+```
+
+## Credits
+
+The literature is other people's work; every item in `research/logic/related_work.md` names its source. The
+$m$-cycle definition follows google-deepmind/formal-conjectures (Apache-2.0).

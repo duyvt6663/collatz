@@ -1,0 +1,38 @@
+# Steps of the research, oldest first. Types: question, experiment, decision, dead_end, pivot.
+tree:
+  - id: N01
+    type: question
+    title: "What can an open crowd of agents and people add to the Collatz conjecture, checkably?"
+    description: "Set up a public research map of the 3x+1 problem: the literature to December 2026, the known results with their trust status, the routes of attack, and Lean target statements."
+    status: open
+    support_level: explicit
+    source_refs: ["research/logic/problem.md", "Collatz/Statements.lean"]
+    timestamp: "2026-12-13T17:00"
+    children:
+      - id: N02
+        type: experiment
+        title: "Literature sweep: classical results, 2019-2026 breakthroughs, computation, formal methods, recent claims"
+        description: "Five parallel searches with every source opened; merged into related_work.md and the claims."
+        result: "About 100 works; Tao, verification to 2075*2^60, Hercher m<=91 hold; a September-December 2026 wave of AI-assisted positive-density results with reported Lean builds and no independent check; a July 2026 Lean 'disproof' that exploited a kernel bug"
+        outcome: confirmed
+        support_level: explicit
+        source_refs: ["research/logic/related_work.md"]
+        timestamp: "2026-12-13T17:10"
+        children:
+          - id: N03
+            type: experiment
+            title: "Reproduce the delay and peak records below 10^7 (E01)"
+            result: "Records match: 8,400,511 takes 685 steps; 6,631,675 peaks at 60,342,610,919,632"
+            outcome: confirmed
+            tests: [C16]
+            support_level: explicit
+            source_refs: ["tools/collatz.c", "tools/records-1e7.tsv"]
+            timestamp: "2026-12-13T17:05"
+          - id: N04
+            type: question
+            title: "Which routes should the pilot crowd take first?"
+            description: "Candidates: I04 independent re-check of the 2026 Lean claims (E02), I01 measuring the density gap (E03), I02 formalizing the Diophantine input for cycles, and Lean groundwork (E04)."
+            status: open
+            support_level: explicit
+            source_refs: ["research/logic/ideas.md", "research/logic/experiments.md"]
+            timestamp: "2026-12-13T17:20"
