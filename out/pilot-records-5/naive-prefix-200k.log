@@ -1,0 +1,5 @@
+limit=200000
+naive_record_lines=59
+reference_prefix_lines_compared=59
+prefix_equal=true
+seconds=1.498

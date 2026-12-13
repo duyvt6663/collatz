@@ -1,0 +1,10 @@
+reference_file: tools/records-1e7.tsv
+header: 'kind\tn\tvalue'
+total_data_lines: 91
+delay_records: 53
+peak_records: 38
+line_14: delay\t27\t111
+line_90: peak\t6631675\t60342610919632
+line_92: delay\t8400511\t685
+first_record: line_2 peak\t1\t1
+last_record: line_92 delay\t8400511\t685

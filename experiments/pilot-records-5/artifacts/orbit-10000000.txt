@@ -1,0 +1,8 @@
+n=10000000
+delay 145
+peak 10000000
+reference_last_delay=671? no
+max_delay_in_reference 685
+max_peak_in_reference 60342610919632
+is_10m_delay_record False
+is_10m_peak_record False
