@@ -1,0 +1,7 @@
+# crafter:begin
+[mcp_servers.crafter]
+command = "/Users/duyvt6663/.local/bin/crafter"
+args = ["mcp"]
+tool_timeout_sec = 180
+default_tools_approval_mode = "writes"
+# crafter:end

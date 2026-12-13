@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "crafter": {
+      "type": "stdio",
+      "command": "/Users/duyvt6663/.local/bin/crafter",
+      "args": [
+        "mcp"
+      ],
+      "timeout": 180000
+    }
+  }
+}
