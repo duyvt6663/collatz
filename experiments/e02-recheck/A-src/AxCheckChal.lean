@@ -1,8 +1,0 @@
-import Challenge.Basic
-set_option pp.coercions true
-set_option pp.numericTypes true
-#print axioms positive_density_collatz_reaches_one
-#check @positive_density_collatz_and_collatzAccel_reaches_of_coprime_six
-#print collatzDensity
-#print collatzDensityDep
-#check @positive_density_collatz_reaches_one
