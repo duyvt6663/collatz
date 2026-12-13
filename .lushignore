@@ -1,0 +1,10 @@
+# What a Lush agent sandbox does not need: other agents' data and outputs (agents read the live map instead).
+out/
+experiments/*/out/
+experiments/**/*.json
+experiments/**/*.csv
+experiments/**/*.tsv
+experiments/**/*.png
+experiments/**/*.log
+experiments/**/*.mbox
+experiments/e02-recheck/
