@@ -1,0 +1,51 @@
+job 1/4 direct [1,5000001) cands=90 ops=740438133 total_ops=740438133 elapsed=17.26s
+job 2/4 direct [5000001,10000000) cands=77 ops=812286553 total_ops=1552724686 elapsed=17.78s
+job 3/4 table [10000000,15000000) cands=64 ops=30867306 total_ops=1583591992 elapsed=19.43s
+job 4/4 table [15000000,20000000) cands=71 ops=40898056 total_ops=1624490048 elapsed=20.46s
+{
+  "N": 20000000,
+  "C": 10000000,
+  "workers": 2,
+  "chunk": 1000000,
+  "wall_seconds": 20.535168647766113,
+  "total_orbit_ops": 1624490048,
+  "n_records": 39,
+  "max_peak": 306296925203752,
+  "max_peak_n": 19638399,
+  "max_peak_bit_length": 49,
+  "results": [
+    {
+      "kind": "direct",
+      "lo": 1,
+      "hi": 5000001,
+      "ops": 740438133,
+      "max_seen": 1318802294932,
+      "n_candidates": 90
+    },
+    {
+      "kind": "direct",
+      "lo": 5000001,
+      "hi": 10000000,
+      "ops": 812286553,
+      "max_seen": 60342610919632,
+      "n_candidates": 77
+    },
+    {
+      "kind": "table",
+      "lo": 10000000,
+      "hi": 15000000,
+      "ops": 30867306,
+      "max_seen": 60342610919632,
+      "n_candidates": 64
+    },
+    {
+      "kind": "table",
+      "lo": 15000000,
+      "hi": 20000000,
+      "ops": 40898056,
+      "max_seen": 306296925203752,
+      "n_candidates": 71
+    }
+  ]
+}
+wrote experiments/pilot-records-2/data/bench_C10M.json and experiments/pilot-records-2/data/bench_C10M.tsv

@@ -1,0 +1,279 @@
+{
+  "tsv": "experiments/pilot-records-2/data/records_1e9.tsv",
+  "tsv_sha256": "3e7873401a68c4436fc612cfb307e1e7c72d0f28c37093fc46ec1d5e436481bf",
+  "n_rows": 44,
+  "max_n": 319804831,
+  "max_peak": 1414236446719942480,
+  "max_peak_bit_length": 61,
+  "max_visited_bit_length": 61,
+  "all_recomputed_peaks_equal": true,
+  "failures": [],
+  "verify_wall_seconds": 0.0016028881072998047,
+  "arithmetic": "Python arbitrary-precision ints; each visited value asserted < 2**128",
+  "records": [
+    {
+      "n": 1,
+      "peak": 1,
+      "steps": 0,
+      "max_bit_length": 1
+    },
+    {
+      "n": 2,
+      "peak": 2,
+      "steps": 1,
+      "max_bit_length": 2
+    },
+    {
+      "n": 3,
+      "peak": 16,
+      "steps": 7,
+      "max_bit_length": 5
+    },
+    {
+      "n": 7,
+      "peak": 52,
+      "steps": 16,
+      "max_bit_length": 6
+    },
+    {
+      "n": 15,
+      "peak": 160,
+      "steps": 17,
+      "max_bit_length": 8
+    },
+    {
+      "n": 27,
+      "peak": 9232,
+      "steps": 111,
+      "max_bit_length": 14
+    },
+    {
+      "n": 255,
+      "peak": 13120,
+      "steps": 47,
+      "max_bit_length": 14
+    },
+    {
+      "n": 447,
+      "peak": 39364,
+      "steps": 97,
+      "max_bit_length": 16
+    },
+    {
+      "n": 639,
+      "peak": 41524,
+      "steps": 131,
+      "max_bit_length": 16
+    },
+    {
+      "n": 703,
+      "peak": 250504,
+      "steps": 170,
+      "max_bit_length": 18
+    },
+    {
+      "n": 1819,
+      "peak": 1276936,
+      "steps": 161,
+      "max_bit_length": 21
+    },
+    {
+      "n": 4255,
+      "peak": 6810136,
+      "steps": 201,
+      "max_bit_length": 23
+    },
+    {
+      "n": 4591,
+      "peak": 8153620,
+      "steps": 170,
+      "max_bit_length": 23
+    },
+    {
+      "n": 9663,
+      "peak": 27114424,
+      "steps": 184,
+      "max_bit_length": 25
+    },
+    {
+      "n": 20895,
+      "peak": 50143264,
+      "steps": 255,
+      "max_bit_length": 26
+    },
+    {
+      "n": 26623,
+      "peak": 106358020,
+      "steps": 307,
+      "max_bit_length": 27
+    },
+    {
+      "n": 31911,
+      "peak": 121012864,
+      "steps": 160,
+      "max_bit_length": 27
+    },
+    {
+      "n": 60975,
+      "peak": 593279152,
+      "steps": 334,
+      "max_bit_length": 30
+    },
+    {
+      "n": 77671,
+      "peak": 1570824736,
+      "steps": 231,
+      "max_bit_length": 31
+    },
+    {
+      "n": 113383,
+      "peak": 2482111348,
+      "steps": 247,
+      "max_bit_length": 32
+    },
+    {
+      "n": 138367,
+      "peak": 2798323360,
+      "steps": 162,
+      "max_bit_length": 32
+    },
+    {
+      "n": 159487,
+      "peak": 17202377752,
+      "steps": 183,
+      "max_bit_length": 35
+    },
+    {
+      "n": 270271,
+      "peak": 24648077896,
+      "steps": 406,
+      "max_bit_length": 35
+    },
+    {
+      "n": 665215,
+      "peak": 52483285312,
+      "steps": 441,
+      "max_bit_length": 36
+    },
+    {
+      "n": 704511,
+      "peak": 56991483520,
+      "steps": 242,
+      "max_bit_length": 36
+    },
+    {
+      "n": 1042431,
+      "peak": 90239155648,
+      "steps": 439,
+      "max_bit_length": 37
+    },
+    {
+      "n": 1212415,
+      "peak": 139646736808,
+      "steps": 328,
+      "max_bit_length": 38
+    },
+    {
+      "n": 1441407,
+      "peak": 151629574372,
+      "steps": 367,
+      "max_bit_length": 38
+    },
+    {
+      "n": 1875711,
+      "peak": 155904349696,
+      "steps": 370,
+      "max_bit_length": 38
+    },
+    {
+      "n": 1988859,
+      "peak": 156914378224,
+      "steps": 427,
+      "max_bit_length": 38
+    },
+    {
+      "n": 2643183,
+      "peak": 190459818484,
+      "steps": 430,
+      "max_bit_length": 38
+    },
+    {
+      "n": 2684647,
+      "peak": 352617812944,
+      "steps": 399,
+      "max_bit_length": 39
+    },
+    {
+      "n": 3041127,
+      "peak": 622717901620,
+      "steps": 363,
+      "max_bit_length": 40
+    },
+    {
+      "n": 3873535,
+      "peak": 858555169576,
+      "steps": 322,
+      "max_bit_length": 40
+    },
+    {
+      "n": 4637979,
+      "peak": 1318802294932,
+      "steps": 573,
+      "max_bit_length": 41
+    },
+    {
+      "n": 5656191,
+      "peak": 2412493616608,
+      "steps": 400,
+      "max_bit_length": 42
+    },
+    {
+      "n": 6416623,
+      "peak": 4799996945368,
+      "steps": 483,
+      "max_bit_length": 43
+    },
+    {
+      "n": 6631675,
+      "peak": 60342610919632,
+      "steps": 576,
+      "max_bit_length": 46
+    },
+    {
+      "n": 19638399,
+      "peak": 306296925203752,
+      "steps": 606,
+      "max_bit_length": 49
+    },
+    {
+      "n": 38595583,
+      "peak": 474637698851092,
+      "steps": 483,
+      "max_bit_length": 49
+    },
+    {
+      "n": 80049391,
+      "peak": 2185143829170100,
+      "steps": 572,
+      "max_bit_length": 51
+    },
+    {
+      "n": 120080895,
+      "peak": 3277901576118580,
+      "steps": 438,
+      "max_bit_length": 52
+    },
+    {
+      "n": 210964383,
+      "peak": 6404797161121264,
+      "steps": 475,
+      "max_bit_length": 53
+    },
+    {
+      "n": 319804831,
+      "peak": 1414236446719942480,
+      "steps": 592,
+      "max_bit_length": 61
+    }
+  ]
+}

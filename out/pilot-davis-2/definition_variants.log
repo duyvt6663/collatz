@@ -1,0 +1,4 @@
+shortcut/Terras T1, 12 iterations, reps 4096..8191: 3870
+standard Collatz T, 12 ordinary steps, reps 4096..8191: 3680
+difference shortcut - ordinary: 190
+pilot-sat-4 k=12 ordinary-step certificates: 3680 (experiments/pilot-sat-4/RESULT.md line 101)

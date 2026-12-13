@@ -1,0 +1,159 @@
+job 1/16 direct [1,250001) cands=22 ops=29265567 total_ops=29265567 elapsed=3.26s
+job 2/16 direct [250001,500001) cands=10 ops=32869228 total_ops=62134795 elapsed=3.74s
+job 3/16 direct [500001,750001) cands=11 ops=34205149 total_ops=96339944 elapsed=3.74s
+job 4/16 direct [750001,1000001) cands=12 ops=35094480 total_ops=131434424 elapsed=3.86s
+job 5/16 direct [1000001,1250001) cands=15 ops=35743496 total_ops=167177920 elapsed=3.96s
+job 6/16 direct [1250001,1500001) cands=19 ops=36241410 total_ops=203419330 elapsed=4.54s
+job 7/16 direct [1500001,1750001) cands=8 ops=36634800 total_ops=240054130 elapsed=4.54s
+job 8/16 direct [1750001,2000000) cands=10 ops=37127940 total_ops=277182070 elapsed=4.54s
+job 9/16 table [2000000,3000000) cands=26 ops=6169939 total_ops=283352009 elapsed=5.06s
+job 10/16 table [3000000,4000000) cands=26 ops=8182797 total_ops=291534806 elapsed=6.04s
+job 11/16 table [4000000,5000000) cands=31 ops=11995409 total_ops=303530215 elapsed=6.47s
+job 12/16 table [5000000,6000000) cands=34 ops=13884354 total_ops=317414569 elapsed=6.47s
+job 13/16 table [6000000,7000000) cands=34 ops=15158958 total_ops=332573527 elapsed=6.94s
+job 14/16 table [7000000,8000000) cands=25 ops=16491848 total_ops=349065375 elapsed=6.94s
+job 15/16 table [8000000,9000000) cands=31 ops=18516040 total_ops=367581415 elapsed=7.06s
+job 16/16 table [9000000,10000000) cands=28 ops=19346655 total_ops=386928070 elapsed=7.16s
+{
+  "N": 10000000,
+  "C": 2000000,
+  "workers": 8,
+  "chunk": 500000,
+  "wall_seconds": 7.187591552734375,
+  "total_orbit_ops": 386928070,
+  "n_records": 38,
+  "max_peak": 60342610919632,
+  "max_peak_n": 6631675,
+  "max_peak_bit_length": 46,
+  "results": [
+    {
+      "kind": "direct",
+      "lo": 1,
+      "hi": 250001,
+      "ops": 29265567,
+      "max_seen": 17202377752,
+      "n_candidates": 22
+    },
+    {
+      "kind": "direct",
+      "lo": 250001,
+      "hi": 500001,
+      "ops": 32869228,
+      "max_seen": 24648077896,
+      "n_candidates": 10
+    },
+    {
+      "kind": "direct",
+      "lo": 500001,
+      "hi": 750001,
+      "ops": 34205149,
+      "max_seen": 56991483520,
+      "n_candidates": 11
+    },
+    {
+      "kind": "direct",
+      "lo": 750001,
+      "hi": 1000001,
+      "ops": 35094480,
+      "max_seen": 52483285312,
+      "n_candidates": 12
+    },
+    {
+      "kind": "direct",
+      "lo": 1000001,
+      "hi": 1250001,
+      "ops": 35743496,
+      "max_seen": 139646736808,
+      "n_candidates": 15
+    },
+    {
+      "kind": "direct",
+      "lo": 1250001,
+      "hi": 1500001,
+      "ops": 36241410,
+      "max_seen": 151629574372,
+      "n_candidates": 19
+    },
+    {
+      "kind": "direct",
+      "lo": 1500001,
+      "hi": 1750001,
+      "ops": 36634800,
+      "max_seen": 139646736808,
+      "n_candidates": 8
+    },
+    {
+      "kind": "direct",
+      "lo": 1750001,
+      "hi": 2000000,
+      "ops": 37127940,
+      "max_seen": 156914378224,
+      "n_candidates": 10
+    },
+    {
+      "kind": "table",
+      "lo": 2000000,
+      "hi": 3000000,
+      "ops": 6169939,
+      "max_seen": 352617812944,
+      "n_candidates": 26
+    },
+    {
+      "kind": "table",
+      "lo": 3000000,
+      "hi": 4000000,
+      "ops": 8182797,
+      "max_seen": 858555169576,
+      "n_candidates": 26
+    },
+    {
+      "kind": "table",
+      "lo": 4000000,
+      "hi": 5000000,
+      "ops": 11995409,
+      "max_seen": 1318802294932,
+      "n_candidates": 31
+    },
+    {
+      "kind": "table",
+      "lo": 5000000,
+      "hi": 6000000,
+      "ops": 13884354,
+      "max_seen": 2412493616608,
+      "n_candidates": 34
+    },
+    {
+      "kind": "table",
+      "lo": 6000000,
+      "hi": 7000000,
+      "ops": 15158958,
+      "max_seen": 60342610919632,
+      "n_candidates": 34
+    },
+    {
+      "kind": "table",
+      "lo": 7000000,
+      "hi": 8000000,
+      "ops": 16491848,
+      "max_seen": 60342610919632,
+      "n_candidates": 25
+    },
+    {
+      "kind": "table",
+      "lo": 8000000,
+      "hi": 9000000,
+      "ops": 18516040,
+      "max_seen": 60342610919632,
+      "n_candidates": 31
+    },
+    {
+      "kind": "table",
+      "lo": 9000000,
+      "hi": 10000000,
+      "ops": 19346655,
+      "max_seen": 60342610919632,
+      "n_candidates": 28
+    }
+  ]
+}
+wrote experiments/pilot-records-2/data/test_1e7.json and experiments/pilot-records-2/data/test_1e7.tsv

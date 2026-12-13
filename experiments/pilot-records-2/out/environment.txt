@@ -1,0 +1,7 @@
+date_utc: 2026-12-13T13:56:08Z
+uname: Linux 147be81e-3acf-47c3-8c6c-24c43d84f6b4 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64 GNU/Linux
+nproc: 48
+cgroup_cpu_max: 200000 100000
+cgroup_memory_max: 4294967296
+python: Python 3.13.17
+numpy: 2.5.5

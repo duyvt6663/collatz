@@ -1,0 +1,11 @@
+{
+  "ours_file": "experiments/pilot-records-2/data/records_1e9.tsv",
+  "ours_sha256": "3e7873401a68c4436fc612cfb307e1e7c72d0f28c37093fc46ec1d5e436481bf",
+  "known_file": "tools/records-1e7.tsv",
+  "known_sha256": "589c4b871f2c5cd1a808ba7e03b31629066a29d5064ef6a7ea9326283eb671a5",
+  "ours_records_below_1e7": 38,
+  "known_peak_records_below_1e7": 38,
+  "differences": [],
+  "exact_match": true,
+  "oeis_a006884_a006885": "not reachable from sandbox: oeis.org returned proxy HTTP 403; no external list used"
+}

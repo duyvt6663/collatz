@@ -1,0 +1,30 @@
+independent check: Davis 3,870 / 4,096 residue classes mod 2^12 descend in <=12 shortcut steps
+
+classes checked                         : 4096
+prefix-criterion descend count          : 3870
+direct-orbit descend count (one rep)    : 3870
+criterion vs direct mismatches          : 0
+survivors (prefix criterion)            : 226
+survivors (independent recurrence DP)   : 226
+descend fraction                        : 0.94482421875
+contiguous range [4096,8191] descend    : 3870
+large representatives 2^100+r descend   : 3870
+distinct parity words                   : 4096 of 4096
+representative invariance violations    : 0
+expected count from task                : 3870
+difference (ours minus expected)        : 0
+agreement                               : True
+
+k   classes  prefix-descend  direct-descend  survivors  mismatches
+ 1        2              1               1          1           0
+ 2        4              3               3          1           0
+ 3        8              6               6          2           0
+ 4       16             13              13          3           0
+ 5       32             28              28          4           0
+ 6       64             56              56          8           0
+ 7      128            115             115         13           0
+ 8      256            237             237         19           0
+ 9      512            474             474         38           0
+10     1024            960             960         64           0
+11     2048           1920            1920        128           0
+12     4096           3870            3870        226           0
