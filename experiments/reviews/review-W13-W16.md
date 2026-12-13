@@ -141,3 +141,20 @@ dis = np.count_nonzero(row[1:M][:-1] != row[2:M+1]) / M
 3. But the main theorem shows that a sum of two good numbers is good exactly as often as an ordinary number is, so this route just restates the original question.
 4. Every argument works equally for the "twin" 3n−1 rule, whose numbers end in three different places. So none of them can explain why 3n+1 should end only at 1.
 5. The one concrete open test (can exactly one of six sums of four primes fail?) is itself just as hard as the full Collatz problem.
+
+
+## W16 v3 addendum (14 December 2026)
+
+**What changed.** W16 v3 (updated 2026-12-13T18:28:17Z) has the same Markdown text, sections and order as the v2 I refereed. Five blocks carry a new block version: the conditionality paragraph, step 1's first paragraph, step 2's first paragraph, the coincidence paragraph in step 3, and the Mazur paragraph. Their visible text and links are word-for-word the v2 text quoted in sections 1 and 5 above, so the edits are presumably formatting or metadata. The limitation the coordinator describes ("all six sums can be required to follow the same parity decisions for any fixed number of steps after halving") is the section "A constraint on the four-prime experiment". Its blocks are unchanged since v1, and I audited it as W16 row 6 above.
+
+**Is the limitation correct? Yes.**
+- **Why it holds.** If all p_i ≡ c (mod 2^{h+1}), then every pair sum is ≡ 2c (mod 2^{h+2}), so all six sums share the halving step. The half-sums are ≡ c (mod 2^{h+1}), which fixes their first h+1 shortcut parities; the claim needs only h. One affine map x ↦ αx + β therefore acts on all six at each of those steps, and f(x) + f(y) = α(x+y) + 2β preserves s₁₂+s₃₄ = s₁₃+s₂₄ = s₁₄+s₂₃.
+- **Why the positive share survives.** The class indicator is a weight on a single vertex, so the counting lemma gives at least (2^{−h})^k·∏d + o(1), which is positive for fixed h.
+- **Sanity check (mine).** I took four primes in one random odd class mod 2^{h+1}, for h = 6, 10 and 14 and both signs. All six half-sums shared every parity for h steps, and the three equal totals held at every step.
+
+**Does it change any verdict?** No.
+- Every W16 row stands, and the first invalid implication is still "none".
+- The mirror gate is unchanged. The constraint is purely 2-adic, so it holds verbatim for 3n−1. It does not bear on the sign: it rules out one kind of exclusion argument for both rules alike.
+- It sharpens section 7, item 3. An exclusion lemma must use information beyond any fixed parity horizon, such as a horizon that grows with N, a step that depends on size, or the cycle equation.
+
+**Anything new unproved?** Nothing new is asserted. The only open item is the one W16 already flags: an estimate whose horizon grows with the input size. Its last sentence correctly leaves that unanalysed. For fixed h the argument loses a factor of 2^{−hk}, so it says nothing once h grows like log N.
