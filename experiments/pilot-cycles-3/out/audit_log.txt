@@ -1,0 +1,76 @@
+N13 exact-arithmetic audit
+==========================
+Source: /home/lush/work/experiments/pilot-cycles-3/source/N13.md
+Source SHA-256: 9661a87196fff5486df8a5800f26b0089688651086f58ed6fa11fd386eb23b03
+Pass/Fail/Not checked: {'PASS': 28, 'FAIL': 0, 'NOT_CHECKED': 1, 'PARTIAL': 1}
+
+[PASS] F1: a/b = 1193652440098/753110839881 and P/Q = 217976794617/137528045312
+    gcd(a,b)=1; gcd(P,Q)=1; both fractions are in lowest terms.
+[PASS] F2: a/b < log_2 3
+    Exact rational atanh bounds give a*ln2_hi=827376823422.42770854730874014781756633704814327085 < b*ln3_lo=827376823422.42770854730885910868816515488295395500.
+[PASS] F3: log_2 3 < P/Q
+    Exact rational atanh bounds give Q*ln3_hi=151090000616.26781376759162344483329054224481042765 < P*ln2_lo=151090000616.26781376759252209970415233471521173700.
+[PASS] F4: Pb - aQ = 1
+    b*P - a*Q = 1.
+[PASS] F5: a/b < P/Q
+    a*Q=164160686868577109720576; b*P=164160686868577109720577; b*P-a*Q=1.
+[PASS] F6: a + P = 1,411,629,234,715
+    a+P=1411629234715; stated period limit=1411629234715.
+[PASS] F7: If K >= b+Q then L >= a+P (rounding step)
+    With L/K > a/b, bL-aK >= 1. At K=b+Q, a(b+Q)+1 = a*b + (aQ+1) = a*b+bP = b(a+P). Here b+Q=890638885193, a+P=1411629234715, and a(b+Q)+1=1063113278556786931668915=b(a+P)=1063113278556786931668915.
+[PASS] F8: If 1 <= t and L=tP then t <= 6 (from period < 1,411,629,234,715)
+    6P=1307860767702 < 1411629234715 < 7P=1525837562319.
+[PASS] F9: K = b(PK-QL) + Q(bL-aK) when bP-aQ=1
+    Expanding: K coefficient 1, L coefficient 0.
+[PASS] F10: positive-gap factorisation in the 'strictly between' argument
+    Checked 400 integer pairs with both gaps positive; K=b(PK-QL)+Q(bL-aK) held exactly and K>=b+Q in every case.
+[PASS] D1: delta = P ln2 - Q ln3 > 0
+    delta is in [8.9865487086179247040130935153700871655574981095288e-13, 8.9865487086179247040224241568275828934345144912858e-13].
+[PASS] D2: Q/(3 delta) < 44247*2^60
+    Using delta_lower, Q/(3 delta) <= 51012555828807148352152.4135675187042814712008232701797451954; 44247*2^60 = 51013317814339158147072 = 51013317814339158147072.
+[PASS] D3: M < Q/(3 delta) follows from D < K/(3M) and D=t*delta, K=t*Q
+    Substitution is exact: M < K/(3D) = tQ/(3t delta) = Q/(3 delta).
+[PASS] D4: 4DQ < 10
+    With D <= 6*delta, 4*6*delta_upper*Q = 2.96616594719352248061648033145 < 10.
+[PASS] D5: 12 delta < 1, hence e^(2D) <= 1/(1-12 delta) when D <= 6 delta
+    12*delta_upper=1.07838584503415096448269089882e-11 < 1; uses e^x <= 1/(1-x) for 0<x<1.
+[PASS] T1: 44-transition deficit = 565835263630
+    Exact integer DP over all 45 phase intervals returned 565835263630; target 565835263630.
+[PASS] T1b: Independent backward DP reproduces the 44-transition deficit
+    Backward value propagation returned 565835263630; per-interval rows match the forward DP: True.
+[PASS] T2: 280 + 16*44 arithmetic
+    280+16*44=984.
+[PASS] T2b: High starts: if u_i >= 1/4 then 280u_i >= 70
+    280*(1/4)=70 exactly.
+[PASS] T3: U > 0.06695
+    From 70K <= 984KU + deficit and K >= Q: U >= (70 - 565835263630/Q)/984 = 0.06695698539495014688121042347899560511251 > 0.06695 = 0.06695.
+[PASS] T4: Final estimate M < Q/(3 delta) * mean(M/x_i) < 28955*2^60
+    Computed upper bound 33382490046638006961186.09328484028754106709241151181597168047374428995; 28955*2^60 = 33382842165891254190080. Ratio to threshold = 0.9999894520888455985058606598945280020767.
+[PASS] S1: 103768467013/65470613321 and 114208327604/72057431991
+    gcds are 1 and 1; both in lowest terms.
+[PASS] S2: The Section-4 fractions bracket log_2 3 strictly
+    lower bracket=True; upper bracket=True (from exact rational atanh bounds).
+[PASS] S3: The Section-4 fractions have determinant 1 and mediant P/Q
+    d*e-c*f=1; c+e=217976794617; d+f=137528045312.
+[PASS] S3b: No second multiple below the denominator sum 137528045312
+    2*72057431991=144114863982 > Q=137528045312; the mediant denominator is d+f=137528045312=Q.
+[PASS] S4: The upper Section-4 ratio fits the crude log bound at M >= 2^71
+    e*ln2-f*ln3 lies in [5.510890095769572657223649776161132479023e-12, 5.510890095769572657224138652492305956676e-12], below f/(3*2^71)=1.017250316515217281078398148252972532646e-11.
+[PASS] S5: Numerical containment: 3*2^69 <= 2^71 <= 2075*2^60
+    3*2^69=1770887431076116955136 <= 2075*2^60=2392312122059207475200; 2^71=2361183241434822606848 <= 2392312122059207475200.
+[PARTIAL] S6: The final period bound would use the constant 217976794617
+    The constant equals P=217976794617, so the arithmetic matches. The logical step from Hercher's Corollary 29 to this bound is not rechecked here.
+[NOT_CHECKED] S7: Hercher Corollary 29 excludes the upper Section-4 ratio; Barina's search covers 3*2^69
+    External computation/paper. The numerical containment S5 is checked, but neither Hercher's Corollary 29 nor Barina's distributed search was rerun in this audit.
+[PASS] R1: 70 rational atanh terms with a geometric tail suffice for the checks
+    Rebuilt ln2 and ln3 with exactly 70 terms; all log-bracket and period checks above still pass.
+
+Key values (decimal display only; comparisons are exact):
+  delta lower = 8.9865487086179247040130935153700871655574981095288e-13
+  delta upper = 8.9865487086179247040224241568275828934345144912858e-13
+  Q/(3 delta) <= 51012555828807148352152.4135675187042814712008232701797451954
+  44247*2^60   = 51013317814339158147072
+  28955*2^60   = 33382842165891254190080
+  deficit       = 565835263630
+  U lower       = 0.066956985394950146881210423478995605112513399219134
+  final upper   = 33382490046638006961186.09328484028754106709241151181597168047374428995

@@ -1,0 +1,18 @@
+{
+  "fetched_at_utc": "2026-12-13T11:24:05.921991+00:00",
+  "export_url": "https://research-crafter.com/api/projects/collatz/export?format=json",
+  "comment_url": "https://research-crafter.com/api/projects/collatz/comments?target_type=node&target_id=N13",
+  "project_slug": "collatz",
+  "node_id": "N13",
+  "node_title": "Can a shortcut cycle below 1,411,629,234,715 steps stay above 28,955 times 2^60?",
+  "map_build": {
+    "built": "2026-12-13 17:15",
+    "dirty": true,
+    "branch": "main",
+    "commit": "121aadd",
+    "commit_full": "121aadd059d69bfec9ed7c0fc21c412215d3a929"
+  },
+  "body_file": "N13.md",
+  "body_sha256": "9661a87196fff5486df8a5800f26b0089688651086f58ed6fa11fd386eb23b03",
+  "comment_file": "N13_comment.json"
+}

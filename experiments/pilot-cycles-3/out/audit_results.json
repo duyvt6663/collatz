@@ -1,0 +1,249 @@
+{
+  "source": "source/N13.md",
+  "checks": [
+    {
+      "id": "F1",
+      "statement": "a/b = 1193652440098/753110839881 and P/Q = 217976794617/137528045312",
+      "status": "PASS",
+      "kind": "exact arithmetic",
+      "detail": "gcd(a,b)=1; gcd(P,Q)=1; both fractions are in lowest terms."
+    },
+    {
+      "id": "F2",
+      "statement": "a/b < log_2 3",
+      "status": "PASS",
+      "kind": "exact rational interval for logarithms",
+      "detail": "Exact rational atanh bounds give a*ln2_hi=827376823422.42770854730874014781756633704814327085 < b*ln3_lo=827376823422.42770854730885910868816515488295395500."
+    },
+    {
+      "id": "F3",
+      "statement": "log_2 3 < P/Q",
+      "status": "PASS",
+      "kind": "exact rational interval for logarithms",
+      "detail": "Exact rational atanh bounds give Q*ln3_hi=151090000616.26781376759162344483329054224481042765 < P*ln2_lo=151090000616.26781376759252209970415233471521173700."
+    },
+    {
+      "id": "F4",
+      "statement": "Pb - aQ = 1",
+      "status": "PASS",
+      "kind": "exact integer arithmetic",
+      "detail": "b*P - a*Q = 1."
+    },
+    {
+      "id": "F5",
+      "statement": "a/b < P/Q",
+      "status": "PASS",
+      "kind": "exact integer arithmetic",
+      "detail": "a*Q=164160686868577109720576; b*P=164160686868577109720577; b*P-a*Q=1."
+    },
+    {
+      "id": "F6",
+      "statement": "a + P = 1,411,629,234,715",
+      "status": "PASS",
+      "kind": "exact integer arithmetic",
+      "detail": "a+P=1411629234715; stated period limit=1411629234715."
+    },
+    {
+      "id": "F7",
+      "statement": "If K >= b+Q then L >= a+P (rounding step)",
+      "status": "PASS",
+      "kind": "exact integer/Algebra",
+      "detail": "With L/K > a/b, bL-aK >= 1. At K=b+Q, a(b+Q)+1 = a*b + (aQ+1) = a*b+bP = b(a+P). Here b+Q=890638885193, a+P=1411629234715, and a(b+Q)+1=1063113278556786931668915=b(a+P)=1063113278556786931668915."
+    },
+    {
+      "id": "F8",
+      "statement": "If 1 <= t and L=tP then t <= 6 (from period < 1,411,629,234,715)",
+      "status": "PASS",
+      "kind": "exact integer arithmetic",
+      "detail": "6P=1307860767702 < 1411629234715 < 7P=1525837562319."
+    },
+    {
+      "id": "F9",
+      "statement": "K = b(PK-QL) + Q(bL-aK) when bP-aQ=1",
+      "status": "PASS",
+      "kind": "exact polynomial identity",
+      "detail": "Expanding: K coefficient 1, L coefficient 0."
+    },
+    {
+      "id": "F10",
+      "statement": "positive-gap factorisation in the 'strictly between' argument",
+      "status": "PASS",
+      "kind": "exact integer arithmetic",
+      "detail": "Checked 400 integer pairs with both gaps positive; K=b(PK-QL)+Q(bL-aK) held exactly and K>=b+Q in every case."
+    },
+    {
+      "id": "D1",
+      "statement": "delta = P ln2 - Q ln3 > 0",
+      "status": "PASS",
+      "kind": "exact rational interval for logarithms",
+      "detail": "delta is in [8.9865487086179247040130935153700871655574981095288e-13, 8.9865487086179247040224241568275828934345144912858e-13]."
+    },
+    {
+      "id": "D2",
+      "statement": "Q/(3 delta) < 44247*2^60",
+      "status": "PASS",
+      "kind": "exact rational interval for logarithms",
+      "detail": "Using delta_lower, Q/(3 delta) <= 51012555828807148352152.4135675187042814712008232701797451954; 44247*2^60 = 51013317814339158147072 = 51013317814339158147072."
+    },
+    {
+      "id": "D3",
+      "statement": "M < Q/(3 delta) follows from D < K/(3M) and D=t*delta, K=t*Q",
+      "status": "PASS",
+      "kind": "symbolic algebra",
+      "detail": "Substitution is exact: M < K/(3D) = tQ/(3t delta) = Q/(3 delta)."
+    },
+    {
+      "id": "D4",
+      "statement": "4DQ < 10",
+      "status": "PASS",
+      "kind": "exact rational interval for logarithms",
+      "detail": "With D <= 6*delta, 4*6*delta_upper*Q = 2.96616594719352248061648033145 < 10."
+    },
+    {
+      "id": "D5",
+      "statement": "12 delta < 1, hence e^(2D) <= 1/(1-12 delta) when D <= 6 delta",
+      "status": "PASS",
+      "kind": "exact rational interval for logarithms",
+      "detail": "12*delta_upper=1.07838584503415096448269089882e-11 < 1; uses e^x <= 1/(1-x) for 0<x<1."
+    },
+    {
+      "id": "T1",
+      "statement": "44-transition deficit = 565835263630",
+      "status": "PASS",
+      "kind": "exact finite computation",
+      "detail": "Exact integer DP over all 45 phase intervals returned 565835263630; target 565835263630."
+    },
+    {
+      "id": "T1b",
+      "statement": "Independent backward DP reproduces the 44-transition deficit",
+      "status": "PASS",
+      "kind": "exact finite computation (independent direction)",
+      "detail": "Backward value propagation returned 565835263630; per-interval rows match the forward DP: True."
+    },
+    {
+      "id": "T2",
+      "statement": "280 + 16*44 arithmetic",
+      "status": "PASS",
+      "kind": "exact integer arithmetic",
+      "detail": "280+16*44=984."
+    },
+    {
+      "id": "T2b",
+      "statement": "High starts: if u_i >= 1/4 then 280u_i >= 70",
+      "status": "PASS",
+      "kind": "exact rational arithmetic",
+      "detail": "280*(1/4)=70 exactly."
+    },
+    {
+      "id": "T3",
+      "statement": "U > 0.06695",
+      "status": "PASS",
+      "kind": "exact rational arithmetic conditional on K >= Q",
+      "detail": "From 70K <= 984KU + deficit and K >= Q: U >= (70 - 565835263630/Q)/984 = 0.06695698539495014688121042347899560511251 > 0.06695 = 0.06695."
+    },
+    {
+      "id": "T4",
+      "statement": "Final estimate M < Q/(3 delta) * mean(M/x_i) < 28955*2^60",
+      "status": "PASS",
+      "kind": "exact rational interval for logarithms",
+      "detail": "Computed upper bound 33382490046638006961186.09328484028754106709241151181597168047374428995; 28955*2^60 = 33382842165891254190080. Ratio to threshold = 0.9999894520888455985058606598945280020767."
+    },
+    {
+      "id": "S1",
+      "statement": "103768467013/65470613321 and 114208327604/72057431991",
+      "status": "PASS",
+      "kind": "exact integer arithmetic",
+      "detail": "gcds are 1 and 1; both in lowest terms."
+    },
+    {
+      "id": "S2",
+      "statement": "The Section-4 fractions bracket log_2 3 strictly",
+      "status": "PASS",
+      "kind": "exact rational interval for logarithms",
+      "detail": "lower bracket=True; upper bracket=True (from exact rational atanh bounds)."
+    },
+    {
+      "id": "S3",
+      "statement": "The Section-4 fractions have determinant 1 and mediant P/Q",
+      "status": "PASS",
+      "kind": "exact integer arithmetic",
+      "detail": "d*e-c*f=1; c+e=217976794617; d+f=137528045312."
+    },
+    {
+      "id": "S3b",
+      "statement": "No second multiple below the denominator sum 137528045312",
+      "status": "PASS",
+      "kind": "exact integer arithmetic",
+      "detail": "2*72057431991=144114863982 > Q=137528045312; the mediant denominator is d+f=137528045312=Q."
+    },
+    {
+      "id": "S4",
+      "statement": "The upper Section-4 ratio fits the crude log bound at M >= 2^71",
+      "status": "PASS",
+      "kind": "exact rational interval for logarithms",
+      "detail": "e*ln2-f*ln3 lies in [5.510890095769572657223649776161132479023e-12, 5.510890095769572657224138652492305956676e-12], below f/(3*2^71)=1.017250316515217281078398148252972532646e-11."
+    },
+    {
+      "id": "S5",
+      "statement": "Numerical containment: 3*2^69 <= 2^71 <= 2075*2^60",
+      "status": "PASS",
+      "kind": "exact integer arithmetic (literal containment only)",
+      "detail": "3*2^69=1770887431076116955136 <= 2075*2^60=2392312122059207475200; 2^71=2361183241434822606848 <= 2392312122059207475200."
+    },
+    {
+      "id": "S6",
+      "statement": "The final period bound would use the constant 217976794617",
+      "status": "PARTIAL",
+      "kind": "arithmetic only; external theorem NOT_CHECKED",
+      "detail": "The constant equals P=217976794617, so the arithmetic matches. The logical step from Hercher's Corollary 29 to this bound is not rechecked here."
+    },
+    {
+      "id": "S7",
+      "statement": "Hercher Corollary 29 excludes the upper Section-4 ratio; Barina's search covers 3*2^69",
+      "status": "NOT_CHECKED",
+      "kind": "external literature/computation",
+      "detail": "External computation/paper. The numerical containment S5 is checked, but neither Hercher's Corollary 29 nor Barina's distributed search was rerun in this audit."
+    },
+    {
+      "id": "R1",
+      "statement": "70 rational atanh terms with a geometric tail suffice for the checks",
+      "status": "PASS",
+      "kind": "exact rational interval for logarithms",
+      "detail": "Rebuilt ln2 and ln3 with exactly 70 terms; all log-bracket and period checks above still pass."
+    }
+  ],
+  "counts": {
+    "PASS": 28,
+    "FAIL": 0,
+    "NOT_CHECKED": 1,
+    "PARTIAL": 1
+  },
+  "values": {
+    "ln2_interval_width": "8.4891946164782647944e-70",
+    "ln3_interval_width": "6.7845372457144807595e-45",
+    "a_over_b": "1.584962500721156181453738716060699520951",
+    "P_over_Q": "1.584962500721156181453748371006295539546",
+    "determinant_bP_minus_aQ": 1,
+    "delta_lower": "8.9865487086179247040130935153700871655574981095288e-13",
+    "delta_upper": "8.9865487086179247040224241568275828934345144912858e-13",
+    "Q_over_3delta_lower_upper": "51012555828807148352152.4135675187042814712008232701797451954",
+    "M_section1": "51013317814339158147072",
+    "M_title": "33382842165891254190080",
+    "deficit": 565835263630,
+    "deficit_backward": 565835263630,
+    "deficit_backward_rows_match_forward": true,
+    "deficit_target": 565835263630,
+    "deficit_by_interval_rows": 45,
+    "deficit_interval_total_sum": 565835263630,
+    "path_multiplicity_sum_all_intervals": 61132963477,
+    "U_lower_from_deficit": "0.066956985394950146881210423478995605112513399219134",
+    "final_upper_bound": "33382490046638006961186.09328484028754106709241151181597168047374428995",
+    "final_upper_over_threshold": "0.9999894520888455985058606598945280020767",
+    "section4_determinant": 1,
+    "section4_delta_lower": "5.510890095769572657223649776161132479023e-12",
+    "section4_delta_upper": "5.510890095769572657224138652492305956676e-12",
+    "section4_f_over_3_2_71": "1.017250316515217281078398148252972532646e-11",
+    "body_sha256": "9661a87196fff5486df8a5800f26b0089688651086f58ed6fa11fd386eb23b03"
+  },
+  "method": "Logarithms are bounded by rational intervals from the positive atanh series; integer/rational identities use Python integers and fractions; the 44-transition deficit is an independent exact integer dynamic program."
+}

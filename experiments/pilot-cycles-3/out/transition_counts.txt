@@ -1,0 +1,9 @@
+phase intervals: 45
+5-transition height sequences (before merging): 1298
+distinct (H,cost) DP states over all intervals: 1166
+maximum total exponent f5-H: 8
+maximum single exponent: 4
+44-transition paths with cost < 70 (forward multiplicity): 61132963477
+44-transition deficit, forward DP: 565835263630
+44-transition deficit, backward DP: 565835263630
+per-interval forward/backward rows match: True
