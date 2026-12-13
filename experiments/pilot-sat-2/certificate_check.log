@@ -1,0 +1,26 @@
+{
+  "all_checks_ok": true,
+  "d2": {
+    "context_failures": [],
+    "errors": [],
+    "exact_rule_check_ok": true,
+    "file": "certificate_d2.json",
+    "random_context_ok": true,
+    "random_context_trials": 2000,
+    "random_rule_samples": 100
+  },
+  "d3": {
+    "context_failures": [],
+    "errors": [],
+    "exact_rule_check_ok": true,
+    "file": "certificate_d3.json",
+    "random_context_ok": true,
+    "random_context_trials": 2000,
+    "random_rule_samples": 100
+  },
+  "one_dimensional": {
+    "reason": "",
+    "seconds": 0.06210327200824395,
+    "status": "unsat"
+  }
+}

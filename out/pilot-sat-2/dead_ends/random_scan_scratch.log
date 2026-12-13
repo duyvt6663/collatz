@@ -1,0 +1,3 @@
+{"tested": 84, "noscalar": 50, "elapsed": 20.19, "last_rules": [["11", "1"], ["10", "001"], ["110", "01"]]}
+{"tested": 169, "noscalar": 100, "elapsed": 38.19, "last_rules": [["000", "0"], ["11", "111"], ["01", "100"]]}
+{"FOUND": false, "tested": 253, "noscalar": 147, "elapsed": 55.2403055500472}
