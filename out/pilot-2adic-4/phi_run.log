@@ -1,0 +1,26 @@
+Bernstein-Lagarias Phi pilot
+n < 65536; reported precision 2^64
+implementation cross-check at k=64: {'k': 64, 'n_tested': 65536, 'mismatches': 0, 'examples': []}
+parity counts: {'n_even_phi_even': 32768, 'n_even_phi_odd': 0, 'n_odd_phi_even': 0, 'n_odd_phi_odd': 32768}; mismatches=0; first=None
+truncation compatibility: {'n_tested': 65536, 'k_levels': [1, 64], 'violations': 0, 'first_violation': None}
+shift checks k=1..64: {'n_tested_per_k': 65536, 'k_range': [1, 64], 'levels_with_violations': [], 'all_ok': True}
+direct T(Phi(n)) check at k=64: {'n_tested': 65536, 'k': 64, 'auxiliary_phi_precision_k_plus_1': 65, 'violations': 0, 'first_violation': None}
+fixed points at k=1..64: all_ok=True
+permutation checks k=1..20: all_permutations=True
+  k=6: permutation=True order=4 2^(k-4)=4 cycle_count=39
+  k=7: permutation=True order=8 2^(k-4)=8 cycle_count=63
+  k=8: permutation=True order=16 2^(k-4)=16 cycle_count=105
+  k=9: permutation=True order=32 2^(k-4)=32 cycle_count=165
+  k=10: permutation=True order=64 2^(k-4)=64 cycle_count=253
+  k=11: permutation=True order=128 2^(k-4)=128 cycle_count=377
+  k=12: permutation=True order=256 2^(k-4)=256 cycle_count=565
+  k=13: permutation=True order=512 2^(k-4)=512 cycle_count=833
+  k=14: permutation=True order=1024 2^(k-4)=1024 cycle_count=1217
+  k=15: permutation=True order=2048 2^(k-4)=2048 cycle_count=1759
+  k=16: permutation=True order=4096 2^(k-4)=4096 cycle_count=2523
+  k=17: permutation=True order=8192 2^(k-4)=8192 cycle_count=3575
+  k=18: permutation=True order=16384 2^(k-4)=16384 cycle_count=5035
+  k=19: permutation=True order=32768 2^(k-4)=32768 cycle_count=7023
+  k=20: permutation=True order=65536 2^(k-4)=65536 cycle_count=9775
+wrote out/phi_results.json
+wrote out/phi_n_mod2_64.tsv
