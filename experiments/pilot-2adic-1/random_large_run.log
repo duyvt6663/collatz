@@ -1,0 +1,33 @@
+command: experiments/pilot-2adic-1/random_large_check.py 20 10000
+max_k: 20
+samples per bit-length per k: 10000
+bit lengths: 64 and 256
+seed: 20261213
+python: 3.13.17 (/usr/local/bin/python3)
+platform: Linux-6.8.0-151-generic-x86_64-with-glibc2.41
+
+k= 1 checks= 20000 mismatches=0 seconds=0.010 PASS=True
+k= 2 checks= 20000 mismatches=0 seconds=0.013 PASS=True
+k= 3 checks= 20000 mismatches=0 seconds=0.016 PASS=True
+k= 4 checks= 20000 mismatches=0 seconds=0.020 PASS=True
+k= 5 checks= 20000 mismatches=0 seconds=0.023 PASS=True
+k= 6 checks= 20000 mismatches=0 seconds=0.027 PASS=True
+k= 7 checks= 20000 mismatches=0 seconds=0.031 PASS=True
+k= 8 checks= 20000 mismatches=0 seconds=0.035 PASS=True
+k= 9 checks= 20000 mismatches=0 seconds=0.040 PASS=True
+k=10 checks= 20000 mismatches=0 seconds=0.047 PASS=True
+k=11 checks= 20000 mismatches=0 seconds=0.051 PASS=True
+k=12 checks= 20000 mismatches=0 seconds=0.055 PASS=True
+k=13 checks= 20000 mismatches=0 seconds=0.060 PASS=True
+k=14 checks= 20000 mismatches=0 seconds=0.065 PASS=True
+k=15 checks= 20000 mismatches=0 seconds=0.069 PASS=True
+k=16 checks= 20000 mismatches=0 seconds=0.077 PASS=True
+k=17 checks= 20000 mismatches=0 seconds=0.078 PASS=True
+k=18 checks= 20000 mismatches=0 seconds=0.083 PASS=True
+k=19 checks= 20000 mismatches=0 seconds=0.089 PASS=True
+k=20 checks= 20000 mismatches=0 seconds=0.092 PASS=True
+ALL_PASS=True
+total_checks=400000
+total_mismatches=0
+total_seconds=0.989143
+rows=20
