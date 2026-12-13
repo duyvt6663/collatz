@@ -1,0 +1,4 @@
+Command attempted:
+  timeout 150 python3 experiments/pilot-sat-3/sat_cycles.py --c 5 --b 24 --L 30 --K 18 --enumerate --max-cycles 2 --json
+Outcome: the 150 s outer timeout fired. No JSON result was produced (file was empty).
+Interpretation: TIMEOUT only; this is not an UNSAT result and not a cycle search conclusion.

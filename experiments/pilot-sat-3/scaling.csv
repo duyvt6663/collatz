@@ -1,0 +1,97 @@
+c,b,L,K,status,n_vars,n_clauses,build_s,solve_s,total_s,solver,canonical_cycle,note
+1,2,2,1,SAT,56,375,0.000356022,0.000253032,0.000609054,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,3,2,1,SAT,67,443,0.000329392,0.000228071,0.000557463,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,4,2,1,SAT,78,511,0.000840585,0.000234812,0.001075397,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,5,2,1,SAT,89,579,0.000376262,0.000270822,0.000647084,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,6,2,1,SAT,100,647,0.000437153,0.000304752,0.000741905,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,7,2,1,SAT,111,715,0.000473633,0.000335212,0.000808845,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,8,2,1,SAT,122,783,0.000633513,0.000347893,0.000981406,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,9,2,1,SAT,133,851,0.000562323,0.000391513,0.000953836,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,10,2,1,SAT,144,919,0.000558233,0.033097579,0.033655812,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,11,2,1,SAT,155,987,0.000615264,0.000427693,0.001042957,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,12,2,1,SAT,166,1055,0.000628614,0.000437203,0.001065817,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,13,2,1,SAT,177,1123,0.000680114,0.000451203,0.001131317,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,14,2,1,SAT,188,1191,0.000714544,0.000471553,0.001186097,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,15,2,1,SAT,199,1259,0.000756405,0.000552463,0.001308868,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,16,2,1,SAT,210,1327,0.000830255,0.000595023,0.001425278,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,17,2,1,SAT,221,1395,0.000855495,0.000605474,0.001460969,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,18,2,1,SAT,232,1463,0.000931786,0.000627974,0.001559760,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,19,2,1,SAT,243,1531,0.000929715,0.000647634,0.001577349,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,20,2,1,SAT,254,1599,0.001090256,0.000672994,0.001763250,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,21,2,1,SAT,265,1667,0.001020206,0.000724065,0.001744271,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,22,2,1,SAT,276,1735,0.001068787,0.000740874,0.001809661,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,23,2,1,SAT,287,1803,0.001110117,0.000764234,0.001874351,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+1,24,2,1,SAT,298,1871,0.001148037,0.000793125,0.001941162,cd195,"[1, 2]",model independently checked by shortcut_step and parity count
+5,4,2,1,SAT,78,511,0.000372142,0.000258572,0.000630714,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,5,2,1,SAT,89,579,0.000394352,0.000294362,0.000688714,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,6,2,1,SAT,100,647,0.000430292,0.000301152,0.000731444,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,7,2,1,SAT,111,715,0.000473023,0.000332352,0.000805375,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,8,2,1,SAT,122,783,0.000523643,0.000380082,0.000903725,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,9,2,1,SAT,133,851,0.000584883,0.000398142,0.000983025,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,10,2,1,SAT,144,919,0.000583544,0.000418062,0.001001606,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,11,2,1,SAT,155,987,0.000628653,0.000452473,0.001081126,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,12,2,1,SAT,166,1055,0.000661984,0.000453242,0.001115226,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,13,2,1,SAT,177,1123,0.000700254,0.000489603,0.001189857,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,14,2,1,SAT,188,1191,0.000892516,0.000543393,0.001435909,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,15,2,1,SAT,199,1259,0.000805675,0.000546093,0.001351768,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,16,2,1,SAT,210,1327,0.000826075,0.000579094,0.001405169,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,17,2,1,SAT,221,1395,0.000824245,0.000562823,0.001387068,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,18,2,1,SAT,232,1463,0.000842975,0.000584373,0.001427348,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,19,2,1,SAT,243,1531,0.000901586,0.000598693,0.001500279,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,20,2,1,SAT,254,1599,0.000941605,0.000636754,0.001578359,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,21,2,1,SAT,265,1667,0.000986946,0.000669204,0.001656150,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,22,2,1,SAT,276,1735,0.001022596,0.000705464,0.001728060,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,23,2,1,SAT,287,1803,0.001477499,0.001168707,0.002646206,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,24,2,1,SAT,298,1871,0.001542049,0.001192817,0.002734866,cd195,"[5, 10]",model independently checked by shortcut_step and parity count
+5,3,3,1,SAT,103,673,0.000616044,0.000442483,0.001058527,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,4,3,1,SAT,120,777,0.000668984,0.000503953,0.001172937,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,5,3,1,SAT,137,881,0.000741024,0.000565014,0.001306038,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,6,3,1,SAT,154,985,0.000839465,0.000509743,0.001349208,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,7,3,1,SAT,171,1089,0.001006636,0.000777945,0.001784581,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,8,3,1,SAT,188,1193,0.001080986,0.000842735,0.001923721,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,9,3,1,SAT,205,1297,0.001103217,0.000740264,0.001843481,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,10,3,1,SAT,222,1401,0.000896665,0.000591334,0.001487999,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,11,3,1,SAT,239,1505,0.001025226,0.000773524,0.001798750,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,12,3,1,SAT,256,1609,0.032653906,0.000760814,0.033414720,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,13,3,1,SAT,273,1713,0.000949306,0.000697274,0.001646580,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,14,3,1,SAT,290,1817,0.001018916,0.000734985,0.001753901,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,15,3,1,SAT,307,1921,0.001097447,0.000772584,0.001870031,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,16,3,1,SAT,324,2025,0.001246488,0.000859435,0.002105923,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,17,3,1,SAT,341,2129,0.001237127,0.000852056,0.002089183,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,18,3,1,SAT,358,2233,0.001288647,0.000869045,0.002157692,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,19,3,1,SAT,375,2337,0.001330008,0.000904166,0.002234174,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,20,3,1,SAT,392,2441,0.001389998,0.000951846,0.002341844,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,21,3,1,SAT,409,2545,0.001448969,0.000983596,0.002432565,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,22,3,1,SAT,426,2649,0.001503449,0.001033346,0.002536795,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,23,3,1,SAT,443,2753,0.001562970,0.001075236,0.002638206,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,24,3,1,SAT,460,2857,0.001626329,0.001125297,0.002751626,cd195,"[1, 4, 2]",model independently checked by shortcut_step and parity count
+5,7,5,3,SAT,297,1847,0.001013636,0.000733965,0.001747601,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,8,5,3,SAT,326,2023,0.001184038,0.000794274,0.001978312,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,9,5,3,SAT,355,2199,0.001327658,0.000889205,0.002216863,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,10,5,3,SAT,384,2375,0.001396239,0.000923275,0.002319514,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,11,5,3,SAT,413,2551,0.001458459,0.000983116,0.002441575,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,12,5,3,SAT,442,2727,0.001606299,0.001067767,0.002674066,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,13,5,3,SAT,471,2903,0.001634350,0.001123347,0.002757697,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,14,5,3,SAT,500,3079,0.001747240,0.001174817,0.002922057,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,15,5,3,SAT,529,3255,0.001922052,0.001308908,0.003230960,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,16,5,3,SAT,558,3431,0.001919912,0.001307338,0.003227250,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,17,5,3,SAT,587,3607,0.002003202,0.001386439,0.003389641,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,18,5,3,SAT,616,3783,0.002112103,0.001452279,0.003564382,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,19,5,3,SAT,645,3959,0.002445455,0.033344270,0.035789725,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,20,5,3,SAT,674,4135,0.002458995,0.001602269,0.004061264,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,21,5,3,SAT,703,4311,0.002505295,0.001629460,0.004134755,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,22,5,3,SAT,732,4487,0.002490765,0.001688460,0.004179225,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,23,5,3,SAT,761,4663,0.002694336,0.001756090,0.004450426,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,24,5,3,SAT,790,4839,0.002692587,0.001876131,0.004568718,cd195,"[19, 31, 49, 76, 38]",model independently checked by shortcut_step and parity count
+5,13,27,17,SAT,2867,16451,0.010513373,0.021723660,0.032237033,cd195,"[187, 283, 427, 643, 967, 1453, 2182, 1091, 1639, 2461, 3694, 1847, 2773, 4162, 2081, 3124, 1562, 781, 1174, 587, 883, 1327, 1993, 2992, 1496, 748, 374]",model independently checked by shortcut_step and parity count
+5,14,27,17,SAT,3028,17419,0.045046389,0.036265597,0.081311986,cd195,"[347, 523, 787, 1183, 1777, 2668, 1334, 667, 1003, 1507, 2263, 3397, 5098, 2549, 3826, 1913, 2872, 1436, 718, 359, 541, 814, 407, 613, 922, 461, 694]",model independently checked by shortcut_step and parity count
+5,15,27,17,SAT,3189,18387,0.010277602,0.189224193,0.199501795,cd195,"[347, 523, 787, 1183, 1777, 2668, 1334, 667, 1003, 1507, 2263, 3397, 5098, 2549, 3826, 1913, 2872, 1436, 718, 359, 541, 814, 407, 613, 922, 461, 694]",model independently checked by shortcut_step and parity count
+5,16,27,17,SAT,3350,19355,0.011149336,0.906320395,0.917469731,cd195,"[187, 283, 427, 643, 967, 1453, 2182, 1091, 1639, 2461, 3694, 1847, 2773, 4162, 2081, 3124, 1562, 781, 1174, 587, 883, 1327, 1993, 2992, 1496, 748, 374]",model independently checked by shortcut_step and parity count
+5,17,27,17,SAT,3511,20323,0.012360414,0.203572569,0.215932983,cd195,"[187, 283, 427, 643, 967, 1453, 2182, 1091, 1639, 2461, 3694, 1847, 2773, 4162, 2081, 3124, 1562, 781, 1174, 587, 883, 1327, 1993, 2992, 1496, 748, 374]",model independently checked by shortcut_step and parity count
+5,18,27,17,SAT,3672,21291,0.012761567,0.411312152,0.424073719,cd195,"[347, 523, 787, 1183, 1777, 2668, 1334, 667, 1003, 1507, 2263, 3397, 5098, 2549, 3826, 1913, 2872, 1436, 718, 359, 541, 814, 407, 613, 922, 461, 694]",model independently checked by shortcut_step and parity count
+5,19,27,17,SAT,3833,22259,0.012787586,1.006151783,1.018939369,cd195,"[187, 283, 427, 643, 967, 1453, 2182, 1091, 1639, 2461, 3694, 1847, 2773, 4162, 2081, 3124, 1562, 781, 1174, 587, 883, 1327, 1993, 2992, 1496, 748, 374]",model independently checked by shortcut_step and parity count
+5,20,27,17,SAT,3994,23227,0.044528126,2.690820938,2.735349064,cd195,"[347, 523, 787, 1183, 1777, 2668, 1334, 667, 1003, 1507, 2263, 3397, 5098, 2549, 3826, 1913, 2872, 1436, 718, 359, 541, 814, 407, 613, 922, 461, 694]",model independently checked by shortcut_step and parity count
+5,21,27,17,SAT,4155,24195,0.025127900,1.674449364,1.699577264,cd195,"[347, 523, 787, 1183, 1777, 2668, 1334, 667, 1003, 1507, 2263, 3397, 5098, 2549, 3826, 1913, 2872, 1436, 718, 359, 541, 814, 407, 613, 922, 461, 694]",model independently checked by shortcut_step and parity count
+5,22,27,17,SAT,4316,25163,0.014787519,6.507696049,6.522483568,cd195,"[187, 283, 427, 643, 967, 1453, 2182, 1091, 1639, 2461, 3694, 1847, 2773, 4162, 2081, 3124, 1562, 781, 1174, 587, 883, 1327, 1993, 2992, 1496, 748, 374]",model independently checked by shortcut_step and parity count
+5,23,27,17,SAT,4477,26131,0.017750036,1.288483754,1.306233790,cd195,"[187, 283, 427, 643, 967, 1453, 2182, 1091, 1639, 2461, 3694, 1847, 2773, 4162, 2081, 3124, 1562, 781, 1174, 587, 883, 1327, 1993, 2992, 1496, 748, 374]",model independently checked by shortcut_step and parity count
+5,24,27,17,SAT,4638,27099,0.015872646,13.181309211,13.197181857,cd195,"[187, 283, 427, 643, 967, 1453, 2182, 1091, 1639, 2461, 3694, 1847, 2773, 4162, 2081, 3124, 1562, 781, 1174, 587, 883, 1327, 1993, 2992, 1496, 748, 374]",model independently checked by shortcut_step and parity count

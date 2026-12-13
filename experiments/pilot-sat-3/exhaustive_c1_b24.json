@@ -1,0 +1,1 @@
+{"b": 24, "bound": 16777216, "c": 1, "cycles": [{"K": 1, "L": 2, "b": 24, "c": 1, "cycle": [1, 2]}], "elapsed_s": 13.080143322993536, "max_L": 16777216, "n_cycles_total_found": 1, "n_cycles_with_L_at_most_max": 1}

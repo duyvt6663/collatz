@@ -1,0 +1,557 @@
+c,b,L,K,status,n_vars,n_clauses,build_s,solve_s,total_s,wall_s,solver,models_seen,n_cycles,cycles_json,note
+1,24,2,1,SAT,298,1871,0.004614618024788797,0.0018888209597207606,0.0065034389845095575,0.709076,cd195,1,1,"[[1, 2]]",all models up to max_new_cycles/time_limit; exact period L
+1,24,3,1,UNSAT,460,2857,0.005618183990009129,0.0025179150397889316,0.00813609902979806,1.012053,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,4,1,UNSAT,621,3842,0.10136042797239497,0.09407381503842771,0.19543424301082268,1.104256,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,4,2,UNSAT,626,3849,0.10021779197268188,0.0032992989872582257,0.1035170909599401,1.004918,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,5,1,UNSAT,782,4827,0.0068926410167478025,0.0026034259935840964,0.009496067010331899,0.909688,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,5,2,UNSAT,790,4839,0.09655472898157313,0.09845771203981712,0.19501244102139026,0.903391,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,5,3,UNSAT,790,4839,0.10179578099632636,0.09565219399519265,0.197447974991519,0.902345,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,6,1,UNSAT,943,5812,0.191439839953091,0.10006074100965634,0.29150058096274734,1.101896,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,6,2,UNSAT,954,5829,0.19352176203392446,0.007768096984364092,0.20128985901828855,1.502734,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,6,3,UNSAT,956,5833,0.09749562601791695,0.006552398961503059,0.10404802497942,1.002807,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,7,1,UNSAT,1104,6797,0.10036810301244259,0.09799222799483687,0.19836033100727946,0.900173,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,7,2,UNSAT,1118,6819,0.19822633999865502,0.008135729003697634,0.20636206900235265,1.100139,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,7,3,UNSAT,1122,6827,0.19524553196970373,0.009846369037404656,0.2050919010071084,1.101486,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,7,4,UNSAT,1122,6827,0.09806576900882646,0.09998247999465093,0.1980482490034774,1.101041,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,8,1,UNSAT,1265,7782,0.09715624299133196,0.09423238597810268,0.19138862896943465,1.003751,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,8,2,UNSAT,1282,7809,0.19819848000770435,0.19392894499469548,0.39212742500239983,1.10194,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,8,3,UNSAT,1288,7821,0.09828984999330714,0.09943845705129206,0.1977283070445992,1.199943,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,8,4,UNSAT,1290,7825,0.10204934299690649,0.19937748700613156,0.30142683000303805,1.301098,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,8,5,UNSAT,1288,7821,0.008074347977526486,0.1960913180373609,0.2041656660148874,1.203717,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,9,1,UNSAT,1426,8767,0.19444596802350134,0.09749826497863978,0.2919442330021411,1.499912,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,9,2,UNSAT,1446,8799,0.10019938199548051,0.1047289589769207,0.2049283409724012,1.095454,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,9,3,UNSAT,1454,8815,0.1952714019571431,0.10261068603722379,0.2978820879943669,1.196476,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,9,4,UNSAT,1458,8823,0.011576068995054811,0.29365654301363975,0.30523261200869456,1.398951,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,9,5,UNSAT,1458,8823,0.19306964898714796,0.39661648200126365,0.5896861309884116,1.596557,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,10,1,UNSAT,1587,9752,0.1034921319806017,0.1966704209917225,0.3001625529723242,1.203736,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,10,2,UNSAT,1610,9789,0.10095214599277824,0.10165437002433464,0.20260651601711288,1.201816,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,10,3,UNSAT,1620,9809,0.2002685330226086,0.30053920397767797,0.5008077370002866,1.404571,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,10,4,UNSAT,1626,9821,0.19703352299984545,0.308622132986784,0.5056556559866294,1.30303,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,10,5,UNSAT,1628,9825,0.19283071800600737,0.40643724001711234,0.5992679580231197,1.406269,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,10,6,UNSAT,1626,9821,0.195443702978082,0.40516106301220134,0.6006047659902833,1.604965,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,11,1,UNSAT,1748,10737,0.10418257495621219,0.006219808012247086,0.11040238296845928,0.806855,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,11,2,UNSAT,1774,10779,0.2964736500289291,0.20510237198323011,0.5015760220121592,1.696669,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,11,3,UNSAT,1786,10803,0.19617007800843567,0.2097975200158544,0.40596759802429006,1.49272,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,11,4,UNSAT,1794,10819,0.1943853169796057,0.5990344170131721,0.7934197339927778,1.701997,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,11,5,UNSAT,1798,10827,0.2921583449933678,0.8021104359650053,1.094268780958373,2.100193,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,11,6,UNSAT,1798,10827,0.20026199199492112,1.10053712798981,1.300799119984731,2.305936,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,12,1,UNSAT,1909,11722,0.19374737300677225,0.10057549399789423,0.2943228670046665,1.205155,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,12,2,UNSAT,1938,11769,0.19826710101915523,0.10717255296185613,0.30543965398101136,1.200544,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,12,3,UNSAT,1952,11797,0.2924300759914331,0.3101650119642727,0.6025950879557058,1.39861,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,12,4,UNSAT,1962,11817,0.19920976599678397,1.0953403469757177,1.2945501129725017,2.399216,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,12,5,UNSAT,1968,11829,0.19781142799183726,1.6997600750182755,1.8975715030101128,2.704716,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,12,6,UNSAT,1970,11833,0.2975903270416893,1.9105230720015243,2.2081133990432136,3.098815,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,12,7,UNSAT,1968,11829,0.10298683802830055,1.998489019984845,2.1014758580131456,2.998963,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,13,1,UNSAT,2070,12707,0.10365944198565558,0.19966424896847457,0.30332369095413014,1.306032,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,13,2,UNSAT,2102,12759,0.2024868050357327,0.19599726697197184,0.3984840720077045,1.400002,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,13,3,UNSAT,2118,12791,0.19441872695460916,0.6021422350313514,0.7965609619859606,1.902044,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,13,4,UNSAT,2130,12815,0.19692543195560575,1.4044075030251406,1.6013329349807464,2.601859,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,13,5,UNSAT,2138,12831,0.20018869201885536,2.909413479967043,3.109602171985898,4.20447,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,13,6,UNSAT,2142,12839,0.19568698498187587,4.101742259052116,4.297429244033992,5.094107,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,13,7,UNSAT,2142,12839,0.19755952601553872,4.29967109701829,4.497230623033829,5.592152,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,13,8,UNSAT,2138,12831,0.20115157798863947,2.802775488991756,3.0039270669803955,4.098765,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,14,1,UNSAT,2231,13692,0.20039378298679367,0.10176634101662785,0.3021601240034215,1.50562,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,14,2,UNSAT,2266,13749,0.294845330005046,0.3006321160355583,0.5954774460406043,1.597625,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,14,3,UNSAT,2284,13785,0.19971905002603307,0.6048263409757055,0.8045453910017386,1.796002,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,14,4,UNSAT,2298,13813,0.10508701100479811,1.895751663018018,2.000838674022816,2.903862,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,14,5,UNSAT,2308,13833,0.10916685499250889,3.8974661719985306,4.0066330269910395,5.291218,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,14,6,UNSAT,2314,13845,0.19998768100049347,6.501781139988452,6.701768820988946,7.603997,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,14,7,UNSAT,2316,13849,0.1103639030479826,8.090531289984938,8.20089519303292,9.10496,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,14,8,UNSAT,2314,13845,0.09916003496618941,7.600938631047029,7.7000986660132185,8.792682,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,15,1,UNSAT,2392,14677,0.29479169996920973,0.1044870670302771,0.39927876699948683,1.49142,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,15,2,UNSAT,2430,14739,0.1042211860185489,0.19888834399171174,0.30310953001026064,1.00824,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,15,3,UNSAT,2450,14779,0.10124002798693255,0.8007388080004603,0.9019788359873928,1.902094,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,15,4,UNSAT,2466,14811,0.19818428001599386,3.000068723980803,3.198253003996797,4.201811,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,15,5,UNSAT,2478,14835,0.29597558703972027,5.994849415961653,6.290825003001373,7.003273,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,15,6,UNSAT,2486,14851,0.2948345899931155,11.001986374030821,11.296820964023937,12.200475,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,15,7,UNSAT,2490,14859,0.2002339919563383,15.100767647032626,15.301001638988964,16.195408,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,15,8,UNSAT,2490,14859,0.10678104101680219,15.696559614967555,15.803340655984357,16.798289,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,15,9,UNSAT,2486,14851,0.10461651801597327,13.093399211997166,13.19801573001314,14.196448,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,16,1,UNSAT,2553,15662,0.2933983810362406,0.10769770701881498,0.4010960880550556,1.492776,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,16,2,UNSAT,2594,15729,0.19779963803011924,0.399606718972791,0.5974063570029102,1.50471,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,16,3,UNSAT,2616,15773,0.19605396798579022,1.0960066299885511,1.2920605979743414,2.297169,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,16,4,UNSAT,2634,15809,0.20244709501275793,3.3989055790007114,3.6013526740134694,4.700908,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,16,5,UNSAT,2648,15837,0.20780917798401788,8.192815465037711,8.400624643021729,9.504264,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,16,6,UNSAT,2658,15857,0.29470800003036857,17.50452288199449,17.799230882024858,18.795249,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,16,7,TIMEOUT,,,,,,20.09961,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,16,8,TIMEOUT,,,,,,20.102931,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,16,9,TIMEOUT,,,,,,20.09972,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,16,10,TIMEOUT,,,,,,20.099951,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,17,1,UNSAT,2714,16647,0.1968430819688365,0.19710682303411886,0.39394990500295535,1.291105,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,17,2,UNSAT,2758,16719,0.2913292489829473,0.20637341000838205,0.49770265899132937,1.494811,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,17,3,UNSAT,2782,16767,0.20713245397200808,1.4921985800028779,1.699331033974886,2.797001,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,17,4,UNSAT,2802,16807,0.20837506098905578,4.292849857010879,4.501224917999934,5.900277,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,17,5,UNSAT,2818,16839,0.29335487203206867,14.696913932973985,14.990268805006053,16.09704,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,17,6,TIMEOUT,,,,,,20.101424,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,17,7,TIMEOUT,,,,,,20.103255,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,17,8,TIMEOUT,,,,,,20.100744,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,17,9,TIMEOUT,,,,,,20.197872,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,17,10,TIMEOUT,,,,,,20.100527,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,18,1,UNSAT,2875,17632,0.20224214502377436,0.29437484696973115,0.4966169919935055,1.59524,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,18,2,UNSAT,2922,17709,0.19996844098204747,0.303803084010724,0.5037715249927714,1.60228,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,18,3,UNSAT,2948,17761,0.10750876599922776,1.6938627409981564,1.8013715069973841,2.903819,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,18,4,UNSAT,2970,17805,0.3035362630034797,6.195375872019213,6.498912135022692,7.605785,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,18,5,UNSAT,2988,17841,0.2941299169906415,16.90666215500096,17.2007920719916,18.196749,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,18,6,TIMEOUT,,,,,,20.104129,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,18,7,TIMEOUT,,,,,,20.197904,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,18,8,TIMEOUT,,,,,,20.103043,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,18,9,TIMEOUT,,,,,,20.197442,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,18,10,TIMEOUT,,,,,,20.196844,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,18,11,TIMEOUT,,,,,,20.10095,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,19,1,UNSAT,3036,18617,0.1052334820269607,0.29262367699993774,0.39785715902689844,1.401138,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,19,2,UNSAT,3086,18699,0.20032614300725982,0.29657494102139026,0.4969010840286501,1.803225,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,19,3,UNSAT,3114,18755,0.20073991495883092,1.6933277089847252,1.894067623943556,2.700148,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,19,4,UNSAT,3138,18803,0.20232071494683623,8.799066420004237,9.001387134951074,9.999691,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,19,5,TIMEOUT,,,,,,20.192053,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,19,6,TIMEOUT,,,,,,20.196058,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,19,7,TIMEOUT,,,,,,20.098097,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,19,8,TIMEOUT,,,,,,20.199973,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,19,9,TIMEOUT,,,,,,20.102978,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,19,10,TIMEOUT,,,,,,20.199372,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,19,11,TIMEOUT,,,,,,20.104465,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,20,1,UNSAT,3197,19602,0.3026511979987845,0.2968275919556618,0.5994787899544463,1.707186,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,20,2,UNSAT,3250,19689,0.10914301499724388,0.3007292760303244,0.4098722910275683,1.596923,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,20,3,UNSAT,3280,19749,0.3026671569678001,1.8968823220347986,2.1995494790025987,3.69982,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,20,4,UNSAT,3306,19801,0.206006966996938,7.188260919007007,7.394267886003945,8.397875,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,20,5,UNSAT,3328,19845,0.29546734399627894,16.702986805990804,16.998454149987083,18.299442,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,20,6,TIMEOUT,,,,,,20.292615,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,20,7,TIMEOUT,,,,,,20.099844,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,20,8,TIMEOUT,,,,,,20.196982,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,20,9,TIMEOUT,,,,,,20.100842,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,20,10,TIMEOUT,,,,,,20.200862,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,20,11,TIMEOUT,,,,,,20.099274,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,20,12,TIMEOUT,,,,,,20.103695,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,21,1,UNSAT,3358,20587,0.29996300098719075,0.2964814500301145,0.5964444510173053,1.598283,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,21,2,UNSAT,3414,20679,0.19768509699497372,0.30047471501166,0.49815981200663373,1.502228,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,21,3,UNSAT,3446,20743,0.2953224439988844,2.00356624199776,2.298888685996644,3.301827,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,21,4,UNSAT,3474,20799,0.19318846997339278,8.40019472502172,8.593383194995113,9.39814,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,21,5,TIMEOUT,,,,,,20.094858,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,21,6,TIMEOUT,,,,,,20.101273,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,21,7,TIMEOUT,,,,,,20.099778,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,21,8,TIMEOUT,,,,,,20.101604,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,21,9,TIMEOUT,,,,,,20.100623,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,21,10,TIMEOUT,,,,,,20.100031,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,21,11,TIMEOUT,,,,,,20.102536,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,21,12,TIMEOUT,,,,,,20.101352,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,21,13,TIMEOUT,,,,,,20.102527,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,22,1,UNSAT,3519,21572,0.29291757999453694,0.10711292998166755,0.4000305099762045,1.500766,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,22,2,UNSAT,3578,21669,0.20129496697336435,0.39687976299319416,0.5981747299665585,1.796667,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,22,3,UNSAT,3612,21737,0.2951047029928304,2.208844891982153,2.5039495949749835,3.603389,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,22,4,UNSAT,3642,21797,0.29510720301186666,6.4049086250015534,6.70001582801342,7.797905,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,22,5,TIMEOUT,,,,,,20.200943,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,22,6,TIMEOUT,,,,,,20.200374,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,22,7,TIMEOUT,,,,,,20.099088,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,22,8,TIMEOUT,,,,,,20.105067,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,22,9,TIMEOUT,,,,,,20.194099,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,22,10,TIMEOUT,,,,,,20.194346,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,22,11,TIMEOUT,,,,,,20.103933,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,22,12,TIMEOUT,,,,,,20.097922,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,22,13,TIMEOUT,,,,,,20.103081,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,23,1,UNSAT,3680,22557,0.2938373369979672,0.2026287560001947,0.4964660929981619,1.497426,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,23,2,UNSAT,3742,22659,0.30106681800680235,0.40718269295757636,0.7082495109643787,1.998061,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,23,3,UNSAT,3778,22731,0.29979570995783433,2.8000487399986014,3.0998444499564357,4.295801,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,23,4,UNSAT,3810,22795,0.2097212360240519,11.688119901984464,11.897841138008516,12.900484,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,23,5,UNSAT,3838,22851,0.20460086700040847,17.09227690397529,17.296877770975698,18.298254,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,23,6,TIMEOUT,,,,,,20.19852,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,23,7,TIMEOUT,,,,,,20.101892,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,23,8,TIMEOUT,,,,,,20.10096,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,23,9,TIMEOUT,,,,,,20.100712,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,23,10,TIMEOUT,,,,,,20.09883,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,23,11,TIMEOUT,,,,,,20.101691,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,23,12,TIMEOUT,,,,,,20.099326,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,23,13,TIMEOUT,,,,,,20.197655,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,23,14,TIMEOUT,,,,,,20.099775,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,24,1,UNSAT,3841,23542,0.19793863996164873,0.1972542770090513,0.3951929169707,1.402464,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,24,2,UNSAT,3906,23649,0.4026171389850788,0.5962844860041514,0.9989016249892302,2.196488,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,24,3,UNSAT,3944,23725,0.4082763610058464,2.7904960489831865,3.198772409989033,4.298024,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,24,4,UNSAT,3978,23793,0.30240666697500274,10.99896425602492,11.301370922999922,12.403649,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,24,5,TIMEOUT,,,,,,20.103057,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,24,6,TIMEOUT,,,,,,20.099171,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,24,7,TIMEOUT,,,,,,20.099241,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,24,8,TIMEOUT,,,,,,20.098899,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,24,9,TIMEOUT,,,,,,20.100569,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,24,10,TIMEOUT,,,,,,20.104542,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,24,11,TIMEOUT,,,,,,20.099367,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,24,12,TIMEOUT,,,,,,20.097895,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,24,13,TIMEOUT,,,,,,20.105556,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,24,14,TIMEOUT,,,,,,20.102215,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,24,15,TIMEOUT,,,,,,20.098313,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,25,1,UNSAT,4002,24527,0.2010568199912086,0.19937396002933383,0.40043078002054244,1.304469,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,25,2,UNSAT,4070,24639,0.20833590003894642,0.5960430999984965,0.8043790000374429,1.895222,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,25,3,UNSAT,4110,24719,0.393386610026937,3.1025042990222573,3.4958909090491943,4.603975,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,25,4,UNSAT,4146,24791,0.2951578080537729,15.20069332694402,15.495851134997793,16.599106,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,25,5,TIMEOUT,,,,,,20.198638,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,25,6,TIMEOUT,,,,,,20.099721,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,25,7,TIMEOUT,,,,,,20.100843,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,25,8,TIMEOUT,,,,,,20.101979,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,25,9,TIMEOUT,,,,,,20.003614,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,25,10,TIMEOUT,,,,,,20.100346,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,25,11,TIMEOUT,,,,,,20.098498,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,25,12,TIMEOUT,,,,,,20.198055,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,25,13,TIMEOUT,,,,,,20.100478,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,25,14,TIMEOUT,,,,,,20.102995,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,25,15,TIMEOUT,,,,,,20.100923,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,26,1,UNSAT,4163,25512,0.2987520800088532,0.20185675501124933,0.5006088350201026,1.697315,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,26,2,UNSAT,4234,25629,0.2044533200096339,0.4031303279916756,0.6075836480013095,1.409001,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,26,3,UNSAT,4276,25713,0.2056234369520098,4.497676999017131,4.70330043596914,5.689967,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,26,4,UNSAT,4314,25789,0.2997503360384144,14.502636143995915,14.802386480034329,15.901963,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,26,5,TIMEOUT,,,,,,20.098541,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,26,6,TIMEOUT,,,,,,20.101791,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,26,7,TIMEOUT,,,,,,20.099673,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,26,8,TIMEOUT,,,,,,20.097643,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,26,9,TIMEOUT,,,,,,20.19795,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,26,10,TIMEOUT,,,,,,20.10049,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,26,11,TIMEOUT,,,,,,20.102676,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,26,12,TIMEOUT,,,,,,20.099714,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,26,13,TIMEOUT,,,,,,20.098344,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,26,14,TIMEOUT,,,,,,20.197258,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,26,15,TIMEOUT,,,,,,20.097444,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,26,16,TIMEOUT,,,,,,20.100159,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,27,1,UNSAT,4324,26497,0.3957341489731334,0.20088717201724648,0.5966213209903799,1.702785,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,27,2,UNSAT,4398,26619,0.3004487229627557,0.49560684204334393,0.7960555650060996,2.00179,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,27,3,UNSAT,4442,26707,0.2019523679628037,2.9975127920042723,3.199465159967076,4.299085,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,27,4,UNSAT,4482,26787,0.4925392250297591,16.50408853101544,16.9966277560452,17.996792,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,27,5,TIMEOUT,,,,,,20.096523,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,27,6,TIMEOUT,,,,,,20.098513,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,27,7,TIMEOUT,,,,,,20.196111,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,27,8,TIMEOUT,,,,,,20.198757,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,27,9,TIMEOUT,,,,,,20.100966,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,27,10,TIMEOUT,,,,,,20.09862,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,27,11,TIMEOUT,,,,,,20.195976,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,27,12,TIMEOUT,,,,,,20.098937,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,27,13,TIMEOUT,,,,,,20.098486,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,27,14,TIMEOUT,,,,,,20.098913,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,27,15,TIMEOUT,,,,,,20.100849,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,27,16,TIMEOUT,,,,,,20.099816,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,27,17,TIMEOUT,,,,,,20.10067,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,28,1,UNSAT,4485,27482,0.3993702930165455,0.30111371900420636,0.7004840120207518,1.600537,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,28,2,UNSAT,4562,27609,0.29482663405360654,0.3997201849706471,0.6945468190242536,1.298445,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,28,3,UNSAT,4608,27701,0.29277766199084,3.004084124986548,3.296861786977388,4.198174,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,28,4,UNSAT,4650,27785,0.29591084900312126,15.098807564005256,15.394718413008377,16.30527,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,28,5,TIMEOUT,,,,,,20.197266,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,28,6,TIMEOUT,,,,,,20.102188,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,28,7,TIMEOUT,,,,,,20.101081,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,28,8,TIMEOUT,,,,,,20.099645,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,28,9,TIMEOUT,,,,,,20.101877,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,28,10,TIMEOUT,,,,,,20.101606,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,28,11,TIMEOUT,,,,,,20.101607,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,28,12,TIMEOUT,,,,,,20.100898,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,28,13,TIMEOUT,,,,,,20.103986,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,28,14,TIMEOUT,,,,,,20.104959,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,28,15,TIMEOUT,,,,,,20.100106,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,28,16,TIMEOUT,,,,,,20.099479,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,28,17,TIMEOUT,,,,,,20.102968,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,29,1,UNSAT,4646,28467,0.29845468600979075,0.20066555304219946,0.4991202390519902,1.496691,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,29,2,UNSAT,4726,28599,0.3970612030243501,0.6021201719995588,0.9991813750239089,2.10175,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,29,3,UNSAT,4774,28695,0.3014265429810621,2.799855740973726,3.101282283954788,4.101472,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,29,4,UNSAT,4818,28783,0.2968940169666894,14.605709098046646,14.902603115013335,15.897612,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,29,5,TIMEOUT,,,,,,20.10038,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,29,6,TIMEOUT,,,,,,20.0996,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,29,7,TIMEOUT,,,,,,20.106905,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,29,8,TIMEOUT,,,,,,20.100027,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,29,9,TIMEOUT,,,,,,20.101057,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,29,10,TIMEOUT,,,,,,20.197652,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,29,11,TIMEOUT,,,,,,20.196755,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,29,12,TIMEOUT,,,,,,20.195166,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,29,13,TIMEOUT,,,,,,20.101644,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,29,14,TIMEOUT,,,,,,20.09807,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,29,15,TIMEOUT,,,,,,20.20032,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,29,16,TIMEOUT,,,,,,20.102666,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,29,17,TIMEOUT,,,,,,20.102689,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,29,18,TIMEOUT,,,,,,20.102251,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,30,1,UNSAT,4807,29452,0.30142181599512696,0.10483600298175588,0.40625781897688285,1.695892,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,30,2,UNSAT,4890,29589,0.4008352480013855,0.4048909309785813,0.8057261789799668,1.997699,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,30,3,UNSAT,4940,29689,0.40284784900723025,2.2984186350367963,2.7012664840440266,3.695542,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,30,4,UNSAT,4986,29781,0.3989453969988972,13.2055144640035,13.604459861002397,14.703748,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+1,24,30,5,TIMEOUT,,,,,,20.102252,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,30,6,TIMEOUT,,,,,,20.102346,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,30,7,TIMEOUT,,,,,,20.100778,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,30,8,TIMEOUT,,,,,,20.099145,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,30,9,TIMEOUT,,,,,,20.101898,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,30,10,TIMEOUT,,,,,,20.103123,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,30,11,TIMEOUT,,,,,,20.101883,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,30,12,TIMEOUT,,,,,,20.099172,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,30,13,TIMEOUT,,,,,,20.097154,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,30,14,TIMEOUT,,,,,,20.100855,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,30,15,TIMEOUT,,,,,,20.099198,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,30,16,TIMEOUT,,,,,,20.099134,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,30,17,TIMEOUT,,,,,,20.096203,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+1,24,30,18,TIMEOUT,,,,,,20.102,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,2,1,SAT,298,1871,0.09766955295344815,0.001873730041552335,0.09954328299500048,0.900118,cd195,1,1,"[[5, 10]]",all models up to max_new_cycles/time_limit; exact period L
+5,24,3,1,SAT,460,2857,0.005800201965030283,0.002703836013097316,0.008504037978127599,1.000091,cd195,1,1,"[[1, 4, 2]]",all models up to max_new_cycles/time_limit; exact period L
+5,24,4,1,UNSAT,621,3842,0.006587306968867779,0.09195036097662523,0.09853766794549301,0.999102,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,4,2,UNSAT,626,3849,0.10157301498111337,0.0975042519858107,0.19907726696692407,1.201041,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,5,1,UNSAT,782,4827,0.0066008170251734555,0.003583399986382574,0.01018421701155603,1.201952,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,5,2,UNSAT,790,4839,0.0960743049508892,0.0045860760146752,0.1006603809655644,1.099213,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,5,3,SAT,790,4839,0.10089340194826946,0.005402780021540821,0.10629618196981028,1.301749,cd195,2,2,"[[19, 31, 49, 76, 38], [23, 37, 58, 29, 46]]",all models up to max_new_cycles/time_limit; exact period L
+5,24,6,1,UNSAT,943,5812,0.006499006994999945,0.09398731298279017,0.10048631997779012,0.902902,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,6,2,UNSAT,954,5829,0.1978662710171193,0.10226100898580626,0.30012728000292554,1.395575,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,6,3,UNSAT,956,5833,0.09552363102557138,0.006692437978927046,0.10221606900449842,1.298471,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,7,1,UNSAT,1104,6797,0.10455393302254379,0.10077443101909012,0.2053283640416339,1.39806,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,7,2,UNSAT,1118,6819,0.19966226199176162,0.008041004999540746,0.20770326699130237,1.597691,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,7,3,UNSAT,1122,6827,0.10044677002588287,0.10035662801237777,0.20080339803826064,1.199974,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,7,4,UNSAT,1122,6827,0.10422401101095602,0.09578335197875276,0.20000736298970878,1.311155,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,8,1,UNSAT,1265,7782,0.09926783200353384,0.0071487409877590835,0.10641657299129292,1.205147,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,8,2,UNSAT,1282,7809,0.09952289401553571,0.1032002050196752,0.2027230990352109,1.496393,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,8,3,UNSAT,1288,7821,0.10100322298239917,0.19812247197842225,0.2991256949608214,1.393822,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,8,4,UNSAT,1290,7825,0.19386096904054284,0.19843734498135746,0.3922983140219003,1.398387,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,8,5,UNSAT,1288,7821,0.1989477680181153,0.20011341403005645,0.39906118204817176,1.302721,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,9,1,UNSAT,1426,8767,0.09962885500863194,0.10211261897347867,0.20174147398211062,1.290918,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,9,2,UNSAT,1446,8799,0.19293243397260085,0.10572735901223496,0.2986597929848358,1.397088,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,9,3,UNSAT,1454,8815,0.10090536199277267,0.19923134898999706,0.3001367109827697,1.401184,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,9,4,UNSAT,1458,8823,0.19994535396108404,0.20288421999430284,0.4028295739553869,1.204755,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,9,5,UNSAT,1458,8823,0.1043044610414654,0.29337109299376607,0.39767555403523147,1.298468,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,10,1,UNSAT,1587,9752,0.10092063195770606,0.09682968899141997,0.19775032094912603,1.19826,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,10,2,UNSAT,1610,9789,0.2016714530182071,0.19918976997723803,0.40086122299544513,1.205461,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,10,3,UNSAT,1620,9809,0.10025360801955685,0.20058163697831333,0.3008352449978702,1.399748,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,10,4,UNSAT,1626,9821,0.10112789296545088,0.494642773992382,0.5957706669578329,1.600423,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,10,5,UNSAT,1628,9825,0.10076421103440225,0.39967152499593794,0.5004357360303402,1.399284,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,10,6,UNSAT,1626,9821,0.10098528303205967,0.4977758820168674,0.5987611650489271,1.693652,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,11,1,UNSAT,1748,10737,0.2021694160066545,0.09870865900302306,0.30087807500967756,1.492677,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,11,2,UNSAT,1774,10779,0.2010402890155092,0.19640830397838727,0.39744859299389645,1.302022,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,11,3,UNSAT,1786,10803,0.20064811798511073,0.4991442100144923,0.699792327999603,1.804121,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,11,4,UNSAT,1794,10819,0.10640822298591956,0.59065254899906,0.6970607719849795,1.605954,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,11,5,UNSAT,1798,10827,0.10792894102633,0.8944968819851056,1.0024258230114356,2.196219,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,11,6,UNSAT,1798,10827,0.19829290499910712,0.8992219680221751,1.0975148730212823,2.001102,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,12,1,UNSAT,1909,11722,0.20140925096347928,0.19790729199303314,0.3993165429565124,1.298657,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,12,2,UNSAT,1938,11769,0.19917757902294397,0.1991905799950473,0.3983681590179913,1.499686,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,12,3,UNSAT,1952,11797,0.19586880004499108,0.5011190119548701,0.6969878119998612,1.702822,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,12,4,UNSAT,1962,11817,0.1024889909895137,0.8985754139721394,1.001064404961653,1.898423,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,12,5,UNSAT,1968,11829,0.10737041902029887,1.7002384109655395,1.8076088299858384,3.096499,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,12,6,UNSAT,1970,11833,0.10087123198900372,2.001259687996935,2.102130919985939,2.904875,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,12,7,UNSAT,1968,11829,0.19039767899084836,1.8003588990541175,1.9907565780449659,3.192775,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,13,1,UNSAT,2070,12707,0.20460895000724122,0.10056040098425001,0.30516935099149123,1.297896,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,13,2,UNSAT,2102,12759,0.10264597198693082,0.2960462790215388,0.3986922510084696,1.297721,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,13,3,UNSAT,2118,12791,0.1970045969937928,0.7014993079937994,0.8985039049875923,1.79908,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,13,4,UNSAT,2130,12815,0.19819887401536107,1.5022890589898452,1.7004879330052063,2.995505,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,13,5,UNSAT,2138,12831,0.1997193520073779,2.3923936180071905,2.5921129700145684,3.699516,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,13,6,UNSAT,2142,12839,0.1939837600220926,3.806890222011134,4.000873982033227,5.19663,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,13,7,UNSAT,2142,12839,0.19284117396455258,3.806844851002097,3.9996860249666497,4.901559,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,13,8,UNSAT,2138,12831,0.19741651002550498,2.805581431952305,3.00299794197781,4.001767,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,14,1,UNSAT,2231,13692,0.2933578439988196,0.10621302202343941,0.399570866022259,1.202002,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,14,2,UNSAT,2266,13749,0.196930676989723,0.10987583303358406,0.30680651002330706,1.300753,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,14,3,UNSAT,2284,13785,0.20338457403704524,0.6974035449675284,0.9007881190045737,1.799225,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,14,4,UNSAT,2298,13813,0.29222982795909047,1.7035351310041733,1.9957649589632638,2.897678,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,14,5,UNSAT,2308,13833,0.1996059820521623,4.09493293898413,4.294538921036292,5.20559,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,14,6,UNSAT,2314,13845,0.19330738694407046,5.80506314401282,5.99837053095689,7.194585,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,14,7,UNSAT,2316,13849,0.10480449500028044,7.995163562009111,8.099968057009391,8.804621,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,14,8,UNSAT,2314,13845,0.20132650202140212,7.200210260984022,7.401536763005424,8.202648,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,15,1,UNSAT,2392,14677,0.10592588101280853,0.1938127389876172,0.2997386200004257,1.29951,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,15,2,UNSAT,2430,14739,0.1992816900019534,0.3084551289794035,0.5077368189813569,1.598428,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,15,3,UNSAT,2450,14779,0.10279458301374689,0.7999032969819382,0.9026978799956851,1.900381,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,15,4,UNSAT,2466,14811,0.20074410794768482,2.5953416830161586,2.7960857909638435,3.599677,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,15,5,UNSAT,2478,14835,0.19266386301023886,6.806886392005254,6.999550255015492,7.900912,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,15,6,UNSAT,2486,14851,0.1943637119838968,11.504108074004762,11.698471785988659,12.997041,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,15,7,UNSAT,2490,14859,0.30026772303972393,15.902122707979288,16.202390431019012,17.40313,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,15,8,UNSAT,2490,14859,0.300544474972412,16.105682638997678,16.40622711397009,17.794562,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,15,9,UNSAT,2486,14851,0.19993136398261413,13.40056967997225,13.600501043954864,14.500936,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,16,1,UNSAT,2553,15662,0.19823222502600402,0.19605313194915652,0.39428535697516054,1.199367,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,16,2,UNSAT,2594,15729,0.10446239297743887,0.3948571000364609,0.4993194930138998,1.604144,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,16,3,UNSAT,2616,15773,0.295848208013922,0.996748054982163,1.292596262996085,1.998803,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,16,4,UNSAT,2634,15809,0.2054239860153757,3.0978213470079936,3.3032453330233693,4.295625,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,16,5,UNSAT,2648,15837,0.29108030104544014,9.103293538966682,9.394373840012122,10.300141,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,16,6,UNSAT,2658,15857,0.19262656196951866,15.703932774020359,15.896559335989878,16.801363,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,16,7,TIMEOUT,,,,,,20.103214,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,16,8,TIMEOUT,,,,,,20.093407,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,16,9,TIMEOUT,,,,,,20.194699,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,16,10,TIMEOUT,,,,,,20.098999,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,17,1,UNSAT,2714,16647,0.20003558497410268,0.2015252439887263,0.40156082896282896,1.498412,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,17,2,UNSAT,2758,16719,0.10447654296876863,0.20033256703754887,0.3048091100063175,1.106496,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,17,3,UNSAT,2782,16767,0.10908142902189866,1.1938618649728596,1.3029432939947583,2.201803,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,17,4,UNSAT,2802,16807,0.1968496770132333,4.700435239006765,4.8972849160199985,5.700181,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,17,5,UNSAT,2818,16839,0.2020247070468031,12.49718948197551,12.699214189022314,13.602828,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,17,6,TIMEOUT,,,,,,20.098637,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,17,7,TIMEOUT,,,,,,20.10226,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,17,8,TIMEOUT,,,,,,20.097274,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,17,9,TIMEOUT,,,,,,20.100371,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,17,10,TIMEOUT,,,,,,20.10061,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,18,1,UNSAT,2875,17632,0.20050131797324866,0.1923017610097304,0.39280307898297906,1.495707,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,18,2,UNSAT,2922,17709,0.20070170902181417,0.297790281008929,0.4984919900307432,1.498677,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,18,3,UNSAT,2948,17761,0.10916925000492483,1.2934686709777452,1.40263792098267,2.401107,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,18,4,UNSAT,2970,17805,0.19871251803124323,4.696105670009274,4.894818188040517,5.504444,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,18,5,UNSAT,2988,17841,0.19862388796173036,15.103264570992906,15.301888458954636,16.003324,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,18,6,TIMEOUT,,,,,,20.103484,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,18,7,TIMEOUT,,,,,,20.097578,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,18,8,TIMEOUT,,,,,,20.196335,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,18,9,TIMEOUT,,,,,,20.100061,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,18,10,TIMEOUT,,,,,,20.100526,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,18,11,TIMEOUT,,,,,,20.095291,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,19,1,UNSAT,3036,18617,0.20043938799062744,0.10187143803341314,0.3023108260240406,1.099684,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,19,2,UNSAT,3086,18699,0.19446412404067814,0.20059519994538277,0.3950593239860609,1.194503,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,19,3,UNSAT,3114,18755,0.19925120199332014,1.9017473330022767,2.100998534995597,3.198747,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,19,4,UNSAT,3138,18803,0.20564122800715268,7.394908848975319,7.600550076982472,8.802468,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,19,5,TIMEOUT,,,,,,20.103243,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,19,6,TIMEOUT,,,,,,20.098428,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,19,7,TIMEOUT,,,,,,20.100132,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,19,8,TIMEOUT,,,,,,20.098696,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,19,9,TIMEOUT,,,,,,20.10042,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,19,10,TIMEOUT,,,,,,20.103563,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,19,11,TIMEOUT,,,,,,20.199537,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,20,1,UNSAT,3197,19602,0.10427133302437142,0.10031086998060346,0.20458220300497487,0.997135,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,20,2,UNSAT,3250,19689,0.10447940300218761,0.19789842603495345,0.30237782903714105,1.001115,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,20,3,UNSAT,3280,19749,0.1032392880297266,0.905943349993322,1.0091826380230486,2.001972,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,20,4,UNSAT,3306,19801,0.20052271999884397,4.997512700036168,5.198035420035012,6.098459,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,20,5,TIMEOUT,,,,,,20.100468,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,20,6,TIMEOUT,,,,,,20.102336,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,20,7,TIMEOUT,,,,,,20.10407,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,20,8,TIMEOUT,,,,,,20.099469,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,20,9,TIMEOUT,,,,,,20.100191,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,20,10,TIMEOUT,,,,,,20.099108,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,20,11,TIMEOUT,,,,,,20.097553,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,20,12,TIMEOUT,,,,,,20.098958,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,21,1,UNSAT,3358,20587,0.19562804303131998,0.19648856698768213,0.3921166100190021,1.203064,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,21,2,UNSAT,3414,20679,0.20793209300609306,0.2999330650200136,0.5078651580261067,1.297146,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,21,3,UNSAT,3446,20743,0.20565268001519144,1.6988681519869715,1.904520832002163,2.994759,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,21,4,UNSAT,3474,20799,0.2956139710149728,5.801380713994149,6.096994685009122,6.903828,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,21,5,TIMEOUT,,,,,,20.197377,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,21,6,TIMEOUT,,,,,,20.099718,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,21,7,TIMEOUT,,,,,,20.105054,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,21,8,TIMEOUT,,,,,,20.098497,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,21,9,TIMEOUT,,,,,,20.101514,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,21,10,TIMEOUT,,,,,,20.101222,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,21,11,TIMEOUT,,,,,,20.101521,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,21,12,TIMEOUT,,,,,,20.099525,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,21,13,TIMEOUT,,,,,,20.09693,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,22,1,UNSAT,3519,21572,0.20791177300270647,0.39278935600304976,0.6007011290057562,1.697447,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,22,2,UNSAT,3578,21669,0.1069411690114066,0.39457841601688415,0.5015195850282907,1.100713,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,22,3,UNSAT,3612,21737,0.1990226929774508,1.3006226940196939,1.4996453869971447,2.205639,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,22,4,UNSAT,3642,21797,0.20029213995439932,10.401526194007602,10.601818333962001,11.499138,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,22,5,TIMEOUT,,,,,,20.100247,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,22,6,TIMEOUT,,,,,,20.102056,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,22,7,TIMEOUT,,,,,,20.192932,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,22,8,TIMEOUT,,,,,,20.099828,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,22,9,TIMEOUT,,,,,,20.098521,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,22,10,TIMEOUT,,,,,,20.096923,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,22,11,TIMEOUT,,,,,,20.101224,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,22,12,TIMEOUT,,,,,,20.098142,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,22,13,TIMEOUT,,,,,,20.099727,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,23,1,UNSAT,3680,22557,0.2973442040383816,0.10517956898547709,0.40252377302385867,1.106113,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,23,2,UNSAT,3742,22659,0.2019994010333903,0.49714984197635204,0.6991492430097423,1.498464,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,23,3,UNSAT,3778,22731,0.2989924540161155,3.092919193964917,3.3919116479810327,4.100872,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,23,4,UNSAT,3810,22795,0.20940080302534625,11.792383705964312,12.001784508989658,12.797522,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,23,5,TIMEOUT,,,,,,20.100748,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,23,6,TIMEOUT,,,,,,20.099015,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,23,7,TIMEOUT,,,,,,20.093316,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,23,8,TIMEOUT,,,,,,20.098097,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,23,9,TIMEOUT,,,,,,20.105748,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,23,10,TIMEOUT,,,,,,20.103199,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,23,11,TIMEOUT,,,,,,20.194808,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,23,12,TIMEOUT,,,,,,20.100578,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,23,13,TIMEOUT,,,,,,20.100181,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,23,14,TIMEOUT,,,,,,20.098568,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,24,1,UNSAT,3841,23542,0.3058168630232103,0.298002038965933,0.6038189019891433,1.706273,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,24,2,UNSAT,3906,23649,0.29552640399197116,0.3037598020164296,0.5992862060084008,1.498611,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,24,3,UNSAT,3944,23725,0.3014683880028315,3.19994056498399,3.5014089529868215,4.59744,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,24,4,UNSAT,3978,23793,0.30418706400087103,11.999981270055287,12.304168334056158,13.388473,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,24,5,TIMEOUT,,,,,,20.101331,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,24,6,TIMEOUT,,,,,,20.104003,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,24,7,TIMEOUT,,,,,,20.102443,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,24,8,TIMEOUT,,,,,,20.098132,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,24,9,TIMEOUT,,,,,,20.104359,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,24,10,TIMEOUT,,,,,,20.100374,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,24,11,TIMEOUT,,,,,,20.101328,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,24,12,TIMEOUT,,,,,,20.098321,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,24,13,TIMEOUT,,,,,,20.101038,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,24,14,TIMEOUT,,,,,,20.101513,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,24,15,TIMEOUT,,,,,,20.098845,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,25,1,UNSAT,4002,24527,0.20592155499616638,0.28993181500118226,0.49585336999734864,1.30156,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,25,2,UNSAT,4070,24639,0.39325775497127324,0.5102936920011416,0.9035514469724149,1.997689,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,25,3,UNSAT,4110,24719,0.19892223604256287,3.0964271369739436,3.2953493730165064,4.205168,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,25,4,UNSAT,4146,24791,0.3968661350081675,16.403893618960865,16.800759753969032,18.094493,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,25,5,UNSAT,4178,24855,0.20309297903440893,16.702343115990516,16.905436095024925,17.898502,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,25,6,TIMEOUT,,,,,,20.09885,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,25,7,TIMEOUT,,,,,,20.100958,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,25,8,TIMEOUT,,,,,,20.103724,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,25,9,TIMEOUT,,,,,,20.10031,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,25,10,TIMEOUT,,,,,,20.100246,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,25,11,TIMEOUT,,,,,,20.294068,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,25,12,TIMEOUT,,,,,,20.105497,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,25,13,TIMEOUT,,,,,,20.0987,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,25,14,TIMEOUT,,,,,,20.099773,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,25,15,TIMEOUT,,,,,,20.098735,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,26,1,UNSAT,4163,25512,0.20162707101553679,0.19598876999225467,0.39761584100779146,1.197739,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,26,2,UNSAT,4234,25629,0.1953957459772937,0.3069269030238502,0.5023226490011439,1.105901,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,26,3,UNSAT,4276,25713,0.3957414299948141,3.3097102669999003,3.7054516969947144,4.599196,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,26,4,UNSAT,4314,25789,0.49432077404344454,13.498206925985869,13.992527700029314,14.800981,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,26,5,TIMEOUT,,,,,,20.195668,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,26,6,TIMEOUT,,,,,,20.100196,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,26,7,TIMEOUT,,,,,,20.102046,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,26,8,TIMEOUT,,,,,,20.100885,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,26,9,TIMEOUT,,,,,,20.195798,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,26,10,TIMEOUT,,,,,,20.097375,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,26,11,TIMEOUT,,,,,,20.101155,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,26,12,TIMEOUT,,,,,,20.103774,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,26,13,TIMEOUT,,,,,,20.100036,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,26,14,TIMEOUT,,,,,,20.098233,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,26,15,TIMEOUT,,,,,,20.103586,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,26,16,TIMEOUT,,,,,,20.101506,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,27,1,UNSAT,4324,26497,0.2988046680111438,0.2996064929757267,0.5984111609868705,1.804076,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,27,2,UNSAT,4398,26619,0.20911826600786299,0.5919036350096576,0.8010219010175206,1.903313,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,27,3,UNSAT,4442,26707,0.3930650479742326,3.7012870609760284,4.094352108950261,4.993938,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,27,4,UNSAT,4482,26787,0.3998740569804795,16.8104060520418,17.21028010902228,18.399581,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,27,5,TIMEOUT,,,,,,20.293362,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,27,6,TIMEOUT,,,,,,20.19677,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,27,7,TIMEOUT,,,,,,20.19785,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,27,8,TIMEOUT,,,,,,20.101071,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,27,9,TIMEOUT,,,,,,20.100474,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,27,10,TIMEOUT,,,,,,20.103282,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,27,11,TIMEOUT,,,,,,20.103552,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,27,12,TIMEOUT,,,,,,20.09855,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,27,13,TIMEOUT,,,,,,20.097851,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,27,14,TIMEOUT,,,,,,20.099715,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,27,15,TIMEOUT,,,,,,20.101063,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,27,16,TIMEOUT,,,,,,20.101577,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,27,17,TIMEOUT,,,,,,20.100322,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,28,1,UNSAT,4485,27482,0.2990399720147252,0.3946596290334128,0.693699601048138,1.796615,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,28,2,UNSAT,4562,27609,0.20372871699510142,0.3970263020019047,0.6007550189970061,1.405827,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,28,3,UNSAT,4608,27701,0.3009974340093322,4.40241372800665,4.703411162015982,5.499203,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,28,4,UNSAT,4650,27785,0.3996974980109371,13.900311921024695,14.300009419035632,15.300064,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,28,5,TIMEOUT,,,,,,20.095606,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,28,6,TIMEOUT,,,,,,20.102153,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,28,7,TIMEOUT,,,,,,20.197789,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,28,8,TIMEOUT,,,,,,20.196073,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,28,9,TIMEOUT,,,,,,20.098954,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,28,10,TIMEOUT,,,,,,20.102931,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,28,11,TIMEOUT,,,,,,20.196021,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,28,12,TIMEOUT,,,,,,20.196936,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,28,13,TIMEOUT,,,,,,20.104868,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,28,14,TIMEOUT,,,,,,20.100189,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,28,15,TIMEOUT,,,,,,20.103802,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,28,16,TIMEOUT,,,,,,20.101901,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,28,17,TIMEOUT,,,,,,20.101465,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,29,1,UNSAT,4646,28467,0.297341714031063,0.10319700097898021,0.40053871501004323,1.597674,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,29,2,UNSAT,4726,28599,0.30542145000072196,0.39451131998794153,0.6999327699886635,1.600907,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,29,3,UNSAT,4774,28695,0.30078839301131666,3.2980720219784416,3.5988604149897583,4.498968,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,29,4,UNSAT,4818,28783,0.3977060890174471,13.902786748018116,14.300492837035563,15.498617,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,29,5,TIMEOUT,,,,,,20.099707,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,29,6,TIMEOUT,,,,,,20.097483,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,29,7,TIMEOUT,,,,,,20.101187,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,29,8,TIMEOUT,,,,,,20.102375,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,29,9,TIMEOUT,,,,,,20.195987,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,29,10,TIMEOUT,,,,,,20.100476,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,29,11,TIMEOUT,,,,,,20.100385,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,29,12,TIMEOUT,,,,,,20.100661,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,29,13,TIMEOUT,,,,,,20.098572,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,29,14,TIMEOUT,,,,,,20.099729,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,29,15,TIMEOUT,,,,,,20.098533,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,29,16,TIMEOUT,,,,,,20.098699,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,29,17,TIMEOUT,,,,,,20.099639,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,29,18,TIMEOUT,,,,,,20.100212,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,30,1,UNSAT,4807,29452,0.29842656198889017,0.10370527498889714,0.4021318369777873,1.506966,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,30,2,UNSAT,4890,29589,0.39497549599036574,0.3041329040424898,0.6991084000328556,1.894805,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,30,3,UNSAT,4940,29689,0.4033813939895481,2.3936343010282144,2.7970156950177625,3.892796,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,30,4,UNSAT,4986,29781,0.3059733760310337,12.491722646984272,12.797696023015305,13.807672,cd195,0,0,[],all models up to max_new_cycles/time_limit; exact period L
+5,24,30,5,TIMEOUT,,,,,,20.004556,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,30,6,TIMEOUT,,,,,,20.103454,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,30,7,TIMEOUT,,,,,,20.097769,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,30,8,TIMEOUT,,,,,,20.100994,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,30,9,TIMEOUT,,,,,,20.100442,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,30,10,TIMEOUT,,,,,,20.099715,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,30,11,TIMEOUT,,,,,,20.09874,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,30,12,TIMEOUT,,,,,,20.096699,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,30,13,TIMEOUT,,,,,,20.023052,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,30,14,TIMEOUT,,,,,,20.02395,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,30,15,TIMEOUT,,,,,,20.023124,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,30,16,TIMEOUT,,,,,,20.022579,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,30,17,TIMEOUT,,,,,,20.022825,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
+5,24,30,18,TIMEOUT,,,,,,20.022321,,,,,killed after wall timeout 20.0s; NOT an UNSAT result
