@@ -1,0 +1,10 @@
+limit_exclusive	100000000
+records	60
+max_delay	949
+max_record_start	63728127
+max_path_temporary	612
+unsafe_orbit_values	0
+elapsed_ms	5955.194
+max_rss_kb	253316
+user_cpu_ms	5903.325
+system_cpu_ms	157.008
