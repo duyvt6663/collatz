@@ -1,0 +1,127 @@
+{
+ "R": 2000,
+ "STEP_CAP": 20000,
+ "sizes_bits": [
+  40,
+  64
+ ],
+ "by_c": {
+  "0": {
+   "40": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 1.0
+   },
+   "64": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 1.0
+   }
+  },
+  "1": {
+   "40": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 1.0
+   },
+   "64": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 1.0
+   }
+  },
+  "3": {
+   "40": {
+    "verdicts": {
+     "->1": 1164,
+     "->0": 836
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.6042254958663628
+   },
+   "64": {
+    "verdicts": {
+     "->1": 1189,
+     "->0": 811
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.70778996459107
+   }
+  },
+  "5": {
+   "40": {
+    "verdicts": {
+     "->1": 1944,
+     "->0": 56
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.17892015105637396
+   },
+   "64": {
+    "verdicts": {
+     "->1": 1947,
+     "->0": 53
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.24907159512911306
+   }
+  },
+  "7": {
+   "40": {
+    "verdicts": {
+     "->1": 1971,
+     "->0": 29
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.04786854012860205
+   },
+   "64": {
+    "verdicts": {
+     "->1": 1979,
+     "->0": 21
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.06887468693324121
+   }
+  },
+  "9": {
+   "40": {
+    "verdicts": {
+     "->1": 1929,
+     "->0": 71
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.015207702514204063
+   },
+   "64": {
+    "verdicts": {
+     "->0": 98,
+     "->1": 1902
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.018784005527247603
+   }
+  }
+ },
+ "seconds": 9.1
+}

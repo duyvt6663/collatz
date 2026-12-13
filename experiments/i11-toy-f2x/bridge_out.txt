@@ -1,0 +1,114 @@
+{
+ "Lplus_3n+1": {
+  "starts": 1048574,
+  "identical_until_1": 19,
+  "frac_identical_until_1": 1.8119846572583337e-05,
+  "diverged": 1048555,
+  "cause": {
+   "mult": 1030865,
+   "const": 17690
+  },
+  "mean_first_divergence_step": 1.9998187982509263,
+  "first_divergence_hist": {
+   "1": 524287,
+   "2": 262143,
+   "3": 131071,
+   "4": 65535,
+   "5": 32767,
+   "6": 16383,
+   "7": 8191,
+   "8": 4095,
+   "9": 2047,
+   "10": 1023,
+   "11": 511,
+   "12": 255,
+   "13": 127,
+   "14": 63,
+   "15": 31,
+   "16": 15,
+   "17": 7,
+   "18": 3,
+   "19": 1
+  },
+  "max_first_divergence_step": 19
+ },
+ "Lminus_3n-1": {
+  "starts": 1048574,
+  "identical_until_1": 19,
+  "frac_identical_until_1": 1.8119846572583337e-05,
+  "diverged": 1048555,
+  "cause": {
+   "mult": 1048555
+  },
+  "mean_first_divergence_step": 2.0166896347831065,
+  "first_divergence_hist": {
+   "1": 517523,
+   "2": 264727,
+   "3": 132668,
+   "4": 66522,
+   "5": 33377,
+   "6": 16760,
+   "7": 8424,
+   "8": 4239,
+   "9": 2136,
+   "10": 1078,
+   "11": 545,
+   "12": 276,
+   "13": 140,
+   "14": 71,
+   "15": 36,
+   "16": 18,
+   "17": 9,
+   "18": 4,
+   "19": 2
+  },
+  "max_first_divergence_step": 19
+ },
+ "Lplus_divergence_is_first_odd_step_N<2^16": true,
+ "parity_vector_bijection_k<=14": {
+  "F2": true,
+  "Z_3n+1": true,
+  "Z_3n-1": true
+ },
+ "frac_same_parity_vector_F2_vs_3n+1": {
+  "4": 0.125,
+  "8": 0.0078125,
+  "12": 0.00048828125
+ },
+ "carry_ledger_Lplus": {
+  "distinct_values": 1665669,
+  "odd_steps": 832481,
+  "even_steps": 833188,
+  "frac_odd_steps_bitlength_up": 0.6083057751468202,
+  "log2_3_over_2": 0.5849625007211562,
+  "mean_carries_per_odd_step": 12.181019146382921,
+  "mean_mult_carries_per_odd_step": 10.180255164982745,
+  "potential_increase_fraction": {
+   "bitlength": 0.30402378863987983,
+   "popcount": 0.19110819736694384,
+   "adjacent_pairs": 0.18379942233420926,
+   "bitlength+popcount": 0.23772009925141188,
+   "zeros": 0.2778151001189312
+  }
+ },
+ "Z_odd_run_lemma_violations_n<2^18": 0,
+ "Z_odd_run_bitlength_change_hist": {
+  "0": 21845,
+  "1": 72210,
+  "2": 25604,
+  "3": 8144,
+  "4": 2240,
+  "5": 700,
+  "6": 230,
+  "7": 70,
+  "8": 18,
+  "9": 7,
+  "10": 2,
+  "11": 1
+ },
+ "seconds": 28.0,
+ "B": 20
+}
+real 28.32
+user 9.19
+sys 0.12

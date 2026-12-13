@@ -1,0 +1,684 @@
+{
+ "maxdeg": 24,
+ "polys_checked": 33554431,
+ "all_reach_1": true,
+ "degree_increases": 0,
+ "odd_run_lemma_violations": 0,
+ "seconds": 134.6,
+ "per_degree": {
+  "1": {
+   "n": 1,
+   "count": 2,
+   "max_T_steps": 2,
+   "bound_T": 2,
+   "max_C1_steps": 3,
+   "hicks_bound": 3,
+   "three_n": 3,
+   "argmax_C1": [
+    {
+     "int": 3,
+     "bits": "11",
+     "poly": "x+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 3,
+     "bits": "11",
+     "poly": "x+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 1.5
+  },
+  "2": {
+   "n": 2,
+   "count": 4,
+   "max_T_steps": 4,
+   "bound_T": 5,
+   "max_C1_steps": 6,
+   "hicks_bound": 8,
+   "three_n": 6,
+   "argmax_C1": [
+    {
+     "int": 5,
+     "bits": "101",
+     "poly": "x^2+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 5,
+     "bits": "101",
+     "poly": "x^2+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 3.0
+  },
+  "3": {
+   "n": 3,
+   "count": 8,
+   "max_T_steps": 7,
+   "bound_T": 9,
+   "max_C1_steps": 11,
+   "hicks_bound": 15,
+   "three_n": 9,
+   "argmax_C1": [
+    {
+     "int": 9,
+     "bits": "1001",
+     "poly": "x^3+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 9,
+     "bits": "1001",
+     "poly": "x^3+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 4.75
+  },
+  "4": {
+   "n": 4,
+   "count": 16,
+   "max_T_steps": 9,
+   "bound_T": 14,
+   "max_C1_steps": 14,
+   "hicks_bound": 24,
+   "three_n": 12,
+   "argmax_C1": [
+    {
+     "int": 29,
+     "bits": "11101",
+     "poly": "x^4+x^3+x^2+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 29,
+     "bits": "11101",
+     "poly": "x^4+x^3+x^2+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 6.375
+  },
+  "5": {
+   "n": 5,
+   "count": 32,
+   "max_T_steps": 13,
+   "bound_T": 20,
+   "max_C1_steps": 21,
+   "hicks_bound": 35,
+   "three_n": 15,
+   "argmax_C1": [
+    {
+     "int": 33,
+     "bits": "100001",
+     "poly": "x^5+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 33,
+     "bits": "100001",
+     "poly": "x^5+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 8.3125
+  },
+  "6": {
+   "n": 6,
+   "count": 64,
+   "max_T_steps": 15,
+   "bound_T": 27,
+   "max_C1_steps": 24,
+   "hicks_bound": 48,
+   "three_n": 18,
+   "argmax_C1": [
+    {
+     "int": 113,
+     "bits": "1110001",
+     "poly": "x^6+x^5+x^4+1"
+    },
+    {
+     "int": 125,
+     "bits": "1111101",
+     "poly": "x^6+x^5+x^4+x^3+x^2+1"
+    }
+   ],
+   "n_argmax_C1": 2,
+   "argmax_T": [
+    {
+     "int": 113,
+     "bits": "1110001",
+     "poly": "x^6+x^5+x^4+1"
+    },
+    {
+     "int": 125,
+     "bits": "1111101",
+     "poly": "x^6+x^5+x^4+x^3+x^2+1"
+    }
+   ],
+   "n_argmax_T": 2,
+   "mean_T_steps": 10.21875
+  },
+  "7": {
+   "n": 7,
+   "count": 128,
+   "max_T_steps": 18,
+   "bound_T": 35,
+   "max_C1_steps": 29,
+   "hicks_bound": 63,
+   "three_n": 21,
+   "argmax_C1": [
+    {
+     "int": 201,
+     "bits": "11001001",
+     "poly": "x^7+x^6+x^3+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 201,
+     "bits": "11001001",
+     "poly": "x^7+x^6+x^3+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 12.109375
+  },
+  "8": {
+   "n": 8,
+   "count": 256,
+   "max_T_steps": 21,
+   "bound_T": 44,
+   "max_C1_steps": 34,
+   "hicks_bound": 80,
+   "three_n": 24,
+   "argmax_C1": [
+    {
+     "int": 489,
+     "bits": "111101001",
+     "poly": "x^8+x^7+x^6+x^5+x^3+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 489,
+     "bits": "111101001",
+     "poly": "x^8+x^7+x^6+x^5+x^3+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 13.9765625
+  },
+  "9": {
+   "n": 9,
+   "count": 512,
+   "max_T_steps": 25,
+   "bound_T": 54,
+   "max_C1_steps": 41,
+   "hicks_bound": 99,
+   "three_n": 27,
+   "argmax_C1": [
+    {
+     "int": 513,
+     "bits": "1000000001",
+     "poly": "x^9+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 513,
+     "bits": "1000000001",
+     "poly": "x^9+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 15.91015625
+  },
+  "10": {
+   "n": 10,
+   "count": 1024,
+   "max_T_steps": 29,
+   "bound_T": 65,
+   "max_C1_steps": 48,
+   "hicks_bound": 120,
+   "three_n": 30,
+   "argmax_C1": [
+    {
+     "int": 1665,
+     "bits": "11010000001",
+     "poly": "x^10+x^9+x^7+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 1665,
+     "bits": "11010000001",
+     "poly": "x^10+x^9+x^7+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 17.896484375
+  },
+  "11": {
+   "n": 11,
+   "count": 2048,
+   "max_T_steps": 33,
+   "bound_T": 77,
+   "max_C1_steps": 55,
+   "hicks_bound": 143,
+   "three_n": 33,
+   "argmax_C1": [
+    {
+     "int": 2865,
+     "bits": "101100110001",
+     "poly": "x^11+x^9+x^8+x^5+x^4+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 2865,
+     "bits": "101100110001",
+     "poly": "x^11+x^9+x^8+x^5+x^4+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 19.8876953125
+  },
+  "12": {
+   "n": 12,
+   "count": 4096,
+   "max_T_steps": 35,
+   "bound_T": 90,
+   "max_C1_steps": 58,
+   "hicks_bound": 168,
+   "three_n": 36,
+   "argmax_C1": [
+    {
+     "int": 7101,
+     "bits": "1101110111101",
+     "poly": "x^12+x^11+x^9+x^8+x^7+x^5+x^4+x^3+x^2+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 7101,
+     "bits": "1101110111101",
+     "poly": "x^12+x^11+x^9+x^8+x^7+x^5+x^4+x^3+x^2+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 21.87841796875
+  },
+  "13": {
+   "n": 13,
+   "count": 8192,
+   "max_T_steps": 39,
+   "bound_T": 104,
+   "max_C1_steps": 65,
+   "hicks_bound": 195,
+   "three_n": 39,
+   "argmax_C1": [
+    {
+     "int": 11809,
+     "bits": "10111000100001",
+     "poly": "x^13+x^11+x^10+x^9+x^5+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 11809,
+     "bits": "10111000100001",
+     "poly": "x^13+x^11+x^10+x^9+x^5+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 23.879638671875
+  },
+  "14": {
+   "n": 14,
+   "count": 16384,
+   "max_T_steps": 43,
+   "bound_T": 119,
+   "max_C1_steps": 72,
+   "hicks_bound": 224,
+   "three_n": 42,
+   "argmax_C1": [
+    {
+     "int": 30001,
+     "bits": "111010100110001",
+     "poly": "x^14+x^13+x^12+x^10+x^8+x^5+x^4+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 30001,
+     "bits": "111010100110001",
+     "poly": "x^14+x^13+x^12+x^10+x^8+x^5+x^4+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 25.8697509765625
+  },
+  "15": {
+   "n": 15,
+   "count": 32768,
+   "max_T_steps": 48,
+   "bound_T": 135,
+   "max_C1_steps": 81,
+   "hicks_bound": 255,
+   "three_n": 45,
+   "argmax_C1": [
+    {
+     "int": 58401,
+     "bits": "1110010000100001",
+     "poly": "x^15+x^14+x^13+x^10+x^5+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 58401,
+     "bits": "1110010000100001",
+     "poly": "x^15+x^14+x^13+x^10+x^5+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 27.86187744140625
+  },
+  "16": {
+   "n": 16,
+   "count": 65536,
+   "max_T_steps": 51,
+   "bound_T": 152,
+   "max_C1_steps": 86,
+   "hicks_bound": 288,
+   "three_n": 48,
+   "argmax_C1": [
+    {
+     "int": 103729,
+     "bits": "11001010100110001",
+     "poly": "x^16+x^15+x^12+x^10+x^8+x^5+x^4+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 103729,
+     "bits": "11001010100110001",
+     "poly": "x^16+x^15+x^12+x^10+x^8+x^5+x^4+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 29.856414794921875
+  },
+  "17": {
+   "n": 17,
+   "count": 131072,
+   "max_T_steps": 55,
+   "bound_T": 170,
+   "max_C1_steps": 93,
+   "hicks_bound": 323,
+   "three_n": 51,
+   "argmax_C1": [
+    {
+     "int": 169521,
+     "bits": "101001011000110001",
+     "poly": "x^17+x^15+x^12+x^10+x^9+x^5+x^4+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 169521,
+     "bits": "101001011000110001",
+     "poly": "x^17+x^15+x^12+x^10+x^9+x^5+x^4+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 31.847061157226562
+  },
+  "18": {
+   "n": 18,
+   "count": 262144,
+   "max_T_steps": 59,
+   "bound_T": 189,
+   "max_C1_steps": 100,
+   "hicks_bound": 360,
+   "three_n": 54,
+   "argmax_C1": [
+    {
+     "int": 468513,
+     "bits": "1110010011000100001",
+     "poly": "x^18+x^17+x^16+x^13+x^10+x^9+x^5+1"
+    },
+    {
+     "int": 509489,
+     "bits": "1111100011000110001",
+     "poly": "x^18+x^17+x^16+x^15+x^14+x^10+x^9+x^5+x^4+1"
+    }
+   ],
+   "n_argmax_C1": 2,
+   "argmax_T": [
+    {
+     "int": 468513,
+     "bits": "1110010011000100001",
+     "poly": "x^18+x^17+x^16+x^13+x^10+x^9+x^5+1"
+    },
+    {
+     "int": 509489,
+     "bits": "1111100011000110001",
+     "poly": "x^18+x^17+x^16+x^15+x^14+x^10+x^9+x^5+x^4+1"
+    }
+   ],
+   "n_argmax_T": 2,
+   "mean_T_steps": 33.836692810058594
+  },
+  "19": {
+   "n": 19,
+   "count": 524288,
+   "max_T_steps": 68,
+   "bound_T": 209,
+   "max_C1_steps": 117,
+   "hicks_bound": 399,
+   "three_n": 57,
+   "argmax_C1": [
+    {
+     "int": 934401,
+     "bits": "11100100001000000001",
+     "poly": "x^19+x^18+x^17+x^14+x^9+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 934401,
+     "bits": "11100100001000000001",
+     "poly": "x^19+x^18+x^17+x^14+x^9+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 35.83126449584961
+  },
+  "20": {
+   "n": 20,
+   "count": 1048576,
+   "max_T_steps": 71,
+   "bound_T": 230,
+   "max_C1_steps": 122,
+   "hicks_bound": 440,
+   "three_n": 60,
+   "argmax_C1": [
+    {
+     "int": 1659649,
+     "bits": "110010101001100000001",
+     "poly": "x^20+x^19+x^16+x^14+x^12+x^9+x^8+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 1659649,
+     "bits": "110010101001100000001",
+     "poly": "x^20+x^19+x^16+x^14+x^12+x^9+x^8+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 37.83167839050293
+  },
+  "21": {
+   "n": 21,
+   "count": 2097152,
+   "max_T_steps": 75,
+   "bound_T": 252,
+   "max_C1_steps": 129,
+   "hicks_bound": 483,
+   "three_n": 63,
+   "argmax_C1": [
+    {
+     "int": 2712369,
+     "bits": "1010010110001100110001",
+     "poly": "x^21+x^19+x^16+x^14+x^13+x^9+x^8+x^5+x^4+1"
+    },
+    {
+     "int": 2933697,
+     "bits": "1011001100001111000001",
+     "poly": "x^21+x^19+x^18+x^15+x^14+x^9+x^8+x^7+x^6+1"
+    }
+   ],
+   "n_argmax_C1": 2,
+   "argmax_T": [
+    {
+     "int": 2712369,
+     "bits": "1010010110001100110001",
+     "poly": "x^21+x^19+x^16+x^14+x^13+x^9+x^8+x^5+x^4+1"
+    },
+    {
+     "int": 2933697,
+     "bits": "1011001100001111000001",
+     "poly": "x^21+x^19+x^18+x^15+x^14+x^9+x^8+x^7+x^6+1"
+    }
+   ],
+   "n_argmax_T": 2,
+   "mean_T_steps": 39.82643795013428
+  },
+  "22": {
+   "n": 22,
+   "count": 4194304,
+   "max_T_steps": 77,
+   "bound_T": 275,
+   "max_C1_steps": 132,
+   "hicks_bound": 528,
+   "three_n": 66,
+   "argmax_C1": [
+    {
+     "int": 6519741,
+     "bits": "11000110111101110111101",
+     "poly": "x^22+x^21+x^17+x^16+x^14+x^13+x^12+x^11+x^9+x^8+x^7+x^5+x^4+x^3+x^2+1"
+    },
+    {
+     "int": 7273213,
+     "bits": "11011101111101011111101",
+     "poly": "x^22+x^21+x^19+x^18+x^17+x^15+x^14+x^13+x^12+x^11+x^9+x^7+x^6+x^5+x^4+x^3+x^2+1"
+    }
+   ],
+   "n_argmax_C1": 2,
+   "argmax_T": [
+    {
+     "int": 6519741,
+     "bits": "11000110111101110111101",
+     "poly": "x^22+x^21+x^17+x^16+x^14+x^13+x^12+x^11+x^9+x^8+x^7+x^5+x^4+x^3+x^2+1"
+    },
+    {
+     "int": 7273213,
+     "bits": "11011101111101011111101",
+     "poly": "x^22+x^21+x^19+x^18+x^17+x^15+x^14+x^13+x^12+x^11+x^9+x^7+x^6+x^5+x^4+x^3+x^2+1"
+    }
+   ],
+   "n_argmax_T": 2,
+   "mean_T_steps": 41.824779987335205
+  },
+  "23": {
+   "n": 23,
+   "count": 8388608,
+   "max_T_steps": 81,
+   "bound_T": 299,
+   "max_C1_steps": 139,
+   "hicks_bound": 575,
+   "three_n": 69,
+   "argmax_C1": [
+    {
+     "int": 11500401,
+     "bits": "101011110111101101110001",
+     "poly": "x^23+x^21+x^19+x^18+x^17+x^16+x^14+x^13+x^12+x^11+x^9+x^8+x^6+x^5+x^4+1"
+    },
+    {
+     "int": 12093297,
+     "bits": "101110001000011101110001",
+     "poly": "x^23+x^21+x^20+x^19+x^15+x^10+x^9+x^8+x^6+x^5+x^4+1"
+    }
+   ],
+   "n_argmax_C1": 2,
+   "argmax_T": [
+    {
+     "int": 11500401,
+     "bits": "101011110111101101110001",
+     "poly": "x^23+x^21+x^19+x^18+x^17+x^16+x^14+x^13+x^12+x^11+x^9+x^8+x^6+x^5+x^4+1"
+    },
+    {
+     "int": 12093297,
+     "bits": "101110001000011101110001",
+     "poly": "x^23+x^21+x^20+x^19+x^15+x^10+x^9+x^8+x^6+x^5+x^4+1"
+    }
+   ],
+   "n_argmax_T": 2,
+   "mean_T_steps": 43.82190489768982
+  },
+  "24": {
+   "n": 24,
+   "count": 16777216,
+   "max_T_steps": 88,
+   "bound_T": 324,
+   "max_C1_steps": 152,
+   "hicks_bound": 624,
+   "three_n": 72,
+   "argmax_C1": [
+    {
+     "int": 17318657,
+     "bits": "1000010000100001100000001",
+     "poly": "x^24+x^19+x^14+x^9+x^8+1"
+    }
+   ],
+   "n_argmax_C1": 1,
+   "argmax_T": [
+    {
+     "int": 17318657,
+     "bits": "1000010000100001100000001",
+     "poly": "x^24+x^19+x^14+x^9+x^8+1"
+    }
+   ],
+   "n_argmax_T": 1,
+   "mean_T_steps": 45.81944501399994
+  }
+ }
+}

@@ -1,0 +1,217 @@
+{
+ "R": 2000,
+ "STEP_CAP": 20000,
+ "sizes_bits": [
+  40,
+  64
+ ],
+ "by_c": {
+  "2": {
+   "40": {
+    "verdicts": {
+     "->1": 1686,
+     "cycle": 314
+    },
+    "top_cycles": {
+     "cycle(min=7,len=4)": 211,
+     "cycle(min=43,len=3)": 55,
+     "cycle(min=135,len=12)": 28,
+     "cycle(min=4711,len=6)": 19,
+     "cycle(min=899079,len=48)": 1
+    },
+    "n_distinct_cycles": 5,
+    "frac_odd_steps_trunc_differs": 0.8008029122580206
+   },
+   "64": {
+    "verdicts": {
+     "->1": 1682,
+     "cycle": 318
+    },
+    "top_cycles": {
+     "cycle(min=7,len=4)": 219,
+     "cycle(min=43,len=3)": 44,
+     "cycle(min=135,len=12)": 34,
+     "cycle(min=4711,len=6)": 19,
+     "cycle(min=1602315,len=12)": 1
+    },
+    "n_distinct_cycles": 6,
+    "frac_odd_steps_trunc_differs": 0.8664176526470334
+   }
+  },
+  "4": {
+   "40": {
+    "verdicts": {
+     "->1": 1504,
+     "cycle": 496
+    },
+    "top_cycles": {
+     "cycle(min=47,len=14)": 496
+    },
+    "n_distinct_cycles": 1,
+    "frac_odd_steps_trunc_differs": 0.30772632939815603
+   },
+   "64": {
+    "verdicts": {
+     "->1": 1543,
+     "cycle": 457
+    },
+    "top_cycles": {
+     "cycle(min=47,len=14)": 457
+    },
+    "n_distinct_cycles": 1,
+    "frac_odd_steps_trunc_differs": 0.4130322134899387
+   }
+  },
+  "6": {
+   "40": {
+    "verdicts": {
+     "->1": 1999,
+     "cycle": 1
+    },
+    "top_cycles": {
+     "cycle(min=44911,len=19)": 1
+    },
+    "n_distinct_cycles": 1,
+    "frac_odd_steps_trunc_differs": 0.08284285374068656
+   },
+   "64": {
+    "verdicts": {
+     "->1": 1999,
+     "cycle": 1
+    },
+    "top_cycles": {
+     "cycle(min=35483,len=19)": 1
+    },
+    "n_distinct_cycles": 1,
+    "frac_odd_steps_trunc_differs": 0.1231108040417998
+   }
+  },
+  "8": {
+   "40": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.023543020447045215
+   },
+   "64": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.03292598670006045
+   }
+  },
+  "10": {
+   "40": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.0040145612901030855
+   },
+   "64": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.007578374643751619
+   }
+  },
+  "12": {
+   "40": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.0010886945871465994
+   },
+   "64": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.0020079454184299163
+   }
+  },
+  "16": {
+   "40": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 3.402170584833123e-05
+   },
+   "64": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.00012954486570515588
+   }
+  },
+  "20": {
+   "40": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.0
+   },
+   "64": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.0
+   }
+  },
+  "24": {
+   "40": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.0
+   },
+   "64": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.0
+   }
+  },
+  "inf": {
+   "40": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.0
+   },
+   "64": {
+    "verdicts": {
+     "->1": 2000
+    },
+    "top_cycles": {},
+    "n_distinct_cycles": 0,
+    "frac_odd_steps_trunc_differs": 0.0
+   }
+  }
+ },
+ "seconds": 25.0
+}

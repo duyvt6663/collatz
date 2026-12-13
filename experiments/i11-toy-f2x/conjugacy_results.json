@@ -1,0 +1,104 @@
+{
+ "D": 16,
+ "B": 16,
+ "toy_images": {
+  "polys": 131071,
+  "signs": {
+   "neg": 131071
+  },
+  "denominator_power_of_3": 131071,
+  "integer_images": 198,
+  "forward_check_reaches_minus1": 131071,
+  "examples": [
+   {
+    "poly_bits": "1",
+    "image": "-1"
+   },
+   {
+    "poly_bits": "10",
+    "image": "-2"
+   },
+   {
+    "poly_bits": "11",
+    "image": "-5/3"
+   },
+   {
+    "poly_bits": "100",
+    "image": "-4"
+   },
+   {
+    "poly_bits": "101",
+    "image": "-7/3"
+   },
+   {
+    "poly_bits": "110",
+    "image": "-10/3"
+   },
+   {
+    "poly_bits": "111",
+    "image": "-3"
+   },
+   {
+    "poly_bits": "1000",
+    "image": "-8"
+   },
+   {
+    "poly_bits": "1001",
+    "image": "-67/27"
+   },
+   {
+    "poly_bits": "1010",
+    "image": "-14/3"
+   },
+   {
+    "poly_bits": "1011",
+    "image": "-13/3"
+   },
+   {
+    "poly_bits": "1100",
+    "image": "-20/3"
+   },
+   {
+    "poly_bits": "1101",
+    "image": "-29/9"
+   },
+   {
+    "poly_bits": "1110",
+    "image": "-6"
+   },
+   {
+    "poly_bits": "1111",
+    "image": "-17/3"
+   }
+  ]
+ },
+ "two_cycle_series": {
+  "g_low_bits": "1011011011011011",
+  "parity_first": [
+   1,
+   0
+  ],
+  "T2g_equals_g_low_bits": true
+ },
+ "monks_phi": {
+  "n_range": [
+   2,
+   65535
+  ],
+  "forward_check_ok": 65534,
+  "deg_phi_minus_steps_hist": {
+   "0": 65534
+  }
+ },
+ "monks_polys": {
+  "polys": 131071,
+  "attractors": {
+   "{1,q}": 65536,
+   "1+q": 32768,
+   "0": 32767
+  },
+  "no_attractor": 0,
+  "cycle_polys_mapping_to_positive_integers": 274
+ },
+ "seconds": 64.3
+}

@@ -1,0 +1,18 @@
+trunc_c=0 {"counts": {"->1": 1048575}, "n_distinct_attractors": 1, "nontrivial_cycles_min_elem_to_length": {}, "n_nontrivial_cycles": 0, "max_bitlength_seen": 20, "T_of_1": 1, "seconds": 2.5}
+trunc_c=1 {"counts": {"->1": 1048575}, "n_distinct_attractors": 1, "nontrivial_cycles_min_elem_to_length": {}, "n_nontrivial_cycles": 0, "max_bitlength_seen": 20, "T_of_1": 0, "seconds": 2.9}
+trunc_c=2 {"counts": {"->1": 809619, "cycle@7": 184526, "cycle@43": 37194, "cycle@135": 11917, "cycle@4711": 5169, "cycle@79371": 116, "cycle@153535": 26, "cycle@899079": 6, "cycle@1602315": 2}, "n_distinct_attractors": 9, "nontrivial_cycles_min_elem_to_length": {"7": 4, "43": 3, "135": 12, "4711": 6, "79371": 7, "153535": 12, "899079": 48, "1602315": 12}, "n_nontrivial_cycles": 8, "max_bitlength_seen": 31, "T_of_1": 2, "seconds": 4.6}
+trunc_c=3 {"counts": {"->1": 634951, "->0": 413624}, "n_distinct_attractors": 2, "nontrivial_cycles_min_elem_to_length": {}, "n_nontrivial_cycles": 0, "max_bitlength_seen": 25, "T_of_1": 2, "seconds": 3.5}
+trunc_c=4 {"counts": {"->1": 784837, "cycle@47": 263415, "cycle@79519": 323}, "n_distinct_attractors": 3, "nontrivial_cycles_min_elem_to_length": {"47": 14, "79519": 18}, "n_nontrivial_cycles": 2, "max_bitlength_seen": 35, "T_of_1": 2, "seconds": 6.1}
+trunc_c=5 {"counts": {"->1": 1021827, "->0": 26748}, "n_distinct_attractors": 2, "nontrivial_cycles_min_elem_to_length": {}, "n_nontrivial_cycles": 0, "max_bitlength_seen": 34, "T_of_1": 2, "seconds": 5.8}
+trunc_c=6 {"counts": {"->1": 1047826, "cycle@35483": 537, "cycle@44911": 212}, "n_distinct_attractors": 3, "nontrivial_cycles_min_elem_to_length": {"35483": 19, "44911": 19}, "n_nontrivial_cycles": 2, "max_bitlength_seen": 35, "T_of_1": 2, "seconds": 5.4}
+trunc_c=8 {"counts": {"->1": 1048575}, "n_distinct_attractors": 1, "nontrivial_cycles_min_elem_to_length": {}, "n_nontrivial_cycles": 0, "max_bitlength_seen": 36, "T_of_1": 2, "seconds": 4.6}
+trunc_c=12 {"counts": {"->1": 1048575}, "n_distinct_attractors": 1, "nontrivial_cycles_min_elem_to_length": {}, "n_nontrivial_cycles": 0, "max_bitlength_seen": 36, "T_of_1": 2, "seconds": 4.6}
+trunc_c=16 {"counts": {"->1": 1048575}, "n_distinct_attractors": 1, "nontrivial_cycles_min_elem_to_length": {}, "n_nontrivial_cycles": 0, "max_bitlength_seen": 36, "T_of_1": 2, "seconds": 6.9}
+trunc_c=inf (Collatz) {"counts": {"->1": 1048575}, "n_distinct_attractors": 1, "nontrivial_cycles_min_elem_to_length": {}, "n_nontrivial_cycles": 0, "max_bitlength_seen": 36, "T_of_1": 2, "seconds": 4.0}
+mult_only (3n-1)/2 {"counts": {"cycle@17": 365132, "->1": 344389, "cycle@5": 339054}, "n_distinct_attractors": 3, "nontrivial_cycles_min_elem_to_length": {"5": 3, "17": 11}, "n_nontrivial_cycles": 2, "max_bitlength_seen": 36, "T_of_1": 1, "seconds": 2.9}
+const_only ((n^2n)+1)/2 {"counts": {"->1": 786431, "cycle@3": 262144}, "n_distinct_attractors": 2, "nontrivial_cycles_min_elem_to_length": {"3": 1}, "n_nontrivial_cycles": 1, "max_bitlength_seen": 20, "T_of_1": 2, "seconds": 2.1}
+cap_top {"counts": {"->1": 927729, "->0": 120846}, "n_distinct_attractors": 2, "nontrivial_cycles_min_elem_to_length": {}, "n_nontrivial_cycles": 0, "max_bitlength_seen": 20, "T_of_1": 0, "seconds": 1.8}
+sanity True True True
+real 58.17
+user 19.97
+sys 0.34
