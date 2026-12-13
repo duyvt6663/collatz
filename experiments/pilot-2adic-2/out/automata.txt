@@ -1,0 +1,37 @@
+# Base-2 deterministic transducer
+state_count=5
+states=start,even,odd_c0,odd_c1,odd_c2
+transitions (state,input)->(next,output_lsd):
+  (even,0) -> (even,[0])
+  (even,1) -> (even,[1])
+  (odd_c0,0) -> (odd_c0,[0])
+  (odd_c0,1) -> (odd_c1,[1])
+  (odd_c1,0) -> (odd_c0,[1])
+  (odd_c1,1) -> (odd_c2,[0])
+  (odd_c2,0) -> (odd_c1,[0])
+  (odd_c2,1) -> (odd_c2,[1])
+  (start,0) -> (even,[])
+  (start,1) -> (odd_c2,[])
+final flushing:
+  even -> []
+  odd_c0 -> []
+  odd_c1 -> [1]
+  odd_c2 -> [0, 1]
+
+# Base-3 nondeterministic relation
+nfa_state_count=6
+states_branch_carry_parity=[(0, 0, 0), (0, 1, 1), (1, -2, 1), (1, -1, 0), (1, 0, 1), (1, 1, 0)]
+nfa_transition_count=18
+accepting_states=[(0, 0, 0), (1, 0, 1)]
+
+# Base-3 determinized paired-digit relation checker
+live_subset_state_count=8
+total_state_count_including_dead=9
+subset=[(0, 0, 0)]
+subset=[(0, 1, 1)]
+subset=[(0, 0, 0), (1, -1, 0)]
+subset=[(1, -1, 0)]
+subset=[(1, -2, 1)]
+subset=[(0, 1, 1), (1, 0, 1)]
+subset=[(1, 0, 1)]
+subset=[(1, 1, 0)]

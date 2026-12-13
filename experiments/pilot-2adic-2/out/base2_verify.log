@@ -1,0 +1,6 @@
+base-2 deterministic transducer verification
+states=5, reachable=5
+tested=1048575 positive n below 1048576
+mismatches=0
+max_input_bits=20, max_output_bits=21
+PASS

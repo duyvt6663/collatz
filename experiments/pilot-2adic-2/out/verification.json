@@ -1,0 +1,180 @@
+{
+  "definition": "T1(n)=n/2 if even, (3n+1)/2 if odd; digits LSD first",
+  "max_n_exclusive": 1048576,
+  "base2": {
+    "automaton": "base2_deterministic_mealy",
+    "state_count": 5,
+    "states": [
+      "start",
+      "even",
+      "odd_c0",
+      "odd_c1",
+      "odd_c2"
+    ],
+    "reachable_state_count": 5,
+    "reachable_states": [
+      "even",
+      "odd_c0",
+      "odd_c1",
+      "odd_c2",
+      "start"
+    ],
+    "input_domain": "1 <= n < 1048576",
+    "numbers_tested": 1048575,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "parity_counts": {
+      "0": 524287,
+      "1": 524288
+    },
+    "max_input_bits": 20,
+    "max_output_bits": 21,
+    "mean_input_bits": 19.000019073504518,
+    "mean_output_bits": 18.833362420427722
+  },
+  "base3": {
+    "automaton": "base3_nondeterministic_relation_plus_subset_checker",
+    "nfa_state_count": 6,
+    "nfa_states": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        -2,
+        1
+      ],
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "nfa_transition_count": 18,
+    "nfa_start_subset": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        -1,
+        0
+      ]
+    ],
+    "nfa_accepting_state_count": 2,
+    "nfa_accepting_states": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "determinized_live_state_count": 8,
+    "determinized_live_states": [
+      [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          -1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          -2,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          1,
+          0
+        ]
+      ]
+    ],
+    "determinized_total_state_count_including_dead": 9,
+    "input_domain": "1 <= n < 1048576",
+    "numbers_tested": 1048575,
+    "correct_outputs_accepted": 1048575,
+    "wrong_q_checked_neighbors": 2097150,
+    "wrong_q_rejected_neighbors": 2097150,
+    "mutated_q_checked": 25408,
+    "mutated_q_rejected": 25408,
+    "small_q_window_exhausted_for_n": 200,
+    "small_q_window_exhaustion_checks": 200,
+    "small_q_window_total_accepted_qs": 200,
+    "small_q_window_uniqueness_failures": [],
+    "first_failure": null
+  },
+  "note": "base3 has no deterministic one-pass bounded-delay sequential transducer for this parity-dependent map; the reported base3 object is a nondeterministic finite-state relation over paired input/output digits. The base-2 object is deterministic."
+}
