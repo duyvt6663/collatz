@@ -1,0 +1,43 @@
+command: python3 verify_cycles.py
+started_utc: 2026-12-13T11:23:36Z
+PILOT-CYCLES-4 verification
+limit_exclusive=1000000
+k_values=1,5,7,11,13,17,19,23,25,29,31,35,37,41,43,47,49,53,55,59,61,65,67,71,73,77,79,83,85,89,91,95,97
+cycle_rows=180
+cycle_validation=OK total_cycles=180
+k= 1 independent_recheck=OK num_cycles=1 minima=[1] sec=0.850
+k= 5 independent_recheck=OK num_cycles=6 minima=[1, 5, 19, 23, 187, 347] sec=0.852
+k= 7 independent_recheck=OK num_cycles=2 minima=[5, 7] sec=0.873
+k=11 independent_recheck=OK num_cycles=3 minima=[1, 11, 13] sec=0.833
+k=13 independent_recheck=OK num_cycles=10 minima=[1, 13, 131, 211, 227, 251, 259, 283, 287, 319] sec=0.833
+k=17 independent_recheck=OK num_cycles=3 minima=[1, 17, 23] sec=0.841
+k=19 independent_recheck=OK num_cycles=2 minima=[5, 19] sec=0.822
+k=23 independent_recheck=OK num_cycles=4 minima=[5, 7, 23, 41] sec=0.840
+k=25 independent_recheck=OK num_cycles=8 minima=[5, 7, 17, 25, 95, 115, 935, 1735] sec=0.834
+k=29 independent_recheck=OK num_cycles=5 minima=[1, 11, 29, 3811, 7055] sec=0.824
+k=31 independent_recheck=OK num_cycles=2 minima=[13, 31] sec=0.822
+k=35 independent_recheck=OK num_cycles=9 minima=[7, 13, 17, 25, 35, 133, 161, 1309, 2429] sec=0.822
+k=37 independent_recheck=OK num_cycles=4 minima=[19, 23, 29, 37] sec=0.833
+k=41 independent_recheck=OK num_cycles=2 minima=[1, 41] sec=0.844
+k=43 independent_recheck=OK num_cycles=2 minima=[1, 43] sec=0.831
+k=47 independent_recheck=OK num_cycles=8 minima=[5, 25, 47, 65, 73, 85, 89, 101] sec=0.837
+k=49 independent_recheck=OK num_cycles=3 minima=[25, 35, 49] sec=0.834
+k=53 independent_recheck=OK num_cycles=2 minima=[53, 103] sec=0.872
+k=55 independent_recheck=OK num_cycles=11 minima=[1, 5, 7, 11, 41, 55, 65, 209, 253, 2057, 3817] sec=0.855
+k=59 independent_recheck=OK num_cycles=8 minima=[1, 59, 133, 149, 181, 185, 217, 221] sec=0.845
+k=61 independent_recheck=OK num_cycles=3 minima=[1, 61, 235] sec=0.848
+k=65 independent_recheck=OK num_cycles=16 minima=[5, 13, 19, 65, 247, 299, 655, 1055, 1135, 1255, 1295, 1415, 1435, 1595, 2431, 4511] sec=0.873
+k=67 independent_recheck=OK num_cycles=2 minima=[17, 67] sec=0.862
+k=71 independent_recheck=OK num_cycles=8 minima=[29, 31, 71, 2585, 2809, 3985, 4121, 4409] sec=0.874
+k=73 independent_recheck=OK num_cycles=4 minima=[5, 19, 47, 73] sec=0.807
+k=77 independent_recheck=OK num_cycles=5 minima=[1, 7, 55, 77, 91] sec=0.822
+k=79 independent_recheck=OK num_cycles=5 minima=[1, 7, 79, 233, 265] sec=0.793
+k=83 independent_recheck=OK num_cycles=4 minima=[65, 83, 109, 157] sec=0.798
+k=85 independent_recheck=OK num_cycles=9 minima=[5, 7, 17, 85, 115, 323, 391, 3179, 5899] sec=0.794
+k=89 independent_recheck=OK num_cycles=2 minima=[17, 89] sec=0.838
+k=91 independent_recheck=OK num_cycles=14 minima=[1, 7, 25, 59, 65, 91, 917, 1477, 1589, 1757, 1813, 1981, 2009, 2233] sec=0.810
+k=95 independent_recheck=OK num_cycles=10 minima=[1, 17, 19, 23, 25, 95, 361, 437, 3553, 6593] sec=0.813
+k=97 independent_recheck=OK num_cycles=3 minima=[1, 13, 97] sec=0.842
+INDEPENDENT_RECHECK=OK k=33 total_cycles=180 seconds=27.571
+finished_utc: 2026-12-13T11:24:03Z
+exit_code: 0
