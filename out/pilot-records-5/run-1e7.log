@@ -1,0 +1,29 @@
+# E01 independent Python re-implementation run
+utc_start=2026-12-13T13:49:59Z
+Python 3.13.17
+$ python3 experiments/pilot-records-5/records_py.py --limit 10000000 --out out/pilot-records-5/reproduced-1e7.tsv --compare tools/records-1e7.tsv --report-json out/pilot-records-5/report-1e7.json
+{
+  "byte_for_byte_equal": true,
+  "compare": "tools/records-1e7.tsv",
+  "compare_sha256": "589c4b871f2c5cd1a808ba7e03b31629066a29d5064ef6a7ea9326283eb671a5",
+  "direct_orbit_checks_failed": [],
+  "direct_orbit_checks_ok": 91,
+  "limit": 10000000,
+  "max_rss_kib": 134104,
+  "our_record_lines": 91,
+  "out": "out/pilot-records-5/reproduced-1e7.tsv",
+  "out_sha256": "589c4b871f2c5cd1a808ba7e03b31629066a29d5064ef6a7ea9326283eb671a5",
+  "python": "3.13.17",
+  "record_lines_equal": true,
+  "records": 91,
+  "reference_record_lines": 91,
+  "seconds_build_tables": 5.387,
+  "seconds_emit_records": 0.935,
+  "seconds_total": 6.323
+}
+exit=0
+589c4b871f2c5cd1a808ba7e03b31629066a29d5064ef6a7ea9326283eb671a5  out/pilot-records-5/reproduced-1e7.tsv
+589c4b871f2c5cd1a808ba7e03b31629066a29d5064ef6a7ea9326283eb671a5  tools/records-1e7.tsv
+$ diff -u tools/records-1e7.tsv out/pilot-records-5/reproduced-1e7.tsv
+diff_exit=0_identical
+utc_end=2026-12-13T13:50:05Z

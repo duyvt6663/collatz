@@ -1,0 +1,11 @@
+date_utc=2026-12-13T13:50:41Z
+uname=Linux 6.8.0-151-generic x86_64
+python3=Python 3.13.17
+rustc=absent
+cargo=absent
+gcc=absent
+cc=absent
+clang=absent
+numba=absent
+numba=absent:ModuleNotFoundError:No module named 'numba'
+numpy=absent:ModuleNotFoundError:No module named 'numpy'

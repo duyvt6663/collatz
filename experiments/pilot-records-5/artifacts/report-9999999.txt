@@ -1,0 +1,19 @@
+{
+  "byte_for_byte_equal": true,
+  "compare": "tools/records-1e7.tsv",
+  "compare_sha256": "589c4b871f2c5cd1a808ba7e03b31629066a29d5064ef6a7ea9326283eb671a5",
+  "direct_orbit_checks_failed": [],
+  "direct_orbit_checks_ok": 91,
+  "limit": 9999999,
+  "max_rss_kib": 133316,
+  "our_record_lines": 91,
+  "out": "out/pilot-records-5/reproduced-9999999.tsv",
+  "out_sha256": "589c4b871f2c5cd1a808ba7e03b31629066a29d5064ef6a7ea9326283eb671a5",
+  "python": "3.13.17",
+  "record_lines_equal": true,
+  "records": 91,
+  "reference_record_lines": 91,
+  "seconds_build_tables": 5.576,
+  "seconds_emit_records": 0.937,
+  "seconds_total": 6.513
+}

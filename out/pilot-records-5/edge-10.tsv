@@ -1,0 +1,10 @@
+kind	n	value
+peak	1	1
+delay	2	1
+peak	2	2
+delay	3	7
+peak	3	16
+delay	6	8
+delay	7	16
+peak	7	52
+delay	9	19
