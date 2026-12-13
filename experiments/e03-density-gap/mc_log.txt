@@ -1,0 +1,6 @@
+validated: 27->111, 8400511->685, 256-bit fallback consistent
+k=40 done, n=1000000, 256-bit fallbacks=0
+k=50 done, n=1000000, 256-bit fallbacks=0
+k=60 done, n=1000000, 256-bit fallbacks=0
+k=80 done, n=1000000, 256-bit fallbacks=0
+k=100 done, n=1000000, 256-bit fallbacks=0

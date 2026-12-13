@@ -1,0 +1,5 @@
+import Solution.Basic
+#print axioms positive_density_collatz_reaches_one
+#print axioms positive_density_collatz_and_collatzAccel_reaches_one
+#print axioms positive_density_collatz_and_collatzAccel_reaches_of_coprime_six
+#print axioms positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd

@@ -1,0 +1,11 @@
+validated: 27->111, 8400511->685
+table/fast cross-checks ok
+k=20 done, 128bit-fallbacks=0 max_steps=524
+k=22 done, 128bit-fallbacks=0 max_steps=596
+k=24 done, 128bit-fallbacks=0 max_steps=704
+k=26 done, 128bit-fallbacks=0 max_steps=949
+k=28 done, 128bit-fallbacks=0 max_steps=956
+k=30 done, 128bit-fallbacks=0 max_steps=986
+k=32 done, 128bit-fallbacks=0 max_steps=1050
+k=34 done, 128bit-fallbacks=2 max_steps=1210
+k=36 done, 128bit-fallbacks=111 max_steps=1220

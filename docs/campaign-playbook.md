@@ -100,8 +100,10 @@ step to pick the line; let the model do what you cannot, **trust only the formal
 | **I11 toy first: polynomial analogue** | | | ✓ **proved**: over $\mathbb{F}_2[x]$ every orbit reaches 1 in at most $n^2+2n$ steps | | | | which idea fails over the integers (carries), as Alpöge's "multiplicity" did for RH |
 
 **Reading the table.** Only I01 has every sign of compounding *and* leads to the conjecture itself. Its number, the
-proven proportion of starting values that reach 1 quickly, is now about $2^{-862{,}127{,}422}$, while the true
-proportion looks close to 1 (E03 will measure it). Mazur reports a Lean proof that proportions arbitrarily close to 1 would
+proven proportion of starting values that reach 1 within $10.46\ln n$ steps, is now about $2^{-862{,}127{,}422}$,
+while the measured proportion is about one half at every size we can test (51% at $2^{36}$, 53% at $2^{100}$; E03).
+That clock sits just above the average path length, so density near 1 also needs a longer clock (with $20\ln n$ the
+share is already 99.2% at $2^{36}$). Mazur reports a Lean proof that proportions arbitrarily close to 1 would
 prove the conjecture. So the gap is a single number, and nobody knows whether the current methods can close it. That is
 the main bet. I11 is the cheap side bet that Alpöge's pattern suggests: understand why the toy version is easy, and look
 for the integer analogue of what makes it easy. I02, I03 and I05 are steady, checkable work that compounds but cannot
@@ -111,8 +113,8 @@ reach the conjecture alone. I04 is what keeps all of it honest.
 
 1. **Trust first (I04, E02):** rebuild the density packages on a current Lean with two checkers, audit their statements,
    record the verdicts on the map.
-2. **Measure the gap (I01, E03):** the true proportion reaching 1 within $10.46\ln n$ steps up to $2^{40}$, next to the proven
-   bound. One chart anyone can read.
+2. **Measure the gap (I01, E03), done:** about half of numbers reach 1 within $10.46\ln n$ steps up to $2^{100}$, against
+   a proven share below $2^{-862{,}127{,}422}$ (chart: experiments/e03-density-gap/fraction_vs_log2N.png).
 3. **Bridge LeftToSolve's Collatz tree:** mirror its 6 reductions and about 160 steps (about 60 solved) onto the map,
    credited and linked, and fold each branch into a plain-language finding.
 4. **Toy first (I11):** reproduce the $\mathbb{F}_2[x]$ proof, state precisely which step uses "no carries", and test small
