@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="500" viewBox="0 0 840 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="420.0" y="24" text-anchor="middle" font-family="sans-serif" font-size="18">Terras stopping-time survivor density D_k = N_k / 2^k</text>
+<line x1="80" y1="40" x2="80" y2="430" stroke="#333"/>
+<line x1="80" y1="430" x2="810" y2="430" stroke="#333"/>
+<line x1="80" y1="430.00" x2="810" y2="430.00" stroke="#e6e6e6"/>
+<text x="70" y="434.00" text-anchor="end" font-family="monospace" font-size="12">-2.1</text>
+<line x1="80" y1="321.67" x2="810" y2="321.67" stroke="#e6e6e6"/>
+<text x="70" y="325.67" text-anchor="end" font-family="monospace" font-size="12">-1.6</text>
+<line x1="80" y1="213.33" x2="810" y2="213.33" stroke="#e6e6e6"/>
+<text x="70" y="217.33" text-anchor="end" font-family="monospace" font-size="12">-1.1</text>
+<line x1="80" y1="105.00" x2="810" y2="105.00" stroke="#e6e6e6"/>
+<text x="70" y="109.00" text-anchor="end" font-family="monospace" font-size="12">-0.6</text>
+<line x1="80.00" y1="430" x2="80.00" y2="435" stroke="#333"/>
+<text x="80.00" y="450" text-anchor="middle" font-family="monospace" font-size="12">1</text>
+<line x1="174.19" y1="430" x2="174.19" y2="435" stroke="#333"/>
+<text x="174.19" y="450" text-anchor="middle" font-family="monospace" font-size="12">5</text>
+<line x1="268.39" y1="430" x2="268.39" y2="435" stroke="#333"/>
+<text x="268.39" y="450" text-anchor="middle" font-family="monospace" font-size="12">9</text>
+<line x1="362.58" y1="430" x2="362.58" y2="435" stroke="#333"/>
+<text x="362.58" y="450" text-anchor="middle" font-family="monospace" font-size="12">13</text>
+<line x1="456.77" y1="430" x2="456.77" y2="435" stroke="#333"/>
+<text x="456.77" y="450" text-anchor="middle" font-family="monospace" font-size="12">17</text>
+<line x1="550.97" y1="430" x2="550.97" y2="435" stroke="#333"/>
+<text x="550.97" y="450" text-anchor="middle" font-family="monospace" font-size="12">21</text>
+<line x1="645.16" y1="430" x2="645.16" y2="435" stroke="#333"/>
+<text x="645.16" y="450" text-anchor="middle" font-family="monospace" font-size="12">25</text>
+<line x1="739.35" y1="430" x2="739.35" y2="435" stroke="#333"/>
+<text x="739.35" y="450" text-anchor="middle" font-family="monospace" font-size="12">29</text>
+<polyline points="244.84,220.72 268.39,228.85 291.94,236.99 315.48,245.12 339.03,253.26 362.58,261.39 386.13,269.53 409.68,277.67 433.23,285.80 456.77,293.94 480.32,302.07 503.87,310.21 527.42,318.34 550.97,326.48 574.52,334.61 598.06,342.75 621.61,350.88 645.16,359.02 668.71,367.15 692.26,375.29 715.81,383.42 739.35,391.56 762.90,399.69 786.45,407.83 810.00,415.96" fill="none" stroke="#d94801" stroke-width="2"/>
+<circle cx="80.00" cy="40.22" r="3.2" fill="#1f77b4"/>
+<circle cx="103.55" cy="105.45" r="3.2" fill="#1f77b4"/>
+<circle cx="127.10" cy="105.45" r="3.2" fill="#1f77b4"/>
+<circle cx="150.65" cy="132.52" r="3.2" fill="#1f77b4"/>
+<circle cx="174.19" cy="170.67" r="3.2" fill="#1f77b4"/>
+<circle cx="197.74" cy="170.67" r="3.2" fill="#1f77b4"/>
+<circle cx="221.29" cy="190.21" r="3.2" fill="#1f77b4"/>
+<circle cx="244.84" cy="219.72" r="3.2" fill="#1f77b4"/>
+<circle cx="268.39" cy="219.72" r="3.2" fill="#1f77b4"/>
+<circle cx="291.94" cy="235.89" r="3.2" fill="#1f77b4"/>
+<circle cx="315.48" cy="235.89" r="3.2" fill="#1f77b4"/>
+<circle cx="339.03" cy="247.62" r="3.2" fill="#1f77b4"/>
+<circle cx="362.58" cy="267.22" r="3.2" fill="#1f77b4"/>
+<circle cx="386.13" cy="267.22" r="3.2" fill="#1f77b4"/>
+<circle cx="409.68" cy="279.02" r="3.2" fill="#1f77b4"/>
+<circle cx="433.23" cy="298.13" r="3.2" fill="#1f77b4"/>
+<circle cx="456.77" cy="298.13" r="3.2" fill="#1f77b4"/>
+<circle cx="480.32" cy="309.48" r="3.2" fill="#1f77b4"/>
+<circle cx="503.87" cy="309.48" r="3.2" fill="#1f77b4"/>
+<circle cx="527.42" cy="318.20" r="3.2" fill="#1f77b4"/>
+<circle cx="550.97" cy="333.18" r="3.2" fill="#1f77b4"/>
+<circle cx="574.52" cy="333.18" r="3.2" fill="#1f77b4"/>
+<circle cx="598.06" cy="342.53" r="3.2" fill="#1f77b4"/>
+<circle cx="621.61" cy="357.95" r="3.2" fill="#1f77b4"/>
+<circle cx="645.16" cy="357.95" r="3.2" fill="#1f77b4"/>
+<circle cx="668.71" cy="367.35" r="3.2" fill="#1f77b4"/>
+<circle cx="692.26" cy="382.71" r="3.2" fill="#1f77b4"/>
+<circle cx="715.81" cy="382.71" r="3.2" fill="#1f77b4"/>
+<circle cx="739.35" cy="392.01" r="3.2" fill="#1f77b4"/>
+<circle cx="762.90" cy="392.01" r="3.2" fill="#1f77b4"/>
+<circle cx="786.45" cy="399.29" r="3.2" fill="#1f77b4"/>
+<circle cx="810.00" cy="411.91" r="3.2" fill="#1f77b4"/>
+<text x="445.0" y="478" text-anchor="middle" font-family="sans-serif" font-size="14">k (parity-prefix length)</text>
+<text transform="translate(20,235.0) rotate(-90)" text-anchor="middle" font-family="sans-serif" font-size="14">log10(D_k)</text>
+<text x="90" y="58" font-family="sans-serif" font-size="12" fill="#d94801">orange: log-linear fit k=8..32, lambda=0.917176, R2=0.991115</text>
+</svg>
