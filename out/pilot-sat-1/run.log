@@ -1,0 +1,26 @@
+{
+  "n_tested": 9999,
+  "normal_form_reached": 9999,
+  "mismatches": 0,
+  "total_macro_steps": 849637,
+  "total_raw_rule_uses": 5927231,
+  "max_macro_steps": {
+    "value": 261,
+    "n": 6171
+  },
+  "max_raw_rule_uses": {
+    "value": 2095,
+    "n": 6171
+  },
+  "max_word_len_digits": {
+    "value": 20,
+    "n": 9663
+  },
+  "elapsed_seconds": 6.662,
+  "pair_rules_all_equal": true,
+  "branch_checks": {
+    "b_roundtrip_failures": 0,
+    "even_branch_value_failures": 0,
+    "odd_branch_value_failures": 0
+  }
+}
