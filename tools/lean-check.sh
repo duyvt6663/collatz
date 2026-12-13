@@ -48,9 +48,14 @@ fi
 [ $# -eq 0 ] && set -- Collatz
 : > out/lean-check.txt
 status=0
+deps=""
 for t in "$@"; do
   name="out/lean-$(echo "$t" | tr '/.' '__').log"
-  if [[ "$t" == *.lean ]]; then cmd=(lake env lean "$t"); else cmd=(lake build "$t"); fi
+  if [[ "$t" == *.lean ]]; then
+    # A file that imports this project's modules needs them built first: lake env lean only reads .olean files.
+    if [ -z "$deps" ] && grep -q '^import Collatz' "$t"; then lake build Collatz > out/lean-deps.log 2>&1 || true; deps=1; fi
+    cmd=(lake env lean "$t")
+  else cmd=(lake build "$t"); fi
   if "${cmd[@]}" > "$name" 2>&1; then
     echo "ok   $t" | tee -a out/lean-check.txt
   else
