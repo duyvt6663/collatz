@@ -1,0 +1,8 @@
+first feasible (D,p,q) = (3788, 217942920781, 137506673301)
+D0 = 3788
+p0 = 217942920781  difference P-p0 = 33873836
+q0 = 137506673301  q0-Q = 6673301  N-q0 = 21372010
+candidate above L = 3788/9002646236746845642621
+candidate above U = 463/1100930862188384774699
+D < D0 with any q in [Q,N], regardless of p: 0
+N-Q = 28045311  b = 65470613321  N-Q < b: True
