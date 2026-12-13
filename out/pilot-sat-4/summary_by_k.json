@@ -1,0 +1,250 @@
+{
+  "command": "/usr/local/bin/python3 experiments/pilot-sat-4/stopping_certificates.py --max-k 16 --compact --outdir out/pilot-sat-4",
+  "domain": "positive integers n >= 2; n=1 is excluded because its orbit never drops below 1",
+  "experiment": "pilot-sat-4",
+  "k_range": [
+    1,
+    16
+  ],
+  "map": "standard Collatz T(n)=n/2 if n even, 3n+1 if n odd",
+  "runtime_seconds": 0.3732128143310547,
+  "summary_by_k": [
+    {
+      "certified_classes": 1,
+      "fraction_certified": 0.5,
+      "j_histogram": {
+        "1": 1
+      },
+      "k": 1,
+      "max_j": 1,
+      "modulus": 2,
+      "needs_further_splitting": 1,
+      "total_classes": 2
+    },
+    {
+      "certified_classes": 2,
+      "fraction_certified": 0.5,
+      "j_histogram": {
+        "1": 2
+      },
+      "k": 2,
+      "max_j": 1,
+      "modulus": 4,
+      "needs_further_splitting": 2,
+      "total_classes": 4
+    },
+    {
+      "certified_classes": 6,
+      "fraction_certified": 0.75,
+      "j_histogram": {
+        "1": 4,
+        "3": 2
+      },
+      "k": 3,
+      "max_j": 3,
+      "modulus": 8,
+      "needs_further_splitting": 2,
+      "total_classes": 8
+    },
+    {
+      "certified_classes": 12,
+      "fraction_certified": 0.75,
+      "j_histogram": {
+        "1": 8,
+        "3": 4
+      },
+      "k": 4,
+      "max_j": 3,
+      "modulus": 16,
+      "needs_further_splitting": 4,
+      "total_classes": 16
+    },
+    {
+      "certified_classes": 24,
+      "fraction_certified": 0.75,
+      "j_histogram": {
+        "1": 16,
+        "3": 8
+      },
+      "k": 5,
+      "max_j": 3,
+      "modulus": 32,
+      "needs_further_splitting": 8,
+      "total_classes": 32
+    },
+    {
+      "certified_classes": 52,
+      "fraction_certified": 0.8125,
+      "j_histogram": {
+        "1": 32,
+        "3": 16,
+        "6": 4
+      },
+      "k": 6,
+      "max_j": 6,
+      "modulus": 64,
+      "needs_further_splitting": 12,
+      "total_classes": 64
+    },
+    {
+      "certified_classes": 104,
+      "fraction_certified": 0.8125,
+      "j_histogram": {
+        "1": 64,
+        "3": 32,
+        "6": 8
+      },
+      "k": 7,
+      "max_j": 6,
+      "modulus": 128,
+      "needs_further_splitting": 24,
+      "total_classes": 128
+    },
+    {
+      "certified_classes": 224,
+      "fraction_certified": 0.875,
+      "j_histogram": {
+        "1": 128,
+        "3": 64,
+        "6": 16,
+        "8": 16
+      },
+      "k": 8,
+      "max_j": 8,
+      "modulus": 256,
+      "needs_further_splitting": 32,
+      "total_classes": 256
+    },
+    {
+      "certified_classes": 448,
+      "fraction_certified": 0.875,
+      "j_histogram": {
+        "1": 256,
+        "3": 128,
+        "6": 32,
+        "8": 32
+      },
+      "k": 9,
+      "max_j": 8,
+      "modulus": 512,
+      "needs_further_splitting": 64,
+      "total_classes": 512
+    },
+    {
+      "certified_classes": 896,
+      "fraction_certified": 0.875,
+      "j_histogram": {
+        "1": 512,
+        "3": 256,
+        "6": 64,
+        "8": 64
+      },
+      "k": 10,
+      "max_j": 8,
+      "modulus": 1024,
+      "needs_further_splitting": 128,
+      "total_classes": 1024
+    },
+    {
+      "certified_classes": 1840,
+      "fraction_certified": 0.8984375,
+      "j_histogram": {
+        "1": 1024,
+        "11": 48,
+        "3": 512,
+        "6": 128,
+        "8": 128
+      },
+      "k": 11,
+      "max_j": 11,
+      "modulus": 2048,
+      "needs_further_splitting": 208,
+      "total_classes": 2048
+    },
+    {
+      "certified_classes": 3680,
+      "fraction_certified": 0.8984375,
+      "j_histogram": {
+        "1": 2048,
+        "11": 96,
+        "3": 1024,
+        "6": 256,
+        "8": 256
+      },
+      "k": 12,
+      "max_j": 11,
+      "modulus": 4096,
+      "needs_further_splitting": 416,
+      "total_classes": 4096
+    },
+    {
+      "certified_classes": 7584,
+      "fraction_certified": 0.92578125,
+      "j_histogram": {
+        "1": 4096,
+        "11": 192,
+        "13": 224,
+        "3": 2048,
+        "6": 512,
+        "8": 512
+      },
+      "k": 13,
+      "max_j": 13,
+      "modulus": 8192,
+      "needs_further_splitting": 608,
+      "total_classes": 8192
+    },
+    {
+      "certified_classes": 15168,
+      "fraction_certified": 0.92578125,
+      "j_histogram": {
+        "1": 8192,
+        "11": 384,
+        "13": 448,
+        "3": 4096,
+        "6": 1024,
+        "8": 1024
+      },
+      "k": 14,
+      "max_j": 13,
+      "modulus": 16384,
+      "needs_further_splitting": 1216,
+      "total_classes": 16384
+    },
+    {
+      "certified_classes": 30336,
+      "fraction_certified": 0.92578125,
+      "j_histogram": {
+        "1": 16384,
+        "11": 768,
+        "13": 896,
+        "3": 8192,
+        "6": 2048,
+        "8": 2048
+      },
+      "k": 15,
+      "max_j": 13,
+      "modulus": 32768,
+      "needs_further_splitting": 2432,
+      "total_classes": 32768
+    },
+    {
+      "certified_classes": 61440,
+      "fraction_certified": 0.9375,
+      "j_histogram": {
+        "1": 32768,
+        "11": 1536,
+        "13": 1792,
+        "16": 768,
+        "3": 16384,
+        "6": 4096,
+        "8": 4096
+      },
+      "k": 16,
+      "max_j": 16,
+      "modulus": 65536,
+      "needs_further_splitting": 4096,
+      "total_classes": 65536
+    }
+  ]
+}

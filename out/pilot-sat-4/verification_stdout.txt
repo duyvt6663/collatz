@@ -1,0 +1,12 @@
+{
+  "certificate_count": 121817,
+  "n_min_checks": 121817,
+  "random_representatives_checked": 609085,
+  "parity_dependence_pairs_checked": 131070,
+  "parity_dependence_failures": 0,
+  "exhaustive_certified_n_checked": 983038,
+  "negative_control_rejected": true,
+  "failure_count": 0,
+  "runtime_seconds": 5.416101455688477,
+  "all_pass": true
+}

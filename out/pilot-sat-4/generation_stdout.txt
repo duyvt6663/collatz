@@ -1,0 +1,6 @@
+wrote out/pilot-sat-4/certificates.json
+wrote out/pilot-sat-4/summary_by_k.json
+wrote out/pilot-sat-4/summary_by_k.csv
+wrote out/pilot-sat-4/generation.log
+certificates_sha256=9410b333e01f112d7c27ca1e14d6b849ab60eb1dc9d57c4e84ff58b91ce375da
+ALL_GENERATION_OK=True

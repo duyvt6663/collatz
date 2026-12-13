@@ -1,0 +1,10 @@
+{
+  "k": 16,
+  "modulus": 65536,
+  "any_prefix_certified": 61440,
+  "final_prefix_only_certified": 54272,
+  "lost_by_checking_final_prefix_only": 7168,
+  "coefficient_condition_steps": 650880,
+  "coefficient_condition_failed_at_n_min": 30
+}
+wrote out/pilot-sat-4/dead_ends.json
