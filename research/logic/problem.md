@@ -28,7 +28,7 @@ hosts report as passing, and have no independent or refereed check yet.
 ### O04: Cycles: none with at most 91 local minima
 Hercher (J. Integer Seq., 2023; corrigendum June 2026) shows a nontrivial cycle has at least 92 local minima, given the
 verification bound; 2026 preprints claim 95, 100, 101 and 130, unrefereed. Any cycle of the shortcut map has period at
-least 217,976,794,617 (Eliahou's method at Bařina's bound, as stated in google-deepmind/formal-conjectures).
+least 114,208,327,604 from Eliahou's method at Bařina's 2^71 bound (machine-checked in `Collatz/Cycles.lean`), and at least 217,976,794,617 with Hercher's computer-assisted Corollary 29 added (C08). google-deepmind/formal-conjectures credits the larger number to Eliahou's method alone, which at 2^71 does not reach it.
 
 ### O05: A Lean "disproof" passed two kernels and was wrong
 On 2026-07-25 an AI-assisted Lean proof of the negation of Collatz passed Lean and the Nanoda checker; it exploited a

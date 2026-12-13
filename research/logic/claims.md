@@ -69,7 +69,7 @@ Known results are recorded as claims so the map shows their status. "supported" 
 ## C08: A nontrivial cycle of the shortcut map has period at least 217,976,794,617
 - **Statement**: Any nontrivial cycle of $T_1$ has at least 217,976,794,617 elements.
 - **Status**: supported
-- **Conditions**: Eliahou's (1993) continued-fraction method at Bařina's $2^{71}$; the number is stated in google-deepmind/formal-conjectures (`le_period_collatzShortcut`) and Wikipedia; not yet read in Bařina's paper.
+- **Conditions**: Bařina's $2^{71}$ together with Hercher (2023) Corollary 29 (a computer search, not re-run). Eliahou's method at $2^{71}$ alone gives only 114,208,327,604 (`Collatz/Cycles.lean`, `period_ge_of_verified_2pow71`); google-deepmind/formal-conjectures (`le_period_collatzShortcut`) credits 217,976,794,617 to Eliahou's method alone, which is inaccurate. Machine-checked with Hercher as a hypothesis: `period_ge_of_hercher`.
 - **Falsification**: A shorter cycle.
 - **Dependencies**: C06
 - **Provenance**: Eliahou (1993), Bařina (2025).
