@@ -1,0 +1,8 @@
+base-3 finite-state relation verification
+nfa_states=6, determinized_live=8, total_with_dead=9
+tested=1048575 positive n below 1048576
+correct_outputs_accepted=1048575
+wrong_neighbors_checked=2097150, rejected=2097150
+mutated_outputs_checked=25408, rejected=25408
+first_failure=None
+PASS
