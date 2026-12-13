@@ -66,6 +66,7 @@ For every fixed prefix length `d`, the first `d` LSD-first base-3 digits can all
 - The exhaustive verification is finite: all positive `n < 2^20`, not all integers.
 - The base-3 object is a nondeterministic finite-state relation and a determinized pair checker, not a deterministic sequential input-to-output transducer.
 - The non-existence argument is for the usual one-pass deterministic bounded-delay finite-state transducer model. I did not formalize it in a proof assistant, and it does not rule out machines with unbounded storage.
+- The stopping-time paragraph is a structural explanation of why a fixed finite-state device cannot handle an unbounded iteration count; it is not a formal nonregularity proof for every possible encoding of stopping times.
 - The paired base-3 checker pads the shorter LSD-first digit string with high-order zero digits; this does not change the represented integer.
 - I did not run a larger range, a most-significant-digit-first experiment, a stopping-time computation, or any Lean formalization. Those are not reported as results.
 - The logs and state counts were produced by the commands above and have not been independently reviewed.
