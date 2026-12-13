@@ -1,0 +1,146 @@
+{
+  "paper": "arXiv:2105.14697 (Yolcu, Aaronson, Heule)",
+  "paper_access": {
+    "attempted": true,
+    "result": "HTTP 403 from the sandbox network proxy for arXiv, export.arxiv.org, r.jina.ai, Semantic Scholar and Google",
+    "consequence": "rule table is a reconstruction from knowledge of the mixed binary/ternary construction, not a verified transcription"
+  },
+  "n_range": "1..9999",
+  "n_tested": 9999,
+  "normal_form_reached": 9999,
+  "mismatches": 0,
+  "mismatch_details": [],
+  "pair_identity_checks": {
+    "pair_rules": [
+      {
+        "rule": "R3",
+        "t_digits_even_odd": [
+          0,
+          0
+        ],
+        "b_digits_even_odd": [
+          0,
+          0
+        ],
+        "t_pair_value": 0,
+        "b_pair_value": 0,
+        "equal": true
+      },
+      {
+        "rule": "R4",
+        "t_digits_even_odd": [
+          0,
+          1
+        ],
+        "b_digits_even_odd": [
+          1,
+          1
+        ],
+        "t_pair_value": 3,
+        "b_pair_value": 3,
+        "equal": true
+      },
+      {
+        "rule": "R5",
+        "t_digits_even_odd": [
+          1,
+          0
+        ],
+        "b_digits_even_odd": [
+          1,
+          0
+        ],
+        "t_pair_value": 1,
+        "b_pair_value": 1,
+        "equal": true
+      },
+      {
+        "rule": "R6",
+        "t_digits_even_odd": [
+          1,
+          1
+        ],
+        "b_digits_even_odd": [
+          0,
+          2
+        ],
+        "t_pair_value": 4,
+        "b_pair_value": 4,
+        "equal": true
+      },
+      {
+        "rule": "R7",
+        "t_digits_even_odd": [
+          2,
+          0
+        ],
+        "b_digits_even_odd": [
+          0,
+          1
+        ],
+        "t_pair_value": 2,
+        "b_pair_value": 2,
+        "equal": true
+      },
+      {
+        "rule": "R8",
+        "t_digits_even_odd": [
+          2,
+          1
+        ],
+        "b_digits_even_odd": [
+          1,
+          2
+        ],
+        "t_pair_value": 5,
+        "b_pair_value": 5,
+        "equal": true
+      }
+    ],
+    "all_equal": true
+  },
+  "branch_identity_checks": {
+    "n_range": "1..9999",
+    "b_roundtrip_failures": 0,
+    "even_branch_value_failures": 0,
+    "odd_branch_value_failures": 0,
+    "first_roundtrip_failures": [],
+    "first_even_failures": [],
+    "first_odd_failures": []
+  },
+  "total_collatz_steps": 849637,
+  "total_macro_steps": 849637,
+  "total_raw_rule_uses": 5927231,
+  "max_collatz_steps": {
+    "value": 261,
+    "n": 6171
+  },
+  "max_macro_steps": {
+    "value": 261,
+    "n": 6171
+  },
+  "max_raw_rule_uses": {
+    "value": 2095,
+    "n": 6171
+  },
+  "max_word_len_digits": {
+    "value": 20,
+    "n": 9663
+  },
+  "rule_totals": {
+    "R1": 567621,
+    "R2": 282016,
+    "R3": 314936,
+    "R4": 370360,
+    "R5": 684058,
+    "R6": 701061,
+    "R7": 716713,
+    "R8": 584972,
+    "R9": 526951,
+    "R10": 328906,
+    "R11": 849637
+  },
+  "elapsed_seconds": 6.662,
+  "python": "3.13.17",
+  "platform": "linux"
+}

@@ -1,0 +1,19 @@
+{
+  "RECHECK_PASS": true,
+  "pair_identity_checks": 6,
+  "pair_identity_failures": 0,
+  "one_step_checks": 849637,
+  "one_step_failures": 0,
+  "one_step_failure_examples": [],
+  "csv_rows_checked": 9999,
+  "step_count_failures": 0,
+  "step_count_failure_examples": [],
+  "artifact_failures": [],
+  "recomputed_totals": {
+    "n_tested": 9999,
+    "normal_form_reached": 9999,
+    "mismatches": 0,
+    "total_macro_steps": 849637,
+    "total_raw_rule_uses": 5927231
+  }
+}
