@@ -1,0 +1,7 @@
+decade_count_sum: got=99999999 expected=99999999 OK
+decade_within_sum: got=54233808 expected=54233808 OK
+decade_odd_count_sum: got=49999999 expected=49999999 OK
+decade_odd_within_sum: got=25401871 expected=25401871 OK
+max_abs_weighted_mean_diff=0.000e+00
+max_abs_reconstructed_sd_diff=4.441e-16
+PASS
