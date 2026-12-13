@@ -1,0 +1,8 @@
+built tau[2..1000000]; big_fallbacks=0 max_pre_descent_value=983899 at n=995239
+N=1000000 count=999999 odd_count=499999
+mean_steps=131.434555434555421 mean_steps_over_ln=10.254939106798124 sd_steps_over_ln=4.363618147510112
+mean_z=-0.617232535858233 sd_z=15.561583787433191
+within_1046ln=542193 share_1046ln=0.542193542193542
+odd_within_1046ln=253919 odd_share_1046ln=0.507839015678031
+max_steps=524 argmax_n=837799
+timing build_tau_s=0.031071 stats_s=0.042995 total_s=0.074065

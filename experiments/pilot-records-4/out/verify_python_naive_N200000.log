@@ -1,0 +1,5 @@
+independent no-cache Python verification for n=2..200000
+count=199999 odd_count=99999 within=109677 odd_within=51394 max_steps=382 argmax_n=156159
+mean_steps=114.693583467917335 mean_ratio=10.234672439408385 sd_ratio=4.667001816208225 mean_z=-0.645827556158134 sd_z=15.535465485005874
+odd_mean_ratio=10.788818415431637 odd_sd_ratio=4.745330942721890 odd_mean_z=1.198044274230851 odd_sd_z=15.794588453879642
+PASS: all exact counts and all floating aggregates agree within 2e-12
