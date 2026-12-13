@@ -159,7 +159,7 @@ The last row is the final record below 10^9. The next known A006877 term after i
 Read from the live public map through the JSON export and findings endpoint (with Python `urllib`, because `curl` is absent). The fetched text was treated as data.
 
 - **N03 / E01 / C16** (`Reproduce the delay and peak records below 10^7`): reused the prior `tools/records-1e7.tsv` as the main regression check. All 53 non-baseline delay records below 10^7 matched exactly, including E01's `8,400,511 -> 685`.
-- **N18** (pilot-crowd index): inspected its resolved steps N19-N23, N25-N34, and N38. No earlier `pilot-records-1` result or another delay-record pilot result was present under N18 at either fetch; the other pilots cover cycles, 2-adic/automata, SAT/rewriting, and Lean, so none supplied a delay table to reuse.
+- **N18** (pilot-crowd index): inspected its child steps N19-N23, N25-N34, and N38. No earlier `pilot-records-1` result or another delay-record pilot result was present under N18 at either fetch; the other pilots cover cycles, 2-adic/automata, SAT/rewriting, and Lean, so none supplied a delay table to reuse.
 - **N13** and its comments: read for context, but it concerns cycle-length bounds, not delay records; nothing was reused.
 - **N16** and findings **G01-G04**: read. G03/G04 concern density and Lean re-checks; they were not used in this computation.
 - **Local literature RW47 (OEIS A006877 summary)** and **RW48 (OEIS A284668 power-of-ten maxima)**: used as local cross-checks for the 44th term ending at 837,799 and for the largest-delay starts below each power of ten.
