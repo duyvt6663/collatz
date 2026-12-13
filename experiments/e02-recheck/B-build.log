@@ -1,0 +1,2172 @@
+1797165050
+info: mathlib: materializing new dependency
+info: mathlib: fetching revision '065356127b1dc0016f66b7283ce0ce2c4055aa55' from https://github.com/leanprover-community/mathlib4.git
+info: mathlib: checking out revision '065356127b1dc0016f66b7283ce0ce2c4055aa55'
+info: plausible: materializing new dependency
+info: plausible: fetching revision 'e50948299c4dc4a4c21b1c34b6a6a4fddc19f912' from https://github.com/leanprover-community/plausible
+info: plausible: checking out revision 'e50948299c4dc4a4c21b1c34b6a6a4fddc19f912'
+info: LeanSearchClient: materializing new dependency
+info: LeanSearchClient: fetching revision '95e037bfdc31d3916ac615446847fb01960e2719' from https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '95e037bfdc31d3916ac615446847fb01960e2719'
+info: importGraph: materializing new dependency
+info: importGraph: fetching revision '10930f8138f0462dbd744a91fc03a16fae0e046f' from https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '10930f8138f0462dbd744a91fc03a16fae0e046f'
+info: proofwidgets: materializing new dependency
+info: proofwidgets: fetching revision '4c70ac059693669e5756e32a7a94b57ee1e99dc5' from https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '4c70ac059693669e5756e32a7a94b57ee1e99dc5'
+info: aesop: materializing new dependency
+info: aesop: fetching revision '75d936c7af167cc93fac0d31237682fc2204591d' from https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '75d936c7af167cc93fac0d31237682fc2204591d'
+info: Qq: materializing new dependency
+info: Qq: fetching revision '786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334' from https://github.com/leanprover-community/quote4
+info: Qq: checking out revision '786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334'
+info: batteries: materializing new dependency
+info: batteries: fetching revision 'ed9b316aabe389fec1ef43c3326ab48c7e59be42' from https://github.com/leanprover-community/batteries
+info: batteries: checking out revision 'ed9b316aabe389fec1ef43c3326ab48c7e59be42'
+info: Cli: materializing new dependency
+info: Cli: fetching revision '2842b9871b04862f944c032e34052cb9448ccb71' from https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '2842b9871b04862f944c032e34052cb9448ccb71'
+✔ [1/5] Built Cache.Cli (466ms)
+✔ [2/5] Built Cache.Lean (521ms)
+✔ [7/42] Built Cache.Env (528ms)
+✔ [8/42] Built Cache.Cli:c.o (569ms)
+✔ [9/42] Built Cache.Lean:c.o (567ms)
+✔ [10/42] Built Cache.Env:c.o (232ms)
+✔ [11/42] Built Cache.Infra (610ms)
+✔ [12/42] Built Batteries.Tactic.OpenPrivate:c.o (1.4s)
+✔ [13/42] Built Cache.Infra:c.o (207ms)
+✔ [14/42] Built Cache.IO (1.8s)
+✔ [15/42] Built Cache.Hashing (933ms)
+✔ [16/42] Built Cache.IO:c.o (1.3s)
+✔ [17/42] Built Cache.Hashing:c.o (429ms)
+✔ [18/42] Built Cache.Requests (2.1s)
+✔ [19/42] Built Cache.Marker (743ms)
+✔ [20/42] Built Cache.Marker:c.o (140ms)
+✔ [21/42] Built Cache.Upload.Dest (822ms)
+✔ [22/42] Built Cache.Query (890ms)
+✔ [23/42] Built Cache.Upload.Dest:c.o (147ms)
+✔ [24/42] Built Cache.Query:c.o (263ms)
+✔ [25/42] Built Cache.Requests:c.o (2.1s)
+✔ [26/42] Built Cache.Upload.Curl (872ms)
+✔ [27/42] Built Cache.Upload.Rclone (888ms)
+✔ [28/42] Built Cache.Warning (981ms)
+✔ [29/42] Built Cache.Upload.Curl:c.o (214ms)
+✔ [30/42] Built Cache.Upload.Rclone:c.o (204ms)
+✔ [31/42] Built Cache.Warning:c.o (257ms)
+✔ [32/42] Built Cache.Upload.Azure (890ms)
+✔ [33/42] Built Cache.Upload.S3 (982ms)
+✔ [34/42] Built Cache.Upload.Azure:c.o (154ms)
+✔ [35/42] Built Cache.Upload.S3:c.o (281ms)
+✔ [36/42] Built Cache.Upload.Defs (788ms)
+✔ [37/42] Built Cache.Upload.Defs:c.o (138ms)
+✔ [38/42] Built Cache.Upload (685ms)
+✔ [39/42] Built Cache.Upload:c.o (111ms)
+✔ [40/42] Built Cache.Main (1.1s)
+✔ [41/42] Built Cache.Main:c.o (619ms)
+✔ [42/42] Built cache:exe (1.7s)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Decompressing 8723 already-cached file(s) (192 already decompressed)
+No files to download
+Decompressed 8723 already-cached file(s)
+Completed successfully in 22795 ms!
+1797165217
+✔ [2695/2983] Built CollatzPosDens.FirstCrossing.BarrierNat (633ms)
+✔ [3373/4594] Built Level.Family.Weights (1.7s)
+✔ [3375/4752] Built Level.Family.Code (978ms)
+✔ [3376/4757] Built CollatzPosDens.Attr (4.1s)
+✔ [3377/4757] Built Level.Five.LongSkipCuts (3.1s)
+✔ [3378/4757] Built Level.Five.BabyPoint (2.5s)
+✔ [3379/4757] Built Level.Five.SwapPriceDefs (4.1s)
+✔ [3380/4757] Built Level.Five.ClassWordCongr (4.3s)
+✔ [3381/4757] Built Level.Five.TiltDefs (4.5s)
+⚠ [3382/4757] Built Challenge (6.0s)
+warning: Challenge.lean:39:8: declaration uses `sorry`
+✔ [3384/4757] Built Level.Five.EntryPriceDefs (5.4s)
+✔ [3385/4757] Built Level.Five.SweepTable (5.8s)
+✔ [3386/4757] Built Level.Five.CapacityBasic (6.1s)
+✔ [3387/4757] Built Level.Five.CrestCountCentral (5.0s)
+✔ [3388/4757] Built Level.Five.SweepChoice (6.4s)
+✔ [3389/4757] Built CollatzPosDens.OrdinaryTime.CkLengthGuard (4.9s)
+✔ [3390/4757] Built CollatzPosDens.OrdinaryTime.CkSourceGuard (4.9s)
+✔ [3391/4757] Built Level.FormA.Exp (8.6s)
+✔ [3392/4757] Built CollatzPosDens.OrdinaryTime.S07LogFourThirds (6.6s)
+✔ [3393/4758] Built CollatzPosDens.OrdinaryTime.CkOrdinaryResidual (4.8s)
+✔ [3394/4758] Built CollatzPosDens.OrdinaryTime.CkAccelResidual (5.0s)
+✔ [3395/4758] Built CollatzPosDens.Recipe.TowerExp (3.4s)
+✔ [3396/4758] Built CollatzPosDens.Recipe.Texp (4.4s)
+✔ [3397/4758] Built CollatzPosDens.Transfer.S02Log2Lower (6.2s)
+✔ [3398/4758] Built CollatzPosDens.Seed.RepunitResidues (6.3s)
+✔ [3399/4758] Built CollatzPosDens.Recipe.Tower (6.1s)
+✔ [3400/4758] Built CollatzPosDens.FirstCrossing.FcFirstMissingValue (7.0s)
+✔ [3401/4758] Built CollatzPosDens.FirstCrossing.FcFirstEarlyValue (7.3s)
+✔ [3402/4758] Built CollatzPosDens.Recipe.CovExp (5.0s)
+✔ [3403/4758] Built CollatzPosDens.Recipe.CountExp (3.4s)
+✔ [3404/4758] Built CollatzPosDens.Recipe.PhHhist (5.3s)
+✔ [3405/4758] Built CollatzPosDens.FirstCrossing.PhRatio (5.2s)
+✔ [3406/4758] Built CollatzPosDens.Transfer.S02EUpper (6.6s)
+✔ [3407/4758] Built CollatzPosDens.Seed.S05FourThirds (5.8s)
+✔ [3408/4758] Built CollatzPosDens.Terminal.S06ClipFloor (6.5s)
+✔ [3409/4758] Built CollatzPosDens.Recipe.CovGen (3.1s)
+✔ [3410/4758] Built CollatzPosDens.Terminal.S06ClipWidth (6.5s)
+✔ [3411/4758] Built CollatzPosDens.Terminal.S06CountPower (6.0s)
+✔ [3412/4758] Built CollatzPosDens.Seed.S05OfflawGrid (5.0s)
+✔ [3413/4758] Built CollatzPosDens.StoppingTrace.TrZeroCutoff (3.7s)
+✔ [3414/4758] Built CollatzPosDens.StoppingTrace.TrTreePolicy (3.6s)
+✔ [3415/4758] Built CollatzPosDens.Case3.C3StageNext (4.1s)
+✔ [3416/4758] Built CollatzPosDens.StoppingTrace.TrTreeLeaves (4.8s)
+✔ [3417/4758] Built CollatzPosDens.Mixing.MxShBinomVariance (4.9s)
+✔ [3418/4758] Built CollatzPosDens.Transfer.S02AtanhBounds (7.5s)
+✔ [3419/4758] Built CollatzPosDens.Mixing.MxShResidueCount (5.5s)
+✔ [3420/4758] Built CollatzPosDens.Renewal.RnBinomCentral (5.4s)
+✔ [3421/4758] Built CollatzPosDens.Case3.C3CycInterval (4.9s)
+✔ [3422/4758] Built CollatzPosDens.Transfer.S02Gamma (3.9s)
+✔ [3423/4758] Built CollatzPosDens.Transfer.MgfBound (9.0s)
+✔ [3424/4758] Built CollatzPosDens.Case3.C3NineValuation (4.6s)
+✔ [3425/4758] Built CollatzPosDens.Mixing.MxShLatticeSum (10s)
+✔ [3426/4758] Built CollatzPosDens.StoppingTrace.TrLipConst (4.9s)
+✔ [3427/4758] Built CollatzPosDens.FirstCrossing.FcMgf (12s)
+✔ [3428/4758] Built CollatzPosDens.CharSum.ChPiUpper (5.9s)
+✔ [3429/4758] Built CollatzPosDens.StoppingTrace.TrCapUpper (5.3s)
+✔ [3430/4758] Built CollatzPosDens.BlackSet.BkExitWidth (5.1s)
+✔ [3431/4758] Built CollatzPosDens.Case3.C3BinomResidue (11s)
+✔ [3432/4758] Built CollatzPosDens.Renewal.RnFpRaw (5.0s)
+✔ [3433/4758] Built CollatzPosDens.Renewal.RnCrossP (4.9s)
+✔ [3434/4758] Built CollatzPosDens.Renewal.RnCrossE (5.3s)
+✔ [3435/4758] Built CollatzPosDens.Case3.C3HorSmall (8.4s)
+✔ [3436/4758] Built CollatzPosDens.Case3.C3GapRatio (6.2s)
+✔ [3437/4758] Built CollatzPosDens.StoppingTrace.TrCosTaylor (14s)
+✔ [3438/4758] Built CollatzPosDens.StoppingTrace.TrSublist (4.5s)
+✔ [3439/4758] Built CollatzPosDens.CharSum.ChPacketTable (14s)
+✔ [3440/4758] Built CollatzPosDens.Renewal.RnHoeffding (10s)
+✔ [3441/4758] Built CollatzPosDens.StoppingTrace.TrAtoms (4.2s)
+✔ [3442/4758] Built CollatzPosDens.Case3.C3NarrowTable (16s)
+✔ [3443/4758] Built CollatzPosDens.Transfer.S02Exp9 (5.0s)
+✔ [3444/4758] Built CollatzPosDens.Transfer.S02GammaPk (4.7s)
+✔ [3445/4758] Built CollatzPosDens.Transfer.S02AdaptiveAnchor (6.7s)
+✔ [3446/4758] Built CollatzPosDens.Transfer.S02Qpack (5.2s)
+✔ [3447/4758] Built CollatzPosDens.Transfer.S02Dentry (5.2s)
+✔ [3448/4758] Built CollatzPosDens.Transfer.S02Qmass (5.1s)
+✔ [3449/4758] Built CollatzPosDens.Transfer.S02StageRate (5.3s)
+✔ [3450/4758] Built CollatzPosDens.Transfer.S02Lc (5.2s)
+✔ [3451/4758] Built CollatzPosDens.Transfer.S02Chi (4.1s)
+✔ [3452/4758] Built CollatzPosDens.Monotone.MoRate (6.2s)
+✔ [3453/4758] Built CollatzPosDens.BlackSet.BkSlope (6.2s)
+✔ [3454/4758] Built CollatzPosDens.Monotone.MoEnvelopeHalf (6.9s)
+✔ [3455/4758] Built CollatzPosDens.CharSum.ChRaw (4.3s)
+✔ [3456/4758] Built CollatzPosDens.Renewal.RnGeom4 (5.9s)
+✔ [3457/4758] Built CollatzPosDens.Transfer.S02Z (4.6s)
+✔ [3458/4758] Built CollatzPosDens.Transfer.S02Kappa (4.5s)
+✔ [3459/4758] Built CollatzPosDens.CharSum.ChExpQuadratic (6.6s)
+✔ [3460/4758] Built CollatzPosDens.CharSum.ChPiLower (6.9s)
+✔ [3461/4758] Built CollatzPosDens.CharSum.ChPacketFn (6.6s)
+✔ [3462/4758] Built CollatzPosDens.BlackSet.BkSignedFrac (5.3s)
+✔ [3463/4758] Built CollatzPosDens.Renewal.RnPascal (5.9s)
+✔ [3464/4758] Built CollatzPosDens.BlackSet.BkPoints (6.0s)
+✔ [3465/4758] Built CollatzPosDens.CharSum.ChCosQuartic (10s)
+✔ [3466/4758] Built CollatzPosDens.Transfer.EpsStar (4.3s)
+✔ [3467/4758] Built CollatzPosDens.Case3.C3H17ValuesDataCosTab (31s)
+✔ [3468/4758] Built CollatzPosDens.Mixing.MxShSplitBij (4.4s)
+✔ [3469/4758] Built CollatzPosDens.Mixing.MxShNu (5.5s)
+✔ [3470/4758] Built CollatzPosDens.Monotone.MoLogSqrt (6.2s)
+✔ [3471/4758] Built CollatzPosDens.Mixing.MxShRatio (6.3s)
+✔ [3472/4758] Built CollatzPosDens.Mixing.MxRootSum (6.7s)
+✔ [3473/4758] Built CollatzPosDens.Mixing.MxShHypergeomPgf (6.3s)
+✔ [3474/4758] Built CollatzPosDens.Case3.C3H17ValuesDataNodeTabB (34s)
+✔ [3475/4758] Built CollatzPosDens.Mixing.MxShPatternBound (5.6s)
+✔ [3476/4758] Built CollatzPosDens.Case3.C3H17ValuesDataNodeTabA (35s)
+✔ [3477/4758] Built CollatzPosDens.Mixing.MxShSubsetOffset (4.7s)
+✔ [3478/4758] Built CollatzPosDens.Transfer.S03Log3Bounds (5.5s)
+✔ [3479/4758] Built CollatzPosDens.Mixing.MxLog2Bounds (5.5s)
+✔ [3480/4758] Built CollatzPosDens.Mixing.MxShShell (4.6s)
+✔ [3481/4758] Built CollatzPosDens.Mixing.MxTailStep (7.6s)
+✔ [3482/4758] Built CollatzPosDens.Mixing.MxShWidth (5.6s)
+✔ [3483/4758] Built CollatzPosDens.Transfer.MxChainRatio (4.4s)
+✔ [3484/4758] Built CollatzPosDens.Transfer.S02Findex (4.3s)
+✔ [3485/4758] Built CollatzPosDens.Transfer.MxGate (4.3s)
+✔ [3486/4758] Built CollatzPosDens.FirstCrossing.SelEnd (2.8s)
+✔ [3487/4758] Built CollatzPosDens.Mixing.MxShJ (5.7s)
+✔ [3488/4758] Built CollatzPosDens.Mixing.MxShHeight (5.9s)
+✔ [3489/4758] Built CollatzPosDens.Seed.S05OffsetCap (4.1s)
+✔ [3490/4759] Built CollatzPosDens.Mixing.MxShLogPowerAntitone (7.0s)
+✔ [3491/4759] Built CollatzPosDens.Transfer.ResidueGroup (5.7s)
+✔ [3492/4759] Built CollatzPosDens.FirstCrossing.Caps (3.6s)
+✔ [3493/4759] Built CollatzPosDens.Recipe.S04Clog (5.2s)
+✔ [3494/4759] Built CollatzPosDens.Recipe.Nstar (2.8s)
+✔ [3495/4759] Built CollatzPosDens.FirstCrossing.CeilLog3 (5.3s)
+✔ [3496/4759] Built CollatzPosDens.Recipe.TargetExp (4.2s)
+✔ [3497/4759] Built CollatzPosDens.Recipe.ZMargin (4.5s)
+✔ [3498/4759] Built CollatzPosDens.Recipe.TailMargin (4.5s)
+✔ [3499/4759] Built CollatzPosDens.Maps.Word (4.2s)
+✔ [3500/4759] Built Level.Five.BabyPhases (2.8s)
+✔ [3501/4759] Built CollatzPosDens.FirstCrossing.Wb (4.7s)
+✔ [3502/4759] Built CollatzPosDens.FirstCrossing.Eb (4.6s)
+✔ [3503/4759] Built Level.Five.MediumPriceDefs (3.4s)
+✔ [3504/4759] Built Level.Five.BabyNorm (4.4s)
+✔ [3505/4759] Built Level.Five.SwapPriceRow (3.6s)
+✔ [3506/4760] Built CollatzPosDens.Definitions (5.5s)
+✔ [3507/4760] Built Level.Five.KrawDefs (3.7s)
+✔ [3508/4760] Built Level.Five.ClassWordNum (4.3s)
+✔ [3509/4760] Built Level.Five.PrefixWeightDefs (4.9s)
+✔ [3510/4760] Built Level.Five.TiltMass (4.3s)
+✔ [3511/4760] Built Level.Five.EntryPriceWindow (4.3s)
+✔ [3512/4760] Built Level.Five.HeadClipIntegral (5.1s)
+✔ [3513/4760] Built Level.Five.CapacityMax (4.8s)
+✔ [3514/4760] Built Level.Five.CapacityLayers (5.7s)
+✔ [3515/4760] Built Level.Five.ChannelMass (5.0s)
+✔ [3516/4760] Built Level.Five.SweepBudget (6.4s)
+✔ [3517/4760] Built CollatzPosDens.Recipe.TowerConstant (5.8s)
+✔ [3518/4760] Built CollatzPosDens.FirstCrossing.PhDelta (5.7s)
+✔ [3519/4760] Built CollatzPosDens.Terminal.S06ClipFloorCap (5.5s)
+✔ [3520/4760] Built CollatzPosDens.StoppingTrace.TrTreeDatum (3.2s)
+✔ [3521/4760] Built CollatzPosDens.Seed.S05OfflawFloor (5.2s)
+✔ [3522/4760] Built CollatzPosDens.Seed.S05OfflawIndex (4.6s)
+✔ [3523/4760] Built CollatzPosDens.Terminal.S06ClipWindow (5.6s)
+✔ [3524/4760] Built CollatzPosDens.Terminal.S06ClipCap (5.8s)
+✔ [3525/4760] Built CollatzPosDens.Terminal.S06ClipWidthBound (6.7s)
+✔ [3526/4760] Built CollatzPosDens.Seed.S05JointCertExistsGrid (6.6s)
+✔ [3527/4760] Built CollatzPosDens.Renewal.RnBinomRow (4.0s)
+✔ [3528/4760] Built CollatzPosDens.Recipe.PhLogRatio (5.0s)
+✔ [3529/4760] Built CollatzPosDens.Recipe.PhLogTwo (5.6s)
+✔ [3530/4760] Built CollatzPosDens.Case3.C3H17CapUp (5.1s)
+✔ [3531/4760] Built CollatzPosDens.BlackSet.BkExitWidthPow (4.0s)
+✔ [3532/4760] Built CollatzPosDens.Case3.C3PacketDeficit (5.5s)
+✔ [3533/4760] Built CollatzPosDens.Transfer.S02Theta (5.2s)
+✔ [3534/4760] Built CollatzPosDens.Case3.C3NineOrbit (7.9s)
+✔ [3535/4760] Built CollatzPosDens.Case3.C3H17ValuesDataBase (8.5s)
+✔ [3536/4760] Built CollatzPosDens.StoppingTrace.TrPacketValue (8.1s)
+✔ [3537/4760] Built CollatzPosDens.Mixing.MxShSqrtBinom (9.8s)
+✔ [3538/4760] Built CollatzPosDens.BlackSet.BkInset (7.2s)
+✔ [3539/4760] Built CollatzPosDens.BlackSet.BkDrift (7.4s)
+✔ [3540/4760] Built CollatzPosDens.BlackSet.BkAlphaBounds (7.4s)
+✔ [3541/4760] Built CollatzPosDens.Case3.C3PackConst (6.8s)
+✔ [3542/4760] Built CollatzPosDens.Case3.C3AlphaUpper (7.9s)
+✔ [3543/4760] Built CollatzPosDens.Monotone.MoInvpowSummable (7.3s)
+✔ [3544/4760] Built CollatzPosDens.Renewal.RnMgf (7.2s)
+✔ [3545/4760] Built CollatzPosDens.Monotone.MoEnvelope (9.0s)
+✔ [3546/4760] Built CollatzPosDens.CharSum.ChExpCubic (7.7s)
+✔ [3547/4760] Built CollatzPosDens.StoppingTrace.TrCapFactor (6.7s)
+✔ [3548/4760] Built CollatzPosDens.StoppingTrace.TrPhi2Small (6.8s)
+✔ [3549/4760] Built CollatzPosDens.BlackSet.BkSfrScaleBound (6.1s)
+✔ [3550/4760] Built CollatzPosDens.BlackSet.BkSfrRep (6.1s)
+✔ [3551/4760] Built CollatzPosDens.CharSum.ChBlockWeight (6.3s)
+✔ [3552/4760] Built CollatzPosDens.Renewal.RnPascalTotal (6.9s)
+✔ [3553/4760] Built CollatzPosDens.Renewal.RnRawMass (6.7s)
+✔ [3554/4760] Built CollatzPosDens.Case3.C3H17Lip (6.9s)
+✔ [3555/4760] Built CollatzPosDens.StoppingTrace.TrTreeLip (6.7s)
+✔ [3556/4760] Built CollatzPosDens.CharSum.ChDist (7.1s)
+✔ [3557/4760] Built CollatzPosDens.CharSum.ChBlockPoint (6.9s)
+✔ [3558/4760] Built CollatzPosDens.BlackSet.BkSeWeight (7.1s)
+✔ [3559/4760] Built CollatzPosDens.StoppingTrace.TrRaw3Cap (4.9s)
+✔ [3560/4760] Built CollatzPosDens.Renewal.RnHoldWords (7.4s)
+✔ [3561/4760] Built CollatzPosDens.StoppingTrace.TrWhitePolicy (5.2s)
+✔ [3562/4760] Built CollatzPosDens.Renewal.RnFpWord (6.8s)
+✔ [3563/4760] Built CollatzPosDens.Case3.C3NarrowCells (23s)
+✔ [3564/4760] Built CollatzPosDens.CharSum.ChV0 (4.3s)
+✔ [3565/4760] Built CollatzPosDens.BlackSet.BkCardinal (8.0s)
+✔ [3566/4760] Built CollatzPosDens.BlackSet.BkEpsStarRange (4.7s)
+✔ [3567/4760] Built CollatzPosDens.Mixing.MxShShellWidth (5.2s)
+✔ [3568/4760] Built CollatzPosDens.Transfer.MxBootW (4.7s)
+✔ [3569/4760] Built CollatzPosDens.Mixing.MxShSplitOffset (5.8s)
+✔ [3570/4760] Built CollatzPosDens.Mixing.MxShHalfMomentSum (6.6s)
+✔ [3571/4760] Built CollatzPosDens.Transfer.Rstar (4.6s)
+✔ [3572/4760] Built CollatzPosDens.Monotone.MoRateSqrt (7.1s)
+✔ [3573/4760] Built CollatzPosDens.Transfer.S02Aexp (5.2s)
+✔ [3574/4760] Built CollatzPosDens.Transfer.S02Pinit (4.8s)
+✔ [3575/4760] Built CollatzPosDens.Recipe.PhLogChain (8.0s)
+✔ [3576/4760] Built CollatzPosDens.Transfer.S02Alpha (5.4s)
+✔ [3577/4760] Built CollatzPosDens.Transfer.S02K (5.5s)
+✔ [3578/4760] Built CollatzPosDens.CharSum.ChOddPackets (24s)
+✔ [3579/4760] Built CollatzPosDens.Transfer.Tstar (5.1s)
+✔ [3580/4760] Built CollatzPosDens.Transfer.S02H (5.5s)
+✔ [3581/4760] Built CollatzPosDens.Transfer.S02DevEta (5.4s)
+✔ [3582/4760] Built CollatzPosDens.Transfer.S02DevSigma (5.5s)
+✔ [3583/4760] Built CollatzPosDens.Transfer.S02Xo (5.7s)
+✔ [3584/4760] Built CollatzPosDens.Transfer.S02Split (5.0s)
+✔ [3585/4760] Built CollatzPosDens.Transfer.S02Hpack (5.6s)
+✔ [3586/4760] Built CollatzPosDens.Transfer.S02PiAdPlus (5.3s)
+✔ [3587/4760] Built CollatzPosDens.Transfer.S02Uo (4.7s)
+✔ [3588/4760] Built CollatzPosDens.Transfer.S02Uv (4.7s)
+✔ [3589/4762] Built CollatzPosDens.Transfer.S02Ud (4.5s)
+✔ [3590/4762] Built CollatzPosDens.Transfer.S02Ycl (4.2s)
+✔ [3591/4762] Built CollatzPosDens.Transfer.S02Cont (4.3s)
+✔ [3592/4762] Built CollatzPosDens.Transfer.S02DevB (4.2s)
+✔ [3593/4762] Built CollatzPosDens.Transfer.S02DevY (4.5s)
+✔ [3594/4762] Built CollatzPosDens.Case3.C3PascalSecondTail (25s)
+✔ [3595/4762] Built CollatzPosDens.Mixing.MxShGate (5.7s)
+✔ [3596/4762] Built CollatzPosDens.Mixing.MxShLogLower (6.1s)
+✔ [3597/4762] Built CollatzPosDens.Mixing.MxShLogUpper (6.3s)
+✔ [3598/4762] Built CollatzPosDens.Seed.S05CapLoss (4.8s)
+✔ [3599/4762] Built CollatzPosDens.Mixing.MxShHUpper (5.9s)
+✔ [3600/4762] Built CollatzPosDens.Mixing.MxShHLower (6.1s)
+✔ [3601/4762] Built CollatzPosDens.Transfer.S02Reduction (5.9s)
+✔ [3602/4762] Built CollatzPosDens.Mixing.MxShKhi (6.3s)
+✔ [3603/4762] Built CollatzPosDens.Seed.S05ChildResidue (5.8s)
+✔ [3604/4762] Built CollatzPosDens.Recipe.NstarRange (2.7s)
+✔ [3605/4762] Built CollatzPosDens.Transfer.S02DyadicReduction (5.9s)
+✔ [3606/4762] Built CollatzPosDens.FirstCrossing.FcCapRate (5.4s)
+✔ [3607/4762] Built CollatzPosDens.Characters.FxCharacter (6.9s)
+✔ [3608/4762] Built CollatzPosDens.Recipe.SeedMargin (4.3s)
+✔ [3609/4762] Built CollatzPosDens.Recipe.ZMarginRoom (4.7s)
+✔ [3610/4762] Built CollatzPosDens.FirstCrossing.FcCapSumProp (5.2s)
+✔ [3611/4762] Built Level.Five.BabyCheck (2.3s)
+✔ [3612/4762] Built CollatzPosDens.Maps.InverseOrbit (4.4s)
+✔ [3613/4762] Built CollatzPosDens.FirstCrossing.S03CeilBounds (5.6s)
+✔ [3614/4762] Built CollatzPosDens.Terminal.ResidueCount (7.6s)
+✔ [3615/4762] Built CollatzPosDens.FirstCrossing.Width (6.1s)
+✔ [3616/4762] Built CollatzPosDens.Maps.Valsum (4.4s)
+✔ [3617/4762] Built CollatzPosDens.Seed.S05ConcatWord (4.2s)
+✔ [3618/4762] Built CollatzPosDens.FirstCrossing.Hb (3.9s)
+✔ [3619/4762] Built CollatzPosDens.FirstCrossing.Lb (4.2s)
+✔ [3620/4762] Built Level.Five.MediumUpperRow (4.8s)
+✔ [3621/4762] Built Level.Five.MediumTable (4.9s)
+✔ [3622/4762] Built CollatzPosDens.FirstCrossing.Scales (5.7s)
+✔ [3623/4762] Built Level.Five.SwapPriceScale (5.0s)
+✔ [3624/4762] Built CollatzPosDens.FirstCrossing.EbLower (5.9s)
+✔ [3625/4762] Built CollatzPosDens.FirstCrossing.Rb (6.0s)
+✔ [3626/4762] Built CollatzPosDens.Main.CountSuperset (7.4s)
+✔ [3627/4762] Built CollatzPosDens.Maps.SyrPeriodic (7.8s)
+✔ [3628/4762] Built CollatzPosDens.Maps.Syracuse (7.6s)
+✔ [3629/4762] Built Level.Five.Kraw (6.0s)
+✔ [3630/4762] Built CollatzPosDens.Maps.Collatz (7.3s)
+✔ [3631/4762] Built Level.Five.PrefixWeightTop (6.3s)
+✔ [3632/4762] Built Level.Five.PrefixWeightLines (6.5s)
+✔ [3633/4762] Built Level.Five.TiltBound (5.8s)
+✔ [3634/4762] Built Level.Five.EntryPriceCharge (6.2s)
+✔ [3635/4762] Built Level.Five.CrestCountRatio (6.5s)
+✔ [3636/4762] Built Level.FormA.Path (10s)
+✔ [3637/4762] Built Level.Five.SwapPriceReplay (12s)
+✔ [3638/4762] Built Level.Five.CapacityEdge (6.0s)
+✔ [3639/4762] Built CollatzPosDens.Seed.S05OfflawStep (5.5s)
+✔ [3640/4762] Built Level.Five.ChannelDPI (6.1s)
+✔ [3641/4762] Built CollatzPosDens.Seed.S05OfflawContrib (5.8s)
+✔ [3642/4762] Built CollatzPosDens.FirstCrossing.PhDeltaBounds (6.6s)
+✔ [3643/4762] Built CollatzPosDens.Case3.C3NarrowDeficit (5.6s)
+✔ [3644/4762] Built CollatzPosDens.Transfer.S02RhoUnit (5.4s)
+✔ [3645/4762] Built CollatzPosDens.StoppingTrace.TrPacketDeficit (5.7s)
+✔ [3646/4762] Built CollatzPosDens.Seed.S05JointCertExistsGData2 (9.6s)
+✔ [3647/4762] Built CollatzPosDens.Case3.C3H17Node (9.3s)
+✔ [3648/4762] Built CollatzPosDens.Case3.C3H17Cost (7.2s)
+✔ [3649/4762] Built CollatzPosDens.Renewal.RnMgfSummable (7.0s)
+✔ [3650/4762] Built CollatzPosDens.Seed.S05JointCertExistsGData1 (10s)
+✔ [3651/4762] Built CollatzPosDens.Seed.S05JointCertExistsYData5 (15s)
+✔ [3652/4762] Built CollatzPosDens.Case3.C3CapRange (6.6s)
+✔ [3653/4762] Built CollatzPosDens.Case3.C3H17Weight (6.5s)
+✔ [3654/4762] Built CollatzPosDens.Seed.S05JointCertExistsYData2 (14s)
+✔ [3655/4762] Built CollatzPosDens.Seed.S05JointCertExistsYData4 (15s)
+✔ [3656/4762] Built CollatzPosDens.Seed.S05JointCertExistsYData3 (15s)
+✔ [3657/4762] Built CollatzPosDens.Seed.S05JointCertExistsYData1 (15s)
+✔ [3658/4762] Built CollatzPosDens.StoppingTrace.TrCapLipschitz (7.2s)
+✔ [3659/4762] Built CollatzPosDens.StoppingTrace.TrTreeFactor (5.6s)
+✔ [3660/4762] Built CollatzPosDens.StoppingTrace.TrListWeight (5.2s)
+✔ [3661/4762] Built CollatzPosDens.StoppingTrace.TrLive (5.4s)
+✔ [3662/4762] Built CollatzPosDens.CharSum.ChPascalMass (4.0s)
+✔ [3663/4762] Built CollatzPosDens.Renewal.RnRawMassFormula (4.8s)
+✔ [3664/4762] Built CollatzPosDens.Renewal.RnGreenClosed (4.1s)
+✔ [3665/4762] Built CollatzPosDens.CharSum.ChBlockPath (4.7s)
+✔ [3666/4762] Built CollatzPosDens.StoppingTrace.TrRaw3CapRay (4.3s)
+✔ [3667/4762] Built CollatzPosDens.StoppingTrace.TrSupportUpward (4.7s)
+✔ [3668/4762] Built CollatzPosDens.StoppingTrace.TrDirectDatum (4.3s)
+✔ [3669/4762] Built CollatzPosDens.CharSum.ChRaw3Numeric (4.1s)
+✔ [3670/4762] Built CollatzPosDens.StoppingTrace.TrZeroDatum (4.4s)
+✔ [3671/4762] Built CollatzPosDens.BlackSet.BkTriangle (5.2s)
+✔ [3672/4762] Built CollatzPosDens.Renewal.RnHoldFinite (5.0s)
+✔ [3673/4762] Built CollatzPosDens.Renewal.RnHold (5.3s)
+✔ [3674/4762] Built CollatzPosDens.Case3.C3SuffixWords (5.3s)
+✔ [3675/4762] Built CollatzPosDens.CharSum.ChU0 (3.6s)
+✔ [3676/4762] Built CollatzPosDens.CharSum.ChV0Lower (4.8s)
+✔ [3677/4762] Built CollatzPosDens.CharSum.ChFiber5Numeric (3.8s)
+✔ [3678/4762] Built CollatzPosDens.Renewal.RnPascalTail (12s)
+✔ [3679/4762] Built CollatzPosDens.BlackSet.BkExitWidthBound (4.2s)
+✔ [3680/4762] Built CollatzPosDens.Transfer.S02Eta (4.1s)
+✔ [3681/4762] Built CollatzPosDens.Transfer.S02Vcl (4.1s)
+✔ [3682/4762] Built CollatzPosDens.Transfer.S02Amix (4.3s)
+✔ [3683/4762] Built CollatzPosDens.Transfer.S02KLower (4.0s)
+✔ [3684/4762] Built CollatzPosDens.Mixing.MxShShellSum (6.0s)
+✔ [3685/4762] Built CollatzPosDens.Transfer.S02Xwc (4.1s)
+✔ [3686/4762] Built CollatzPosDens.Case3.C3StageHold (3.0s)
+✔ [3687/4762] Built CollatzPosDens.Monotone.MoRateD1 (6.4s)
+✔ [3688/4762] Built CollatzPosDens.StoppingTrace.TrCapPairBound (6.0s)
+✔ [3689/4762] Built CollatzPosDens.Transfer.S02Schedule (4.5s)
+✔ [3690/4762] Built CollatzPosDens.Transfer.S02Xl (4.3s)
+✔ [3691/4762] Built CollatzPosDens.Mixing.MxShHalfMoment (7.9s)
+✔ [3692/4762] Built CollatzPosDens.Transfer.S02Xd (4.7s)
+✔ [3693/4762] Built CollatzPosDens.Transfer.S02UoLem (4.2s)
+✔ [3694/4762] Built CollatzPosDens.StoppingTrace.TrCapUpperLem (8.0s)
+✔ [3695/4762] Built CollatzPosDens.Case3.C3InitEvent (4.5s)
+✔ [3696/4762] Built CollatzPosDens.Transfer.S02ContLem (5.7s)
+✔ [3697/4762] Built CollatzPosDens.Mixing.MxShShellCount (5.9s)
+✔ [3698/4762] Built CollatzPosDens.Mixing.MxFiberSize (5.5s)
+✔ [3699/4762] Built CollatzPosDens.Mixing.MxFiberAvg (5.4s)
+✔ [3700/4762] Built CollatzPosDens.Mixing.MxShWidthUpper (6.6s)
+✔ [3701/4762] Built CollatzPosDens.Mixing.MxShHeadMeasure (5.5s)
+✔ [3702/4762] Built CollatzPosDens.CharSum.ChPairPoint (5.3s)
+✔ [3703/4762] Built CollatzPosDens.Mixing.MxShKlo (5.8s)
+✔ [3704/4762] Built CollatzPosDens.Transfer.RefLaw (5.2s)
+✔ [3705/4762] Built CollatzPosDens.BlackSet.BkThetaResidue (5.5s)
+✔ [3706/4762] Built CollatzPosDens.Mixing.MxDyadicKernel (5.5s)
+✔ [3707/4762] Built Level.Five.BabyTableD (3.9s)
+✔ [3708/4762] Built CollatzPosDens.Characters.FxCharacterInt (5.9s)
+✔ [3709/4762] Built Level.Five.BabyTableB (4.0s)
+✔ [3710/4762] Built Level.Five.BabyTableC (4.1s)
+✔ [3711/4762] Built Level.Five.BabyTableA (3.8s)
+✔ [3712/4762] Built CollatzPosDens.Characters.FxCharacterAbs (5.9s)
+✔ [3713/4762] Built Level.Five.BabyRoot (7.7s)
+✔ [3714/4762] Built CollatzPosDens.Maps.Admissible (4.1s)
+✔ [3715/4762] Built CollatzPosDens.Maps.S01ConcatOrbit (3.0s)
+✔ [3716/4762] Built CollatzPosDens.Mixing.MxShRenyi (11s)
+✔ [3717/4762] Built CollatzPosDens.Maps.Weight (3.8s)
+✔ [3718/4762] Built CollatzPosDens.Mixing.MxShPartialSums (4.1s)
+✔ [3719/4762] Built CollatzPosDens.OrdinaryTime.CkWidthLate (6.3s)
+✔ [3720/4762] Built CollatzPosDens.Transfer.GeometricMass (4.7s)
+✔ [3721/4762] Built Level.Five.MediumUpper (4.2s)
+✔ [3722/4762] Built CollatzPosDens.FirstCrossing.Level (4.3s)
+✔ [3723/4762] Built CollatzPosDens.FirstCrossing.ScalesUpper (4.7s)
+✔ [3724/4762] Built CollatzPosDens.Recipe.Erec (4.5s)
+✔ [3725/4762] Built CollatzPosDens.Recipe.TargetFloor (4.4s)
+✔ [3726/4762] Built CollatzPosDens.Recipe.PhBlockLen (5.1s)
+✔ [3727/4762] Built CollatzPosDens.Recipe.SeedShift (4.7s)
+✔ [3728/4762] Built CollatzPosDens.FirstCrossing.ScalesLinearLower (4.3s)
+✔ [3729/4762] Built CollatzPosDens.FirstCrossing.ScalesB473 (4.2s)
+✔ [3730/4762] Built CollatzPosDens.OrdinaryTime.S07Bstar (3.0s)
+✔ [3731/4762] Built CollatzPosDens.FirstCrossing.FcLateWindow (4.8s)
+✔ [3732/4762] Built CollatzPosDens.FirstCrossing.ScalesGrowth (4.4s)
+✔ [3733/4762] Built CollatzPosDens.OrdinaryTime.S07Wstar (5.1s)
+✔ [3734/4762] Built Level.Five.Tilt (4.5s)
+✔ [3735/4762] Built Level.Five.PrefixWeightSlope (5.1s)
+✔ [3736/4762] Built Level.Five.SwapPrice (3.7s)
+✔ [3737/4762] Built CollatzPosDens.FirstCrossing.RbLower (6.2s)
+✔ [3738/4762] Built CollatzPosDens.FirstCrossing.Barrier (5.0s)
+✔ [3739/4762] Built CollatzPosDens.Terminal.LowerScale (5.0s)
+✔ [3740/4762] Built CollatzPosDens.Maps.SyrPeriodicFiber (5.9s)
+✔ [3741/4762] Built Level.Five.LongSkipScalar (5.8s)
+✔ [3742/4762] Built Level.Five.EntryPriceTransfer (5.5s)
+✔ [3743/4762] Built Level.Five.LongSkipDecay (6.5s)
+✔ [3744/4762] Built Level.FormA.Count (7.1s)
+✔ [3745/4762] Built Level.Five.ChannelNoise (4.7s)
+✔ [3746/4762] Built Level.Five.Capacity (5.2s)
+✔ [3747/4762] Built Level.Five.ChannelKernel (5.2s)
+✔ [3748/4762] Built CollatzPosDens.Seed.S05OfflawCert (5.1s)
+✔ [3749/4762] Built CollatzPosDens.Seed.S05JointContrib (6.7s)
+✔ [3750/4762] Built CollatzPosDens.Recipe.NstarGate (6.3s)
+✔ [3751/4762] Built CollatzPosDens.StoppingTrace.TrTailGain (7.1s)
+✔ [3752/4762] Built CollatzPosDens.Case3.C3H17Table (6.7s)
+✔ [3753/4762] Built CollatzPosDens.Case3.C3NarrowFactor (8.1s)
+✔ [3754/4762] Built CollatzPosDens.Case3.C3H17FirstCost (6.1s)
+✔ [3755/4762] Built CollatzPosDens.StoppingTrace.TrPacketRange (8.3s)
+✔ [3756/4762] Built CollatzPosDens.Renewal.RnMgfFinite (5.8s)
+✔ [3757/4762] Built CollatzPosDens.Case3.C3H17CostRange (6.8s)
+✔ [3758/4762] Built CollatzPosDens.StoppingTrace.TrPacketBound (10s)
+✔ [3759/4762] Built CollatzPosDens.StoppingTrace.TrCapCellBound (6.7s)
+✔ [3760/4762] Built CollatzPosDens.StoppingTrace.TrTreeCost (7.5s)
+✔ [3761/4762] Built CollatzPosDens.StoppingTrace.TrListSplit (5.9s)
+✔ [3762/4762] Built CollatzPosDens.Renewal.RnRawOddSum (6.1s)
+✔ [3763/4762] Built CollatzPosDens.StoppingTrace.TrPath (5.7s)
+✔ [3764/4762] Built CollatzPosDens.StoppingTrace.TrPassage (5.8s)
+✔ [3765/4762] Built CollatzPosDens.StoppingTrace.TrRawSum (5.5s)
+✔ [3766/4762] Built CollatzPosDens.Case3.C3RawWord (5.6s)
+✔ [3767/4762] Built CollatzPosDens.Case3.C3PacketPotential (14s)
+✔ [3768/4762] Built CollatzPosDens.BlackSet.BkMemberLeft (5.4s)
+✔ [3769/4762] Built CollatzPosDens.BlackSet.BkNeighbourhood (5.3s)
+✔ [3770/4762] Built CollatzPosDens.Case3.C3Tip (4.5s)
+✔ [3771/4762] Built CollatzPosDens.BlackSet.BkNwClosure (4.9s)
+✔ [3772/4762] Built CollatzPosDens.Renewal.RnJointPgf (4.1s)
+✔ [3773/4762] Built CollatzPosDens.Case3.C3RowResidue (9.1s)
+✔ [3774/4762] Built CollatzPosDens.CharSum.ChBlockHold (4.6s)
+✔ [3775/4762] Built CollatzPosDens.Case3.C3RowTailExp (9.2s)
+✔ [3776/4762] Built CollatzPosDens.Renewal.RnVpgf (4.3s)
+✔ [3777/4762] Built CollatzPosDens.Renewal.RnHoldList (4.2s)
+✔ [3778/4762] Built CollatzPosDens.CharSum.ChFiber4Numeric (3.5s)
+✔ [3779/4762] Built CollatzPosDens.Renewal.RnHoldJmarginal (4.3s)
+✔ [3780/4762] Built CollatzPosDens.Renewal.RnHoldSupport (4.2s)
+✔ [3781/4762] Built CollatzPosDens.Transfer.S02PW (3.6s)
+✔ [3782/4762] Built CollatzPosDens.Recipe.PhBootPowerLower (4.7s)
+✔ [3783/4762] Built CollatzPosDens.Renewal.RnStraddle (4.9s)
+✔ [3784/4762] Built CollatzPosDens.Transfer.S02S (3.8s)
+✔ [3785/4762] Built CollatzPosDens.Transfer.S02B (3.8s)
+✔ [3786/4762] Built CollatzPosDens.Transfer.MxBootU (4.5s)
+✔ [3787/4762] Built CollatzPosDens.Terminal.S06CountX (4.8s)
+✔ [3788/4762] Built CollatzPosDens.Transfer.Pstar (3.6s)
+✔ [3789/4762] Built CollatzPosDens.Transfer.S02ScheduleMono (3.5s)
+✔ [3790/4762] Built CollatzPosDens.Transfer.S02ScheduleValues (3.7s)
+✔ [3791/4762] Built CollatzPosDens.Transfer.S02TraceIndex (3.7s)
+✔ [3792/4762] Built CollatzPosDens.Transfer.S02UvLem (4.6s)
+✔ [3793/4762] Built CollatzPosDens.StoppingTrace.TrDirectCertificateCheck (7.6s)
+✔ [3794/4762] Built CollatzPosDens.Transfer.S02Wtot (4.2s)
+✔ [3795/4762] Built CollatzPosDens.Transfer.S02UdLem (4.8s)
+✔ [3796/4762] Built CollatzPosDens.Case3.C3H17CapUpBound (4.8s)
+✔ [3797/4762] Built CollatzPosDens.Mixing.MxOsc (4.7s)
+✔ [3798/4762] Built CollatzPosDens.Case3.C3Eprime (5.1s)
+✔ [3799/4763] Built CollatzPosDens.Mixing.MxAvgContraction (4.8s)
+✔ [3800/4763] Built Level.Five.FiltersDefs (4.8s)
+✔ [3801/4763] Built CollatzPosDens.Mixing.MxShWidthSmall (5.1s)
+✔ [3802/4763] Built CollatzPosDens.Transfer.RefDensity (4.2s)
+✔ [3803/4763] Built CollatzPosDens.Mixing.MxShLatePart (7.5s)
+✔ [3804/4763] Built CollatzPosDens.Transfer.FxRefLawTotal (4.4s)
+✔ [3805/4763] Built CollatzPosDens.CharSum.ChPairProduct (6.2s)
+✔ [3806/4763] Built CollatzPosDens.BlackSet.BkTheta (4.7s)
+✔ [3807/4763] Built CollatzPosDens.BlackSet.BkResidueShift (4.9s)
+✔ [3808/4763] Built CollatzPosDens.Characters.FxCharacterHom (5.5s)
+✔ [3809/4763] Built CollatzPosDens.Mixing.MxOrthogonality (5.6s)
+✔ [3810/4763] Built CollatzPosDens.Maps.InverseOrbitOdd (4.5s)
+✔ [3811/4763] Built CollatzPosDens.Maps.Offset (4.1s)
+✔ [3812/4763] Built CollatzPosDens.Mixing.MxShPartialSumsBij (3.0s)
+✔ [3813/4763] Built CollatzPosDens.CharSum.ChPairFactor (6.1s)
+✔ [3814/4763] Built CollatzPosDens.Mixing.MxShLikelihood (10s)
+✔ [3815/4763] Built Level.Five.BabyAngle (6.6s)
+✔ [3816/4763] Built CollatzPosDens.Recipe.Qstar (3.0s)
+✔ [3817/4763] Built Level.Five.MediumPrice (3.0s)
+✔ [3818/4763] Built CollatzPosDens.Transfer.GeometricTotal (4.9s)
+✔ [3819/4763] Built CollatzPosDens.Recipe.Bht (3.8s)
+✔ [3820/4763] Built Level.Five.CrestCount (3.7s)
+✔ [3821/4763] Built CollatzPosDens.Seed.SeedCandidate (4.6s)
+✔ [3822/4763] Built CollatzPosDens.OrdinaryTime.CkScaleLast (4.6s)
+✔ [3823/4763] Built Level.Five.PrefixWeightTail (4.5s)
+✔ [3824/4763] Built CollatzPosDens.FirstCrossing.FcLateBound (5.7s)
+✔ [3825/4763] Built CollatzPosDens.FirstCrossing.ScalesLateLower (5.6s)
+✔ [3826/4763] Built Level.Five.PrefixWeightRatio (4.7s)
+✔ [3827/4763] Built CollatzPosDens.FirstCrossing.LengthOk (4.0s)
+✔ [3828/4763] Built CollatzPosDens.FirstCrossing.S03BarrierMono (5.1s)
+✔ [3829/4763] Built CollatzPosDens.FirstCrossing.FirstCrossing (5.1s)
+✔ [3830/4763] Built CollatzPosDens.FirstCrossing.RbBounds (5.6s)
+✔ [3831/4763] Built Level.Five.EntryPriceReplay (3.2s)
+✔ [3832/4763] Built CollatzPosDens.Terminal.UpperScale (4.2s)
+✔ [3833/4763] Built CollatzPosDens.FirstCrossing.S03BarrierPower (7.6s)
+✔ [3834/4763] Built Level.Five.LongSkipRetain (5.0s)
+✔ [3835/4763] Built CollatzPosDens.Seed.S05WidthSumBound (10s)
+✔ [3836/4763] Built Level.Five.CapacityJoint (4.1s)
+✔ [3837/4763] Built Level.Five.ChannelCapacity (4.5s)
+✔ [3838/4763] Built CollatzPosDens.Seed.S05JointCertExistsG (4.3s)
+✔ [3839/4763] Built CollatzPosDens.Seed.S05OfflawSubfix (5.2s)
+✔ [3840/4763] Built CollatzPosDens.Seed.S05JointCert (4.9s)
+✔ [3841/4763] Built CollatzPosDens.OrdinaryTime.CkScaleDoubling (5.4s)
+✔ [3842/4763] Built CollatzPosDens.Case3.C3H17TablePeriod (5.4s)
+✔ [3843/4763] Built CollatzPosDens.Case3.C3H17TableRange (4.8s)
+✔ [3844/4763] Built CollatzPosDens.Case3.C3H17Mean (5.2s)
+✔ [3845/4763] Built Level.FormA.Cover (8.2s)
+✔ [3846/4763] Built CollatzPosDens.Renewal.RnMgfSixteenth (5.6s)
+✔ [3847/4763] Built CollatzPosDens.StoppingTrace.TrRepCoeff (5.6s)
+✔ [3848/4763] Built CollatzPosDens.StoppingTrace.TrTreeCostRange (5.3s)
+✔ [3849/4763] Built CollatzPosDens.Renewal.RnMgfBound (7.1s)
+✔ [3850/4763] Built CollatzPosDens.StoppingTrace.TrTreeCostLeaves (6.7s)
+✔ [3851/4763] Built CollatzPosDens.StoppingTrace.TrConcatShift (5.3s)
+✔ [3852/4763] Built CollatzPosDens.StoppingTrace.TrPathGrowth (5.6s)
+✔ [3853/4767] Built CollatzPosDens.StoppingTrace.TrZeroReflect (6.8s)
+✔ [3854/4767] Built CollatzPosDens.Case3.C3H17CostLip (8.3s)
+✔ [3855/4767] Built CollatzPosDens.StoppingTrace.TrPathGrowthJ (5.1s)
+✔ [3856/4767] Built CollatzPosDens.StoppingTrace.TrConcat (5.3s)
+✔ [3857/4767] Built CollatzPosDens.Case3.C3RowPack (8.4s)
+✔ [3858/4767] Built CollatzPosDens.StoppingTrace.TrFreshPath (5.4s)
+✔ [3859/4767] Built CollatzPosDens.Case3.C3CrossingSet (5.8s)
+✔ [3860/4767] Built CollatzPosDens.StoppingTrace.TrRaw3Witness (5.7s)
+✔ [3861/4767] Built CollatzPosDens.Case3.C3RowBound (5.5s)
+✔ [3862/4767] Built CollatzPosDens.Renewal.RnFpLaw (5.8s)
+✔ [3863/4767] Built CollatzPosDens.Case3.C3Row (6.4s)
+✔ [3864/4767] Built CollatzPosDens.Renewal.RnGreen (5.7s)
+✔ [3865/4767] Built CollatzPosDens.Case3.C3NarrowRow (6.9s)
+✔ [3866/4767] Built CollatzPosDens.Renewal.RnListTiltSplit (6.4s)
+✔ [3867/4767] Built CollatzPosDens.Renewal.RnJointPgfValue (7.8s)
+✔ [3868/4767] Built CollatzPosDens.Renewal.RnListHorMgf (6.5s)
+✔ [3869/4767] Built CollatzPosDens.Renewal.RnHoldMass (6.3s)
+✔ [3870/4767] Built CollatzPosDens.Transfer.S02SMono (5.4s)
+✔ [3871/4767] Built CollatzPosDens.Transfer.S02WhiteTerm (6.5s)
+✔ [3872/4767] Built CollatzPosDens.Case3.C3FreshDev (5.9s)
+✔ [3873/4767] Built CollatzPosDens.Transfer.S02ROmega (5.4s)
+✔ [3874/4767] Built CollatzPosDens.StoppingTrace.TrRecipeIterMono (4.2s)
+✔ [3876/4767] Built CollatzPosDens.Transfer.S02PBits (4.2s)
+✔ [3877/4767] Built CollatzPosDens.Transfer.MxBootV (5.4s)
+✔ [3878/4767] Built CollatzPosDens.Recipe.PhBootUUpper (5.9s)
+✔ [3879/4767] Built CollatzPosDens.Terminal.S06CountLevel (5.3s)
+✔ [3880/4767] Built CollatzPosDens.Transfer.S02VLower (4.0s)
+✔ [3881/4767] Built CollatzPosDens.Transfer.S02Ci (3.8s)
+✔ [3882/4767] Built CollatzPosDens.Transfer.S02Bi (3.9s)
+✔ [3883/4767] Built CollatzPosDens.Transfer.S02Ai (4.6s)
+✔ [3884/4767] Built CollatzPosDens.Case3.C3H17ValuesDataConst (14s)
+✔ [3885/4767] Built CollatzPosDens.StoppingTrace.TrRowFloor (20s)
+✔ [3886/4767] Built CollatzPosDens.Case3.C3H17NodeUpper (4.5s)
+✔ [3887/4767] Built CollatzPosDens.Mixing.MxOscSubadditive (4.6s)
+✔ [3888/4767] Built CollatzPosDens.Mixing.MxShWindowLow (5.1s)
+✔ [3889/4767] Built CollatzPosDens.Mixing.MxShWindowHigh (5.2s)
+✔ [3890/4767] Built CollatzPosDens.Mixing.MxTailLaw (5.1s)
+✔ [3891/4767] Built CollatzPosDens.Transfer.FxRefLawBounded (5.2s)
+✔ [3892/4767] Built CollatzPosDens.BlackSet.BkBlack (5.0s)
+✔ [3893/4767] Built CollatzPosDens.BlackSet.BkWhite (5.2s)
+✔ [3894/4767] Built CollatzPosDens.CharSum.ChRawFactor (5.3s)
+✔ [3895/4767] Built CollatzPosDens.Characters.FxDft (6.6s)
+✔ [3896/4767] Built CollatzPosDens.CharSum.ChAngleShift (5.1s)
+✔ [3897/4767] Built CollatzPosDens.BlackSet.BkStrip (5.9s)
+✔ [3898/4767] Built CollatzPosDens.BlackSet.BkSeBound (4.3s)
+✔ [3899/4767] Built CollatzPosDens.Maps.ConcatAdmissible (3.4s)
+✔ [3900/4767] Built CollatzPosDens.BlackSet.BkSeExact (4.5s)
+✔ [3901/4767] Built CollatzPosDens.BlackSet.BkClaimIii (6.1s)
+✔ [3902/4767] Built CollatzPosDens.BlackSet.BkClaimIi (6.8s)
+✔ [3903/4767] Built CollatzPosDens.Maps.SyracuseOfInverse (4.9s)
+✔ [3904/4767] Built CollatzPosDens.Maps.CollatzOfInverse (4.9s)
+✔ [3905/4767] Built CollatzPosDens.Maps.AffineIdentity (4.1s)
+✔ [3906/4767] Built CollatzPosDens.Seed.S05Selector (4.1s)
+✔ [3907/4767] Built CollatzPosDens.Characters.FxCharacterNeg (5.7s)
+✔ [3908/4767] Built CollatzPosDens.Mixing.MxShPartialSumsOffset (3.9s)
+✔ [3909/4767] Built CollatzPosDens.Terminal.S06ClipWords (4.0s)
+✔ [3910/4767] Built CollatzPosDens.Transfer.ResidueMap (4.9s)
+✔ [3911/4767] Built CollatzPosDens.Seed.S05OfflawCdf (4.2s)
+✔ [3912/4767] Built CollatzPosDens.Mixing.MxShPattern (3.9s)
+✔ [3913/4767] Built CollatzPosDens.Maps.OffsetBound (4.1s)
+✔ [3914/4767] Built CollatzPosDens.Recipe.PhQstarValue (4.0s)
+✔ [3915/4767] Built CollatzPosDens.Recipe.CalM (5.1s)
+✔ [3916/4767] Built CollatzPosDens.CharSum.ChPairFactorRange (6.6s)
+✔ [3917/4767] Built CollatzPosDens.CharSum.ChFiberMass (8.0s)
+✔ [3918/4767] Built CollatzPosDens.FirstCrossing.FcTiltMaximal (6.9s)
+✔ [3919/4767] Built CollatzPosDens.Transfer.PrefixExtension (6.1s)
+✔ [3920/4767] Built CollatzPosDens.Mixing.MxShRenewalMass (7.1s)
+✔ [3921/4767] Built CollatzPosDens.CharSum.ChEnvelopeAbs (8.1s)
+✔ [3922/4767] Built CollatzPosDens.Mixing.MxBlockMarginal (6.4s)
+✔ [3923/4767] Built CollatzPosDens.Mixing.MxOffsetTail (7.8s)
+✔ [3924/4767] Built CollatzPosDens.Transfer.Concentration (8.2s)
+✔ [3925/4767] Built CollatzPosDens.Recipe.S04BhtLe (6.0s)
+✔ [3926/4767] Built CollatzPosDens.Terminal.S06ClipFloorLoss (7.1s)
+✔ [3927/4767] Built CollatzPosDens.FirstCrossing.LevelLateLower (5.0s)
+✔ [3928/4767] Built CollatzPosDens.Recipe.S04QstarGe (6.2s)
+✔ [3929/4767] Built CollatzPosDens.FirstCrossing.Overshoot (6.3s)
+✔ [3930/4767] Built Level.Five.EntryPriceTableE (4.6s)
+✔ [3931/4767] Built Level.Five.EntryPriceTableD (4.8s)
+✔ [3932/4767] Built CollatzPosDens.FirstCrossing.FirstCrossingFinite (6.2s)
+✔ [3933/4767] Built CollatzPosDens.FirstCrossing.FirstCrossingPrefixDisjoint (5.9s)
+✔ [3934/4767] Built CollatzPosDens.Seed.S05BlockValuationWindow (6.2s)
+✔ [3935/4767] Built Level.Five.EntryPriceTableC (5.2s)
+✔ [3936/4767] Built Level.Five.EntryPriceTableA (5.2s)
+✔ [3937/4767] Built Level.Five.EntryPriceTableB (5.3s)
+✔ [3938/4767] Built CollatzPosDens.FirstCrossing.WeightLower (5.5s)
+✔ [3939/4767] Built CollatzPosDens.Terminal.UpperScaleHeight (5.9s)
+✔ [3940/4767] Built Level.Five.Channel (4.7s)
+✔ [3941/4767] Built CollatzPosDens.FirstCrossing.WeightUpper (5.0s)
+✔ [3942/4767] Built CollatzPosDens.Case3.C3H17S (4.5s)
+✔ [3943/4767] Built CollatzPosDens.OrdinaryTime.CkLateGrowth (4.9s)
+✔ [3944/4767] Built CollatzPosDens.OrdinaryTime.WidthSum (5.9s)
+✔ [3946/4767] Built CollatzPosDens.Case3.C3H17Range (4.8s)
+✔ [3947/4767] Built CollatzPosDens.StoppingTrace.TrDirectCrossing (4.4s)
+✔ [3948/4767] Built CollatzPosDens.Case3.C3H17ValuesDataCos (6.8s)
+✔ [3949/4767] Built CollatzPosDens.StoppingTrace.TrTreeCostNodeBound (4.9s)
+✔ [3950/4767] Built CollatzPosDens.StoppingTrace.TrTreeCostLipschitz (6.2s)
+✔ [3951/4767] Built CollatzPosDens.StoppingTrace.TrNoLateHit (4.8s)
+✔ [3952/4767] Built CollatzPosDens.StoppingTrace.TrBad (4.7s)
+✔ [3953/4767] Built CollatzPosDens.Case3.C3InitException (4.4s)
+✔ [3954/4767] Built CollatzPosDens.Monotone.MoInvpowMoment (6.8s)
+✔ [3955/4767] Built CollatzPosDens.Case3.C3CycRow (5.3s)
+✔ [3956/4767] Built CollatzPosDens.Case3.C3CrossingPartition (5.2s)
+✔ [3957/4767] Built CollatzPosDens.Case3.C3CrossingTransfer (6.0s)
+✔ [3958/4767] Built CollatzPosDens.StoppingTrace.TrRaw3LastBlock (4.8s)
+✔ [3959/4767] Built CollatzPosDens.Renewal.RnFpSupport (4.5s)
+✔ [3960/4767] Built CollatzPosDens.StoppingTrace.TrFreshLaw (4.3s)
+✔ [3961/4767] Built CollatzPosDens.Renewal.RnFpFinite (4.8s)
+✔ [3962/4767] Built CollatzPosDens.Renewal.RnFpFirstStep (4.0s)
+✔ [3963/4767] Built CollatzPosDens.Case3.C3RowMem (4.5s)
+✔ [3964/4767] Built CollatzPosDens.Renewal.RnGreenFinite (4.4s)
+✔ [3965/4767] Built CollatzPosDens.Renewal.RnOccupation (4.4s)
+✔ [3966/4767] Built CollatzPosDens.Seed.S05JointCertExistsY (20s)
+✔ [3967/4767] Built CollatzPosDens.Renewal.RnHoldVpgf (4.9s)
+✔ [3968/4767] Built CollatzPosDens.Case3.C3GfVert (5.1s)
+✔ [3969/4767] Built CollatzPosDens.Renewal.RnListHorTail (5.3s)
+✔ [3970/4767] Built CollatzPosDens.Case3.C3GfDrift (5.5s)
+✔ [3971/4767] Built CollatzPosDens.Renewal.RnListMarginal (4.6s)
+✔ [3972/4768] Built CollatzPosDens.CharSum.ChBlockListMass (4.9s)
+✔ [3973/4768] Built CollatzPosDens.FourierDecay.MoSerInverseMoment (18s)
+✔ [3974/4768] Built CollatzPosDens.Transfer.S02Beta (3.6s)
+✔ [3975/4768] Built CollatzPosDens.Transfer.S02OmegaFar (3.8s)
+✔ [3976/4768] Built CollatzPosDens.Transfer.S02Dbad (3.6s)
+✔ [3977/4768] Built CollatzPosDens.Case3.C3H17Tree (7.1s)
+✔ [3978/4768] Built CollatzPosDens.Case3.C3AffineBarrier (6.9s)
+✔ [3979/4768] Built CollatzPosDens.Recipe.PhBootVUpper (5.5s)
+✔ [3980/4768] Built CollatzPosDens.Terminal.S06CountHeight (4.5s)
+✔ [3981/4768] Built CollatzPosDens.Transfer.S02ROmegaValue (4.0s)
+✔ [3982/4768] Built CollatzPosDens.Transfer.S02NearGateV (4.2s)
+✔ [3983/4768] Built CollatzPosDens.Terminal.S06CountGate (4.8s)
+✔ [3984/4768] Built CollatzPosDens.Transfer.S02AiPos (5.0s)
+✔ [3985/4768] Built CollatzPosDens.Transfer.S02WidthGate (5.0s)
+✔ [3986/4768] Built CollatzPosDens.Seed.S05JointCertExistsGCheck4 (33s)
+✔ [3987/4768] Built CollatzPosDens.Transfer.RefDensityMean (4.3s)
+✔ [3988/4768] Built CollatzPosDens.Mixing.MxOscPerturb (4.7s)
+✔ [3989/4768] Built CollatzPosDens.StoppingTrace.TrFirstStopSet (4.7s)
+✔ [3990/4768] Built CollatzPosDens.Transfer.RefDensityExt (4.6s)
+✔ [3991/4768] Built CollatzPosDens.CharSum.ChWhiteFactor (4.3s)
+✔ [3992/4768] Built CollatzPosDens.BlackSet.BkColTop (4.6s)
+✔ [3993/4768] Built CollatzPosDens.CharSum.ChPackets (4.4s)
+✔ [3994/4768] Built CollatzPosDens.Case3.C3H17TableBound (7.3s)
+✔ [3995/4768] Built CollatzPosDens.CharSum.ChWhiteCancel (5.2s)
+✔ [3996/4768] Built CollatzPosDens.CharSum.ChFpFormula (5.0s)
+✔ [3997/4768] Built CollatzPosDens.CharSum.ChRawFactorRange (4.9s)
+✔ [3998/4768] Built CollatzPosDens.Terminal.LastValuationShift (3.7s)
+✔ [3999/4768] Built CollatzPosDens.Maps.WordDetermined (3.8s)
+✔ [4000/4768] Built CollatzPosDens.Mixing.MxDftConvolution (5.7s)
+✔ [4001/4768] Built CollatzPosDens.CharSum.ChPacketBound (5.5s)
+✔ [4002/4768] Built CollatzPosDens.Mixing.MxDftFiber (6.4s)
+✔ [4003/4768] Built CollatzPosDens.BlackSet.BkPropRight (4.6s)
+✔ [4004/4768] Built CollatzPosDens.BlackSet.BkColumnEnds (5.1s)
+✔ [4005/4768] Built CollatzPosDens.BlackSet.BkPropUp (4.5s)
+✔ [4006/4768] Built CollatzPosDens.Maps.OrbitHitsSeedOnce (4.4s)
+✔ [4007/4768] Built CollatzPosDens.BlackSet.BkPropLeft (4.8s)
+✔ [4008/4768] Built CollatzPosDens.Mixing.MxSubmass (4.0s)
+✔ [4009/4768] Built CollatzPosDens.Mixing.MxParseval (5.5s)
+✔ [4010/4768] Built CollatzPosDens.CharSum.ChPairExpansion (5.8s)
+✔ [4011/4768] Built CollatzPosDens.CharSum.ChWhiteCancelFour (12s)
+✔ [4012/4768] Built CollatzPosDens.Transfer.Transfer (4.0s)
+✔ [4013/4768] Built CollatzPosDens.Seed.S05PrefixResidue (4.3s)
+✔ [4014/4768] Built CollatzPosDens.Transfer.ResidueMapInjective (4.1s)
+✔ [4015/4768] Built CollatzPosDens.CharSum.ChWhiteCancelFive (14s)
+✔ [4016/4768] Built CollatzPosDens.Seed.S05OfflawRecursion (3.9s)
+✔ [4017/4768] Built CollatzPosDens.Seed.S05OffsetSmall (3.9s)
+✔ [4018/4768] Built CollatzPosDens.Mixing.MxShFresh (3.3s)
+✔ [4019/4768] Built CollatzPosDens.Mixing.MxShSlice (3.9s)
+✔ [4020/4768] Built CollatzPosDens.Recipe.PhH0Large (3.4s)
+✔ [4021/4768] Built CollatzPosDens.Recipe.PhQstarPower (3.1s)
+✔ [4022/4768] Built CollatzPosDens.Recipe.PhQstarFloor (3.3s)
+✔ [4023/4768] Built CollatzPosDens.Seed.S05PrefixOffsetMass (3.8s)
+✔ [4024/4768] Built CollatzPosDens.FirstCrossing.FcComplement (4.0s)
+✔ [4025/4768] Built CollatzPosDens.FirstCrossing.FcMarginal (3.8s)
+✔ [4026/4768] Built CollatzPosDens.CharSum.ChEnvelopeRhs (4.9s)
+✔ [4027/4768] Built CollatzPosDens.Mixing.MxShFairBits (5.5s)
+✔ [4028/4773] Built CollatzPosDens.FirstCrossing.FcMaximal (5.8s)
+✔ [4030/4773] Built CollatzPosDens.FirstCrossing.CentralFamily (4.6s)
+✔ [4031/4773] Built CollatzPosDens.FirstCrossing.FcLowerTail (6.2s)
+✔ [4032/4773] Built Level.Five.EntryPrice (3.0s)
+✔ [4033/4773] Built CollatzPosDens.Terminal.S06ClipCentralLoss (5.8s)
+✔ [4034/4773] Built Level.Five.IntervalBasic (3.6s)
+✔ [4035/4773] Built Level.Five.SmoothPush (4.1s)
+✔ [4036/4773] Built CollatzPosDens.Mixing.MxShProbeTail (7.4s)
+✔ [4037/4773] Built CollatzPosDens.Seed.EndpointUpperGrowth (4.8s)
+✔ [4038/4773] Built CollatzPosDens.OrdinaryTime.CkCountSmall (3.7s)
+✔ [4039/4773] Built CollatzPosDens.Case3.C3H17Delta (4.3s)
+✔ [4040/4773] Built CollatzPosDens.StoppingTrace.TrSurvivalDomain (5.1s)
+✔ [4041/4773] Built CollatzPosDens.Case3.C3CrossingMass (5.7s)
+✔ [4042/4773] Built CollatzPosDens.Renewal.RnFpMass (5.9s)
+✔ [4043/4773] Built CollatzPosDens.Renewal.RnFpMgf (6.7s)
+✔ [4044/4773] Built CollatzPosDens.Renewal.RnGreenFormula (7.3s)
+✔ [4045/4773] Built CollatzPosDens.Renewal.RnTerminalSplit (7.4s)
+✔ [4046/4773] Built CollatzPosDens.Case3.C3Bridge (11s)
+✔ [4047/4773] Built CollatzPosDens.StoppingTrace.TrDirectCertificateSound (13s)
+✔ [4048/4773] Built CollatzPosDens.StoppingTrace.TrDSmall (18s)
+✔ [4049/4773] Built CollatzPosDens.Seed.S05JointCertExistsYCheck12 (16s)
+✔ [4050/4773] Built CollatzPosDens.StoppingTrace.TrTreeCertificateCheck (24s)
+✔ [4051/4773] Built CollatzPosDens.Seed.S05JointCertExistsGCheck3 (80s)
+✔ [4052/4773] Built CollatzPosDens.Seed.S05JointCertExistsYCheck11 (23s)
+✔ [4053/4773] Built CollatzPosDens.Seed.S05JointCertExistsGCheck2 (85s)
+✔ [4054/4773] Built CollatzPosDens.Seed.S05JointCertExistsYCheck9 (23s)
+✔ [4055/4773] Built CollatzPosDens.Seed.S05JointCertExistsYCheck8 (22s)
+✔ [4056/4773] Built CollatzPosDens.Seed.S05JointCertExistsYCheck10 (26s)
+✔ [4057/4773] Built CollatzPosDens.StoppingTrace.TrVpgfClear (5.2s)
+✔ [4058/4773] Built CollatzPosDens.Seed.S05JointCertExistsGCheck1 (91s)
+✔ [4059/4773] Built CollatzPosDens.Seed.S05JointCertExistsYCheck7 (25s)
+✔ [4060/4774] Built CollatzPosDens.Renewal.RnVpgfTilt (5.0s)
+✔ [4061/4774] Built CollatzPosDens.StoppingTrace.TrPassageLaw (5.2s)
+✔ [4062/4774] Built CollatzPosDens.StoppingTrace.TrPrefixFreeMass (5.3s)
+✔ [4063/4774] Built CollatzPosDens.Transfer.S02HDef (3.8s)
+✔ [4064/4774] Built CollatzPosDens.Transfer.S02Dsc (4.0s)
+✔ [4065/4774] Built CollatzPosDens.Transfer.S02OmegaLower (3.5s)
+✔ [4066/4774] Built CollatzPosDens.Transfer.S02EpsInit (3.5s)
+✔ [4067/4774] Built CollatzPosDens.Seed.S05JointCertExistsYCheck6 (31s)
+✔ [4068/4774] Built CollatzPosDens.Terminal.S06CountLog (4.6s)
+✔ [4069/4774] Built CollatzPosDens.Transfer.S02RhoPk (4.4s)
+✔ [4070/4774] Built CollatzPosDens.Transfer.S02PiAd (4.6s)
+✔ [4071/4774] Built Level.Credit.Table (364s)
+✔ [4072/4774] Built CollatzPosDens.StoppingTrace.TrTreeValid (4.3s)
+✔ [4073/4774] Built CollatzPosDens.Case3.C3BadJAbsorb (7.2s)
+✔ [4074/4774] Built CollatzPosDens.StoppingTrace.TrEntryWord (4.2s)
+✔ [4075/4774] Built CollatzPosDens.BlackSet.BkRowStart (4.3s)
+✔ [4076/4774] Built CollatzPosDens.StoppingTrace.TrGap (4.0s)
+✔ [4077/4774] Built CollatzPosDens.StoppingTrace.TrHit (4.2s)
+✔ [4078/4774] Built CollatzPosDens.Seed.S05JointCertExistsYCheck5 (35s)
+✔ [4079/4774] Built CollatzPosDens.CharSum.ChPacketCoverage (4.3s)
+✔ [4080/4774] Built CollatzPosDens.Seed.S05JointCertExistsYCheck4 (31s)
+✔ [4081/4774] Built CollatzPosDens.Terminal.S06OvershootReduce (5.3s)
+✔ [4082/4774] Built CollatzPosDens.Mixing.MxOffsetInjective (4.3s)
+✔ [4083/4774] Built CollatzPosDens.Maps.DistinctSources (4.4s)
+✔ [4084/4774] Built CollatzPosDens.BlackSet.BkColtopSpec (4.6s)
+✔ [4085/4774] Built CollatzPosDens.Seed.S05JointCertExistsYCheck2 (31s)
+✔ [4086/4774] Built CollatzPosDens.Mixing.MxSubmassTotal (4.3s)
+✔ [4087/4774] Built Level.Five.FiltersDft (5.8s)
+✔ [4088/4774] Built CollatzPosDens.Mixing.MxSubmassUnion (4.3s)
+✔ [4089/4774] Built CollatzPosDens.Terminal.S06ClipDensity (4.0s)
+✔ [4090/4774] Built CollatzPosDens.Seed.S05JointCertExistsYCheck1 (29s)
+✔ [4091/4774] Built CollatzPosDens.Seed.S05JointCertExistsYCheck3 (36s)
+✔ [4092/4774] Built CollatzPosDens.Mixing.MxCollisionOsc (5.3s)
+✔ [4093/4774] Built CollatzPosDens.Seed.S05JointLaw (4.3s)
+✔ [4094/4774] Built CollatzPosDens.Transfer.S02LiftedTransfer (4.4s)
+✔ [4095/4774] Built Level.Five.HeadLiftFrequency (5.5s)
+✔ [4096/4774] Built CollatzPosDens.Transfer.TransferConcat (4.0s)
+✔ [4097/4774] Built CollatzPosDens.Transfer.TransferMean (4.6s)
+✔ [4098/4774] Built CollatzPosDens.Mixing.MxShFreshWord (3.8s)
+✔ [4099/4774] Built CollatzPosDens.Seed.S05OfflawBelow (4.8s)
+✔ [4103/4774] Built CollatzPosDens.Seed.EndpointLowerGrowth (5.1s)
+✔ [4104/4774] Built CollatzPosDens.StoppingTrace.TrPassageRaw3 (25s)
+✔ [4105/4774] Built CollatzPosDens.CharSum.ChRawLaw (28s)
+✔ [4106/4774] Built CollatzPosDens.Mixing.MxShRetained (5.3s)
+✔ [4107/4774] Built CollatzPosDens.Mixing.MxShSlicesDisjoint (5.2s)
+✔ [4108/4774] Built CollatzPosDens.Recipe.PhConductor (5.5s)
+✔ [4109/4774] Built CollatzPosDens.Recipe.PhTowerConstantExp (5.0s)
+✔ [4110/4774] Built CollatzPosDens.FirstCrossing.FcFirstEarly (6.2s)
+✔ [4111/4774] Built CollatzPosDens.FirstCrossing.FcCover (6.6s)
+✔ [4112/4774] Built CollatzPosDens.Seed.S05CappedBlockMass (6.2s)
+✔ [4113/4774] Built CollatzPosDens.CharSum.ChEnvelopeRhsRange (7.1s)
+✔ [4114/4774] Built CollatzPosDens.Seed.HistoryDetermined (5.9s)
+✔ [4115/4774] Built CollatzPosDens.Seed.S05Tuples (5.9s)
+✔ [4116/4774] Built CollatzPosDens.Mixing.MxShExposedPart (7.3s)
+✔ [4117/4774] Built CollatzPosDens.FirstCrossing.LengthLoss (8.8s)
+✔ [4118/4774] Built Level.Five.IntervalProduct (4.9s)
+✔ [4119/4774] Built CollatzPosDens.Case3.C3H17ValuesDataCosCheck (71s)
+✔ [4120/4774] Built Level.Five.IntervalImage (4.9s)
+✔ [4121/4774] Built Level.Five.SmoothSplit (5.2s)
+✔ [4122/4774] Built CollatzPosDens.Seed.S05BlockWeight (6.6s)
+✔ [4123/4774] Built Level.Five.SmoothWindow (4.5s)
+✔ [4124/4774] Built CollatzPosDens.FirstCrossing.FcTiltLower (7.5s)
+✔ [4125/4774] Built CollatzPosDens.Case3.C3CrossingTail (6.2s)
+✔ [4126/4774] Built CollatzPosDens.Renewal.RnOccupationValue (6.4s)
+✔ [4127/4774] Built CollatzPosDens.Renewal.RnFpRawLem (6.8s)
+✔ [4128/4774] Built CollatzPosDens.Transfer.S02HMono (4.1s)
+✔ [4129/4774] Built CollatzPosDens.StoppingTrace.TrDTail (6.3s)
+✔ [4130/4774] Built CollatzPosDens.StoppingTrace.TrVerLowClear (5.9s)
+✔ [4131/4774] Built CollatzPosDens.StoppingTrace.TrFreshMarginal (5.7s)
+✔ [4132/4774] Built CollatzPosDens.Transfer.S02ClearCount (3.9s)
+✔ [4133/4774] Built CollatzPosDens.StoppingTrace.TrClear (4.7s)
+✔ [4134/4774] Built CollatzPosDens.Transfer.S02ClearExp (3.0s)
+✔ [4135/4774] Built CollatzPosDens.StoppingTrace.TrTreeCertificateCover (9.4s)
+✔ [4136/4774] Built CollatzPosDens.Transfer.S02HSchedule (3.7s)
+✔ [4137/4774] Built CollatzPosDens.Transfer.RecipeMap (3.9s)
+✔ [4138/4774] Built CollatzPosDens.Transfer.Dstar (3.8s)
+✔ [4139/4774] Built CollatzPosDens.Transfer.S02FarB (3.4s)
+✔ [4140/4774] Built CollatzPosDens.StoppingTrace.TrGapOneCells (11s)
+✔ [4141/4774] Built CollatzPosDens.Transfer.S02FarS (3.4s)
+✔ [4142/4774] Built CollatzPosDens.Case3.C3Margin (4.9s)
+✔ [4143/4774] Built CollatzPosDens.Transfer.S02WeightedSqrt (4.1s)
+✔ [4144/4774] Built CollatzPosDens.StoppingTrace.TrTreeLeafPrefix (4.2s)
+✔ [4145/4774] Built CollatzPosDens.BlackSet.BkCanonTriangle (4.2s)
+✔ [4146/4774] Built CollatzPosDens.Terminal.S06CountAllowance (5.5s)
+✔ [4147/4774] Built CollatzPosDens.Terminal.S06CountRoot (4.8s)
+✔ [4148/4774] Built CollatzPosDens.BlackSet.BkRowstartSpec (4.3s)
+✔ [4149/4774] Built CollatzPosDens.StoppingTrace.TrGapNonneg (4.0s)
+✔ [4150/4774] Built CollatzPosDens.StoppingTrace.TrWhitePolicyValid (5.2s)
+✔ [4151/4774] Built CollatzPosDens.StoppingTrace.TrTrace (4.6s)
+✔ [4152/4774] Built CollatzPosDens.Seed.S05JointCertExists (4.5s)
+✔ [4153/4774] Built CollatzPosDens.Terminal.S06ClipRemainder (4.5s)
+✔ [4154/4774] Built CollatzPosDens.CharSum.ChOldReward (5.3s)
+✔ [4155/4774] Built CollatzPosDens.Mixing.MxShMultSup (5.2s)
+✔ [4156/4774] Built CollatzPosDens.Mixing.MxDegreeOffsetPacking (5.3s)
+✔ [4159/4774] Built CollatzPosDens.Seed.S05JointRecursion (4.6s)
+✔ [4160/4774] Built CollatzPosDens.Transfer.FiberSource (5.0s)
+✔ [4161/4774] Built CollatzPosDens.Transfer.RefDensityDecomp (4.4s)
+✔ [4162/4774] Built CollatzPosDens.Transfer.TransferAbsMean (4.3s)
+✔ [4163/4774] Built CollatzPosDens.Mixing.MxShClockOffset (3.7s)
+✔ [4164/4774] Built CollatzPosDens.Mixing.MxShClockSum (4.3s)
+✔ [4165/4774] Built CollatzPosDens.StoppingTrace.TrTreeCylinderMass (4.9s)
+✔ [4166/4774] Built CollatzPosDens.Seed.Pullback (4.5s)
+✔ [4167/4774] Built CollatzPosDens.FirstCrossing.DeficitFamily (6.1s)
+✔ [4168/4774] Built CollatzPosDens.FirstCrossing.DeficitWindow (6.6s)
+✔ [4169/4774] Built CollatzPosDens.Seed.History (5.1s)
+✔ [4170/4774] Built CollatzPosDens.CharSum.ChEnvelope (7.3s)
+✔ [4171/4774] Built CollatzPosDens.Seed.S05TupleLength (5.1s)
+✔ [4172/4774] Built Level.Five.IntervalUniform (4.9s)
+✔ [4173/4774] Built Level.Five.IntervalRound (4.8s)
+✔ [4174/4774] Built Level.Five.IntervalAdd (4.8s)
+✔ [4175/4774] Built CollatzPosDens.Seed.S05EndpointGrowthEb (5.1s)
+✔ [4176/4774] Built CollatzPosDens.Case3.C3H17ValuesDataU (7.6s)
+✔ [4177/4774] Built Level.Five.SmoothLift (4.8s)
+✔ [4178/4774] Built CollatzPosDens.Seed.HistoryOffset (6.1s)
+✔ [4179/4774] Built CollatzPosDens.FirstCrossing.FcFirstMissing (5.4s)
+✔ [4180/4774] Built CollatzPosDens.Renewal.RnCrossLaw (6.5s)
+✔ [4181/4774] Built CollatzPosDens.Transfer.S02GMono (4.1s)
+✔ [4182/4774] Built CollatzPosDens.Case3.C3InitExceptionMass (9.3s)
+✔ [4183/4774] Built CollatzPosDens.Case3.C3FreshDevMass (6.8s)
+✔ [4184/4774] Built CollatzPosDens.Transfer.S02GSchedule (3.5s)
+✔ [4185/4774] Built CollatzPosDens.Transfer.S02ClearExpPos (4.2s)
+✔ [4186/4774] Built CollatzPosDens.Transfer.S02DF (3.8s)
+✔ [4187/4774] Built CollatzPosDens.Transfer.S02DstarEq (3.7s)
+✔ [4188/4774] Built CollatzPosDens.BlackSet.BkFamily (4.8s)
+✔ [4189/4774] Built CollatzPosDens.Mixing.MxShTail8 (23s)
+✔ [4190/4774] Built CollatzPosDens.Case3.C3H17Angle (5.9s)
+✔ [4191/4774] Built CollatzPosDens.BlackSet.BkCornerValue (5.0s)
+✔ [4192/4774] Built CollatzPosDens.StoppingTrace.TrEntrySplit (5.2s)
+✔ [4193/4774] Built CollatzPosDens.StoppingTrace.TrTreeCertificateData3 (15s)
+✔ [4194/4778] Built CollatzPosDens.StoppingTrace.TrTreeCertificateData1 (16s)
+✔ [4195/4778] Built CollatzPosDens.StoppingTrace.TrTreeCertificateData2 (17s)
+✔ [4197/4778] Built CollatzPosDens.Case3.C3StageEnd (4.6s)
+✔ [4198/4778] Built CollatzPosDens.StoppingTrace.TrFirstStopPrefix (4.4s)
+✔ [4199/4778] Built CollatzPosDens.StoppingTrace.TrRestart (4.7s)
+✔ [4200/4778] Built CollatzPosDens.Terminal.S06ClipDominate (4.5s)
+✔ [4201/4778] Built CollatzPosDens.CharSum.ChPaidReward (4.6s)
+✔ [4202/4778] Built CollatzPosDens.CharSum.ChOldRewardBound (6.2s)
+✔ [4203/4778] Built CollatzPosDens.Transfer.PrefixFamilyLe (4.9s)
+✔ [4204/4778] Built CollatzPosDens.Characters.FxOffsetLaw (4.6s)
+✔ [4205/4778] Built CollatzPosDens.Mixing.MxShGateSup (5.5s)
+✔ [4206/4778] Built Level.Five.FiltersLaw (4.0s)
+✔ [4207/4778] Built CollatzPosDens.Terminal.S06ClipCapBound (6.0s)
+✔ [4208/4778] Built CollatzPosDens.Seed.S05JointBelow (6.0s)
+✔ [4209/4778] Built CollatzPosDens.StoppingTrace.TrDirectCertificateData6a (58s)
+✔ [4210/4778] Built CollatzPosDens.StoppingTrace.TrDirectCertificateData1 (58s)
+✔ [4211/4778] Built CollatzPosDens.StoppingTrace.TrDirectCertificateData9a (58s)
+✔ [4212/4778] Built CollatzPosDens.FirstCrossing.FcLateWindowDeficit (4.4s)
+✔ [4213/4778] Built CollatzPosDens.Renewal.RnOvershootTail (28s)
+✔ [4214/4778] Built CollatzPosDens.Seed.S05HistoryStep (4.4s)
+✔ [4215/4778] Built CollatzPosDens.Seed.S05HistoryPrefix (4.6s)
+✔ [4216/4778] Built CollatzPosDens.Mixing.MxShComplement (8.8s)
+✔ [4217/4778] Built CollatzPosDens.Seed.S05ValuationCount (5.3s)
+✔ [4218/4778] Built CollatzPosDens.Seed.HistoryWeightSmall (4.0s)
+✔ [4219/4778] Built CollatzPosDens.Seed.Zn (5.1s)
+✔ [4220/4778] Built Level.Five.IntervalBounds (4.6s)
+✔ [4221/4778] Built CollatzPosDens.Terminal.AdmissibleScale (5.1s)
+✔ [4222/4778] Built CollatzPosDens.Terminal.TerminalShift (5.1s)
+✔ [4223/4778] Built CollatzPosDens.Seed.PullbackMean (5.3s)
+✔ [4224/4778] Built Level.Five.SmoothGain (4.7s)
+✔ [4225/4778] Built CollatzPosDens.Case3.C3H17ValuesDataNode (6.8s)
+✔ [4226/4778] Built CollatzPosDens.Case3.C3StageMap (4.1s)
+✔ [4227/4778] Built CollatzPosDens.Transfer.S02Epiece (4.7s)
+✔ [4228/4783] Built CollatzPosDens.Transfer.S02DFHead (4.4s)
+✔ [4229/4783] Built CollatzPosDens.FirstCrossing.FcFirstDeficit (6.0s)
+✔ [4230/4783] Built CollatzPosDens.StoppingTrace.TrDirectCertificateData13 (66s)
+✔ [4231/4783] Built CollatzPosDens.Transfer.S02Bstar (5.3s)
+✔ [4232/4783] Built CollatzPosDens.Seed.S05SelectedOffset (7.0s)
+✔ [4233/4783] Built CollatzPosDens.Case3.C3Big (5.5s)
+✔ [4234/4783] Built CollatzPosDens.Case3.C3Anchors (5.6s)
+✔ [4235/4783] Built CollatzPosDens.StoppingTrace.TrOversizeHit (5.6s)
+✔ [4236/4783] Built CollatzPosDens.Renewal.RnHorTail (8.1s)
+✔ [4237/4783] Built Level.Five.LargeTableDefs (3.1s)
+✔ [4238/4783] Built CollatzPosDens.Mixing.MxShGateMass (7.2s)
+✔ [4239/4783] Built CollatzPosDens.BlackSet.BkStarCase1 (5.2s)
+✔ [4240/4783] Built Level.Five.PrefixWeightCoeffs (4.0s)
+✔ [4241/4783] Built CollatzPosDens.BlackSet.BkCanonEdge (5.6s)
+✔ [4242/4783] Built CollatzPosDens.BlackSet.BkSizeNonneg (4.8s)
+✔ [4243/4783] Built CollatzPosDens.StoppingTrace.TrTreeCertificate (5.2s)
+✔ [4244/4783] Built CollatzPosDens.Case3.C3StageShift (4.9s)
+✔ [4245/4783] Built CollatzPosDens.StoppingTrace.TrEntryPrefix (4.9s)
+✔ [4246/4783] Built CollatzPosDens.CharSum.ChResidualReward (4.6s)
+✔ [4247/4783] Built CollatzPosDens.StoppingTrace.TrReward (4.7s)
+✔ [4248/4783] Built CollatzPosDens.CharSum.ChPaidRewardGeOld (4.7s)
+✔ [4249/4783] Built CollatzPosDens.CharSum.ChRewardBeyond (4.4s)
+✔ [4250/4783] Built CollatzPosDens.Mixing.MxShGateSquare (4.3s)
+✔ [4251/4783] Built CollatzPosDens.Mixing.MxSubmassLe (4.5s)
+✔ [4252/4783] Built CollatzPosDens.CharSum.ChPaidRewardCap (4.7s)
+✔ [4253/4783] Built CollatzPosDens.CharSum.ChPaidRewardBound (5.1s)
+✔ [4254/4783] Built CollatzPosDens.Mixing.MxPushforward (5.0s)
+✔ [4255/4783] Built CollatzPosDens.Characters.FxCharacterSum (6.4s)
+✔ [4256/4783] Built Level.Five.Filters (5.0s)
+✔ [4257/4783] Built CollatzPosDens.Mixing.MxShSliceConvolution (6.7s)
+✔ [4258/4783] Built CollatzPosDens.Seed.EndpointLarge (4.8s)
+✔ [4259/4783] Built CollatzPosDens.Seed.PullbackEval (4.6s)
+✔ [4260/4783] Built CollatzPosDens.Terminal.EndpointHeight (4.6s)
+✔ [4261/4783] Built CollatzPosDens.Seed.Histogram (4.4s)
+✔ [4262/4783] Built Level.Five.IntervalCyclic (3.6s)
+✔ [4263/4783] Built CollatzPosDens.Seed.GoodSeed (4.2s)
+✔ [4264/4783] Built CollatzPosDens.Terminal.ShiftRange (3.9s)
+✔ [4265/4783] Built CollatzPosDens.StoppingTrace.TrDirectCertificateData16 (82s)
+✔ [4266/4783] Built CollatzPosDens.Terminal.S06ShiftWindow (4.5s)
+✔ [4267/4783] Built CollatzPosDens.Terminal.MarkedMass (4.3s)
+✔ [4268/4783] Built CollatzPosDens.Terminal.UnweightedMass (4.4s)
+✔ [4269/4783] Built CollatzPosDens.Terminal.MarkedMassUnfiltered (4.5s)
+✔ [4270/4783] Built CollatzPosDens.FirstCrossing.FcDeficitBound (11s)
+✔ [4271/4783] Built CollatzPosDens.Case3.C3H17ValuesDataRow (8.3s)
+✔ [4272/4783] Built CollatzPosDens.CharSum.ChPenalty (28s)
+✔ [4273/4783] Built CollatzPosDens.StoppingTrace.TrDirectCertificateData6b (49s)
+✔ [4274/4783] Built CollatzPosDens.StoppingTrace.TrDirectCertificateData9b (50s)
+✔ [4275/4783] Built CollatzPosDens.StoppingTrace.TrDirectCertificateData9c (51s)
+✔ [4276/4783] Built CollatzPosDens.Case3.C3H17ValuesDataNodeCheck14 (16s)
+✔ [4277/4783] Built CollatzPosDens.Case3.C3H17ValuesDataNodeCheck11 (42s)
+✔ [4278/4783] Built CollatzPosDens.Case3.C3H17ValuesDataNodeCheck10 (52s)
+✔ [4279/4783] Built CollatzPosDens.Case3.C3StageTimes (3.2s)
+✔ [4280/4783] Built CollatzPosDens.Case3.C3H17ValuesDataNodeCheck09 (58s)
+✔ [4281/4786] Built CollatzPosDens.Case3.C3H17ValuesDataNodeCheck13 (24s)
+✔ [4282/4786] Built CollatzPosDens.Transfer.S02Budget (4.3s)
+✔ [4283/4786] Built CollatzPosDens.Transfer.S02EpieceValue (7.0s)
+✔ [4284/4786] Built CollatzPosDens.Seed.S05FirstBlockMass (5.2s)
+✔ [4285/4786] Built CollatzPosDens.Mixing.MxShLocal (3.6s)
+✔ [4286/4786] Built CollatzPosDens.Transfer.MxExactProfile (3.7s)
+✔ [4287/4786] Built CollatzPosDens.Case3.C3H17ValuesDataNodeCheck08 (67s)
+✔ [4288/4786] Built CollatzPosDens.Recipe.PhEmx (3.8s)
+✔ [4289/4786] Built Level.Five.LargeTable (2.9s)
+✔ [4290/4786] Built CollatzPosDens.Renewal.RnHorTailSharp (4.4s)
+✔ [4291/4786] Built CollatzPosDens.Case3.C3Cols (4.6s)
+✔ [4292/4786] Built CollatzPosDens.Transfer.S02Log2Bstar (6.3s)
+✔ [4293/4786] Built CollatzPosDens.Case3.C3H17ValuesDataNodeCheck07 (72s)
+✔ [4294/4786] Built CollatzPosDens.Case3.C3H17ValuesDataNodeCheck12 (35s)
+✔ [4295/4786] Built CollatzPosDens.Seed.S05HistFiberBound (6.4s)
+✔ [4296/4786] Built CollatzPosDens.StoppingTrace.TrClearMass (18s)
+✔ [4297/4786] Built CollatzPosDens.BlackSet.BkExitStrip (5.8s)
+✔ [4298/4786] Built CollatzPosDens.BlackSet.BkRightEdge (4.8s)
+✔ [4299/4786] Built CollatzPosDens.BlackSet.BkBlackOn (5.2s)
+✔ [4300/4786] Built CollatzPosDens.CharSum.ChInternalWeight (5.0s)
+✔ [4301/4786] Built CollatzPosDens.CharSum.ChPaidRewardNonneg (4.7s)
+✔ [4302/4786] Built CollatzPosDens.StoppingTrace.TrCount (5.1s)
+✔ [4303/4786] Built CollatzPosDens.Terminal.S06ClipLeRef (4.7s)
+✔ [4304/4786] Built CollatzPosDens.Case3.C3H17ValuesDataNodeCheck06 (79s)
+✔ [4305/4786] Built CollatzPosDens.Mixing.MxDftReduction (6.2s)
+✔ [4306/4786] Built CollatzPosDens.Mixing.MxOscForm (5.3s)
+✔ [4307/4786] Built CollatzPosDens.Terminal.S06EndpointFloor (5.0s)
+✔ [4308/4786] Built Level.Defs (5.3s)
+✔ [4309/4786] Built CollatzPosDens.Seed.EndpointRatio (5.7s)
+✔ [4310/4786] Built CollatzPosDens.CharSum.ChFrontPascal (6.4s)
+✔ [4311/4786] Built CollatzPosDens.Terminal.S06CensusUnfold (5.7s)
+✔ [4312/4786] Built CollatzPosDens.OrdinaryTime.S07SelectedPair (4.7s)
+✔ [4313/4786] Built CollatzPosDens.Case3.C3H17ValuesDataNodeCheck05 (84s)
+✔ [4314/4786] Built CollatzPosDens.Seed.ZnIncrementIdentity (7.7s)
+✔ [4315/4786] Built CollatzPosDens.Terminal.SourceUniqueHistory (4.5s)
+✔ [4316/4786] Built CollatzPosDens.Terminal.Sources (4.6s)
+✔ [4317/4786] Built CollatzPosDens.Case3.C3H17ValuesDataNodeCheck04 (89s)
+✔ [4318/4786] Built CollatzPosDens.FirstCrossing.CentralDeficitDecay (6.3s)
+✔ [4319/4786] Built CollatzPosDens.Case3.C3H17ValuesDataRowTab (6.7s)
+✔ [4320/4786] Built CollatzPosDens.FirstCrossing.FcLateSurvival (8.2s)
+✔ [4321/4786] Built CollatzPosDens.Case3.C3H17ValuesDataNodeCheck03 (95s)
+✔ [4322/4786] Built CollatzPosDens.Case3.C3H17ValuesDataRowCheck02 (13s)
+✔ [4323/4786] Built CollatzPosDens.Case3.C3H17ValuesDataNodeCheck02 (99s)
+✔ [4324/4786] Built CollatzPosDens.Case3.C3H17ValuesDataNodeCheck01 (105s)
+✔ [4325/4786] Built CollatzPosDens.Case3.C3H17ValuesDataRowCheck03 (22s)
+✔ [4326/4786] Built CollatzPosDens.CharSum.ChFactorPenalty (3.5s)
+✔ [4327/4786] Built CollatzPosDens.Case3.C3H17ValuesDataRowCheck04 (28s)
+✔ [4328/4786] Built CollatzPosDens.Case3.C3H17ValuesDataRowCheck05 (34s)
+✔ [4329/4786] Built CollatzPosDens.Case3.C3StageTimesB (2.9s)
+✔ [4330/4786] Built CollatzPosDens.Case3.C3H17ValuesDataRowCheck06 (39s)
+✔ [4331/4786] Built CollatzPosDens.Transfer.S02BudgetPlus (4.7s)
+✔ [4332/4786] Built CollatzPosDens.Mixing.MxShLocalAntitone (4.2s)
+✔ [4333/4786] Built CollatzPosDens.Case3.C3H17ValuesDataRowCheck07 (45s)
+✔ [4334/4786] Built CollatzPosDens.Mixing.MxBootDominate (4.4s)
+✔ [4335/4786] Built CollatzPosDens.Mixing.MxBootShift (4.1s)
+✔ [4336/4786] Built CollatzPosDens.Transfer.MxProfile (3.6s)
+✔ [4337/4786] Built CollatzPosDens.Mixing.MxExactProfileAntitone (4.4s)
+✔ [4338/4786] Built CollatzPosDens.Case3.C3H17ValuesDataRowCheck08 (50s)
+✔ [4339/4786] Built CollatzPosDens.Recipe.PhTailMainRatio (5.6s)
+✔ [4340/4786] Built CollatzPosDens.Case3.C3EprimeMass (4.5s)
+✔ [4341/4786] Built CollatzPosDens.Case3.C3BadMass (6.5s)
+✔ [4342/4786] Built CollatzPosDens.Recipe.PhTailMainStart (5.0s)
+✔ [4343/4786] Built CollatzPosDens.Seed.HistogramBound (4.9s)
+✔ [4344/4786] Built CollatzPosDens.BlackSet.BkStarCase2 (4.2s)
+✔ [4345/4786] Built CollatzPosDens.BlackSet.BkStarCase3 (3.8s)
+✔ [4346/4786] Built CollatzPosDens.Case3.C3H17ValuesDataRowCheck09 (56s)
+✔ [4347/4786] Built CollatzPosDens.CharSum.ChQfinite (4.3s)
+✔ [4348/4786] Built CollatzPosDens.CharSum.ChBlockReward (4.0s)
+✔ [4349/4786] Built CollatzPosDens.Case3.C3CapReward (4.1s)
+✔ [4350/4786] Built CollatzPosDens.StoppingTrace.TrRewardNonneg (3.7s)
+✔ [4351/4786] Built CollatzPosDens.CharSum.ChResidualNonneg (3.0s)
+✔ [4352/4786] Built CollatzPosDens.Case3.C3H17ValuesDataRowCheck10 (61s)
+✔ [4353/4786] Built CollatzPosDens.StoppingTrace.TrCountWhites (4.4s)
+✔ [4354/4786] Built CollatzPosDens.Case3.C3StageMoment (4.4s)
+✔ [4355/4786] Built CollatzPosDens.StoppingTrace.TrMoment (4.5s)
+✔ [4356/4786] Built CollatzPosDens.StoppingTrace.TrBridgeMass (4.6s)
+✔ [4357/4786] Built CollatzPosDens.StoppingTrace.TrKernel (4.7s)
+✔ [4358/4786] Built CollatzPosDens.StoppingTrace.TrWhiteCount (3.9s)
+✔ [4359/4786] Built CollatzPosDens.StoppingTrace.TrCountRaw (3.9s)
+✔ [4360/4786] Built CollatzPosDens.StoppingTrace.TrCountConcat (4.1s)
+✔ [4361/4786] Built CollatzPosDens.Terminal.S06ClipRemainderNonneg (3.6s)
+✔ [4362/4786] Built CollatzPosDens.Case3.C3H17ValuesDataRowCheck11 (67s)
+✔ [4363/4786] Built CollatzPosDens.StoppingTrace.TrDirectCertificateData9 (44s)
+✔ [4364/4786] Built Level.Five.PrefixMarkDefs (4.5s)
+✔ [4365/4786] Built CollatzPosDens.Mixing.MxOscTelescope (3.8s)
+✔ [4366/4786] Built Level.bridge (4.8s)
+✔ [4367/4786] Built CollatzPosDens.Terminal.S06ClipDeficit (6.9s)
+✔ [4368/4786] Built CollatzPosDens.StoppingTrace.TrDirectCertificateData6 (52s)
+✔ [4369/4786] Built Level.FormA.Main (6.1s)
+✔ [4370/4786] Built CollatzPosDens.Terminal.ShiftCount (5.3s)
+✔ [4371/4786] Built CollatzPosDens.OrdinaryTime.S07FullWord (5.2s)
+✔ [4372/4786] Built Level.lemma3_numeric (7.3s)
+⚠ [4373/4786] Built Level.FixedTime.Word (6.5s)
+warning: Level/FixedTime/Word.lean:340:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Word.lean:344:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Word.lean:352:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Level/FixedTime/Word.lean:386:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Level/FixedTime/Word.lean:518:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [4374/4786] Built CollatzPosDens.Terminal.Overlap (6.5s)
+✔ [4375/4786] Built CollatzPosDens.Case3.C3H17ValuesDataRowCheck12 (74s)
+✔ [4376/4786] Built CollatzPosDens.OrdinaryTime.LogSourceLower (7.4s)
+✔ [4377/4786] Built CollatzPosDens.Case3.C3H17ValuesDataNodeSpec (4.5s)
+✔ [4378/4786] Built CollatzPosDens.Transfer.S02BudgetLe (4.5s)
+✔ [4379/4786] Built CollatzPosDens.Terminal.SourceWindow (7.7s)
+✔ [4380/4786] Built CollatzPosDens.Seed.S05LaterBlocksMass (6.0s)
+✔ [4381/4786] Built CollatzPosDens.Terminal.S06Tj (4.4s)
+✔ [4382/4786] Built CollatzPosDens.Mixing.MxProfileAntitone (5.2s)
+✔ [4383/4786] Built CollatzPosDens.Recipe.PhEj (4.1s)
+✔ [4384/4786] Built CollatzPosDens.Mixing.MxExactProfileLe (6.5s)
+✔ [4385/4786] Built CollatzPosDens.BlackSet.BkClaimStar (4.2s)
+✔ [4386/4786] Built CollatzPosDens.Mixing.MxProfilePower (7.7s)
+✔ [4387/4786] Built CollatzPosDens.CharSum.ChQfiniteBeyond (4.0s)
+✔ [4388/4786] Built CollatzPosDens.Seed.PairingSharp (4.9s)
+✔ [4389/4786] Built CollatzPosDens.CharSum.ChQfiniteStable (4.3s)
+✔ [4390/4786] Built CollatzPosDens.CharSum.ChQ (4.1s)
+✔ [4391/4786] Built CollatzPosDens.CharSum.ChQfiniteStep (4.1s)
+✔ [4392/4786] Built CollatzPosDens.CharSum.ChQfiniteRange (4.1s)
+✔ [4393/4786] Built CollatzPosDens.Case3.C3H17ValuesDataRowCheck13 (79s)
+✔ [4394/4786] Built CollatzPosDens.CharSum.ChRawPenalty (4.6s)
+✔ [4395/4791] Built CollatzPosDens.Case3.C3FactorReward (4.0s)
+✔ [4396/4791] Built CollatzPosDens.CharSum.ChInternalRange (3.0s)
+✔ [4397/4791] Built CollatzPosDens.StoppingTrace.TrCountMono (4.0s)
+✔ [4398/4791] Built CollatzPosDens.StoppingTrace.TrBridgeMassLe (4.2s)
+✔ [4399/4791] Built CollatzPosDens.Case3.C3StageMass (4.1s)
+✔ [4400/4791] Built CollatzPosDens.StoppingTrace.TrLow (4.2s)
+✔ [4401/4791] Built CollatzPosDens.StoppingTrace.TrCrossingReward (4.1s)
+✔ [4402/4791] Built CollatzPosDens.StoppingTrace.TrMomentBlack (4.8s)
+✔ [4403/4791] Built CollatzPosDens.StoppingTrace.TrDirectCertificate (4.2s)
+✔ [4404/4791] Built CollatzPosDens.OrdinaryTime.SourceOdd (4.0s)
+✔ [4405/4791] Built CollatzPosDens.StoppingTrace.TrTreeLeafReward (5.9s)
+✔ [4406/4791] Built Level.Five.PrefixMarkLaw (5.1s)
+✔ [4407/4791] Built Level.Five.ClassWordCode (4.9s)
+✔ [4408/4791] Built CollatzPosDens.OrdinaryTime.OrbitLarge (5.8s)
+✔ [4409/4791] Built CollatzPosDens.Terminal.Coverage (5.6s)
+✔ [4410/4791] Built CollatzPosDens.Transfer.S02BudgetLem (5.2s)
+✔ [4411/4791] Built CollatzPosDens.Case3.C3H17ValuesDataRowSpecA (6.3s)
+✔ [4412/4791] Built CollatzPosDens.OrdinaryTime.ValuationLower (7.4s)
+✔ [4413/4791] Built Level.Five.Clock (6.8s)
+✔ [4414/4791] Built CollatzPosDens.Terminal.S06PairWeight (5.4s)
+✔ [4415/4791] Built CollatzPosDens.Seed.S05TupleMass (5.0s)
+✔ [4416/4791] Built CollatzPosDens.Case3.C3H17ValuesDataRowCheck14 (88s)
+✔ [4417/4791] Built CollatzPosDens.BlackSet.BkSourceMem (4.8s)
+✔ [4418/4791] Built CollatzPosDens.BlackSet.BkCoherentTop (5.2s)
+✔ [4419/4791] Built CollatzPosDens.Recipe.PhEjSplit (7.3s)
+✔ [4420/4791] Built CollatzPosDens.Case3.C3H (4.7s)
+✔ [4421/4791] Built CollatzPosDens.CharSum.ChQBeyond (4.9s)
+✔ [4422/4791] Built CollatzPosDens.Terminal.LengthRemoved (5.6s)
+✔ [4423/4791] Built CollatzPosDens.CharSum.ChQHorizon (5.1s)
+✔ [4424/4791] Built CollatzPosDens.CharSum.ChQm (5.0s)
+✔ [4425/4791] Built CollatzPosDens.CharSum.ChQRange (4.6s)
+✔ [4426/4791] Built CollatzPosDens.StoppingTrace.TrPassageDeficit (4.9s)
+✔ [4427/4795] Built CollatzPosDens.StoppingTrace.TrTraceEvent (4.4s)
+✔ [4428/4795] Built CollatzPosDens.StoppingTrace.TrSurvivalFirstHit (4.6s)
+✔ [4429/4795] Built CollatzPosDens.Case3.C3StageMomentBlack (5.5s)
+✔ [4430/4795] Built CollatzPosDens.Case3.C3H17ValuesDataRowCheck15 (94s)
+✔ [4431/4795] Built Level.Five.PrefixMarkStep (5.6s)
+✔ [4432/4795] Built CollatzPosDens.Terminal.Charge (4.9s)
+✔ [4433/4795] Built CollatzPosDens.OrdinaryTime.Telescope (5.7s)
+✔ [4434/4795] Built Level.Five.ClockCount (5.9s)
+✔ [4435/4795] Built Level.Five.PrefixMarkMax (6.6s)
+✔ [4436/4795] Built CollatzPosDens.BlackSet.BkCover (4.9s)
+✔ [4437/4795] Built CollatzPosDens.Terminal.S06CensusError (6.3s)
+✔ [4438/4795] Built Level.Five.ClockRanges (7.6s)
+✔ [4439/4796] Built CollatzPosDens.Seed.S05GoodResidue (6.3s)
+✔ [4440/4800] Built CollatzPosDens.CharSum.ChOddDyadicExitStrip (5.2s)
+✔ [4441/4800] Built CollatzPosDens.CharSum.ChColtopAngle (5.1s)
+✔ [4442/4800] Built CollatzPosDens.Terminal.S06TerminalSmall (18s)
+✔ [4443/4802] Built CollatzPosDens.StoppingTrace.TrNextStop (5.7s)
+✔ [4444/4802] Built CollatzPosDens.BlackSet.BkCoherent (4.6s)
+✔ [4445/4803] Built CollatzPosDens.CharSum.ChColtopOdd (5.5s)
+✔ [4446/4803] Built CollatzPosDens.CharSum.ChQRecursion (4.6s)
+✔ [4447/4803] Built CollatzPosDens.CharSum.ChQmNonempty (4.5s)
+✔ [4448/4804] Built CollatzPosDens.CharSum.ChQmSetBound (4.5s)
+✔ [4449/4804] Built Level.Five.BabyTransfer (5.3s)
+✔ [4450/4804] Built Level.Five.ClockWord (5.2s)
+✔ [4451/4804] Built CollatzPosDens.Seed.GoodSeedExists (5.2s)
+✔ [4452/4804] Built CollatzPosDens.CharSum.ChFrontEnd (7.8s)
+✔ [4453/4805] Built CollatzPosDens.BlackSet.BkDisjoint (5.1s)
+✔ [4454/4805] Built CollatzPosDens.StoppingTrace.TrSurvivalTime (5.6s)
+✔ [4455/4805] Built CollatzPosDens.Case3.C3SmallNextStop (5.0s)
+✔ [4456/4805] Built Level.lemma3_core (8.1s)
+✔ [4457/4805] Built CollatzPosDens.CharSum.ChQRecursionLe (5.4s)
+✔ [4458/4807] Built CollatzPosDens.Case3.C3H17ValuesDataRowCheck16 (101s)
+✔ [4459/4807] Built CollatzPosDens.CharSum.ChOddDyadicExit (6.8s)
+✔ [4460/4807] Built CollatzPosDens.Case3.C3HStep (4.7s)
+✔ [4461/4807] Built CollatzPosDens.Case3.C3H17CrossingCost (7.8s)
+✔ [4462/4807] Built CollatzPosDens.CharSum.ChQmLePow (4.2s)
+✔ [4463/4809] Built CollatzPosDens.OrdinaryTime.Kappa (10s)
+✔ [4464/4809] Built CollatzPosDens.CharSum.ChQmBounded (4.2s)
+✔ [4465/4809] Built CollatzPosDens.CharSum.ChQmDominate (3.0s)
+✔ [4466/4809] Built CollatzPosDens.StoppingTrace.TrTreeAngle (8.2s)
+✔ [4467/4809] Built Level.Five.BabyEstimate (4.7s)
+✔ [4468/4814] Built CollatzPosDens.Case3.C3GapTop (4.0s)
+✔ [4469/4814] Built Level.Five.ClockLevel (4.8s)
+✔ [4470/4814] Built CollatzPosDens.Case3.C3Close (4.1s)
+✔ [4471/4819] Built CollatzPosDens.Case3.C3AnchorSep (5.4s)
+✔ [4472/4819] Built CollatzPosDens.Case3.C3HIterate (5.4s)
+✔ [4473/4819] Built CollatzPosDens.StoppingTrace.TrExitReward (6.1s)
+✔ [4474/4819] Built CollatzPosDens.Case3.C3H17RowCost (6.2s)
+✔ [4475/4819] Built CollatzPosDens.StoppingTrace.TrGapThreePassage (6.4s)
+✔ [4476/4821] Built CollatzPosDens.FourierDecay.ChQmThreshold (5.4s)
+✔ [4477/4821] Built CollatzPosDens.Case3.C3H17ValuesDataRowSpecB (7.0s)
+✔ [4478/4821] Built CollatzPosDens.Case3.C3PaidPassage (5.9s)
+✔ [4479/4822] Built CollatzPosDens.CharSum.ChBoundarySuffices (5.2s)
+✔ [4480/4822] Built CollatzPosDens.OrdinaryTime.CkAccelTime (5.3s)
+✔ [4481/4822] Built CollatzPosDens.CharSum.ChBoundaryStep (5.1s)
+✔ [4482/4824] Built Level.Five.BabySound (5.5s)
+✔ [4483/4824] Built Level.Five.ClockPair (5.5s)
+✔ [4484/4824] Built Level.Family.Huber (3.4s)
+✔ [4486/4867] Built CollatzPosDens.FourierDecay.ChQPointwise (4.7s)
+✔ [4487/4867] Built CollatzPosDens.StoppingTrace.TrTreeTailReward (5.1s)
+✔ [4488/4867] Built Level.Five.ClockLate (5.6s)
+✔ [4489/4867] Built CollatzPosDens.Case3.C3PaidLaw (4.7s)
+✔ [4490/4867] Built CollatzPosDens.Case3.C3GoodMarginal (4.8s)
+✔ [4491/4867] Built CollatzPosDens.Case3.C3PaidDom (4.7s)
+✔ [4492/4867] Built CollatzPosDens.StoppingTrace.TrPassageBound (6.4s)
+✔ [4493/4867] Built CollatzPosDens.Case3.C3H17Values (5.8s)
+✔ [4494/4867] Built CollatzPosDens.Monotone.MoHoldAverage (4.6s)
+✔ [4495/4867] Built CollatzPosDens.Case3.C3Near (7.5s)
+✔ [4496/4867] Built Level.Five.Baby (4.6s)
+✔ [4497/4867] Built CollatzPosDens.OrdinaryTime.Time (13s)
+✔ [4498/4867] Built CollatzPosDens.Case3.C3TimedStages (16s)
+✔ [4499/4867] Built Level.Five.ClockLateRanges (4.2s)
+✔ [4500/4867] Built CollatzPosDens.Case3.C3Continuation (4.0s)
+✔ [4501/4867] Built CollatzPosDens.StoppingTrace.TrTreeCylinderBound (5.2s)
+✔ [4502/4867] Built CollatzPosDens.Case3.C3AffineEnvelope (3.9s)
+✔ [4503/4867] Built CollatzPosDens.StoppingTrace.TrBridgePositive (4.2s)
+✔ [4504/4867] Built CollatzPosDens.Monotone.MoCase1 (3.8s)
+✔ [4505/4867] Built CollatzPosDens.StoppingTrace.TrPassageAll (4.7s)
+✔ [4506/4867] Built CollatzPosDens.Case3.C3InitialMass (6.0s)
+✔ [4507/4867] Built CollatzPosDens.StoppingTrace.TrZeroGapTree (2.9s)
+✔ [4508/4867] Built CollatzPosDens.StoppingTrace.TrDirectPositive (2.9s)
+✔ [4509/4867] Built CollatzPosDens.StoppingTrace.TrKernelOne (2.4s)
+✔ [4510/4867] Built CollatzPosDens.Case3.C3FutureMass (4.0s)
+✔ [4511/4867] Built CollatzPosDens.StoppingTrace.TrKernelTwo (2.2s)
+✔ [4512/4867] Built CollatzPosDens.Case3.C3EntryLarge (1.0s)
+✔ [4513/4867] Built CollatzPosDens.Transfer.S02TraceTerm (1.9s)
+✔ [4514/4867] Built CollatzPosDens.Case3.C3FilteredPacking (9.7s)
+✔ [4515/4867] Built CollatzPosDens.Case3.C3StageMassBound (2.5s)
+✔ [4516/4867] Built CollatzPosDens.StoppingTrace.TrLemma79 (2.2s)
+✔ [4517/4867] Built CollatzPosDens.StoppingTrace.TrDiscountedTrace (2.1s)
+✔ [4518/4867] Built CollatzPosDens.Case3.C3StageTrace (2.3s)
+✔ [4519/4867] Built CollatzPosDens.Case3.C3OutsideMass (4.8s)
+✔ [4520/4867] Built CollatzPosDens.Case3.C3StageDiscount (2.1s)
+✔ [4521/4867] Built CollatzPosDens.Case3.C3EstarMass (8.0s)
+✔ [4522/4867] Built CollatzPosDens.Case3.C3NeartopPaid (5.3s)
+✔ [4523/4867] Built CollatzPosDens.Case3.C3Case3 (5.4s)
+✔ [4524/4867] Built CollatzPosDens.Monotone.MoMonotonicity (2.0s)
+✔ [4525/4867] Built CollatzPosDens.FourierDecay.ChPrimitiveDecay (3.1s)
+✔ [4526/4867] Built CollatzPosDens.Mixing.MxTailDecay (2.6s)
+✔ [4527/4867] Built CollatzPosDens.Mixing.MxShGateOsc (2.7s)
+✔ [4528/4867] Built CollatzPosDens.Mixing.MxShRetainedOsc (2.6s)
+✔ [4529/4867] Built CollatzPosDens.Mixing.MxShJoint (2.6s)
+✔ [4530/4867] Built CollatzPosDens.Mixing.MxBootChain (2.6s)
+✔ [4531/4867] Built CollatzPosDens.Mixing.Mixing (2.1s)
+✔ [4532/4867] Built CollatzPosDens.Terminal.S06ClipRemainderMean (2.4s)
+✔ [4533/4867] Built CollatzPosDens.FiniteTransfer.TransferEstimate (2.7s)
+✔ [4534/4867] Built CollatzPosDens.Terminal.S06ClipCensus (2.9s)
+✔ [4535/4867] Built CollatzPosDens.Seed.CentralIncrement (2.8s)
+⚠ [4536/4867] Built Level.FixedTime.Transfer (3.8s)
+warning: Level/FixedTime/Transfer.lean:245:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Transfer.lean:309:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Transfer.lean:322:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Transfer.lean:419:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Transfer.lean:422:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Level/FixedTime/Transfer.lean:425:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Transfer.lean:432:32: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Transfer.lean:448:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Transfer.lean:453:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Transfer.lean:453:36: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Transfer.lean:456:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Level/FixedTime/Transfer.lean:456:45: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Level/FixedTime/Transfer.lean:457:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Level/FixedTime/Transfer.lean:457:43: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Level/FixedTime/Transfer.lean:611:57: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [4537/4867] Built CollatzPosDens.Terminal.S06UnfilteredError (3.9s)
+✔ [4538/4867] Built Level.Five.HeadStopDefs (5.3s)
+✔ [4539/4867] Built Level.Five.MarkedBandDefs (5.4s)
+✔ [4540/4867] Built Level.Five.VisitFutureDefs (5.4s)
+✔ [4541/4867] Built Level.Five.HeadCutDefs (5.5s)
+✔ [4542/4867] Built Level.Five.HeadCollisionDefs (5.8s)
+✔ [4543/4867] Built Level.Five.SwapWord (6.1s)
+✔ [4544/4867] Built Level.FixedTime.Count (6.9s)
+✔ [4545/4867] Built CollatzPosDens.Terminal.TerminalTransport (7.6s)
+✔ [4546/4867] Built CollatzPosDens.Recipe.PhEjGeometric (9.8s)
+✔ [4547/4867] Built Level.Five.MarkedStreamDefs (4.3s)
+✔ [4548/4867] Built Level.Five.HeadStop (4.0s)
+✔ [4549/4867] Built Level.Five.HeadCollisionPack (4.5s)
+✔ [4550/4867] Built Level.Five.SwapWordMoment (4.6s)
+✔ [4551/4867] Built Level.Dyadic.Core (3.0s)
+✔ [4552/4867] Built Level.Five.VisitTailFair (4.3s)
+✔ [4553/4867] Built Level.FixedTime.Schedule (4.7s)
+✔ [4554/4867] Built CollatzPosDens.Recipe.NstarTail (4.5s)
+✔ [4555/4867] Built Level.Five.FiltersLowWord (4.5s)
+✔ [4556/4867] Built Level.Five.HeadCollision (5.0s)
+✔ [4557/4867] Built Level.Five.SwapWordExchange (5.5s)
+✔ [4558/4867] Built Level.Dyadic.Center (6.3s)
+✔ [4559/4867] Built Level.Six.AnglePhase (6.7s)
+✔ [4560/4867] Built Level.Five.VisitTail (6.4s)
+✔ [4561/4867] Built Level.Five.HeadClip (6.1s)
+✔ [4562/4867] Built Level.Dyadic.Bin (6.8s)
+✔ [4563/4867] Built Level.Dyadic.Phase (6.8s)
+✔ [4564/4867] Built Level.Dyadic.Cut (6.8s)
+✔ [4565/4867] Built CollatzPosDens.Seed.ZTail (4.6s)
+⚠ [4566/4867] Built Level.FixedTime.Propagation (7.6s)
+warning: Level/FixedTime/Propagation.lean:125:22: Variable name `hσ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hσ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Level/FixedTime/Propagation.lean:141:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Propagation.lean:141:49: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Propagation.lean:141:60: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Propagation.lean:144:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Level/FixedTime/Propagation.lean:144:58: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Propagation.lean:144:69: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Level/FixedTime/Propagation.lean:145:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Level/FixedTime/Propagation.lean:145:56: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Level/FixedTime/Propagation.lean:149:26: Variable name `hσ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hσ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Level/FixedTime/Propagation.lean:190:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Propagation.lean:198:19: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Propagation.lean:202:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Level/FixedTime/Propagation.lean:277:19: Variable name `hσ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hσ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Level/FixedTime/Propagation.lean:305:29: Variable name `hσ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hσ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Level/FixedTime/Propagation.lean:341:26: Variable name `hσ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hσ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Level/FixedTime/Propagation.lean:426:42: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [4567/4867] Built Level.Dyadic.Group (4.9s)
+✔ [4568/4867] Built Level.Five.HeadBoundCost (5.0s)
+✔ [4569/4867] Built Level.Dyadic.Order (5.2s)
+✔ [4570/4867] Built CollatzPosDens.Terminal.MarkLower (5.0s)
+✔ [4571/4867] Built Level.Five.KrawPhaseWord (5.5s)
+✔ [4572/4867] Built Level.Five.SwapErrorPair (5.5s)
+✔ [4573/4867] Built Level.Five.LateBandsWindow (5.7s)
+✔ [4574/4867] Built Level.Five.Family (4.5s)
+✔ [4575/4867] Built Level.Dyadic.Short (4.5s)
+✔ [4576/4867] Built Level.Five.VisitFutureStep (5.8s)
+✔ [4577/4867] Built CollatzPosDens.Terminal.ULower (6.1s)
+✔ [4578/4867] Built Level.Five.SwapErrorCount (5.9s)
+✔ [4579/4867] Built Level.Five.VisitDefs (5.4s)
+✔ [4580/4867] Built Level.Five.KrawPhaseEnergy (6.0s)
+✔ [4581/4867] Built Level.Five.FiltersLow (5.5s)
+✔ [4582/4867] Built Level.Five.KrawMoment (6.3s)
+⚠ [4583/4867] Built Level.FixedTime.Terminal (10s)
+warning: Level/FixedTime/Terminal.lean:135:61: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Terminal.lean:185:12: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Level/FixedTime/Terminal.lean:596:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Terminal.lean:606:19: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Terminal.lean:610:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [4584/4867] Built Level.Five.PrefixMarkCut (6.4s)
+✔ [4585/4867] Built Level.Five.PrefixCrestCutoff (6.1s)
+✔ [4586/4867] Built Level.Five.SwapErrorPhase (5.6s)
+✔ [4587/4867] Built Level.Five.HeadCutVisitDefs (5.8s)
+✔ [4588/4867] Built Level.Five.VisitFuturePotential (6.0s)
+✔ [4589/4867] Built Level.Five.LargePriceDefs (5.0s)
+✔ [4590/4867] Built Level.Five.PrefixMarkGroup (6.0s)
+✔ [4591/4867] Built Level.Five.VisitLowRise (6.4s)
+✔ [4592/4867] Built Level.Five.HeadCut (6.1s)
+✔ [4593/4867] Built Level.Five.KrawPhase (6.7s)
+✔ [4594/4867] Built Level.Five.HeadLiftDft (6.4s)
+✔ [4595/4867] Built CollatzPosDens.Main.MnInternal (11s)
+✔ [4596/4867] Built Level.Five.VisitFuture (6.0s)
+✔ [4597/4867] Built Level.Five.HeadCutVisitFair (7.2s)
+✔ [4598/4867] Built Level.Five.KrawErrorPhase (7.8s)
+✔ [4599/4867] Built Level.Five.SwapError (7.8s)
+✔ [4600/4867] Built Level.Five.LargeUpperFrac (7.4s)
+✔ [4601/4867] Built Level.Five.PrefixMark (7.4s)
+✔ [4602/4867] Built Level.Five.PrefixMarkSlice (7.5s)
+✔ [4603/4867] Built Level.Five.HeadCutSum (7.2s)
+✔ [4604/4867] Built Level.Five.HeadLift (7.2s)
+✔ [4605/4867] Built Level.Five.KrawCombineCost (7.4s)
+⚠ [4606/4867] Built Level.FixedTime.Census (18s)
+warning: Level/FixedTime/Census.lean:367:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Census.lean:367:65: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Census.lean:382:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Level/FixedTime/Census.lean:382:78: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Level/FixedTime/Census.lean:402:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Level/FixedTime/Census.lean:412:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Census.lean:829:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Level/FixedTime/Census.lean:854:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [4607/4867] Built Level.Five.PrefixCrestPhase (5.9s)
+✔ [4608/4867] Built Level.Five.PrefixMarkSlope (6.2s)
+✔ [4609/4867] Built Level.Five.PrefixCrestMean (6.3s)
+✔ [4610/4867] Built Level.Five.MarkedStreamCore (6.5s)
+✔ [4611/4867] Built Level.Five.LargeUpper (6.6s)
+✔ [4612/4867] Built Level.Five.MarkedBandFourier (6.5s)
+✔ [4613/4867] Built Level.Five.HeadCutVisits (6.7s)
+✔ [4614/4867] Built Level.Five.HeadBoundSum (6.6s)
+✔ [4615/4867] Built Level.Five.KrawCombine (6.7s)
+✔ [4616/4867] Built Level.Five.PrefixMarkSwap (4.2s)
+✔ [4617/4867] Built Level.Five.MarkedStreamCut (4.1s)
+✔ [4618/4867] Built Level.Five.LongSkipPrice (4.4s)
+✔ [4619/4867] Built Level.Five.LargePrice (4.5s)
+✔ [4620/4867] Built Level.Five.KrawErrorFixed (4.1s)
+✔ [4621/4867] Built Level.clock_mninternal (14s)
+✔ [4622/4867] Built Level.Five.PrefixMarkShort (2.9s)
+✔ [4623/4867] Built Level.Five.KrawError (2.8s)
+✔ [4624/4867] Built Level.Five.PrefixCrestLive (2.9s)
+✔ [4625/4867] Built Level.Final (2.9s)
+✔ [4626/4867] Built Level.FixedTime.Clock (10s)
+✔ [4627/4867] Built Level.Five.PrefixMarkPeak (3.8s)
+✔ [4628/4867] Built Level.Five.PrefixCrest (3.8s)
+✔ [4629/4867] Built Level.Five.KrawErrorTable (4.0s)
+✔ [4630/4867] Built Level.Param (4.2s)
+✔ [4631/4867] Built Level.Five.PrefixWeightPeak (3.1s)
+✔ [4632/4867] Built Level.Five.MediumCutSuffix (3.2s)
+✔ [4633/4867] Built Level.Five.LongSkip (5.0s)
+✔ [4634/4867] Built Level.Five.PrefixWeight (4.9s)
+✔ [4635/4867] Built Level.Five.PrefixCrestLarge (5.6s)
+✔ [4636/4867] Built Level.Five.MediumCut (5.7s)
+✔ [4637/4867] Built Level.FormA.Korobov (8.8s)
+✔ [4638/4867] Built Level.Five.MediumCutPeak (4.0s)
+✔ [4639/4867] Built Level.Five.PrefixCrestTarget (6.8s)
+✔ [4640/4867] Built Level.FormA.VdC (7.6s)
+✔ [4641/4867] Built Level.Five.PrefixCrestReduce (4.5s)
+✔ [4642/4867] Built Level.FormA.Elementary (3.7s)
+✔ [4643/4867] Built Level.Five.PrefixCrestFinal (2.9s)
+✔ [4644/4867] Built Level.Five.MarkedStream (3.5s)
+✔ [4645/4867] Built Level.FixedTime.Seed (5.7s)
+✔ [4646/4867] Built Level.Five.HeadBound (5.5s)
+✔ [4647/4867] Built Level.Five.MarkedStreamFuture (5.8s)
+✔ [4648/4867] Built Level.FixedTime.Main (7.0s)
+✔ [4649/4867] Built Level.Five.HeadCutFuture (5.9s)
+✔ [4650/4867] Built Level.Five.MarkedStreamMoment (6.2s)
+✔ [4651/4867] Built Level.Five.HeadCutVisitStop (5.4s)
+✔ [4652/4867] Built Level.Five.HeadCutTerminal (6.2s)
+✔ [4653/4867] Built Level.Five.HeadCutVisitCap (8.1s)
+✔ [4654/4867] Built Level.Advance.Window (19s)
+⚠ [4655/4867] Built Level.FixedTime.Rows (20s)
+warning: Level/FixedTime/Rows.lean:101:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:221:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:223:26: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:226:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:229:46: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:280:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Rows.lean:308:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Rows.lean:320:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:328:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:341:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:381:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:386:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:380:24: This simp argument is unused:
+  sum_range_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumUpTo]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Level/FixedTime/Rows.lean:393:56: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:393:40: This simp argument is unused:
+  sum_range_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [radSum, sumUpTo]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Level/FixedTime/Rows.lean:390:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Rows.lean:442:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:446:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:483:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:492:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:570:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:574:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Rows.lean:589:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:595:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:593:0: automatically included section variable(s) unused in theorem `CollatzPosDens.Level.FixedTime.mkRow_lmax_ge`:
+  hR
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hR in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Level/FixedTime/Rows.lean:604:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:654:41: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:723:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:726:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:731:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:792:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Rows.lean:814:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:856:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:850:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Rows.lean:875:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Rows.lean:899:0: automatically included section variable(s) unused in theorem `CollatzPosDens.Level.FixedTime.mkRow_hoeff`:
+  hR
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hR in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Level/FixedTime/Rows.lean:909:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:907:0: automatically included section variable(s) unused in theorem `CollatzPosDens.Level.FixedTime.mkRow_mT_ge`:
+  hR
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hR in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Level/FixedTime/Rows.lean:917:0: automatically included section variable(s) unused in theorem `CollatzPosDens.Level.FixedTime.mkRow_dT_ge`:
+  hR
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hR in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Level/FixedTime/Rows.lean:925:0: automatically included section variable(s) unused in theorem `CollatzPosDens.Level.FixedTime.mkRow_overlap`:
+  hR
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hR in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Level/FixedTime/Rows.lean:933:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Rows.lean:944:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Rows.lean:979:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1015:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1037:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1056:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1092:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                ↓
+  ⏎    nlinarith⏎⏎  have : 242 * (53 + 2 * Real.log v) * v ≤ 242 * (53 + 2 * (v / 2.718)) * v := by⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: Level/FixedTime/Rows.lean:1079:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Rows.lean:1102:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1105:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1116:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1138:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1153:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1158:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Rows.lean:1217:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1263:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1264:24: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1268:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1305:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1338:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1345:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1355:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Rows.lean:1356:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Rows.lean:1370:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Rows.lean:1382:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Rows.lean:1402:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Rows.lean:1461:14: exponent 352 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+✔ [4656/4867] Built Level.Five.HeadCutVisitEnergy (4.1s)
+✔ [4657/4867] Built Level.Local.Data (2.8s)
+⚠ [4658/4867] Built Level.FixedTime.Budget (5.8s)
+warning: Level/FixedTime/Budget.lean:31:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Budget.lean:32:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Budget.lean:62:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                 ↓
+  ⏎      exact hB⏎⏎    have h2 := Real.log_le_log (div_pos hB0 hB10) h1⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: Level/FixedTime/Budget.lean:84:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Budget.lean:106:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Budget.lean:113:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Budget.lean:138:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                                                             ↓
+  ⏎    show (2 : ℝ) ^ (88 : ℝ) = 2 ^ (88 : ℕ) by exact_mod_cast Real.rpow_natCast 2 88] at h1⏎⏎  rw [e]⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: Level/FixedTime/Budget.lean:216:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Budget.lean:221:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Budget.lean:228:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Budget.lean:245:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Budget.lean:260:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+✔ [4659/4867] Built Level.Local.Transfer (5.1s)
+✔ [4660/4867] Built Level.Six.TerminalData (6.4s)
+⚠ [4661/4867] Built Level.FixedTime.Tail (13s)
+warning: Level/FixedTime/Tail.lean:99:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Tail.lean:170:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Tail.lean:253:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+✔ [4662/4867] Built Level.Six.RowBase (10s)
+✔ [4663/4867] Built Level.Six.Terminal (13s)
+✔ [4664/4867] Built Level.Six.RowClock (3.6s)
+⚠ [4665/4867] Built Level.FixedTime.Cert (9.1s)
+warning: Level/FixedTime/Cert.lean:99:12: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Cert.lean:101:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: Level/FixedTime/Cert.lean:258:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: Level/FixedTime/Cert.lean:307:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+✔ [4666/4867] Built Level.Six.Potential (3.2s)
+✔ [4667/4867] Built Level.FixedTime.RowBudget (3.0s)
+✔ [4668/4867] Built Level.Six.RowPack (4.6s)
+✔ [4669/4867] Built Level.Route.Defs (2.9s)
+✔ [4670/4867] Built Level.Six.RowBudget (3.7s)
+✔ [4671/4867] Built Level.Route.Fiber (3.5s)
+✔ [4672/4867] Built Level.Route.Reach (3.5s)
+✔ [4673/4867] Built Level.Route.Growth (3.9s)
+✔ [4674/4867] Built Level.Six.RowPrefix (3.9s)
+✔ [4675/4867] Built Level.Route.MaxFiber (2.9s)
+✔ [4676/4867] Built Level.Route.Slices (2.0s)
+✔ [4677/4867] Built Level.Six.Row (2.8s)
+✔ [4678/4867] Built Level.Route.Transfer (2.9s)
+✔ [4679/4867] Built Level.Route.MDefs (2.4s)
+✔ [4680/4867] Built Level.Six.SelectorMass (3.3s)
+✔ [4681/4867] Built Level.Five.BlockDefs (4.5s)
+✔ [4682/4867] Built Level.Five.PriceLift (4.8s)
+✔ [4683/4867] Built Level.Five.FirstMass (4.6s)
+✔ [4684/4867] Built Level.Five.PriceUpper (5.2s)
+✔ [4685/4867] Built Level.Five.PricePair (5.6s)
+✔ [4686/4867] Built Level.Route.MPetridis (5.6s)
+✔ [4687/4867] Built Level.Five.TelescopeDefs (4.4s)
+✔ [4688/4867] Built Level.Five.HarperData (4.6s)
+✔ [4689/4867] Built Level.Five.BlockTrace (4.7s)
+✔ [4690/4867] Built Level.Five.BlockLead (4.9s)
+✔ [4691/4867] Built Level.Five.FirstSupport (5.3s)
+✔ [4692/4867] Built Level.Five.EarlyPack (5.5s)
+✔ [4693/4867] Built Level.Five.PriceMoment (5.7s)
+✔ [4694/4867] Built Level.Five.CapacityHarper (8.1s)
+✔ [4695/4867] Built Level.Five.HarperReplay (7.0s)
+✔ [4696/4867] Built Level.Five.HarperCurve (8.5s)
+✔ [4697/4867] Built Level.Five.BlockScale (8.4s)
+✔ [4698/4867] Built Level.Five.ClockTrace (8.9s)
+✔ [4699/4867] Built Level.Family.Columns (9.2s)
+✔ [4700/4867] Built Level.Family.SproutStep (9.2s)
+✔ [4701/4867] Built Level.Five.BlockLayout (8.6s)
+✔ [4702/4867] Built Level.Five.FirstUpper (8.5s)
+✔ [4703/4867] Built Level.Five.BlockPath (9.7s)
+✔ [4704/4867] Built Level.Header.Row (9.8s)
+✔ [4705/4867] Built Level.Family.Local (10s)
+✔ [4706/4867] Built Level.Five.BlockPad (9.0s)
+✔ [4707/4867] Built Level.Five.ParentTest (8.2s)
+✔ [4708/4867] Built Level.Five.Price (7.3s)
+✔ [4709/4867] Built Level.Family.Height (6.6s)
+✔ [4710/4867] Built Level.Five.HarperPoint (7.2s)
+✔ [4711/4867] Built Level.Five.ClockRoute (6.9s)
+✔ [4712/4867] Built Level.Family.SproutBranch (6.5s)
+✔ [4713/4867] Built Level.Five.BlockCarry (7.0s)
+✔ [4714/4867] Built Level.Header.Table (6.8s)
+✔ [4715/4867] Built Level.Growth.Choices (8.9s)
+✔ [4716/4867] Built Level.Family.SproutFork (7.6s)
+✔ [4717/4867] Built Level.Five.BandBound (6.7s)
+✔ [4718/4867] Built Level.Family.Weight (7.5s)
+✔ [4719/4867] Built Level.Five.PriceGrowth (7.0s)
+✔ [4720/4867] Built Level.Five.HarperJoin (7.7s)
+✔ [4721/4867] Built Level.Five.HarperPower (7.7s)
+✔ [4722/4867] Built Level.Five.ClockLateVisit (7.7s)
+✔ [4723/4867] Built Level.Header.Top9 (8.1s)
+✔ [4724/4867] Built Level.Header.Top13 (8.7s)
+✔ [4725/4867] Built Level.Five.BlockRepair (8.9s)
+✔ [4726/4867] Built Level.Header.Top15 (8.8s)
+✔ [4727/4867] Built Level.Header.Top11 (8.9s)
+✔ [4728/4867] Built Level.Header.Top10 (9.0s)
+✔ [4729/4867] Built Level.Header.Top14 (9.2s)
+✔ [4730/4867] Built Level.Header.Top7 (8.6s)
+✔ [4731/4867] Built Level.Header.Top12 (9.5s)
+✔ [4732/4867] Built Level.Header.Top8 (9.5s)
+✔ [4733/4867] Built Level.Header.Top3 (7.8s)
+✔ [4734/4867] Built Level.Header.Top6 (8.1s)
+✔ [4735/4867] Built Level.Header.Top5 (8.2s)
+✔ [4736/4867] Built Level.Header.Top4 (8.3s)
+✔ [4737/4867] Built Level.Header.Book (7.4s)
+✔ [4738/4867] Built Level.Header.Low2 (7.0s)
+✔ [4739/4867] Built Level.Header.Top1 (8.1s)
+✔ [4740/4867] Built Level.Header.Low1 (7.0s)
+✔ [4741/4867] Built Level.Header.Low3 (8.2s)
+✔ [4742/4867] Built Level.Header.Top2 (8.7s)
+✔ [4743/4867] Built Level.Five.ParentPair (7.6s)
+✔ [4744/4867] Built Level.Growth.Split (8.3s)
+✔ [4745/4867] Built Level.Family.Layer (7.7s)
+✔ [4746/4867] Built Level.Family.SproutLand (8.0s)
+✔ [4747/4867] Built Level.Five.Block (5.1s)
+✔ [4748/4867] Built Level.Five.HarperCube (5.0s)
+✔ [4749/4867] Built Level.Five.PriceCheck (6.1s)
+✔ [4750/4867] Built Level.Header.Shift (5.3s)
+ℹ [4751/4867] Built Level.Header.Verified (4.9s)
+info: Level/Header/Verified.lean:53:0: 'FourRoute.Wide.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4752/4867] Built Level.Five.CompareBits (5.4s)
+✔ [4753/4867] Built Level.Five.MarkedBandEnergy (5.9s)
+✔ [4754/4867] Built Level.Family.Area (5.8s)
+✔ [4755/4867] Built Level.Credit.Expand (6.6s)
+✔ [4756/4867] Built Level.Family.Sprout (7.2s)
+✔ [4757/4867] Built Level.Five.LiftDefs (5.0s)
+✔ [4758/4867] Built Level.Five.ScaleBasic (6.5s)
+✔ [4759/4867] Built Level.Five.Harper (6.3s)
+✔ [4760/4867] Built Level.Five.PriceBand (7.0s)
+✔ [4761/4867] Built Level.Header.Top (7.6s)
+✔ [4762/4867] Built Level.Five.EarlyBands (7.2s)
+✔ [4763/4867] Built Level.Five.CompareLoss (7.5s)
+✔ [4764/4867] Built Level.Five.MarkedLowProj (7.4s)
+✔ [4765/4867] Built Level.Five.VisitLow (7.5s)
+✔ [4766/4867] Built Level.Family.Many (7.3s)
+✔ [4767/4867] Built Level.Family.All (6.9s)
+✔ [4768/4867] Built Level.Short.SproutSquareClock (7.9s)
+✔ [4769/4867] Built Level.Credit.Many (8.6s)
+✔ [4770/4867] Built Level.Five.LiftFiber (6.9s)
+✔ [4771/4867] Built Level.Five.Interval (7.3s)
+✔ [4772/4867] Built Level.Five.Scale (7.3s)
+✔ [4773/4867] Built Level.Five.TelescopeStep (7.3s)
+✔ [4774/4867] Built Level.Five.Smooth (7.3s)
+✔ [4775/4867] Built Level.Header.Base (6.4s)
+✔ [4776/4867] Built Level.Five.WarmTable (6.5s)
+✔ [4777/4867] Built Level.Family.Meet (6.8s)
+✔ [4778/4867] Built Level.Short.SproutSquareBranch (5.9s)
+✔ [4779/4867] Built Level.Five.LiftStart (5.0s)
+✔ [4780/4867] Built Level.Five.LiftPad (6.0s)
+✔ [4781/4867] Built Level.Growth.Fiber (6.1s)
+✔ [4782/4867] Built Level.Five.Split (6.6s)
+✔ [4783/4867] Built Level.Short.SproutSquareTable (7.6s)
+✔ [4784/4867] Built Level.Five.Telescope (5.8s)
+✔ [4785/4867] Built Level.Header.Carry (5.3s)
+✔ [4786/4867] Built Level.Header.Layout (5.3s)
+✔ [4787/4867] Built Level.Credit.Meet (4.0s)
+✔ [4788/4867] Built Level.Five.LiftPrice (3.6s)
+✔ [4789/4867] Built Level.Five.SweepLaw (3.8s)
+✔ [4790/4867] Built Level.Short.SproutSquare (3.9s)
+✔ [4791/4867] Built Level.Growth.Combined (3.3s)
+✔ [4792/4867] Built Level.Five.SweepMix (3.3s)
+✔ [4793/4867] Built Level.Short.Low (2.4s)
+✔ [4794/4867] Built Level.Growth.Realize (2.5s)
+✔ [4795/4867] Built Level.Five.LiftWarm (7.7s)
+✔ [4796/4867] Built Level.Growth.Price (3.2s)
+✔ [4797/4867] Built Level.Five.Lift (2.8s)
+✔ [4798/4867] Built Level.Growth.Expansion (2.0s)
+✔ [4799/4867] Built Level.Growth.Rate (3.1s)
+✔ [4800/4867] Built Level.Growth.Band (2.4s)
+✔ [4801/4867] Built Level.Five.Sweep (6.4s)
+✔ [4802/4867] Built Level.Schedules.Defs (2.8s)
+✔ [4803/4867] Built Level.Growth.Lift (2.9s)
+✔ [4804/4867] Built Level.Five.FirstSelect (2.6s)
+✔ [4805/4867] Built Level.Schedules.Down1 (3.2s)
+✔ [4806/4867] Built Level.Five.EstimateBridge (2.0s)
+✔ [4807/4867] Built Level.Schedules.Transfer (3.3s)
+✔ [4808/4867] Built Level.Schedules.Down2 (2.5s)
+✔ [4809/4867] Built Level.Five.LateScheduleBlocks (3.0s)
+✔ [4810/4867] Built Level.Schedules.Up1 (2.4s)
+✔ [4811/4867] Built Level.Five.LateScheduleScale (2.6s)
+✔ [4812/4867] Built Level.Five.LateScheduleTail (2.5s)
+✔ [4813/4867] Built Level.Schedules.Up2 (2.3s)
+✔ [4814/4867] Built Level.Five.LateScheduleCounts (2.6s)
+✔ [4815/4867] Built Level.Five.EarlyClip (2.7s)
+✔ [4816/4867] Built Level.Schedules.Up3 (2.5s)
+✔ [4817/4867] Built Level.Five.LateSchedule (3.1s)
+✔ [4818/4867] Built Level.Five.EarlyEstimate (3.0s)
+✔ [4819/4867] Built Level.Schedules.Up4 (2.6s)
+✔ [4820/4867] Built Level.Five.LatePricesBounds (2.0s)
+✔ [4821/4867] Built Level.Schedules.Up5 (2.0s)
+✔ [4822/4867] Built Level.Five.LatePricesTable (4.6s)
+✔ [4823/4867] Built Level.Five.LateBandsCost (4.8s)
+✔ [4824/4867] Built Level.Five.LateBandsSum (4.9s)
+✔ [4825/4867] Built Level.Schedules.Up6 (4.4s)
+✔ [4826/4867] Built Level.Five.LateBands (4.3s)
+✔ [4827/4867] Built Level.Five.LatePricesCosts (5.0s)
+✔ [4828/4867] Built Level.Five.MarkedBand (4.8s)
+✔ [4829/4867] Built Level.Five.HeadCutVisitBand (4.9s)
+✔ [4830/4867] Built Level.Five.LatePricesStable (5.5s)
+✔ [4831/4867] Built Level.Schedules.Warm (12s)
+✔ [4832/4867] Built Level.Five.LatePrices (6.2s)
+✔ [4833/4867] Built Level.Schedules.Route (5.4s)
+✔ [4834/4867] Built Level.Five.LateMomentDefs (5.5s)
+✔ [4835/4867] Built Level.Schedules.Bridge (7.9s)
+✔ [4836/4867] Built Level.Five.LateMomentTransfer (7.9s)
+✔ [4837/4867] Built Level.Five.LatePair (8.6s)
+✔ [4838/4867] Built Level.Five.MeanHalf (8.5s)
+✔ [4839/4867] Built Level.Five.LateMomentExcess (8.7s)
+✔ [4840/4867] Built Level.Five.MarkedLowWindow (8.7s)
+✔ [4841/4867] Built Level.Five.VisitPairCount (9.2s)
+✔ [4842/4867] Built Level.Five.MarkerCosts (9.4s)
+✔ [4843/4867] Built Level.Family.Mean (9.5s)
+✔ [4844/4867] Built Level.Five.MarkerPair (4.7s)
+✔ [4845/4867] Built Level.Five.MarkedLow (4.7s)
+✔ [4846/4867] Built Level.Five.LateMomentStep (5.3s)
+✔ [4847/4867] Built Level.Five.LateMoment (3.7s)
+✔ [4848/4867] Built Level.Five.LateCompare (3.6s)
+✔ [4849/4867] Built Level.Five.VisitPair (3.9s)
+✔ [4850/4867] Built Level.Five.MarkerEstimate (3.3s)
+✔ [4851/4867] Built Level.Five.Main (3.0s)
+✔ [4852/4867] Built Level.Family.Subset (4.5s)
+✔ [4853/4867] Built Level.Family.Words (3.5s)
+✔ [4854/4867] Built Level.Family.Signed (3.9s)
+✔ [4855/4867] Built Level.Clock.Reference (4.2s)
+✔ [4856/4867] Built Level.Family.SmoothStep (4.2s)
+✔ [4857/4867] Built Level.Family.Kept (3.7s)
+✔ [4858/4867] Built Level.Clock.Signed (4.1s)
+✔ [4859/4867] Built Level.Clock.Step (3.8s)
+✔ [4860/4867] Built Level.Clock.Kept (3.2s)
+✔ [4861/4867] Built Level.Clock.Narrow (3.3s)
+✔ [4862/4867] Built Level.Clock.Budget (4.0s)
+✔ [4863/4867] Built Level.Clock.Count (3.3s)
+✔ [4864/4867] Built Level.Short.Main (3.1s)
+✔ [4865/4867] Built Solution (3.4s)
+ℹ [4867/4867] Built Level.Short.Audit (3.4s)
+info: Level/Short/Audit.lean:11:0: def collatz : ℕ → ℕ :=
+fun n ↦ if n % 2 = 0 then n / 2 else 3 * n + 1
+info: Level/Short/Audit.lean:12:0: def collatzAccel : ℕ → ℕ :=
+fun n ↦ (3 * n + 1) / 2 ^ padicValNat 2 (3 * n + 1)
+info: Level/Short/Audit.lean:13:0: @[reducible] def ReachWithin.{u_1} : {α : Type u_1} → (α → α) → α → α → ℕ → Prop :=
+fun {α} f target n steps ↦ ∃ r ≤ steps, f^[r] n = target
+info: Level/Short/Audit.lean:14:0: CollatzLocal.Gate.Fine.unrounded (N : ℕ) : ⌊1 / 2 ^ 862127422 * ↑N⌋₊ ≤ #(CollatzLocal.Five.clockBand N)
+info: Level/Short/Audit.lean:15:0: CollatzLocal.Gate.Fine.density (N : ℕ) : ⌊1 / 2 ^ 1073741824 * ↑N⌋₊ ≤ #(CollatzLocal.Five.clockBand N)
+info: Level/Short/Audit.lean:17:0: 'CollatzLocal.Gate.Smooth.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:18:0: 'CollatzLocal.Gate.Smooth.test_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:19:0: 'CollatzLocal.Gate.Smooth.square_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:20:0: 'CollatzLocal.Gate.Smooth.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:21:0: 'CollatzLocal.Gate.Smooth.pair_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:22:0: 'CollatzLocal.Gate.Smooth.single_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:23:0: 'CollatzLocal.Gate.Smooth.pair_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:24:0: 'CollatzLocal.Gate.Smooth.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:25:0: 'CollatzLocal.Gate.Smooth.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:26:0: 'CollatzLocal.Gate.Smooth.short_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:27:0: 'CollatzLocal.Gate.Fine.prefix_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:28:0: 'CollatzLocal.Gate.Fine.Prefix.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:29:0: 'CollatzLocal.Gate.Fine.signed_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:30:0: 'CollatzLocal.Gate.Fine.fine_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:31:0: 'CollatzLocal.Gate.Fine.fine_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:32:0: 'CollatzLocal.Gate.Fine.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:33:0: 'CollatzLocal.Sprout.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:34:0: 'CollatzLocal.Gate.Fine.kept_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:35:0: 'CollatzLocal.Gate.Fine.visits_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:36:0: 'CollatzLocal.Gate.Fine.bounds_of_visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:37:0: 'CollatzLocal.Gate.Fine.narrow_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:38:0: 'CollatzLocal.Gate.Fine.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:39:0: 'CollatzLocal.Gate.Fine.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:40:0: 'CollatzLocal.Family.unique_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:41:0: 'CollatzLocal.Family.sum_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:42:0: 'CollatzLocal.Family.save' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:43:0: 'CollatzLocal.Gate.Fine.count_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:44:0: 'CollatzLocal.Gate.Fine.family_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:45:0: 'CollatzLocal.Gate.Fine.count_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:46:0: 'FourRoute.Ten.Credit.intersect_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:47:0: 'FourRoute.Ten.Credit.save_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:48:0: 'FourRoute.Wide.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:49:0: 'FourRoute.Wide.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:50:0: 'FourRoute.Wide.price_growth_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:51:0: 'FourRoute.Wide.PriceCheck.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:52:0: 'FourRoute.Wide.PriceCheck.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:53:0: 'FourRoute.Wide.good_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:54:0: 'FourRoute.Wide.price_bad_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:55:0: 'FourRoute.Wide.Warm.descent' depends on axioms: [propext]
+info: Level/Short/Audit.lean:56:0: 'FourRoute.Wide.Warm.ascent' depends on axioms: [propext]
+info: Level/Short/Audit.lean:57:0: 'FourRoute.Wide.warm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:58:0: 'FourRoute.Wide.mostly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:59:0: 'FourRoute.Wide.from_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:60:0: 'CollatzLocal.Gate.Fine.seed_of_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:61:0: 'CollatzLocal.Gate.Fine.unrounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Level/Short/Audit.lean:62:0: 'CollatzLocal.Gate.Fine.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4867 jobs).
+lake build Challenge Solution Level.Short.Audit  5443.07s user 2320.72s system 698% cpu 18:31.64 total
+EXIT 0
+1797166328
