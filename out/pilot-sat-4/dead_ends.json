@@ -1,0 +1,162 @@
+{
+  "command": "/usr/local/bin/python3 experiments/pilot-sat-4/dead_ends.py",
+  "description": "dead-end comparisons for the stopping-time certificate generator",
+  "experiment": "pilot-sat-4",
+  "generated_at_utc": "2026-12-13T11:49:48.990272+00:00",
+  "headline_k16": {
+    "any_prefix_certified": 61440,
+    "coefficient_condition_failed_at_n_min": 30,
+    "coefficient_condition_steps": 650880,
+    "final_prefix_only_certified": 54272,
+    "k": 16,
+    "lost_by_checking_final_prefix_only": 7168,
+    "modulus": 65536
+  },
+  "python": "3.13.17",
+  "rows_by_k": [
+    {
+      "any_prefix_certified": 1,
+      "coefficient_condition_failed_at_n_min": 0,
+      "coefficient_condition_steps": 1,
+      "final_prefix_only_certified": 1,
+      "k": 1,
+      "lost_by_checking_final_prefix_only": 0,
+      "modulus": 2
+    },
+    {
+      "any_prefix_certified": 2,
+      "coefficient_condition_failed_at_n_min": 0,
+      "coefficient_condition_steps": 3,
+      "final_prefix_only_certified": 1,
+      "k": 2,
+      "lost_by_checking_final_prefix_only": 1,
+      "modulus": 4
+    },
+    {
+      "any_prefix_certified": 6,
+      "coefficient_condition_failed_at_n_min": 2,
+      "coefficient_condition_steps": 12,
+      "final_prefix_only_certified": 4,
+      "k": 3,
+      "lost_by_checking_final_prefix_only": 2,
+      "modulus": 8
+    },
+    {
+      "any_prefix_certified": 12,
+      "coefficient_condition_failed_at_n_min": 2,
+      "coefficient_condition_steps": 32,
+      "final_prefix_only_certified": 8,
+      "k": 4,
+      "lost_by_checking_final_prefix_only": 4,
+      "modulus": 16
+    },
+    {
+      "any_prefix_certified": 24,
+      "coefficient_condition_failed_at_n_min": 2,
+      "coefficient_condition_steps": 74,
+      "final_prefix_only_certified": 10,
+      "k": 5,
+      "lost_by_checking_final_prefix_only": 14,
+      "modulus": 32
+    },
+    {
+      "any_prefix_certified": 52,
+      "coefficient_condition_failed_at_n_min": 4,
+      "coefficient_condition_steps": 192,
+      "final_prefix_only_certified": 42,
+      "k": 6,
+      "lost_by_checking_final_prefix_only": 10,
+      "modulus": 64
+    },
+    {
+      "any_prefix_certified": 104,
+      "coefficient_condition_failed_at_n_min": 4,
+      "coefficient_condition_steps": 448,
+      "final_prefix_only_certified": 64,
+      "k": 7,
+      "lost_by_checking_final_prefix_only": 40,
+      "modulus": 128
+    },
+    {
+      "any_prefix_certified": 224,
+      "coefficient_condition_failed_at_n_min": 6,
+      "coefficient_condition_steps": 1104,
+      "final_prefix_only_certified": 206,
+      "k": 8,
+      "lost_by_checking_final_prefix_only": 18,
+      "modulus": 256
+    },
+    {
+      "any_prefix_certified": 448,
+      "coefficient_condition_failed_at_n_min": 8,
+      "coefficient_condition_steps": 2544,
+      "final_prefix_only_certified": 334,
+      "k": 9,
+      "lost_by_checking_final_prefix_only": 114,
+      "modulus": 512
+    },
+    {
+      "any_prefix_certified": 896,
+      "coefficient_condition_failed_at_n_min": 8,
+      "coefficient_condition_steps": 5600,
+      "final_prefix_only_certified": 512,
+      "k": 10,
+      "lost_by_checking_final_prefix_only": 384,
+      "modulus": 1024
+    },
+    {
+      "any_prefix_certified": 1840,
+      "coefficient_condition_failed_at_n_min": 10,
+      "coefficient_condition_steps": 12784,
+      "final_prefix_only_certified": 1582,
+      "k": 11,
+      "lost_by_checking_final_prefix_only": 258,
+      "modulus": 2048
+    },
+    {
+      "any_prefix_certified": 3680,
+      "coefficient_condition_failed_at_n_min": 12,
+      "coefficient_condition_steps": 28176,
+      "final_prefix_only_certified": 2606,
+      "k": 12,
+      "lost_by_checking_final_prefix_only": 1074,
+      "modulus": 4096
+    },
+    {
+      "any_prefix_certified": 7584,
+      "coefficient_condition_failed_at_n_min": 26,
+      "coefficient_condition_steps": 63360,
+      "final_prefix_only_certified": 6994,
+      "k": 13,
+      "lost_by_checking_final_prefix_only": 590,
+      "modulus": 8192
+    },
+    {
+      "any_prefix_certified": 15168,
+      "coefficient_condition_failed_at_n_min": 28,
+      "coefficient_condition_steps": 138944,
+      "final_prefix_only_certified": 12222,
+      "k": 14,
+      "lost_by_checking_final_prefix_only": 2946,
+      "modulus": 16384
+    },
+    {
+      "any_prefix_certified": 30336,
+      "coefficient_condition_failed_at_n_min": 30,
+      "coefficient_condition_steps": 298304,
+      "final_prefix_only_certified": 20414,
+      "k": 15,
+      "lost_by_checking_final_prefix_only": 9922,
+      "modulus": 32768
+    },
+    {
+      "any_prefix_certified": 61440,
+      "coefficient_condition_failed_at_n_min": 30,
+      "coefficient_condition_steps": 650880,
+      "final_prefix_only_certified": 54272,
+      "k": 16,
+      "lost_by_checking_final_prefix_only": 7168,
+      "modulus": 65536
+    }
+  ]
+}

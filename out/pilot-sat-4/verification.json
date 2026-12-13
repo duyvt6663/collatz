@@ -1,0 +1,50 @@
+{
+  "all_pass": true,
+  "certificate_count": 121817,
+  "certificates_file": "out/pilot-sat-4/certificates.json",
+  "certificates_sha256": "9410b333e01f112d7c27ca1e14d6b849ab60eb1dc9d57c4e84ff58b91ce375da",
+  "classes_with_certificates": 121817,
+  "exhaustive_certified_n_checked": 983038,
+  "exhaustive_first_drop_histogram": {
+    "1": 524287,
+    "11": 24576,
+    "13": 28672,
+    "16": 12288,
+    "3": 262143,
+    "6": 65536,
+    "8": 65536
+  },
+  "exhaustive_limit": 1048576,
+  "exhaustive_uncertified_n_skipped": 65536,
+  "experiment": "pilot-sat-4",
+  "failure_count": 0,
+  "failures": [],
+  "k_max": 16,
+  "n_min_checks": 121817,
+  "negative_control_rejected": true,
+  "parity_dependence_failures": 0,
+  "parity_dependence_pairs_checked": 131070,
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.41",
+  "python": "3.13.17",
+  "random_first_drop_histogram": {
+    "1": 327675,
+    "11": 15120,
+    "13": 16800,
+    "16": 3840,
+    "3": 163830,
+    "6": 40940,
+    "8": 40880
+  },
+  "random_representatives_checked": 609085,
+  "representative_bit_lengths": [
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "reps_per_certificate": 5,
+  "runtime_seconds": 5.416101455688477,
+  "seed": 20261213,
+  "verified_at_utc": "2026-12-13T11:49:48.233285+00:00"
+}
