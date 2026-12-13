@@ -39,6 +39,16 @@ lake exe cache get          # Mathlib from the cache; never build it from source
 lake build Collatz
 ```
 
+No Lean on your machine? Check in a hosted sandbox on the project's shared Daytona credits (about 6 minutes):
+
+```bash
+bash tools/lush-lean.sh                                   # lake build Collatz
+bash tools/lush-lean.sh experiments/i11-toy-f2x/F2xToy.lean   # a file: lake env lean
+crafter lush pull <sandbox id>                            # out/lean-check.txt: ok/fail per target
+```
+
+`tools/lean-check.sh` is the same check, runnable anywhere; it fits a 10 GiB disk.
+
 ## Credits
 
 The literature is other people's work; every item in `research/logic/related_work.md` names its source. The
