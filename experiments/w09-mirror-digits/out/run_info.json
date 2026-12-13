@@ -1,0 +1,32 @@
+{
+  "started_at": "2026-12-13T16:36:01.440Z",
+  "finished_at": "2026-12-13T16:36:26.416Z",
+  "elapsed_seconds": 24.975180047,
+  "limit_exclusive": 10000000,
+  "starts_n": 9999999,
+  "range": "1 <= n < 10000000",
+  "arithmetic": "JavaScript BigInt (exact, unbounded)",
+  "shortcut_maps": {
+    "plus": "x/2 if even, (3x+1)/2 if odd",
+    "minus": "x/2 if even, (3x-1)/2 if odd"
+  },
+  "minimum_definition": "orbit minimum including the start at step 0; first minimum reported",
+  "parity_word_definition": "16 bits, oldest to newest, of the 16 states immediately before the first minimum; requires first_step >= 16; in CSV files bit 0 is the latest pre-minimum state",
+  "sample_selection": "n <= 5000 or n % 4999 === 0; used only for independent spot checks",
+  "basin_totals": {
+    "minus|1": 3273791,
+    "minus|17": 3481223,
+    "minus|5": 3244985,
+    "plus|1": 9999999
+  },
+  "min_counts": {
+    "minus|17|17": 3481223,
+    "minus|1|1": 3273791,
+    "minus|5|5": 3244985,
+    "plus|1|1": 9999999
+  },
+  "max_observed_first_step": {
+    "plus": 429,
+    "minus": 429
+  }
+}

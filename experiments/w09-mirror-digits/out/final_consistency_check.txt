@@ -1,0 +1,7 @@
+PASS sum(min_counts) = 19999998
+PASS step_hist totals equal min_counts for all 4 populations: {('plus', '1'): 9999999, ('minus', '1'): 3273791, ('minus', '5'): 3244985, ('minus', '17'): 3481223}
+PASS parity word totals + no-word totals equal basin counts for all 4 populations
+PASS all 60 (a,b) residue tables sum to their basin counts
+PASS observed 16-bit word sets equal exact structural sets for all 4 populations
+PASS chi_square_tests.csv has 30 rows
+PASS step_support_comparison.csv matches exact first-step support sets

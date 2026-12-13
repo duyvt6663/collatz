@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430">
+<rect width="100%" height="100%" fill="white"/>
+<text x="480.0" y="24" text-anchor="middle" font-family="sans-serif" font-size="16">W06 filter survivor rates by basin (descriptive; 95% Wilson bars)</text>
+<text x="210.0" y="33" text-anchor="middle" font-family="sans-serif" font-size="13">binary filter</text>
+<line x1="65.0" y1="45" x2="65.0" y2="335" stroke="#444"/>
+<line x1="65.0" y1="335" x2="343.0" y2="335" stroke="#444"/>
+<line x1="61.0" y1="335.0" x2="65.0" y2="335.0" stroke="#444"/>
+<text x="58.0" y="339.0" text-anchor="end" font-family="sans-serif" font-size="10">0.0511</text>
+<line x1="61.0" y1="190.0" x2="65.0" y2="190.0" stroke="#444"/>
+<text x="58.0" y="194.0" text-anchor="end" font-family="sans-serif" font-size="10">0.0523</text>
+<line x1="61.0" y1="45.0" x2="65.0" y2="45.0" stroke="#444"/>
+<text x="58.0" y="49.0" text-anchor="end" font-family="sans-serif" font-size="10">0.0535</text>
+<rect x="88.9" y="173.2" width="36.4" height="161.8" fill="#1f77b4" opacity="0.8"/>
+<line x1="107.1" y1="266.7" x2="107.1" y2="78.5" stroke="#222" stroke-width="1.2"/>
+<line x1="104.1" y1="266.7" x2="110.1" y2="266.7" stroke="#222"/>
+<line x1="104.1" y1="78.5" x2="110.1" y2="78.5" stroke="#222"/>
+<text transform="translate(107.1,353) rotate(-35)" text-anchor="end" font-family="sans-serif" font-size="10">3n-1 b1</text>
+<rect x="155.2" y="173.7" width="36.4" height="161.3" fill="#1f77b4" opacity="0.8"/>
+<line x1="173.4" y1="267.4" x2="173.4" y2="78.8" stroke="#222" stroke-width="1.2"/>
+<line x1="170.4" y1="267.4" x2="176.4" y2="267.4" stroke="#222"/>
+<line x1="170.4" y1="78.8" x2="176.4" y2="78.8" stroke="#222"/>
+<text transform="translate(173.4,353) rotate(-35)" text-anchor="end" font-family="sans-serif" font-size="10">3n-1 b5</text>
+<rect x="221.4" y="211.4" width="36.4" height="123.6" fill="#1f77b4" opacity="0.8"/>
+<line x1="239.6" y1="301.5" x2="239.6" y2="120.0" stroke="#222" stroke-width="1.2"/>
+<line x1="236.6" y1="301.5" x2="242.6" y2="301.5" stroke="#222"/>
+<line x1="236.6" y1="120.0" x2="242.6" y2="120.0" stroke="#222"/>
+<text transform="translate(239.6,353) rotate(-35)" text-anchor="end" font-family="sans-serif" font-size="10">3n-1 b17</text>
+<rect x="287.7" y="244.5" width="36.4" height="90.5" fill="#1f77b4" opacity="0.8"/>
+<line x1="305.9" y1="297.8" x2="305.9" y2="190.8" stroke="#222" stroke-width="1.2"/>
+<line x1="302.9" y1="297.8" x2="308.9" y2="297.8" stroke="#222"/>
+<line x1="302.9" y1="190.8" x2="308.9" y2="190.8" stroke="#222"/>
+<text transform="translate(305.9,353) rotate(-35)" text-anchor="end" font-family="sans-serif" font-size="10">3n+1 b1</text>
+<text x="500.0" y="33" text-anchor="middle" font-family="sans-serif" font-size="13">ternary filter</text>
+<line x1="355.0" y1="45" x2="355.0" y2="335" stroke="#444"/>
+<line x1="355.0" y1="335" x2="633.0" y2="335" stroke="#444"/>
+<line x1="351.0" y1="335.0" x2="355.0" y2="335.0" stroke="#444"/>
+<text x="348.0" y="339.0" text-anchor="end" font-family="sans-serif" font-size="10">0.5232</text>
+<line x1="351.0" y1="190.0" x2="355.0" y2="190.0" stroke="#444"/>
+<text x="348.0" y="194.0" text-anchor="end" font-family="sans-serif" font-size="10">0.5264</text>
+<line x1="351.0" y1="45.0" x2="355.0" y2="45.0" stroke="#444"/>
+<text x="348.0" y="49.0" text-anchor="end" font-family="sans-serif" font-size="10">0.5296</text>
+<rect x="378.9" y="223.7" width="36.4" height="111.3" fill="#d62728" opacity="0.8"/>
+<line x1="397.1" y1="301.5" x2="397.1" y2="145.9" stroke="#222" stroke-width="1.2"/>
+<line x1="394.1" y1="301.5" x2="400.1" y2="301.5" stroke="#222"/>
+<line x1="394.1" y1="145.9" x2="400.1" y2="145.9" stroke="#222"/>
+<text transform="translate(397.1,353) rotate(-35)" text-anchor="end" font-family="sans-serif" font-size="10">3n-1 b1</text>
+<rect x="445.2" y="161.2" width="36.4" height="173.8" fill="#d62728" opacity="0.8"/>
+<line x1="463.4" y1="239.2" x2="463.4" y2="83.2" stroke="#222" stroke-width="1.2"/>
+<line x1="460.4" y1="239.2" x2="466.4" y2="239.2" stroke="#222"/>
+<line x1="460.4" y1="83.2" x2="466.4" y2="83.2" stroke="#222"/>
+<text transform="translate(463.4,353) rotate(-35)" text-anchor="end" font-family="sans-serif" font-size="10">3n-1 b5</text>
+<rect x="511.4" y="153.7" width="36.4" height="181.3" fill="#d62728" opacity="0.8"/>
+<line x1="529.6" y1="229.0" x2="529.6" y2="78.5" stroke="#222" stroke-width="1.2"/>
+<line x1="526.6" y1="229.0" x2="532.6" y2="229.0" stroke="#222"/>
+<line x1="526.6" y1="78.5" x2="532.6" y2="78.5" stroke="#222"/>
+<text transform="translate(529.6,353) rotate(-35)" text-anchor="end" font-family="sans-serif" font-size="10">3n-1 b17</text>
+<rect x="577.7" y="175.3" width="36.4" height="159.7" fill="#d62728" opacity="0.8"/>
+<line x1="595.9" y1="219.8" x2="595.9" y2="130.9" stroke="#222" stroke-width="1.2"/>
+<line x1="592.9" y1="219.8" x2="598.9" y2="219.8" stroke="#222"/>
+<line x1="592.9" y1="130.9" x2="598.9" y2="130.9" stroke="#222"/>
+<text transform="translate(595.9,353) rotate(-35)" text-anchor="end" font-family="sans-serif" font-size="10">3n+1 b1</text>
+<text x="790.0" y="33" text-anchor="middle" font-family="sans-serif" font-size="13">combined filter</text>
+<line x1="645.0" y1="45" x2="645.0" y2="335" stroke="#444"/>
+<line x1="645.0" y1="335" x2="923.0" y2="335" stroke="#444"/>
+<line x1="641.0" y1="335.0" x2="645.0" y2="335.0" stroke="#444"/>
+<text x="638.0" y="339.0" text-anchor="end" font-family="sans-serif" font-size="10">0.0269</text>
+<line x1="641.0" y1="190.0" x2="645.0" y2="190.0" stroke="#444"/>
+<text x="638.0" y="194.0" text-anchor="end" font-family="sans-serif" font-size="10">0.0278</text>
+<line x1="641.0" y1="45.0" x2="645.0" y2="45.0" stroke="#444"/>
+<text x="638.0" y="49.0" text-anchor="end" font-family="sans-serif" font-size="10">0.0287</text>
+<rect x="668.9" y="205.3" width="36.4" height="129.7" fill="#2ca02c" opacity="0.8"/>
+<line x1="687.1" y1="295.7" x2="687.1" y2="113.1" stroke="#222" stroke-width="1.2"/>
+<line x1="684.1" y1="295.7" x2="690.1" y2="295.7" stroke="#222"/>
+<line x1="684.1" y1="113.1" x2="690.1" y2="113.1" stroke="#222"/>
+<text transform="translate(687.1,353) rotate(-35)" text-anchor="end" font-family="sans-serif" font-size="10">3n-1 b1</text>
+<rect x="735.2" y="171.2" width="36.4" height="163.8" fill="#2ca02c" opacity="0.8"/>
+<line x1="753.4" y1="262.2" x2="753.4" y2="78.5" stroke="#222" stroke-width="1.2"/>
+<line x1="750.4" y1="262.2" x2="756.4" y2="262.2" stroke="#222"/>
+<line x1="750.4" y1="78.5" x2="756.4" y2="78.5" stroke="#222"/>
+<text transform="translate(753.4,353) rotate(-35)" text-anchor="end" font-family="sans-serif" font-size="10">3n-1 b5</text>
+<rect x="801.4" y="211.5" width="36.4" height="123.5" fill="#2ca02c" opacity="0.8"/>
+<line x1="819.6" y1="298.9" x2="819.6" y2="122.4" stroke="#222" stroke-width="1.2"/>
+<line x1="816.6" y1="298.9" x2="822.6" y2="298.9" stroke="#222"/>
+<line x1="816.6" y1="122.4" x2="822.6" y2="122.4" stroke="#222"/>
+<text transform="translate(819.6,353) rotate(-35)" text-anchor="end" font-family="sans-serif" font-size="10">3n-1 b17</text>
+<rect x="867.7" y="249.9" width="36.4" height="85.1" fill="#2ca02c" opacity="0.8"/>
+<line x1="885.9" y1="301.5" x2="885.9" y2="197.7" stroke="#222" stroke-width="1.2"/>
+<line x1="882.9" y1="301.5" x2="888.9" y2="301.5" stroke="#222"/>
+<line x1="882.9" y1="197.7" x2="888.9" y2="197.7" stroke="#222"/>
+<text transform="translate(885.9,353) rotate(-35)" text-anchor="end" font-family="sans-serif" font-size="10">3n+1 b1</text>
+<text x="480.0" y="422" text-anchor="middle" font-family="sans-serif" font-size="10">Source: out/w09-mirror-descent/basin_summary.tsv; exact null rates are in expected_rates.txt.</text>
+</svg>

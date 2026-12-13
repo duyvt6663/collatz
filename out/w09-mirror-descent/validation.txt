@@ -1,0 +1,84 @@
+PASS depth 8: same reverse modulus 2187
+PASS depth 8: 3n-1 reverse depth map is exact negation of 3n+1
+PASS depth 12: same reverse modulus 19683
+PASS depth 12: 3n-1 reverse depth map is exact negation of 3n+1
+PASS depth 16: same reverse modulus 531441
+PASS depth 16: 3n-1 reverse depth map is exact negation of 3n+1
+PASS depth 20: same reverse modulus 4782969
+PASS depth 20: 3n-1 reverse depth map is exact negation of 3n+1
+INFO depth 8 sign +1: 264/264 random exact-tree comparisons passed
+INFO depth 8 sign -1: 261/261 random exact-tree comparisons passed
+INFO depth 12 sign +1: 252/252 random exact-tree comparisons passed
+INFO depth 12 sign -1: 261/261 random exact-tree comparisons passed
+INFO depth 16 sign +1: 276/276 random exact-tree comparisons passed
+INFO depth 16 sign -1: 266/266 random exact-tree comparisons passed
+INFO depth 20 sign +1: 283/283 random exact-tree comparisons passed
+INFO depth 20 sign -1: 261/261 random exact-tree comparisons passed
+PASS binary depth-20 survivors = 27328 (W06/reviewer B: 27328)
+PASS binary first-descent depths partition all 2^20 residue classes
+PASS sign +1: binary map covers all 2^19 odd classes
+PASS sign +1: exact binary first-descent counts match W06 word counts
+PASS sign +1: binary depth-20 survivors = 27328 (W06/reviewer B: 27328)
+PASS sign -1: binary map covers all 2^19 odd classes
+PASS sign -1: exact binary first-descent counts match W06 word counts
+PASS sign -1: binary depth-20 survivors = 27328 (W06/reviewer B: 27328)
+PASS binary first-descent depth counts are identical for sign +1 and -1
+PASS binary sign +1/-1 class sets are disjoint at depth 2
+PASS binary sign +1/-1 class sets are disjoint at depth 4
+PASS binary sign +1/-1 class sets are disjoint at depth 5
+PASS binary sign +1/-1 class sets are disjoint at depth 7
+PASS binary sign +1/-1 class sets are disjoint at depth 8
+PASS binary sign +1/-1 class sets are disjoint at depth 10
+PASS binary sign +1/-1 class sets are disjoint at depth 12
+PASS binary sign +1/-1 class sets are disjoint at depth 13
+PASS binary sign +1/-1 class sets are disjoint at depth 15
+PASS binary sign +1/-1 class sets are disjoint at depth 16
+PASS binary sign +1/-1 class sets are disjoint at depth 18
+PASS binary sign +1/-1 class sets are disjoint at depth 20
+PASS binary sign +1/-1 class sets are disjoint at depth None
+PASS sign +1: ternary depth-20 survivors = 1678710 (reviewer B: 1678710)
+PASS sign +1: reverse depth map partitions 4782969 classes
+PASS sign +1: first-crossing words = 3331 (reviewer B: 3331)
+INFO sign +1: reverse depth histogram {0: 1594323, 1: 1062882, 3: 354294, 6: 39366, 9: 13122, 11: 20406, 14: 8400, 17: 4302, 19: 7164, 255: 1678710}
+PASS sign -1: ternary depth-20 survivors = 1678710 (reviewer B: 1678710)
+PASS sign -1: reverse depth map partitions 4782969 classes
+PASS sign -1: first-crossing words = 3331 (reviewer B: 3331)
+INFO sign -1: reverse depth histogram {0: 1594323, 1: 1062882, 3: 354294, 6: 39366, 9: 13122, 11: 20406, 14: 8400, 17: 4302, 19: 7164, 255: 1678710}
+PASS 3n-1 cycle has minimum 1
+PASS 3n-1 cycle through 1 is genuine: [1]
+PASS 3n-1 cycle has minimum 5
+PASS 3n-1 cycle through 5 is genuine: [5, 7, 10]
+PASS 3n-1 cycle has minimum 17
+PASS 3n-1 cycle through 17 is genuine: [17, 25, 37, 55, 82, 41, 61, 91, 136, 68, 34]
+
+CYCLE-MINIMA FILTER CHECK (direct exact iteration, depth 20)
+PASS 3n-1 cycle minimum 1: no forward descent through depth 20
+PASS 3n-1 cycle minimum 1: no reverse descent through depth 20
+PASS 3n-1 cycle minimum 1: no forward descent through depth 40
+PASS 3n-1 cycle minimum 1: no reverse descent through depth 40
+INFO 3n-1 minimum 1: cycle length 1, forward d20=None d40=None, reverse d20=None d40=None
+PASS 3n-1 cycle minimum 5: no forward descent through depth 20
+PASS 3n-1 cycle minimum 5: no reverse descent through depth 20
+PASS 3n-1 cycle minimum 5: no forward descent through depth 40
+PASS 3n-1 cycle minimum 5: no reverse descent through depth 40
+INFO 3n-1 minimum 5: cycle length 3, forward d20=None d40=None, reverse d20=None d40=None
+PASS 3n-1 cycle minimum 17: no forward descent through depth 20
+PASS 3n-1 cycle minimum 17: no reverse descent through depth 20
+PASS 3n-1 cycle minimum 17: no forward descent through depth 40
+PASS 3n-1 cycle minimum 17: no reverse descent through depth 40
+INFO 3n-1 minimum 17: cycle length 11, forward d20=None d40=None, reverse d20=None d40=None
+PASS 3n+1 cycle minimum 1: no forward descent through depth 20
+PASS 3n+1 cycle minimum 1: no reverse descent through depth 20
+PASS 3n+1 cycle minimum 1: no forward descent through depth 40
+PASS 3n+1 cycle minimum 1: no reverse descent through depth 40
+INFO 3n+1 minimum 1: cycle length 1, forward d20=None d40=None, reverse d20=None d40=None
+PASS 3n-1: 1 reaches basin 1
+PASS 3n-1: 2 reaches basin 1
+PASS 3n-1: 3 reaches basin 1
+PASS 3n-1: 4 reaches basin 1
+PASS 3n-1: 5 is the least positive non-basin-1 start
+PASS 3n-1: cycle through 1 is exact
+PASS 3n-1: cycle through 5 is exact
+PASS 3n-1: cycle through 17 is exact
+INFO total random exact-tree comparisons = 2124
+INFO total checks run = 2190, failed = 0

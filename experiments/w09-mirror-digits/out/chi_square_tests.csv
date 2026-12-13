@@ -1,0 +1,31 @@
+test,feature,groups,categories,n_total,chi_square_pearson,df,p_value,p_display,cramers_v,min_expected_count,categories_with_expected_lt_5,note
+plus1_vs_minus1_full16,full 16-bit parity word,3n+1|1 vs 3n-1|1,124,13273406,13271818.936225709,123,0.0,0 (<1e-300),0.9999402146209754,2.2196651710947437,42,Sparse support; descriptive only. Some expected counts are small.
+plus1_vs_minus5_full16,full 16-bit parity word,3n+1|1 vs 3n-1|5,167,13244472,13241128.204589093,166,0.0,0 (<1e-300),0.9998737584070071,2.2048527868834635,54,Sparse support; descriptive only. Some expected counts are small.
+plus1_vs_minus17_full16,full 16-bit parity word,3n+1|1 vs 3n-1|17,205,13480545,13468158.69020054,204,0.0,0 (<1e-300),0.9995404801389276,1.8074390909269618,64,Sparse support; descriptive only. Some expected counts are small.
+minus1_vs_minus5_full16,full 16-bit parity word,3n-1|1 vs 3n-1|5,163,6518292,6516933.680455769,162,0.0,0 (<1e-300),0.9998958016674281,3.4844638748923797,21,Sparse support; descriptive only. Some expected counts are small.
+minus1_vs_minus17_full16,full 16-bit parity word,3n-1|1 vs 3n-1|17,215,6754365,6754273.91009546,214,0.0,0 (<1e-300),0.9999932569374284,2.423331430859896,35,Sparse support; descriptive only. Some expected counts are small.
+minus5_vs_minus17_full16,full 16-bit parity word,3n-1|5 vs 3n-1|17,257,6725431,6723021.931584131,256,0.0,0 (<1e-300),0.9998208825435652,3.3771446023310623,45,Sparse support; descriptive only. Some expected counts are small.
+minus_basins_full16,full 16-bit parity word,minus1 | minus5 | minus17,313,9999044,19992436.003663357,624,0.0,0 (<1e-300),0.9998586765958689,2.2714924546786674,298,Sparse support; descriptive only. Some expected counts are small.
+plus1_vs_all_minus_full16,full 16-bit parity word,3n+1|1 vs all 3n-1,359,19998837,19987471.29525127,358,0.0,0 (<1e-300),0.999715800472742,3.4998689173775457,43,Sparse support; descriptive only. Some expected counts are small.
+minus_basins_suffix2,last 2 parity bits,minus1 | minus5 | minus17,2,9999044,5999041.111645441,2,0.0,0 (<1e-300),0.5477049696144974,1018715.0420872235,0,All feature categories included explicitly.
+plus1_vs_minus1_suffix2,last 2 parity bits,3n+1|1 vs 3n-1|1,1,13273406,0.0,0,nan,nan,0.0,3273613.0,0,All feature categories included explicitly. Only one nonempty category; homogeneity test undefined.
+plus1_vs_minus5_suffix2,last 2 parity bits,3n+1|1 vs 3n-1|5,2,13244472,10367232.814022318,1,0.0,0 (<1e-300),0.8847368186478141,657185.7711677748,0,All feature categories included explicitly.
+plus1_vs_minus17_suffix2,last 2 parity bits,3n+1|1 vs 3n-1|17,2,13480545,1358294.4927832065,1,0.0,0 (<1e-300),0.31742654688951333,117942.63043934797,0,All feature categories included explicitly.
+plus1_vs_all_minus_suffix2,last 2 parity bits,3n+1|1 vs all 3n-1,2,19998837,3724194.242050551,1,0.0,0 (<1e-300),0.4315327807096196,1569615.2122901946,0,All feature categories included explicitly.
+all_groups_suffix2,last 2 parity bits,plus1 | minus1 | minus5 | minus17,2,19998837,13488352.793836247,3,0.0,0 (<1e-300),0.4741507704511242,509338.4444951474,0,All feature categories included explicitly.
+minus_basins_suffix4,last 4 parity bits,minus1 | minus5 | minus17,5,9999044,16221240.369439382,8,0.0,0 (<1e-300),0.9006328682733223,2.920490298872572,3,All feature categories included explicitly.
+plus1_vs_minus1_suffix4,last 4 parity bits,3n+1|1 vs 3n-1|1,3,13273406,10464708.18734343,2,0.0,0 (<1e-300),0.887917001750878,2.2196651710947437,1,All feature categories included explicitly.
+plus1_vs_minus5_suffix4,last 4 parity bits,3n+1|1 vs 3n-1|5,3,13244472,11649521.430292295,2,0.0,0 (<1e-300),0.937857201470594,289800.7056514597,0,All feature categories included explicitly.
+plus1_vs_minus17_suffix4,last 4 parity bits,3n+1|1 vs 3n-1|17,4,13480545,1497722.4929765498,3,0.0,0 (<1e-300),0.3333204433578246,32842.717515649405,0,All feature categories included explicitly.
+plus1_vs_all_minus_suffix4,last 4 parity bits,3n+1|1 vs all 3n-1,5,19998837,8762095.746197002,4,0.0,0 (<1e-300),0.6619140915441638,4.499831465199701,1,All feature categories included explicitly.
+all_groups_suffix4,last 4 parity bits,plus1 | minus1 | minus5 | minus17,5,19998837,31333320.292692542,12,0.0,0 (<1e-300),0.7226703078539679,1.4601904600752533,4,All feature categories included explicitly.
+minus_basins_word_weight,number of odd bits among the 16,minus1 | minus5 | minus17,9,9999044,6088260.933126635,16,0.0,0 (<1e-300),0.5517627672523749,820.9822729052897,0,All feature categories included explicitly.
+plus1_vs_minus1_word_weight,number of odd bits among the 16,3n+1|1 vs 3n-1|1,8,13273406,2677328.401025136,7,0.0,0 (<1e-300),0.4491171436465941,603.0090381474055,0,All feature categories included explicitly.
+plus1_vs_minus5_word_weight,number of odd bits among the 16,3n+1|1 vs 3n-1|5,8,13244472,2301599.0116088637,7,0.0,0 (<1e-300),0.4168669899516632,183.24776495431453,0,All feature categories included explicitly.
+plus1_vs_minus17_word_weight,number of odd bits among the 16,3n+1|1 vs 3n-1|17,9,13480545,7400558.940555406,8,0.0,0 (<1e-300),0.7409323135949696,94.50324389703829,0,All feature categories included explicitly.
+plus1_vs_all_minus_word_weight,number of odd bits among the 16,3n+1|1 vs all 3n-1,9,19998837,4657806.431188254,8,0.0,0 (<1e-300),0.48260114475533283,1436.4461999465268,0,All feature categories included explicitly.
+all_groups_word_weight,number of odd bits among the 16,plus1 | minus1 | minus5 | minus17,9,19998837,13984483.982855571,24,0.0,0 (<1e-300),0.4827921779932744,466.12524353291144,0,All feature categories included explicitly.
+plus1_vs_minus1_steps,binned first-hit step,3n+1|1 vs 3n-1|1,13,13273790,780323.2978425394,12,0.0,0 (<1e-300),0.24245984074864738,275.7387556982595,0,
+plus1_vs_all_minus_steps,binned first-hit step,3n+1|1 vs all 3n-1,13,19999998,1459958.9626777528,12,0.0,0 (<1e-300),0.2701813380559123,737.0,0,
+minus_basins_steps,binned first-hit step,minus1 | minus5 | minus17,13,9999999,79952.80183878263,24,0.0,0 (<1e-300),0.06322689690079042,135.3158880315888,0,
+all_groups_steps,binned first-hit step,plus1 | minus1 | minus5 | minus17,13,19999998,1534328.007835098,36,0.0,0 (<1e-300),0.15991290135924588,239.15541841554185,0,

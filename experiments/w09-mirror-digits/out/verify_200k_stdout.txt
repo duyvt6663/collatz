@@ -1,0 +1,7 @@
+PASS aggregates for all 199,999 starts under both maps
+  min_counts rows:   4
+  step_counts rows:  834
+  parity16 rows:     384
+  basins:            {('plus', '1'): 199999, ('minus', '1'): 65911, ('minus', '5'): 64276, ('minus', '17'): 69812}
+PASS independent check of 10,078 sampled trajectories from /tmp/w09_verify_check/small_orbit_samples.csv
+  sample n range: 1 .. 199,960

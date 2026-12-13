@@ -1,0 +1,15 @@
+binary_survivors_odd_class_plus=27328/524288 = 0.052124023437500
+binary_survivors_odd_class_minus=27328/524288 = 0.052124023437500
+binary_survivors_if_even_classes_included=27328/1048576 = 0.026062011718750
+ternary_survivors_all_classes=1678710/4782969 = 0.350976558702346
+ternary_survivors_among_coprime3=1678710/3188646 = 0.526464838053519
+combined_expected_among_eligible_odd_coprime3=119468195/4353564672 = 0.027441465557721
+binary_first_depth_odds_sign+1={2: 262144, 4: 65536, 5: 65536, 7: 24576, 8: 28672, 10: 12288, 12: 7680, 13: 10880, 15: 5536, 16: 7616, 18: 3844, 20: 2652, None: 27328}
+binary_first_depth_odds_sign-1={2: 262144, 4: 65536, 5: 65536, 7: 24576, 8: 28672, 10: 12288, 12: 7680, 13: 10880, 15: 5536, 16: 7616, 18: 3844, 20: 2652, None: 27328}
+binary_depth_counts_identical_across_signs=yes
+binary_depth_class_sets_identical_across_signs=no (intersection 0 at every depth; see forward_class_set_comparison.tsv)
+reverse_first_depth_eligible={1: 1062882, 3: 354294, 6: 39366, 9: 13122, 11: 20406, 14: 8400, 17: 4302, 19: 7164, None: 1678710}
+reverse_crossing_words_by_depth={1: 1, 3: 1, 6: 2, 9: 7, 11: 30, 14: 113, 17: 525, 19: 2652}
+total_crossing_words=3331
+binary_depth20_residues=1048576
+ternary_depth20_modulus=4782969

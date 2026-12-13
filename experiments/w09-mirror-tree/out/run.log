@@ -1,0 +1,16 @@
+built 3n+1:min1: period 2, N_40 = 89009, total visited = 356033
+built 3n-1:min1: period 1, N_40 = 57678, total visited = 230876
+built 3n-1:min5: period 3, N_40 = 165504, total visited = 661657
+built 3n-1:min17: period 11, N_40 = 595860, total visited = 2382542
+built 3x+5:min1: period 3, N_40 = 61433, total visited = 245926
+built 3x+5:min5: period 2, N_40 = 89009, total visited = 356033
+built 3x+5:min19: period 5, N_40 = 279960, total visited = 1119069
+built 3x+5:min23: period 5, N_40 = 255509, total visited = 1021960
+built 3x+5:min187: period 27, N_40 = 1350181, total visited = 5400446
+built 3x+5:min347: period 27, N_40 = 1378664, total visited = 5515480
+wrote out/counts_by_depth.csv
+wrote out/growth_fits.csv
+wrote out/pairwise_vs_3n1.csv
+wrote out/uniform_residue_diagnostics.csv
+wrote out/TABLES.md
+wrote out/growth_counts.svg

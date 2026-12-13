@@ -1,0 +1,5 @@
+map	cycle_min	cycle_length	fwd_first_depth20	rev_first_depth20	fwd_first_depth40	rev_first_depth40	passes_both
+3n-1	1	1	None	None	None	None	yes
+3n-1	5	3	None	None	None	None	yes
+3n-1	17	11	None	None	None	None	yes
+3n+1	1	1	None	None	None	None	yes

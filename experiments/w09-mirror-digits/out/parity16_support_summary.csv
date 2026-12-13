@@ -1,0 +1,5 @@
+map,basin,starts_with_first_step_lt_16,starts_with_16bit_word,distinct_16bit_words
+plus,1,206,9999793,68
+minus,1,178,3273613,57
+minus,5,306,3244679,107
+minus,17,471,3480752,159

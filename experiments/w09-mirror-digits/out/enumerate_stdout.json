@@ -1,0 +1,9 @@
+{
+  "elapsed_seconds": 24.975180047,
+  "starts_n": 9999999,
+  "max_observed_first_step": {
+    "plus": 429,
+    "minus": 429
+  },
+  "output_dir": "out"
+}

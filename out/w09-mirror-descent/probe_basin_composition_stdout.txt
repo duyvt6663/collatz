@@ -1,0 +1,8 @@
+kind	eligible_reps	basin1	basin5	basin17	expected_basin1	expected_basin5	expected_basin17	chi2_vs_global	df	p_vs_global
+binary	120000	39295	38846	41859	39153.480000	38996.160000	41850.360000	1.091518285	2	0.579401768
+ternary	120000	39171	39044	41785	39153.480000	38996.160000	41850.360000	0.168605476	2	0.919152952
+combined	120000	39050	39371	41579	39153.480000	38996.160000	41850.360000	5.636051300	2	0.059723742
+all_three_homogeneity	360000	117516	117261	125223				5.371652765	4	0.251243767
+
+global 3n-1 basin counts from basin_census.tsv: {1: 326279, 5: 324968, 17: 348753}
+wrote /home/lush/work/experiments/w09-mirror-descent/../../out/w09-mirror-descent/probe_basin_composition.tsv

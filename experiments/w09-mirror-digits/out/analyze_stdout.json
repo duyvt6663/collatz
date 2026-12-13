@@ -1,0 +1,162 @@
+{
+  "generated": "2026-12-13T16:41:09.586233+00:00",
+  "groups": {
+    "plus|1": {
+      "1": 9999999
+    },
+    "minus|1": {
+      "1": 3273791
+    },
+    "minus|5": {
+      "5": 3244985
+    },
+    "minus|17": {
+      "17": 3481223
+    }
+  },
+  "all_observed_words_structural": true,
+  "minimal_separators": [
+    {
+      "group_a": "plus|1",
+      "group_b": "minus|1",
+      "first_distinguishing_length": 3,
+      "words_only_a_at_that_length": 0,
+      "words_only_b_at_that_length": 1,
+      "a_support_subset_of_b_at_that_length": true,
+      "b_support_subset_of_a_at_that_length": false,
+      "example_word_only_a": "",
+      "example_word_only_b": "100"
+    },
+    {
+      "group_a": "plus|1",
+      "group_b": "minus|5",
+      "first_distinguishing_length": 2,
+      "words_only_a_at_that_length": 0,
+      "words_only_b_at_that_length": 1,
+      "a_support_subset_of_b_at_that_length": true,
+      "b_support_subset_of_a_at_that_length": false,
+      "example_word_only_a": "",
+      "example_word_only_b": "10"
+    },
+    {
+      "group_a": "plus|1",
+      "group_b": "minus|17",
+      "first_distinguishing_length": 2,
+      "words_only_a_at_that_length": 0,
+      "words_only_b_at_that_length": 1,
+      "a_support_subset_of_b_at_that_length": true,
+      "b_support_subset_of_a_at_that_length": false,
+      "example_word_only_a": "",
+      "example_word_only_b": "10"
+    },
+    {
+      "group_a": "minus|1",
+      "group_b": "minus|5",
+      "first_distinguishing_length": 2,
+      "words_only_a_at_that_length": 0,
+      "words_only_b_at_that_length": 1,
+      "a_support_subset_of_b_at_that_length": true,
+      "b_support_subset_of_a_at_that_length": false,
+      "example_word_only_a": "",
+      "example_word_only_b": "10"
+    },
+    {
+      "group_a": "minus|1",
+      "group_b": "minus|17",
+      "first_distinguishing_length": 2,
+      "words_only_a_at_that_length": 0,
+      "words_only_b_at_that_length": 1,
+      "a_support_subset_of_b_at_that_length": true,
+      "b_support_subset_of_a_at_that_length": false,
+      "example_word_only_a": "",
+      "example_word_only_b": "10"
+    },
+    {
+      "group_a": "minus|5",
+      "group_b": "minus|17",
+      "first_distinguishing_length": 4,
+      "words_only_a_at_that_length": 0,
+      "words_only_b_at_that_length": 1,
+      "a_support_subset_of_b_at_that_length": true,
+      "b_support_subset_of_a_at_that_length": false,
+      "example_word_only_a": "",
+      "example_word_only_b": "1010"
+    }
+  ],
+  "step_support_comparison": [
+    {
+      "group_a": "plus|1",
+      "group_b": "minus|1",
+      "observed_step_values_a": 385,
+      "observed_step_values_b": 331,
+      "only_a_count": 54,
+      "only_b_count": 0,
+      "only_a_steps": "288;293;301;306;307;312;314;315;316;317;318;334;339;340;341;342;345;346;347;350;351;352;353;354;355;356;357;359;360;361;362;364;365;366;367;368;369;370;372;373;374;375;377;378;380;381;383;384;386;389;415;416;418;429",
+      "only_b_steps": "",
+      "max_step_a": 429,
+      "max_step_b": 349
+    },
+    {
+      "group_a": "plus|1",
+      "group_b": "minus|5",
+      "observed_step_values_a": 385,
+      "observed_step_values_b": 331,
+      "only_a_count": 54,
+      "only_b_count": 0,
+      "only_a_steps": "308;322;323;324;326;327;329;330;331;332;333;334;335;338;339;340;341;342;343;348;349;350;351;353;354;356;357;359;360;361;362;364;365;366;367;368;369;370;372;373;374;375;377;378;380;381;383;384;386;389;415;416;418;429",
+      "only_b_steps": "",
+      "max_step_a": 429,
+      "max_step_b": 355
+    },
+    {
+      "group_a": "plus|1",
+      "group_b": "minus|17",
+      "observed_step_values_a": 385,
+      "observed_step_values_b": 375,
+      "only_a_count": 18,
+      "only_b_count": 8,
+      "only_a_steps": "310;311;319;321;322;359;360;362;367;368;373;378;380;381;384;415;416;418",
+      "only_b_steps": "358;363;371;382;385;387;388;428",
+      "max_step_a": 429,
+      "max_step_b": 429
+    },
+    {
+      "group_a": "minus|1",
+      "group_b": "minus|5",
+      "observed_step_values_a": 331,
+      "observed_step_values_b": 331,
+      "only_a_count": 16,
+      "only_b_count": 16,
+      "only_a_steps": "308;322;323;324;326;327;329;330;331;332;333;335;338;343;348;349",
+      "only_b_steps": "288;293;301;306;307;312;314;315;316;317;318;345;346;347;352;355",
+      "max_step_a": 349,
+      "max_step_b": 355
+    },
+    {
+      "group_a": "minus|1",
+      "group_b": "minus|17",
+      "observed_step_values_a": 331,
+      "observed_step_values_b": 375,
+      "only_a_count": 5,
+      "only_b_count": 49,
+      "only_a_steps": "310;311;319;321;322",
+      "only_b_steps": "288;293;301;306;307;312;314;315;316;317;318;334;339;340;341;342;345;346;347;350;351;352;353;354;355;356;357;358;361;363;364;365;366;369;370;371;372;374;375;377;382;383;385;386;387;388;389;428;429",
+      "max_step_a": 349,
+      "max_step_b": 429
+    },
+    {
+      "group_a": "minus|5",
+      "group_b": "minus|17",
+      "observed_step_values_a": 331,
+      "observed_step_values_b": 375,
+      "only_a_count": 4,
+      "only_b_count": 48,
+      "only_a_steps": "310;311;319;321",
+      "only_b_steps": "308;323;324;326;327;329;330;331;332;333;334;335;338;339;340;341;342;343;348;349;350;351;353;354;356;357;358;361;363;364;365;366;369;370;371;372;374;375;377;382;383;385;386;387;388;389;428;429",
+      "max_step_a": 355,
+      "max_step_b": 429
+    }
+  ],
+  "chi_square_tests_written": 30,
+  "analysis_report": "/home/lush/work/experiments/w09-mirror-digits/out/analysis_report.md"
+}

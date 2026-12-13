@@ -1,0 +1,22 @@
+Forward-orbit semantic check of predecessor-tree counts
+Starts n = 1..1,000,000; compare depths 0..20; orbit cap 100,000.
+For each basin and depth, forward_count is the exact number of checked
+starts whose first cycle hit is that basin at that depth; reverse_tree_count
+is the number of reverse-tree nodes at that depth whose value is <= bound.
+They must match exactly.
+
+c = 1: unknown/nonterminating starts = 0; largest value visited = 28495741760
+  min    1, period  2: OK; forward-total through depth 20 = 1135, reverse-total = 1135
+c = -1: unknown/nonterminating starts = 0; largest value visited = 39246157990
+  min    1, period  1: OK; forward-total through depth 20 = 732, reverse-total = 732
+  min    5, period  3: OK; forward-total through depth 20 = 2012, reverse-total = 2012
+  min   17, period 11: OK; forward-total through depth 20 = 6120, reverse-total = 6120
+c = 5: unknown/nonterminating starts = 0; largest value visited = 336487075618
+  min    1, period  3: OK; forward-total through depth 20 = 762, reverse-total = 762
+  min    5, period  2: OK; forward-total through depth 20 = 1089, reverse-total = 1089
+  min   19, period  5: OK; forward-total through depth 20 = 3072, reverse-total = 3072
+  min   23, period  5: OK; forward-total through depth 20 = 2717, reverse-total = 2717
+  min  187, period 27: OK; forward-total through depth 20 = 5260, reverse-total = 5260
+  min  347, period 27: OK; forward-total through depth 20 = 5794, reverse-total = 5794
+
+OVERALL: all checked counts match exactly

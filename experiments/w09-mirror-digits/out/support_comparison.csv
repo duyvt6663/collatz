@@ -1,0 +1,5 @@
+population,label,observed_distinct_words,structurally_valid_words,observed_not_structurally_valid,structurally_valid_not_observed_in_range,total_starts_with_16bit_word,starts_with_first_step_lt_16,observed_word_types_equal_structural_set
+plus|1,"3n+1, min 1",68,68,0,0,9999793,206,True
+minus|1,"3n-1, basin 1",57,57,0,0,3273613,178,True
+minus|5,"3n-1, basin 5",107,107,0,0,3244679,306,True
+minus|17,"3n-1, basin 17",159,159,0,0,3480752,471,True

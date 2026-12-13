@@ -1,0 +1,10 @@
+source=/home/lush/work/experiments/w09-mirror-descent/../../out/w09-mirror-descent/basin_depth_counts.tsv
+per_depth_tests=88
+max_abs_z=2.164117
+tests_abs_z_gt_2=3
+  sign=-1 basin=5 filter=binary depth=5 z=+2.164117 observed=41029 expected=40621.000000
+  sign=-1 basin=1 filter=ternary depth=17 z=-2.155937 observed=395 expected=440.203227
+  sign=+1 basin=1 filter=binary depth=13 z=+2.076752 observed=21048 expected=20751.953125
+tests_abs_z_gt_2.5=0
+tests_abs_z_gt_3=0
+bonferroni_abs_z_threshold_for_family_88_at_alpha_0.05=3.446365

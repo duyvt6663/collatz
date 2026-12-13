@@ -1,0 +1,17 @@
+test	chi2	df	p	n	categories
+reverse_depth_3m_basins_1_5_17	19.770424447	16	0.230739097	1000000	9
+forward_depth_3m_basins_1_5_17	16.927669535	24	0.851730492	1000000	13
+reverse_depth_all_four_runs	24.398151383	24	0.439028524	2000000	9
+forward_depth_all_four_runs	37.607177228	36	0.395488018	2000000	13
+reverse_depth_3m_basin1_vs_3p_basin1	8.272577362	8	0.407307141	1326279	9
+forward_depth_3m_basin1_vs_3p_basin1	11.867836733	12	0.456351459	1326279	13
+reverse_depth_3m_basin1_vs_basin5	8.394715797	8	0.395892780	651247	9
+forward_depth_3m_basin1_vs_basin5	6.914727636	12	0.863196854	651247	13
+reverse_depth_3m_basin1_vs_basin17	9.441974648	8	0.306393061	675032	9
+forward_depth_3m_basin1_vs_basin17	6.801165367	12	0.870468731	675032	13
+reverse_depth_3m_basin5_vs_basin17	11.967077149	8	0.152678876	673721	9
+forward_depth_3m_basin5_vs_basin17	11.607054882	12	0.477730698	673721	13
+filter_status_independence_sign-1_basin1	0.496303861	1	0.481128691	326279	4
+filter_status_independence_sign-1_basin5	2.019797998	1	0.155259795	324968	4
+filter_status_independence_sign-1_basin17	0.935506407	1	0.333436164	348753	4
+filter_status_independence_sign+1_basin1	1.016527150	1	0.313344198	1000000	4

@@ -1,0 +1,7 @@
+population,label,starts,min_first_step,max_first_step,mean_first_step,median_first_step,p95_first_step,mode_first_step,mode_count
+plus|1,"3n+1, min 1",9999999,0,429,103.72785207278521,100,172,82,138728
+minus|1,"3n-1, basin 1",3273791,0,349,83.63378205878139,78,142,77,75222
+minus|5,"3n-1, basin 5",3244985,0,355,82.72555743709138,76,146,73,72417
+minus|17,"3n-1, basin 17",3481223,0,429,86.96806093720511,82,150,65,67093
+minus|all,all 3n-1 basins,9999999,0,429,84.49980144998014,,,65,179025
+both|all,both maps,19999998,0,429,94.11382676138268,,,77,286164

@@ -1,0 +1,10 @@
+test_reviewed_deficit_exactly (test_residue_recount.TestBaseline.test_reviewed_deficit_exactly) ... ok
+test_full_recount_all_k_matches_baseline (test_residue_recount.TestResidueInvariance.test_full_recount_all_k_matches_baseline) ... ok
+test_small_windows_match_bruteforce (test_residue_recount.TestResidueInvariance.test_small_windows_match_bruteforce) ... ok
+test_each_exponent_sequence_has_one_start_class (test_residue_recount.TestResidueRealisation.test_each_exponent_sequence_has_one_start_class)
+Every positive exponent sequence has exactly one odd x0 mod 2^(s+1) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.061s
+
+OK

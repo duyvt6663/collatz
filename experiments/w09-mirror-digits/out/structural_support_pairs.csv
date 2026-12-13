@@ -1,0 +1,7 @@
+group_a,group_b,words_only_a,words_only_b,shared_words,starts_in_only_a_categories_a,starts_in_only_b_categories_b,starts_in_shared_categories_a,starts_in_shared_categories_b
+plus|1,minus|1,67,56,1,9999450,3271511,343,2102
+plus|1,minus|5,60,99,8,9991136,3242624,8657,2055
+plus|1,minus|17,46,137,22,9867073,3476253,132720,4499
+minus|1,minus|5,56,106,1,3271511,3244274,2102,405
+minus|1,minus|17,56,158,1,3271511,3480729,2102,23
+minus|5,minus|17,98,150,9,3242151,3478812,2528,1940

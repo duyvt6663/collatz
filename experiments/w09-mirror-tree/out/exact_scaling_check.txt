@@ -1,0 +1,6 @@
+Exact scaling check
+T_5(5x) = 5*T_1(x) for every positive integer x checked along both
+reverse trees.  For every depth d = 0..40, the c=5 tree rooted at
+{5,10} equals 5 times the c=1 tree rooted at {1,2}, as sets.
+Checked levels: 41; each level size: 1, 4, 18, 282, 5014, 89009 (depths 1,5,10,20,30,40).
+RESULT: exact identity holds at every checked depth.

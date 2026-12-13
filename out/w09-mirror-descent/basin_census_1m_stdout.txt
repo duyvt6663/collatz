@@ -1,0 +1,20 @@
+sign -1: 1000000 eligible samples in 56.8s cumulative, tried 3001066
+  basin 1: n=326279 fwd=17102 (5.241526%) rev=171500 (52.562378%) both=9034 (2.768796% [2.713051%,2.825654%])
+  basin 5: n=324968 fwd=17032 (5.241131%) rev=171258 (52.699958%) both=9066 (2.789813% [2.733749%,2.846994%])
+  basin 17: n=348753 fwd=18172 (5.210564%) rev=183850 (52.716392%) both=9643 (2.764994% [2.711094%,2.819935%])
+sign +1: 1000000 eligible samples in 108.3s cumulative, tried 3002685
+  basin 1: n=1000000 fwd=51836 (5.183600%) rev=526688 (52.668800%) both=27413 (2.741300% [2.709478%,2.773485%])
+samples_per_sign=1000000
+seed=20261213
+window=[2^71,2^72), conditioned odd and 3 not dividing n
+binary_survivor_classes=27328/2^20
+binary_survivor_rate_among_odd=0.052124023438
+ternary_survivor_classes=1678710/3^14
+ternary_survivor_rate_among_coprime=0.526464838054
+CRT_product_among_eligible=0.027441465558
+forward_first_depth_class_counts={1: 524288, 2: 262144, 4: 65536, 5: 65536, 7: 24576, 8: 28672, 10: 12288, 12: 7680, 13: 10880, 15: 5536, 16: 7616, 18: 3844, 20: 2652, None: 27328}
+reverse_first_depth_class_counts={1: 1062882, 3: 354294, 6: 39366, 9: 13122, 11: 20406, 14: 8400, 17: 4302, 19: 7164, None: 1678710}
+reverse_crossing_word_counts_by_depth={1: 1, 3: 1, 6: 2, 9: 7, 11: 30, 14: 113, 17: 525, 19: 2652}
+reverse_crossing_words=3331
+sign_negation_symmetry=exact
+wrote /home/lush/work/experiments/w09-mirror-descent/../../out/w09-mirror-descent/basin_census.tsv

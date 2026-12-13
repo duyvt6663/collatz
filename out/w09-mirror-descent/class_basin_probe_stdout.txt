@@ -1,0 +1,4 @@
+{'kind': 'binary', 'classes': 10000, 'reps_per_class': 12, 'eligible_reps': 120000, 'mixed_classes': 10000, 'all_same_class': 0, 'distinct_basin_hist': {2: 236, 3: 9764}, 'rep_basin_counts': {1: 39295, 5: 38846, 17: 41859}, 'filter_mismatch_reps': 0, 'unknown_reps': 0}
+{'kind': 'ternary', 'classes': 10000, 'reps_per_class': 12, 'eligible_reps': 120000, 'mixed_classes': 10000, 'all_same_class': 0, 'distinct_basin_hist': {2: 250, 3: 9750}, 'rep_basin_counts': {1: 39171, 5: 39044, 17: 41785}, 'filter_mismatch_reps': 0, 'unknown_reps': 0}
+{'kind': 'combined', 'classes': 10000, 'reps_per_class': 12, 'eligible_reps': 120000, 'mixed_classes': 10000, 'all_same_class': 0, 'distinct_basin_hist': {2: 227, 3: 9773}, 'rep_basin_counts': {1: 39050, 5: 39371, 17: 41579}, 'filter_mismatch_reps': 0, 'unknown_reps': 0}
+wrote /home/lush/work/experiments/w09-mirror-descent/../../out/w09-mirror-descent/class_basin_probe.tsv

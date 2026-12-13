@@ -1,0 +1,4 @@
+kind	classes	reps_per_class	eligible_reps	mixed_classes	all_same_classes	distinct_basin_hist	rep_basin_counts	filter_mismatch_reps	unknown_reps
+binary	10000	12	120000	10000	0	{2: 236, 3: 9764}	{1: 39295, 5: 38846, 17: 41859}	0	0
+ternary	10000	12	120000	10000	0	{2: 250, 3: 9750}	{1: 39171, 5: 39044, 17: 41785}	0	0
+combined	10000	12	120000	10000	0	{2: 227, 3: 9773}	{1: 39050, 5: 39371, 17: 41579}	0	0

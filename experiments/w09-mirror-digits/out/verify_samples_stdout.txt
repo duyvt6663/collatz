@@ -1,0 +1,2 @@
+PASS independent check of 13,998 sampled trajectories from out/small_orbit_samples.csv
+  sample n range: 1 .. 9,998,000

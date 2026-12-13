@@ -1,0 +1,2 @@
+{"all_same_classes": 0, "binary_survivor_classes": 27328, "distinct_basin_hist": {"2": 632, "3": 26696}, "eligible_reps": 327936, "filter_mismatch_reps": 0, "min_distinct_basins_per_class": 2, "mixed_classes": 27328, "rep_basin_counts": {"1": 107571, "5": 106713, "17": 113652}, "reps_per_class": 12, "seed": 20261213, "unknown_reps": 0}
+wrote /home/lush/work/experiments/w09-mirror-descent/../../out/w09-mirror-descent/exhaustive_binary_probe.tsv

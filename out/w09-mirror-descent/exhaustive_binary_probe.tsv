@@ -1,0 +1,2 @@
+binary_survivor_classes	reps_per_class	eligible_reps	mixed_classes	all_same_classes	min_distinct_basins_per_class	distinct_basin_hist	rep_basin_counts	filter_mismatch_reps	unknown_reps	seed
+27328	12	327936	27328	0	2	{2: 632, 3: 26696}	{1: 107571, 5: 106713, 17: 113652}	0	0	20261213

@@ -1,0 +1,18 @@
+N13 window-deficit recount: residue tracking on, k=32
+intervals: 45
+retained paths: 61132963477
+sum (70-c) over paths: 348599825902
+W part: 217235437728
+DEFICIT: 565835263630
+matches published 565835263630: True
+U lower bound: 0.066956985394950146881210423478995605112513399219134392597754847207786966453253100
+c in M < c*2^60: 28954.385507078928763064719234129236834069364650158276401538210722883054517654166
+c < 28955: True
+c < 4000: False
+c <= 2075: False
+zero-deficit floor of this inequality: 28769.381564266637117077013793746150305152234821345273792425922336034919005730372
+terminal-state visits: 9515
+terminal (H,cost) histogram matches baseline on all intervals: True
+peak DP states in one interval: 235
+elapsed_seconds: 0.723635
+peak_rss_kb: 13468
