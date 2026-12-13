@@ -26,6 +26,11 @@ def main() -> int:
     by_k = {r["k"]: r for r in results}
 
     total_cycles = len(cycles)
+    total_starts_scanned = sum(r["starts_scanned"] for r in results)
+    outside_limit_cycles = [
+        c for r in results for c in r["cycles"]
+        if c["max_element"] >= metadata["limit_exclusive"]
+    ]
     counts = {r["k"]: r["num_cycles"] for r in results}
     non_k1_counts = [counts[k] for k in ks if k != 1]
     extra_by_k = {k: counts[k] - 1 for k in ks}
@@ -60,6 +65,7 @@ def main() -> int:
     add(f"k_values_tested={len(ks)}")
     add(f"k_values={','.join(str(k) for k in ks)}")
     add(f"limit_exclusive={metadata['limit_exclusive']}")
+    add(f"total_start_values_scanned={total_starts_scanned}")
     add(f"total_cycles={total_cycles}")
     add(f"trivial_(k,2k)_cycles={len(ks)}")
     add(f"extra_cycles_beyond_(k,2k)={total_extras}")
@@ -97,6 +103,9 @@ def main() -> int:
         f"period={largest_minimum['period']}"
     )
     add(f"all_cycle_minima_below_10000={all(c['min_element'] < 10000 for r in results for c in r['cycles'])}")
+    add(f"cycles_with_max_element_ge_limit={len(outside_limit_cycles)}")
+    for c in outside_limit_cycles:
+        add(f"  outside_limit_cycle=k={c['k']},min={c['min_element']},period={c['period']},max={c['max_element']}")
     add(f"k_with_cycle_min_1={','.join(str(k) for k in min_1_ks)}")
     add(f"sum_states_visited={metadata['total_states_visited']}")
     add(f"sum_elapsed_seconds={metadata['total_elapsed_seconds']:.6f}")

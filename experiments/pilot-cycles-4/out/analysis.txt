@@ -4,6 +4,7 @@ source files: out/results.json, out/cycles.csv
 k_values_tested=33
 k_values=1,5,7,11,13,17,19,23,25,29,31,35,37,41,43,47,49,53,55,59,61,65,67,71,73,77,79,83,85,89,91,95,97
 limit_exclusive=1000000
+total_start_values_scanned=32999967
 total_cycles=180
 trivial_(k,2k)_cycles=33
 extra_cycles_beyond_(k,2k)=147
@@ -29,6 +30,9 @@ max_period_cycle=k=85,min=7,period=100
 largest_cycle_element=k=29,min=3811,max=3415660,period=65
 largest_cycle_minimum=k=29,min=7055,period=65
 all_cycle_minima_below_10000=True
+cycles_with_max_element_ge_limit=2
+  outside_limit_cycle=k=29,min=3811,period=65,max=3415660
+  outside_limit_cycle=k=29,min=7055,period=65,max=1577104
 k_with_cycle_min_1=1,5,11,13,17,29,41,43,55,59,61,77,79,91,95,97
 sum_states_visited=52483447
 sum_elapsed_seconds=26.591929
