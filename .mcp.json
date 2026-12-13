@@ -2,7 +2,7 @@
   "mcpServers": {
     "crafter": {
       "type": "stdio",
-      "command": "/Users/duyvt6663/.local/bin/crafter",
+      "command": "crafter",
       "args": [
         "mcp"
       ],

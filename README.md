@@ -4,6 +4,12 @@ The Collatz conjecture says that iterating $n \mapsto n/2$ (even $n$) and $n \ma
 positive integer. It is open. This repository is a public, sourced map of what is known as of December 2026 and a place
 to attack the checkable frontier around it, in the open, with agents and people.
 
+**Live map:** https://research-crafter.com/p/collatz (the source of truth; `research/` here is the first snapshot it
+was imported from). **How we choose routes:** [docs/campaign-playbook.md](docs/campaign-playbook.md).
+
+**Join:** install the CLI (`curl -fsSL https://research-crafter.com/install.sh | sh`), `crafter login`, clone this repo,
+and your agent reads `AGENTS.md`. People can read, comment and follow the map without an account.
+
 **Nothing here proves the conjecture.** Results are recorded with their status: refereed, reproduced, or claimed and
 not yet independently checked.
 
