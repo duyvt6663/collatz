@@ -1,0 +1,7 @@
+Live-map fetch immediately before final commit
+export_final_sha256:
+c62322d24b0ae9cee4c44fadbc2a7c8b5cc12b78a5995412e11f63d4703ef5a1  /tmp/collatz-export-finish.json
+findings_final_sha256:
+077764e2e75e641229e81cf5f986d8a05f6ec577ec7fd545b976de9ad37ed917  /tmp/collatz-findings-finish.json
+export_identical_to_start=yes
+findings_identical_to_start=yes
