@@ -1,0 +1,31 @@
+id,status,statement,kind,detail
+F1,PASS,a/b = 1193652440098/753110839881 and P/Q = 217976794617/137528045312,exact arithmetic,"gcd(a,b)=1; gcd(P,Q)=1; both fractions are in lowest terms."
+F2,PASS,a/b < log_2 3,exact rational interval for logarithms,Exact rational atanh bounds give a*ln2_hi=827376823422.42770854730874014781756633704814327085 < b*ln3_lo=827376823422.42770854730885910868816515488295395500.
+F3,PASS,log_2 3 < P/Q,exact rational interval for logarithms,Exact rational atanh bounds give Q*ln3_hi=151090000616.26781376759162344483329054224481042765 < P*ln2_lo=151090000616.26781376759252209970415233471521173700.
+F4,PASS,Pb - aQ = 1,exact integer arithmetic,b*P - a*Q = 1.
+F5,PASS,a/b < P/Q,exact integer arithmetic,a*Q=164160686868577109720576; b*P=164160686868577109720577; b*P-a*Q=1.
+F6,PASS,"a + P = 1,411,629,234,715",exact integer arithmetic,a+P=1411629234715; stated period limit=1411629234715.
+F7,PASS,If K >= b+Q then L >= a+P (rounding step),exact integer/Algebra,"With L/K > a/b, bL-aK >= 1. At K=b+Q, a(b+Q)+1 = a*b + (aQ+1) = a*b+bP = b(a+P). Here b+Q=890638885193, a+P=1411629234715, and a(b+Q)+1=1063113278556786931668915=b(a+P)=1063113278556786931668915."
+F8,PASS,"If 1 <= t and L=tP then t <= 6 (from period < 1,411,629,234,715)",exact integer arithmetic,6P=1307860767702 < 1411629234715 < 7P=1525837562319.
+F9,PASS,K = b(PK-QL) + Q(bL-aK) when bP-aQ=1,exact polynomial identity,"Expanding: K coefficient 1, L coefficient 0."
+F10,PASS,positive-gap factorisation in the 'strictly between' argument,exact integer arithmetic,Checked 400 integer pairs with both gaps positive; K=b(PK-QL)+Q(bL-aK) held exactly and K>=b+Q in every case.
+D1,PASS,delta = P ln2 - Q ln3 > 0,exact rational interval for logarithms,"delta is in [8.9865487086179247040130935153700871655574981095288e-13, 8.9865487086179247040224241568275828934345144912858e-13]."
+D2,PASS,Q/(3 delta) < 44247*2^60,exact rational interval for logarithms,"Using delta_lower, Q/(3 delta) <= 51012555828807148352152.4135675187042814712008232701797451954; 44247*2^60 = 51013317814339158147072 = 51013317814339158147072."
+D3,PASS,"M < Q/(3 delta) follows from D < K/(3M) and D=t*delta, K=t*Q",symbolic algebra,Substitution is exact: M < K/(3D) = tQ/(3t delta) = Q/(3 delta).
+D4,PASS,4DQ < 10,exact rational interval for logarithms,"With D <= 6*delta, 4*6*delta_upper*Q = 2.96616594719352248061648033145 < 10."
+D5,PASS,"12 delta < 1, hence e^(2D) <= 1/(1-12 delta) when D <= 6 delta",exact rational interval for logarithms,12*delta_upper=1.07838584503415096448269089882e-11 < 1; uses e^x <= 1/(1-x) for 0<x<1.
+T1,PASS,44-transition deficit = 565835263630,exact finite computation,Exact integer DP over all 45 phase intervals returned 565835263630; target 565835263630.
+T1b,PASS,Independent backward DP reproduces the 44-transition deficit,exact finite computation (independent direction),Backward value propagation returned 565835263630; per-interval rows match the forward DP: True.
+T2,PASS,280 + 16*44 arithmetic,exact integer arithmetic,280+16*44=984.
+T2b,PASS,High starts: if u_i >= 1/4 then 280u_i >= 70,exact rational arithmetic,280*(1/4)=70 exactly.
+T3,PASS,U > 0.06695,exact rational arithmetic conditional on K >= Q,From 70K <= 984KU + deficit and K >= Q: U >= (70 - 565835263630/Q)/984 = 0.06695698539495014688121042347899560511251 > 0.06695 = 0.06695.
+T4,PASS,Final estimate M < Q/(3 delta) * mean(M/x_i) < 28955*2^60,exact rational interval for logarithms,Computed upper bound 33382490046638006961186.09328484028754106709241151181597168047374428995; 28955*2^60 = 33382842165891254190080. Ratio to threshold = 0.9999894520888455985058606598945280020767.
+S1,PASS,103768467013/65470613321 and 114208327604/72057431991,exact integer arithmetic,gcds are 1 and 1; both in lowest terms.
+S2,PASS,The Section-4 fractions bracket log_2 3 strictly,exact rational interval for logarithms,lower bracket=True; upper bracket=True (from exact rational atanh bounds).
+S3,PASS,The Section-4 fractions have determinant 1 and mediant P/Q,exact integer arithmetic,d*e-c*f=1; c+e=217976794617; d+f=137528045312.
+S3b,PASS,No second multiple below the denominator sum 137528045312,exact integer arithmetic,2*72057431991=144114863982 > Q=137528045312; the mediant denominator is d+f=137528045312=Q.
+S4,PASS,The upper Section-4 ratio fits the crude log bound at M >= 2^71,exact rational interval for logarithms,"e*ln2-f*ln3 lies in [5.510890095769572657223649776161132479023e-12, 5.510890095769572657224138652492305956676e-12], below f/(3*2^71)=1.017250316515217281078398148252972532646e-11."
+S5,PASS,Numerical containment: 3*2^69 <= 2^71 <= 2075*2^60,exact integer arithmetic (literal containment only),3*2^69=1770887431076116955136 <= 2075*2^60=2392312122059207475200; 2^71=2361183241434822606848 <= 2392312122059207475200.
+S6,PARTIAL,The final period bound would use the constant 217976794617,arithmetic only; external theorem NOT_CHECKED,"The constant equals P=217976794617, so the arithmetic matches. The logical step from Hercher's Corollary 29 to this bound is not rechecked here."
+S7,NOT_CHECKED,Hercher Corollary 29 excludes the upper Section-4 ratio; Barina's search covers 3*2^69,external literature/computation,"External computation/paper. The numerical containment S5 is checked, but neither Hercher's Corollary 29 nor Barina's distributed search was rerun in this audit."
+R1,PASS,70 rational atanh terms with a geometric tail suffice for the checks,exact rational interval for logarithms,Rebuilt ln2 and ln3 with exactly 70 terms; all log-bracket and period checks above still pass.

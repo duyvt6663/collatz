@@ -1,0 +1,9 @@
+test_backward_deficit_matches_forward (test_transition_count.TransitionCountTests.test_backward_deficit_matches_forward) ... ok
+test_cost_floor_agrees_with_rational_formula (test_transition_count.TransitionCountTests.test_cost_floor_agrees_with_rational_formula) ... ok
+test_dp_matches_direct_enumeration_on_five_transitions (test_transition_count.TransitionCountTests.test_dp_matches_direct_enumeration_on_five_transitions) ... ok
+test_full_deficit_constant (test_transition_count.TransitionCountTests.test_full_deficit_constant) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.025s
+
+OK
