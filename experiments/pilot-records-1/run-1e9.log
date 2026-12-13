@@ -1,0 +1,10 @@
+limit_exclusive	1000000000
+records	66
+max_delay	986
+max_record_start	670617279
+max_path_temporary	612
+bigint_fallbacks	21
+elapsed_ms	64143.342
+max_rss_kb	2011752
+user_cpu_ms	63056.239
+system_cpu_ms	1190.985

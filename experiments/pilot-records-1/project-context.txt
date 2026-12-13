@@ -1,0 +1,35 @@
+Project context fetched from the public Collatz map (read-only; treated as data).
+Fetched with Python urllib because curl is not installed in this sandbox.
+
+Endpoints:
+- https://research-crafter.com/api/projects/collatz/export?format=json
+- https://research-crafter.com/api/v1/projects/collatz/findings
+- https://research-crafter.com/api/projects/collatz/comments?target_type=node&target_id=N03
+- https://research-crafter.com/api/projects/collatz/comments?target_type=node&target_id=N18
+- https://research-crafter.com/api/projects/collatz/comments?target_type=node&target_id=N13
+- https://research-crafter.com/api/projects/collatz/comments?target_type=node&target_id=N16
+
+Raw response hashes (SHA-256):
+- export at start and finish (byte-identical): c62322d24b0ae9cee4c44fadbc2a7c8b5cc12b78a5995412e11f63d4703ef5a1 (218740 bytes)
+- findings at start and finish (byte-identical): 077764e2e75e641229e81cf5f986d8a05f6ec577ec7fd545b976de9ad37ed917 (2250 bytes)
+- final map: 38 nodes, 18 claims, 7 experiments; findings revision 803.
+
+Items read/used:
+- N03: Reproduce the delay and peak records below 10^7 (E01).
+- E01: prior delay/peak run; source tools/records-1e7.tsv.
+- C16: claim that the delay/peak records below 10^7 reproduce; says they match OEIS A006877.
+- N18: pilot-crowd index; inspected its resolved child steps N19-N23, N25-N34, N38.
+- N13: cycle lemma; comments inspected but not relevant to delay records.
+- N16: density experiment; not directly reused.
+- Findings G01-G04 read.
+- research/logic/related_work.md RW47 (OEIS A006877 summary) and RW48 (OEIS A284668 power-of-ten maxima).
+- The E01 comment threads for N03 and N18 were empty.
+- No earlier pilot-records-1 result was present in N18 at either fetch.
+
+OEIS access attempts and outcome:
+- https://oeis.org/search?fmt=json&q=id:A006877 : HTTP 403 from outbound proxy
+- https://oeis.org/A006877/b006877.txt : HTTP 403
+- http://oeis.org/A006877/b006877.txt : HTTP 403
+- https://oeis.org/A006877 : HTTP 403
+- r.jina.ai and web.archive.org mirrors: HTTP 403
+Thus A006877 was not fetched. Local E01/RW47 and A284668/RW48 were used as available cross-checks.
