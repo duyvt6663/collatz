@@ -87,6 +87,8 @@ number strictly between them has denominator smaller than `b+d = 137528045312`.
 The script also checks that the same neighbour pair is obtained when the Farey
 limit is `N = 137528045311`.
 
+For completeness: if `a/b < r/s < c/d`, then `rb-as >= 1` and `cs-rd >= 1`; adding the distances gives `1/(bd) >= 1/(sb)+1/(sd)`, so `s >= b+d`.
+
 ## 4. Exact determinant certificate below the target period
 
 Let `P = 217976794617` and `N = 137528045311 = 137528045312 - 1`.
