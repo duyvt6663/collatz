@@ -1,0 +1,31 @@
+command: experiments/pilot-2adic-1/verify_parity_vectors.py 20 4
+max_k: 20
+extra representatives per residue class: 4
+python: 3.13.17 (/usr/local/bin/python3)
+platform: Linux-6.8.0-151-generic-x86_64-with-glibc2.41
+map: T1(n)=n/2 if even, (3n+1)/2 if odd
+vector bits: bit 0 = n mod 2, bit i = T1^i(n) mod 2
+
+k= 1 residues=      2 observed=      2 missing=0 not_once=0 counts=[1,1] dep_checks=       8 dep_mismatches=0 unique_s=0.000 dep_s=0.000 PASS=True
+k= 2 residues=      4 observed=      4 missing=0 not_once=0 counts=[1,1] dep_checks=      16 dep_mismatches=0 unique_s=0.000 dep_s=0.000 PASS=True
+k= 3 residues=      8 observed=      8 missing=0 not_once=0 counts=[1,1] dep_checks=      32 dep_mismatches=0 unique_s=0.000 dep_s=0.000 PASS=True
+k= 4 residues=     16 observed=     16 missing=0 not_once=0 counts=[1,1] dep_checks=      64 dep_mismatches=0 unique_s=0.000 dep_s=0.000 PASS=True
+k= 5 residues=     32 observed=     32 missing=0 not_once=0 counts=[1,1] dep_checks=     128 dep_mismatches=0 unique_s=0.000 dep_s=0.000 PASS=True
+k= 6 residues=     64 observed=     64 missing=0 not_once=0 counts=[1,1] dep_checks=     256 dep_mismatches=0 unique_s=0.000 dep_s=0.000 PASS=True
+k= 7 residues=    128 observed=    128 missing=0 not_once=0 counts=[1,1] dep_checks=     512 dep_mismatches=0 unique_s=0.000 dep_s=0.000 PASS=True
+k= 8 residues=    256 observed=    256 missing=0 not_once=0 counts=[1,1] dep_checks=    1024 dep_mismatches=0 unique_s=0.000 dep_s=0.001 PASS=True
+k= 9 residues=    512 observed=    512 missing=0 not_once=0 counts=[1,1] dep_checks=    2048 dep_mismatches=0 unique_s=0.000 dep_s=0.002 PASS=True
+k=10 residues=   1024 observed=   1024 missing=0 not_once=0 counts=[1,1] dep_checks=    4096 dep_mismatches=0 unique_s=0.001 dep_s=0.005 PASS=True
+k=11 residues=   2048 observed=   2048 missing=0 not_once=0 counts=[1,1] dep_checks=    8192 dep_mismatches=0 unique_s=0.002 dep_s=0.010 PASS=True
+k=12 residues=   4096 observed=   4096 missing=0 not_once=0 counts=[1,1] dep_checks=   16384 dep_mismatches=0 unique_s=0.004 dep_s=0.022 PASS=True
+k=13 residues=   8192 observed=   8192 missing=0 not_once=0 counts=[1,1] dep_checks=   32768 dep_mismatches=0 unique_s=0.009 dep_s=0.048 PASS=True
+k=14 residues=  16384 observed=  16384 missing=0 not_once=0 counts=[1,1] dep_checks=   65536 dep_mismatches=0 unique_s=0.020 dep_s=0.104 PASS=True
+k=15 residues=  32768 observed=  32768 missing=0 not_once=0 counts=[1,1] dep_checks=  131072 dep_mismatches=0 unique_s=0.048 dep_s=0.225 PASS=True
+k=16 residues=  65536 observed=  65536 missing=0 not_once=0 counts=[1,1] dep_checks=  262144 dep_mismatches=0 unique_s=0.095 dep_s=0.477 PASS=True
+k=17 residues= 131072 observed= 131072 missing=0 not_once=0 counts=[1,1] dep_checks=  524288 dep_mismatches=0 unique_s=0.206 dep_s=1.001 PASS=True
+k=18 residues= 262144 observed= 262144 missing=0 not_once=0 counts=[1,1] dep_checks= 1048576 dep_mismatches=0 unique_s=0.442 dep_s=2.093 PASS=True
+k=19 residues= 524288 observed= 524288 missing=0 not_once=0 counts=[1,1] dep_checks= 2097152 dep_mismatches=0 unique_s=0.940 dep_s=4.453 PASS=True
+k=20 residues=1048576 observed=1048576 missing=0 not_once=0 counts=[1,1] dep_checks= 4194304 dep_mismatches=0 unique_s=1.968 dep_s=9.240 PASS=True
+ALL_PASS=True
+total_seconds=21.552443
+rows=20

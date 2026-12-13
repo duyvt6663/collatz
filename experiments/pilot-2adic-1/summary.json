@@ -1,0 +1,41 @@
+{
+  "experiment": "pilot-2adic-1",
+  "map": "shortcut/Terras map T1(n)=n/2 if even, (3n+1)/2 if odd",
+  "max_k": 20,
+  "exhaustive_forward": {
+    "k_runs": 20,
+    "total_residues_checked": 2097150,
+    "total_vectors_observed": 2097150,
+    "total_vectors_missing": 0,
+    "total_vectors_not_exactly_once": 0,
+    "total_dependence_checks": 8388600,
+    "total_dependence_matches": 8388600,
+    "total_dependence_mismatches": 0,
+    "max_k_residues_checked": 1048576,
+    "max_k_vectors_observed": 1048576,
+    "max_k_dependence_checks": 4194304,
+    "total_seconds_reported": 21.552443
+  },
+  "independent_decoder": {
+    "k_runs": 20,
+    "total_vectors_decoded": 2097150,
+    "total_missing_residues": 0,
+    "total_duplicate_residues": 0,
+    "total_forward_mismatches": 0,
+    "max_k_vectors_decoded": 1048576,
+    "total_seconds_reported": 12.224346
+  },
+  "random_large_sampling": {
+    "k_runs": 20,
+    "seed": 20261213,
+    "bit_lengths": [
+      64,
+      256
+    ],
+    "samples_per_bit_length_per_k": 10000,
+    "total_checks": 400000,
+    "total_mismatches": 0,
+    "total_seconds_reported": 0.989143
+  },
+  "exceptions": []
+}

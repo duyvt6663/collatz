@@ -1,0 +1,29 @@
+command: experiments/pilot-2adic-1/verify_by_decoding.py 20
+max_k: 20
+python: 3.13.17 (/usr/local/bin/python3)
+platform: Linux-6.8.0-151-generic-x86_64-with-glibc2.41
+independent decoder: affine branch reconstruction; no forward counts
+
+k= 1 vectors=      2 distinct=      2 missing=0 duplicates=0 forward_mismatches=0 seconds=0.000 PASS=True
+k= 2 vectors=      4 distinct=      4 missing=0 duplicates=0 forward_mismatches=0 seconds=0.000 PASS=True
+k= 3 vectors=      8 distinct=      8 missing=0 duplicates=0 forward_mismatches=0 seconds=0.000 PASS=True
+k= 4 vectors=     16 distinct=     16 missing=0 duplicates=0 forward_mismatches=0 seconds=0.000 PASS=True
+k= 5 vectors=     32 distinct=     32 missing=0 duplicates=0 forward_mismatches=0 seconds=0.000 PASS=True
+k= 6 vectors=     64 distinct=     64 missing=0 duplicates=0 forward_mismatches=0 seconds=0.000 PASS=True
+k= 7 vectors=    128 distinct=    128 missing=0 duplicates=0 forward_mismatches=0 seconds=0.000 PASS=True
+k= 8 vectors=    256 distinct=    256 missing=0 duplicates=0 forward_mismatches=0 seconds=0.001 PASS=True
+k= 9 vectors=    512 distinct=    512 missing=0 duplicates=0 forward_mismatches=0 seconds=0.001 PASS=True
+k=10 vectors=   1024 distinct=   1024 missing=0 duplicates=0 forward_mismatches=0 seconds=0.003 PASS=True
+k=11 vectors=   2048 distinct=   2048 missing=0 duplicates=0 forward_mismatches=0 seconds=0.006 PASS=True
+k=12 vectors=   4096 distinct=   4096 missing=0 duplicates=0 forward_mismatches=0 seconds=0.014 PASS=True
+k=13 vectors=   8192 distinct=   8192 missing=0 duplicates=0 forward_mismatches=0 seconds=0.031 PASS=True
+k=14 vectors=  16384 distinct=  16384 missing=0 duplicates=0 forward_mismatches=0 seconds=0.067 PASS=True
+k=15 vectors=  32768 distinct=  32768 missing=0 duplicates=0 forward_mismatches=0 seconds=0.148 PASS=True
+k=16 vectors=  65536 distinct=  65536 missing=0 duplicates=0 forward_mismatches=0 seconds=0.313 PASS=True
+k=17 vectors= 131072 distinct= 131072 missing=0 duplicates=0 forward_mismatches=0 seconds=0.674 PASS=True
+k=18 vectors= 262144 distinct= 262144 missing=0 duplicates=0 forward_mismatches=0 seconds=1.427 PASS=True
+k=19 vectors= 524288 distinct= 524288 missing=0 duplicates=0 forward_mismatches=0 seconds=3.050 PASS=True
+k=20 vectors=1048576 distinct=1048576 missing=0 duplicates=0 forward_mismatches=0 seconds=6.483 PASS=True
+ALL_PASS=True
+total_seconds=12.224346
+rows=20
