@@ -1,0 +1,49 @@
+command: python3 find_cycles.py
+started_utc: 2026-12-13T11:22:50Z
+PILOT-CYCLES-4 shortcut-map cycle search
+limit_exclusive=1000000
+k_values=1,5,7,11,13,17,19,23,25,29,31,35,37,41,43,47,49,53,55,59,61,65,67,71,73,77,79,83,85,89,91,95,97
+num_k_values=33
+max_steps_per_path=10000000
+
+k= 1 num_cycles=  1 minima=[1] states=1588206 paths=531366 max_path=167 max_value=28495741760 sec=0.815
+k= 5 num_cycles=  6 minima=[1, 5, 19, 23, 187, 347] states=1591000 paths=531225 max_path=181 max_value=336487075618 sec=0.802
+k= 7 num_cycles=  2 minima=[5, 7] states=1590881 paths=531383 max_path=175 max_value=30298888262 sec=0.786
+k=11 num_cycles=  3 minima=[1, 11, 13] states=1590135 paths=531331 max_path=170 max_value=44649251800 sec=0.783
+k=13 num_cycles= 10 minima=[1, 13, 131, 211, 227, 251, 259, 283, 287, 319] states=1589302 paths=531333 max_path=211 max_value=117710948048 sec=0.774
+k=17 num_cycles=  3 minima=[1, 17, 23] states=1591018 paths=531420 max_path=228 max_value=2532283919380 sec=0.769
+k=19 num_cycles=  2 minima=[5, 19] states=1589955 paths=531351 max_path=205 max_value=33011166284 sec=0.797
+k=23 num_cycles=  4 minima=[5, 7, 23, 41] states=1591803 paths=531325 max_path=240 max_value=45946622524 sec=0.798
+k=25 num_cycles=  8 minima=[5, 7, 17, 25, 95, 115, 935, 1735] states=1592042 paths=531311 max_path=222 max_value=95544091784 sec=0.751
+k=29 num_cycles=  5 minima=[1, 11, 29, 3811, 7055] states=1589414 paths=531337 max_path=195 max_value=53075211964 sec=0.782
+k=31 num_cycles=  2 minima=[13, 31] states=1592301 paths=531402 max_path=217 max_value=74698567628 sec=0.772
+k=35 num_cycles=  9 minima=[7, 13, 17, 25, 35, 133, 161, 1309, 2429] states=1590099 paths=531296 max_path=182 max_value=68326197670 sec=0.769
+k=37 num_cycles=  4 minima=[19, 23, 29, 37] states=1590388 paths=531319 max_path=173 max_value=22340618306 sec=0.772
+k=41 num_cycles=  2 minima=[1, 41] states=1590770 paths=531290 max_path=253 max_value=44675782996 sec=0.794
+k=43 num_cycles=  2 minima=[1, 43] states=1590850 paths=531320 max_path=182 max_value=28215336998 sec=0.756
+k=47 num_cycles=  8 minima=[5, 25, 47, 65, 73, 85, 89, 101] states=1590444 paths=531388 max_path=181 max_value=69890837056 sec=0.782
+k=49 num_cycles=  3 minima=[25, 35, 49] states=1590059 paths=531262 max_path=205 max_value=296906697860 sec=0.763
+k=53 num_cycles=  2 minima=[53, 103] states=1590393 paths=531286 max_path=227 max_value=49204861696 sec=0.766
+k=55 num_cycles= 11 minima=[1, 5, 7, 11, 41, 55, 65, 209, 253, 2057, 3817] states=1590199 paths=531357 max_path=222 max_value=127527693542 sec=0.784
+k=59 num_cycles=  8 minima=[1, 59, 133, 149, 181, 185, 217, 221] states=1590745 paths=531295 max_path=178 max_value=74624453086 sec=0.832
+k=61 num_cycles=  3 minima=[1, 61, 235] states=1589785 paths=531310 max_path=192 max_value=27532648136 sec=0.763
+k=65 num_cycles= 16 minima=[5, 13, 19, 65, 247, 299, 655, 1055, 1135, 1255, 1295, 1415, 1435, 1595, 2431, 4511] states=1590844 paths=531337 max_path=200 max_value=65903888752 sec=0.777
+k=67 num_cycles=  2 minima=[17, 67] states=1590182 paths=531354 max_path=190 max_value=818781052712 sec=0.765
+k=71 num_cycles=  8 minima=[29, 31, 71, 2585, 2809, 3985, 4121, 4409] states=1590944 paths=531363 max_path=192 max_value=661974940216 sec=0.771
+k=73 num_cycles=  4 minima=[5, 19, 47, 73] states=1590612 paths=531280 max_path=250 max_value=28834818164 sec=0.753
+k=77 num_cycles=  5 minima=[1, 7, 55, 77, 91] states=1590264 paths=531306 max_path=175 max_value=107935953844 sec=0.778
+k=79 num_cycles=  5 minima=[1, 7, 79, 233, 265] states=1590455 paths=531210 max_path=224 max_value=7468181782886 sec=0.780
+k=83 num_cycles=  4 minima=[65, 83, 109, 157] states=1588822 paths=531304 max_path=198 max_value=70015220692 sec=0.777
+k=85 num_cycles=  9 minima=[5, 7, 17, 85, 115, 323, 391, 3179, 5899] states=1590481 paths=531274 max_path=175 max_value=268914843050 sec=0.789
+k=89 num_cycles=  2 minima=[17, 89] states=1590343 paths=531281 max_path=212 max_value=132937037668 sec=0.792
+k=91 num_cycles= 14 minima=[1, 7, 25, 59, 65, 91, 917, 1477, 1589, 1757, 1813, 1981, 2009, 2233] states=1590084 paths=531376 max_path=197 max_value=1566325526732 sec=0.787
+k=95 num_cycles= 10 minima=[1, 17, 19, 23, 25, 95, 361, 437, 3553, 6593] states=1589753 paths=531291 max_path=205 max_value=69608002846 sec=0.808
+k=97 num_cycles=  3 minima=[1, 13, 97] states=1590874 paths=531268 max_path=304 max_value=917379181370 sec=0.800
+
+TOTAL k=33 cycles=180 states=52483447 seconds=26.592
+wrote /home/lush/work/experiments/pilot-cycles-4/out/summary_by_k.csv
+wrote /home/lush/work/experiments/pilot-cycles-4/out/cycles.csv
+wrote /home/lush/work/experiments/pilot-cycles-4/out/cycles_full.csv
+wrote /home/lush/work/experiments/pilot-cycles-4/out/results.json
+finished_utc: 2026-12-13T11:23:16Z
+exit_code: 0
