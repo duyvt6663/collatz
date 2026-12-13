@@ -1,0 +1,2 @@
+5cf0ba94af2aff85453235c91efb862bf10ec934bf33dd2f65ee1371d6668603  experiments/pilot-sat-2/certificate_d2.json
+3ce7f03a75f6899a4a9888ae1bf6a3fa5a15bd7dd924a7ba38004e5cbc1cef2b  experiments/pilot-sat-2/certificate_d3.json

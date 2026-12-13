@@ -1,0 +1,2796 @@
+{
+  "rows": [
+    {
+      "dimension": 1,
+      "matrix_bound": 1,
+      "constant_bound": 1,
+      "status": "unsat",
+      "seconds": 0.0009953860426321626,
+      "reason": ""
+    },
+    {
+      "dimension": 1,
+      "matrix_bound": 1,
+      "constant_bound": 2,
+      "status": "unsat",
+      "seconds": 0.0005550229689106345,
+      "reason": ""
+    },
+    {
+      "dimension": 1,
+      "matrix_bound": 1,
+      "constant_bound": 3,
+      "status": "unsat",
+      "seconds": 0.0004633630160242319,
+      "reason": ""
+    },
+    {
+      "dimension": 1,
+      "matrix_bound": 1,
+      "constant_bound": 4,
+      "status": "unsat",
+      "seconds": 0.0005325330421328545,
+      "reason": ""
+    },
+    {
+      "dimension": 1,
+      "matrix_bound": 2,
+      "constant_bound": 1,
+      "status": "unsat",
+      "seconds": 0.0004883320070803165,
+      "reason": ""
+    },
+    {
+      "dimension": 1,
+      "matrix_bound": 2,
+      "constant_bound": 2,
+      "status": "unsat",
+      "seconds": 0.000692223955411464,
+      "reason": ""
+    },
+    {
+      "dimension": 1,
+      "matrix_bound": 2,
+      "constant_bound": 3,
+      "status": "unsat",
+      "seconds": 0.0006835740059614182,
+      "reason": ""
+    },
+    {
+      "dimension": 1,
+      "matrix_bound": 2,
+      "constant_bound": 4,
+      "status": "unsat",
+      "seconds": 0.0006496839923784137,
+      "reason": ""
+    },
+    {
+      "dimension": 1,
+      "matrix_bound": 3,
+      "constant_bound": 1,
+      "status": "unsat",
+      "seconds": 0.0006975440192036331,
+      "reason": ""
+    },
+    {
+      "dimension": 1,
+      "matrix_bound": 3,
+      "constant_bound": 2,
+      "status": "unsat",
+      "seconds": 0.01047685300000012,
+      "reason": ""
+    },
+    {
+      "dimension": 1,
+      "matrix_bound": 3,
+      "constant_bound": 3,
+      "status": "unsat",
+      "seconds": 0.008740891993511468,
+      "reason": ""
+    },
+    {
+      "dimension": 1,
+      "matrix_bound": 3,
+      "constant_bound": 4,
+      "status": "unsat",
+      "seconds": 0.008282298978883773,
+      "reason": ""
+    },
+    {
+      "dimension": 1,
+      "matrix_bound": 4,
+      "constant_bound": 1,
+      "status": "unsat",
+      "seconds": 0.0006673340103588998,
+      "reason": ""
+    },
+    {
+      "dimension": 1,
+      "matrix_bound": 4,
+      "constant_bound": 2,
+      "status": "unsat",
+      "seconds": 0.005068750993814319,
+      "reason": ""
+    },
+    {
+      "dimension": 1,
+      "matrix_bound": 4,
+      "constant_bound": 3,
+      "status": "unsat",
+      "seconds": 0.004944230022374541,
+      "reason": ""
+    },
+    {
+      "dimension": 1,
+      "matrix_bound": 4,
+      "constant_bound": 4,
+      "status": "unsat",
+      "seconds": 0.009775279031600803,
+      "reason": ""
+    },
+    {
+      "dimension": 2,
+      "matrix_bound": 1,
+      "constant_bound": 1,
+      "status": "sat",
+      "seconds": 0.003529381996486336,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          0
+        ],
+        "1": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "dimension": 2,
+      "matrix_bound": 1,
+      "constant_bound": 2,
+      "status": "sat",
+      "seconds": 0.005542122991755605,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          1
+        ],
+        "1": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "dimension": 2,
+      "matrix_bound": 1,
+      "constant_bound": 3,
+      "status": "sat",
+      "seconds": 0.008282449038233608,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          2
+        ],
+        "1": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "dimension": 2,
+      "matrix_bound": 1,
+      "constant_bound": 4,
+      "status": "sat",
+      "seconds": 0.004966779961250722,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          0
+        ],
+        "1": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "dimension": 2,
+      "matrix_bound": 2,
+      "constant_bound": 1,
+      "status": "sat",
+      "seconds": 0.037388423981610686,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          0
+        ],
+        "1": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "dimension": 2,
+      "matrix_bound": 2,
+      "constant_bound": 2,
+      "status": "sat",
+      "seconds": 0.08884965203469619,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          0
+        ],
+        "1": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "dimension": 2,
+      "matrix_bound": 2,
+      "constant_bound": 3,
+      "status": "sat",
+      "seconds": 0.05728550301864743,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          0
+        ],
+        "1": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "dimension": 2,
+      "matrix_bound": 2,
+      "constant_bound": 4,
+      "status": "sat",
+      "seconds": 0.10342683899216354,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          2,
+          0
+        ],
+        "1": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "dimension": 2,
+      "matrix_bound": 3,
+      "constant_bound": 1,
+      "status": "sat",
+      "seconds": 0.0474361139931716,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          0
+        ],
+        "1": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "dimension": 2,
+      "matrix_bound": 3,
+      "constant_bound": 2,
+      "status": "sat",
+      "seconds": 0.07310268701985478,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          0
+        ],
+        "1": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "dimension": 2,
+      "matrix_bound": 3,
+      "constant_bound": 3,
+      "status": "sat",
+      "seconds": 0.051932291011326015,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          2,
+          1
+        ],
+        "1": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "dimension": 2,
+      "matrix_bound": 3,
+      "constant_bound": 4,
+      "status": "sat",
+      "seconds": 0.04303123796125874,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          0,
+          1
+        ],
+        "1": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "dimension": 2,
+      "matrix_bound": 4,
+      "constant_bound": 1,
+      "status": "sat",
+      "seconds": 0.04392632300732657,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          0
+        ],
+        "1": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "dimension": 2,
+      "matrix_bound": 4,
+      "constant_bound": 2,
+      "status": "sat",
+      "seconds": 0.036467119003646076,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          0
+        ],
+        "1": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "dimension": 2,
+      "matrix_bound": 4,
+      "constant_bound": 3,
+      "status": "sat",
+      "seconds": 0.036725659971125424,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          2,
+          1
+        ],
+        "1": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "dimension": 2,
+      "matrix_bound": 4,
+      "constant_bound": 4,
+      "status": "sat",
+      "seconds": 0.03765605599619448,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          3,
+          1
+        ],
+        "1": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "dimension": 3,
+      "matrix_bound": 1,
+      "constant_bound": 1,
+      "status": "sat",
+      "seconds": 0.01838597998721525,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          0,
+          0,
+          1
+        ],
+        "1": [
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "dimension": 3,
+      "matrix_bound": 1,
+      "constant_bound": 2,
+      "status": "sat",
+      "seconds": 0.021939161990303546,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          2,
+          1,
+          0
+        ],
+        "1": [
+          0,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "dimension": 3,
+      "matrix_bound": 1,
+      "constant_bound": 3,
+      "status": "sat",
+      "seconds": 0.020286671991925687,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          2,
+          0,
+          0
+        ],
+        "1": [
+          0,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "dimension": 3,
+      "matrix_bound": 1,
+      "constant_bound": 4,
+      "status": "sat",
+      "seconds": 0.025557352986652404,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          0,
+          0,
+          1
+        ],
+        "1": [
+          4,
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "dimension": 3,
+      "matrix_bound": 2,
+      "constant_bound": 1,
+      "status": "sat",
+      "seconds": 0.18445208499906585,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          0,
+          0
+        ],
+        "1": [
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "dimension": 3,
+      "matrix_bound": 2,
+      "constant_bound": 2,
+      "status": "sat",
+      "seconds": 0.36096094199456275,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            1
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          2,
+          1
+        ],
+        "1": [
+          1,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "dimension": 3,
+      "matrix_bound": 2,
+      "constant_bound": 3,
+      "status": "sat",
+      "seconds": 0.214022261032369,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            1
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          1,
+          1
+        ],
+        "1": [
+          3,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "dimension": 3,
+      "matrix_bound": 2,
+      "constant_bound": 4,
+      "status": "sat",
+      "seconds": 0.2508656829595566,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            2,
+            2,
+            1
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          4,
+          0,
+          0
+        ],
+        "1": [
+          2,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "dimension": 3,
+      "matrix_bound": 3,
+      "constant_bound": 1,
+      "status": "sat",
+      "seconds": 0.8131065189954825,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "1": [
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          0,
+          1,
+          0
+        ],
+        "1": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "dimension": 3,
+      "matrix_bound": 3,
+      "constant_bound": 2,
+      "status": "sat",
+      "seconds": 0.27317227597814053,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            2,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3
+          ],
+          [
+            2,
+            2,
+            3
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          0,
+          0
+        ],
+        "1": [
+          1,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "dimension": 3,
+      "matrix_bound": 3,
+      "constant_bound": 3,
+      "status": "sat",
+      "seconds": 0.37246369099011645,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            3,
+            3
+          ],
+          [
+            1,
+            3,
+            3
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          0,
+          1
+        ],
+        "1": [
+          1,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "dimension": 3,
+      "matrix_bound": 3,
+      "constant_bound": 4,
+      "status": "sat",
+      "seconds": 0.2301714379573241,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "1": [
+          [
+            3,
+            0,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            0
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          0,
+          0
+        ],
+        "1": [
+          0,
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "dimension": 3,
+      "matrix_bound": 4,
+      "constant_bound": 1,
+      "status": "sat",
+      "seconds": 0.420175145030953,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            1,
+            0,
+            3
+          ],
+          [
+            1,
+            4,
+            2
+          ],
+          [
+            0,
+            4,
+            1
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          1,
+          0,
+          1
+        ],
+        "1": [
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "dimension": 3,
+      "matrix_bound": 4,
+      "constant_bound": 2,
+      "status": "unknown",
+      "seconds": 5.044793998997193,
+      "reason": "timeout"
+    },
+    {
+      "dimension": 3,
+      "matrix_bound": 4,
+      "constant_bound": 3,
+      "status": "sat",
+      "seconds": 2.0283804070204496,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            2,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "1": [
+          [
+            2,
+            4,
+            0
+          ],
+          [
+            0,
+            3,
+            3
+          ],
+          [
+            2,
+            4,
+            1
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          0,
+          1,
+          0
+        ],
+        "1": [
+          2,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "dimension": 3,
+      "matrix_bound": 4,
+      "constant_bound": 4,
+      "status": "sat",
+      "seconds": 1.3375663699698634,
+      "reason": "",
+      "certificate_check_ok": true,
+      "matrices": {
+        "0": [
+          [
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "1": [
+          [
+            4,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ]
+      },
+      "constants": {
+        "0": [
+          0,
+          1,
+          0
+        ],
+        "1": [
+          4,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "system": {
+      "name": "odd-run-carry-toy",
+      "alphabet": [
+        "0",
+        "1"
+      ],
+      "rules": [
+        [
+          "111",
+          "1101"
+        ],
+        [
+          "00",
+          "0"
+        ],
+        [
+          "11",
+          "1"
+        ]
+      ]
+    },
+    "dimensions": [
+      1,
+      2,
+      3
+    ],
+    "bounds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "timeout_ms_per_query": 5000,
+    "queries": 48,
+    "total_seconds": 13.100018804019783,
+    "counts": {
+      "1": {
+        "sat": 0,
+        "unsat": 16,
+        "unknown": 0
+      },
+      "2": {
+        "sat": 16,
+        "unsat": 0,
+        "unknown": 0
+      },
+      "3": {
+        "sat": 15,
+        "unsat": 0,
+        "unknown": 1
+      }
+    },
+    "first_certificates": {
+      "1": null,
+      "2": {
+        "system": {
+          "name": "odd-run-carry-toy",
+          "alphabet": [
+            "0",
+            "1"
+          ],
+          "rules": [
+            [
+              "111",
+              "1101"
+            ],
+            [
+              "00",
+              "0"
+            ],
+            [
+              "11",
+              "1"
+            ]
+          ]
+        },
+        "dimension": 2,
+        "matrix_bound": 1,
+        "constant_bound": 1,
+        "matrices": {
+          "0": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "1": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "constants": {
+          "0": [
+            1,
+            0
+          ],
+          "1": [
+            1,
+            1
+          ]
+        },
+        "search_seconds": 0.003529381996486336,
+        "check": {
+          "ok": true,
+          "dimension": 2,
+          "rules": [
+            {
+              "lhs": "111",
+              "rhs": "1101",
+              "matrix_diff": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "constant_diff": [
+                1,
+                1
+              ],
+              "pointwise_order_conditions": true,
+              "samples": [
+                {
+                  "x": [
+                    0,
+                    0
+                  ],
+                  "lhs": [
+                    6,
+                    3
+                  ],
+                  "rhs": [
+                    5,
+                    2
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    1,
+                    0
+                  ],
+                  "lhs": [
+                    7,
+                    3
+                  ],
+                  "rhs": [
+                    6,
+                    2
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    0,
+                    1
+                  ],
+                  "lhs": [
+                    9,
+                    4
+                  ],
+                  "rhs": [
+                    6,
+                    2
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    2,
+                    3
+                  ],
+                  "lhs": [
+                    17,
+                    6
+                  ],
+                  "rhs": [
+                    10,
+                    2
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    3,
+                    0
+                  ],
+                  "lhs": [
+                    9,
+                    3
+                  ],
+                  "rhs": [
+                    8,
+                    2
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    1,
+                    1
+                  ],
+                  "lhs": [
+                    10,
+                    4
+                  ],
+                  "rhs": [
+                    7,
+                    2
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    5,
+                    2
+                  ],
+                  "lhs": [
+                    17,
+                    5
+                  ],
+                  "rhs": [
+                    12,
+                    2
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    11,
+                    4
+                  ],
+                  "lhs": [
+                    29,
+                    7
+                  ],
+                  "rhs": [
+                    20,
+                    2
+                  ],
+                  "ordered": true
+                }
+              ]
+            },
+            {
+              "lhs": "00",
+              "rhs": "0",
+              "matrix_diff": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "constant_diff": [
+                1,
+                0
+              ],
+              "pointwise_order_conditions": true,
+              "samples": [
+                {
+                  "x": [
+                    0,
+                    0
+                  ],
+                  "lhs": [
+                    2,
+                    0
+                  ],
+                  "rhs": [
+                    1,
+                    0
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    1,
+                    0
+                  ],
+                  "lhs": [
+                    3,
+                    0
+                  ],
+                  "rhs": [
+                    2,
+                    0
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    0,
+                    1
+                  ],
+                  "lhs": [
+                    2,
+                    0
+                  ],
+                  "rhs": [
+                    1,
+                    0
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    2,
+                    3
+                  ],
+                  "lhs": [
+                    4,
+                    0
+                  ],
+                  "rhs": [
+                    3,
+                    0
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    3,
+                    0
+                  ],
+                  "lhs": [
+                    5,
+                    0
+                  ],
+                  "rhs": [
+                    4,
+                    0
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    1,
+                    1
+                  ],
+                  "lhs": [
+                    3,
+                    0
+                  ],
+                  "rhs": [
+                    2,
+                    0
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    5,
+                    2
+                  ],
+                  "lhs": [
+                    7,
+                    0
+                  ],
+                  "rhs": [
+                    6,
+                    0
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    11,
+                    4
+                  ],
+                  "lhs": [
+                    13,
+                    0
+                  ],
+                  "rhs": [
+                    12,
+                    0
+                  ],
+                  "ordered": true
+                }
+              ]
+            },
+            {
+              "lhs": "11",
+              "rhs": "1",
+              "matrix_diff": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "constant_diff": [
+                2,
+                1
+              ],
+              "pointwise_order_conditions": true,
+              "samples": [
+                {
+                  "x": [
+                    0,
+                    0
+                  ],
+                  "lhs": [
+                    3,
+                    2
+                  ],
+                  "rhs": [
+                    1,
+                    1
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    1,
+                    0
+                  ],
+                  "lhs": [
+                    4,
+                    2
+                  ],
+                  "rhs": [
+                    2,
+                    1
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    0,
+                    1
+                  ],
+                  "lhs": [
+                    5,
+                    3
+                  ],
+                  "rhs": [
+                    2,
+                    2
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    2,
+                    3
+                  ],
+                  "lhs": [
+                    11,
+                    5
+                  ],
+                  "rhs": [
+                    6,
+                    4
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    3,
+                    0
+                  ],
+                  "lhs": [
+                    6,
+                    2
+                  ],
+                  "rhs": [
+                    4,
+                    1
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    1,
+                    1
+                  ],
+                  "lhs": [
+                    6,
+                    3
+                  ],
+                  "rhs": [
+                    3,
+                    2
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    5,
+                    2
+                  ],
+                  "lhs": [
+                    12,
+                    4
+                  ],
+                  "rhs": [
+                    8,
+                    3
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    11,
+                    4
+                  ],
+                  "lhs": [
+                    22,
+                    6
+                  ],
+                  "rhs": [
+                    16,
+                    5
+                  ],
+                  "ordered": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "3": {
+        "system": {
+          "name": "odd-run-carry-toy",
+          "alphabet": [
+            "0",
+            "1"
+          ],
+          "rules": [
+            [
+              "111",
+              "1101"
+            ],
+            [
+              "00",
+              "0"
+            ],
+            [
+              "11",
+              "1"
+            ]
+          ]
+        },
+        "dimension": 3,
+        "matrix_bound": 1,
+        "constant_bound": 1,
+        "matrices": {
+          "0": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "1": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        "constants": {
+          "0": [
+            0,
+            0,
+            1
+          ],
+          "1": [
+            1,
+            1,
+            0
+          ]
+        },
+        "search_seconds": 0.01838597998721525,
+        "check": {
+          "ok": true,
+          "dimension": 3,
+          "rules": [
+            {
+              "lhs": "111",
+              "rhs": "1101",
+              "matrix_diff": [
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  2,
+                  2
+                ]
+              ],
+              "constant_diff": [
+                1,
+                1,
+                1
+              ],
+              "pointwise_order_conditions": true,
+              "samples": [
+                {
+                  "x": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "lhs": [
+                    7,
+                    9,
+                    8
+                  ],
+                  "rhs": [
+                    6,
+                    8,
+                    7
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "lhs": [
+                    12,
+                    17,
+                    16
+                  ],
+                  "rhs": [
+                    10,
+                    14,
+                    13
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "lhs": [
+                    12,
+                    17,
+                    16
+                  ],
+                  "rhs": [
+                    10,
+                    14,
+                    13
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    2,
+                    3,
+                    0
+                  ],
+                  "lhs": [
+                    32,
+                    49,
+                    48
+                  ],
+                  "rhs": [
+                    26,
+                    38,
+                    37
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    3,
+                    0,
+                    2
+                  ],
+                  "lhs": [
+                    28,
+                    43,
+                    42
+                  ],
+                  "rhs": [
+                    22,
+                    32,
+                    31
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "lhs": [
+                    20,
+                    30,
+                    29
+                  ],
+                  "rhs": [
+                    16,
+                    23,
+                    22
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    5,
+                    2,
+                    7
+                  ],
+                  "lhs": [
+                    63,
+                    100,
+                    99
+                  ],
+                  "rhs": [
+                    48,
+                    71,
+                    70
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    11,
+                    4,
+                    1
+                  ],
+                  "lhs": [
+                    85,
+                    134,
+                    133
+                  ],
+                  "rhs": [
+                    68,
+                    101,
+                    100
+                  ],
+                  "ordered": true
+                }
+              ]
+            },
+            {
+              "lhs": "00",
+              "rhs": "0",
+              "matrix_diff": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "constant_diff": [
+                1,
+                0,
+                0
+              ],
+              "pointwise_order_conditions": true,
+              "samples": [
+                {
+                  "x": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "lhs": [
+                    1,
+                    0,
+                    1
+                  ],
+                  "rhs": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "lhs": [
+                    2,
+                    0,
+                    1
+                  ],
+                  "rhs": [
+                    1,
+                    0,
+                    1
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "lhs": [
+                    1,
+                    0,
+                    1
+                  ],
+                  "rhs": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    2,
+                    3,
+                    0
+                  ],
+                  "lhs": [
+                    3,
+                    0,
+                    1
+                  ],
+                  "rhs": [
+                    2,
+                    0,
+                    1
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    3,
+                    0,
+                    2
+                  ],
+                  "lhs": [
+                    6,
+                    0,
+                    1
+                  ],
+                  "rhs": [
+                    5,
+                    0,
+                    1
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "lhs": [
+                    3,
+                    0,
+                    1
+                  ],
+                  "rhs": [
+                    2,
+                    0,
+                    1
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    5,
+                    2,
+                    7
+                  ],
+                  "lhs": [
+                    13,
+                    0,
+                    1
+                  ],
+                  "rhs": [
+                    12,
+                    0,
+                    1
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    11,
+                    4,
+                    1
+                  ],
+                  "lhs": [
+                    13,
+                    0,
+                    1
+                  ],
+                  "rhs": [
+                    12,
+                    0,
+                    1
+                  ],
+                  "ordered": true
+                }
+              ]
+            },
+            {
+              "lhs": "11",
+              "rhs": "1",
+              "matrix_diff": [
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2,
+                  1
+                ]
+              ],
+              "constant_diff": [
+                2,
+                2,
+                2
+              ],
+              "pointwise_order_conditions": true,
+              "samples": [
+                {
+                  "x": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "lhs": [
+                    3,
+                    3,
+                    2
+                  ],
+                  "rhs": [
+                    1,
+                    1,
+                    0
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "lhs": [
+                    5,
+                    6,
+                    5
+                  ],
+                  "rhs": [
+                    2,
+                    2,
+                    1
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "lhs": [
+                    5,
+                    6,
+                    5
+                  ],
+                  "rhs": [
+                    2,
+                    2,
+                    1
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    2,
+                    3,
+                    0
+                  ],
+                  "lhs": [
+                    13,
+                    18,
+                    17
+                  ],
+                  "rhs": [
+                    6,
+                    6,
+                    5
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    3,
+                    0,
+                    2
+                  ],
+                  "lhs": [
+                    11,
+                    16,
+                    15
+                  ],
+                  "rhs": [
+                    4,
+                    6,
+                    5
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "lhs": [
+                    8,
+                    11,
+                    10
+                  ],
+                  "rhs": [
+                    3,
+                    4,
+                    3
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    5,
+                    2,
+                    7
+                  ],
+                  "lhs": [
+                    24,
+                    38,
+                    37
+                  ],
+                  "rhs": [
+                    8,
+                    15,
+                    14
+                  ],
+                  "ordered": true
+                },
+                {
+                  "x": [
+                    11,
+                    4,
+                    1
+                  ],
+                  "lhs": [
+                    34,
+                    50,
+                    49
+                  ],
+                  "rhs": [
+                    16,
+                    17,
+                    16
+                  ],
+                  "ordered": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
