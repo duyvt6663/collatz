@@ -1,0 +1,30 @@
+step 68 2551808587758695 gain 1275904293879348
+step 69 3827712881638043 gain 478464110204756
+step 72 4306176991842799 gain 2153088495921400
+step 73 6459265487764199 gain 1827276192235464
+step 147 336743067533159 gain 168371533766580
+step 148 505114601299739 gain 63139325162468
+step 151 568253926462207 gain 251880706073664
+first value <= 2^29 after start at step 260 ; peak 707118223359971240 at step 90
+289865525019263 credit 144932762509632 | forward witness from 502840991 at step 114 valid at z=u (hence for all z in [u,u+g))
+331907378359535 credit 165953689179768 | forward witness from 394393759 at step 77 valid at z=u (hence for all z in [u,u+g))
+336040637071103 credit 168020318535552 | forward witness from 479707247 at step 63 valid at z=u (hence for all z in [u,u+g))
+336743067533159 credit 0 | step 147 on the 479707247 path | own exhaustive DFS at z=u+g-1 -> None nodes 343536 1.9s
+434798287528895 credit 217399143764448 | forward witness from 502840991 at step 115 valid at z=u (hence for all z in [u,u+g))
+497861067539303 credit 248930533769652 | forward witness from 394393759 at step 78 valid at z=u (hence for all z in [u,u+g))
+504060955606655 credit 252030477803328 | forward witness from 479707247 at step 64 valid at z=u (hence for all z in [u,u+g))
+505114601299739 credit 0 | step 148 on the 479707247 path | own exhaustive DFS at z=u+g-1 -> None nodes 384688 2.3s
+568253926462207 credit 0 | step 151 on the 479707247 path | own exhaustive DFS at z=u+g-1 -> None nodes 558440 2.7s
+652197431293343 credit 326098715646672 | forward witness from 502840991 at step 116 valid at z=u (hence for all z in [u,u+g))
+746791601308955 credit 93348950163620 | forward witness from 394393759 at step 79 valid at z=u (hence for all z in [u,u+g))
+756091433409983 credit 378045716704992 | forward witness from 479707247 at step 65 valid at z=u (hence for all z in [u,u+g))
+840140551472575 credit 420070275736288 | forward witness from 394393759 at step 82 valid at z=u (hence for all z in [u,u+g))
+978296146940015 credit 13347153356672 | forward witness from 502840991 at step 117 valid at z=u (hence for all z in [u,u+g))
+1134137150114975 credit 567068575057488 | forward witness from 479707247 at step 66 valid at z=u (hence for all z in [u,u+g))
+1260210827208863 credit 630105413604432 | forward witness from 394393759 at step 83 valid at z=u (hence for all z in [u,u+g))
+1701205725172463 credit 850602862586232 | forward witness from 479707247 at step 67 valid at z=u (hence for all z in [u,u+g))
+1890316240813295 credit 837889836332226 | forward witness from 394393759 at step 84 valid at z=u (hence for all z in [u,u+g))
+2551808587758695 credit 1275904293879348 | forward witness from 479707247 at step 68 valid at z=u (hence for all z in [u,u+g))
+3827712881638043 credit 478464110204756 | forward witness from 479707247 at step 69 valid at z=u (hence for all z in [u,u+g))
+4306176991842799 credit 2153088495921400 | forward witness from 479707247 at step 72 valid at z=u (hence for all z in [u,u+g))
+6459265487764199 credit 1827276192235464 | forward witness from 479707247 at step 73 valid at z=u (hence for all z in [u,u+g))

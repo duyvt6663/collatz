@@ -1,0 +1,95 @@
+k 2 sign 1 kept 1 unresolved 0 summ1 5 sumc 0 W 5 contrib 0 W/B2 0.312500 half_ok 1
+D 2 1 0
+R 2 0/1 0/0
+BAND 2
+CHECK 2 monotone 1 R_le_D 1
+k 3 sign 1 kept 1 unresolved 0 summ1 11 sumc 2 W 13 contrib 1 W/B2 0.203125 half_ok 1
+D 3 1 0
+R 3 1/1 0/0
+BAND 3 0:1
+CHECK 3 monotone 1 R_le_D 1
+k 4 sign 1 kept 1 unresolved 0 summ1 23 sumc 12 W 35 contrib 1 W/B2 0.136719 half_ok 1
+D 4 1 1 0
+R 4 1/1 0/1 0/0
+BAND 4 0:1
+CHECK 4 monotone 1 R_le_D 1
+k 5 sign 1 kept 1 unresolved 0 summ1 47 sumc 1320 W 1367 contrib 10 W/B2 1.334961 half_ok 0
+D 5 1 1 1 1 1 1 0
+R 5 1/1 1/1 1/1 1/1 1/1 0/1 0/0
+BAND 5 0:1 1:2 2:2 3:3 4:2
+CHECK 5 monotone 1 R_le_D 1
+k 6 sign 1 kept 3 unresolved 0 summ1 233 sumc 1170 W 1403 contrib 12 W/B2 0.342529 half_ok 1
+D 6 3 2 1 1 1 0
+R 6 2/3 1/2 1/1 1/1 0/1 0/0
+BAND 6 0:4 1:3 2:3 3:2
+CHECK 6 monotone 1 R_le_D 1
+k 7 sign 1 kept 5 unresolved 0 summ1 795 sumc 1308 W 2103 contrib 11 W/B2 0.128357 half_ok 1
+D 7 5 3 2 0
+R 7 3/5 1/3 1/2 0/0
+BAND 7 0:5 1:5 2:1
+CHECK 7 monotone 1 R_le_D 1
+k 8 sign 1 kept 7 unresolved 0 summ1 2257 sumc 1544 W 3801 contrib 10 W/B2 0.057999 half_ok 1
+D 8 7 3 0
+R 8 6/7 1/3 0/0
+BAND 8 0:7 1:3
+CHECK 8 monotone 1 R_le_D 1
+k 9 sign 1 kept 12 unresolved 0 summ1 7618 sumc 9406 W 17024 contrib 18 W/B2 0.064941 half_ok 1
+D 9 12 4 3 1 0
+R 9 6/12 3/4 1/3 0/1 0/0
+BAND 9 0:9 1:6 2:3
+CHECK 9 monotone 1 R_le_D 1
+k 10 sign 1 kept 17 unresolved 0 summ1 21643 sumc 60536 W 82179 contrib 40 W/B2 0.078372 half_ok 1
+D 10 17 9 4 2 1 0
+R 10 11/17 6/9 2/4 1/2 0/1 0/0
+BAND 10 0:19 1:10 2:6 3:3 4:2
+CHECK 10 monotone 1 R_le_D 1
+k 11 sign 1 kept 28 unresolved 0 summ1 69349 sumc 193525 W 262874 contrib 67 W/B2 0.062674 half_ok 1
+D 11 28 11 6 3 1 1 0
+R 11 21/28 8/11 2/6 1/3 1/1 1/1 0/0
+BAND 11 0:35 1:16 2:9 3:3 4:2 5:2
+CHECK 11 monotone 1 R_le_D 1
+k 12 sign 1 kept 57 unresolved 0 summ1 283173 sumc 534694 W 817867 contrib 126 W/B2 0.048749 half_ok 1
+D 12 57 28 12 5 2 0
+R 12 42/57 16/28 5/12 4/5 1/2 0/0
+BAND 12 0:66 1:37 2:15 3:6 4:2
+CHECK 12 monotone 1 R_le_D 1
+k 13 sign 1 kept 97 unresolved 0 summ1 970267 sumc 2724128 W 3694395 contrib 214 W/B2 0.055051 half_ok 1
+D 13 97 44 22 9 5 2 1 0
+R 13 68/97 26/44 16/22 5/9 3/5 2/2 0/1 0/0
+BAND 13 0:104 1:58 2:29 3:11 4:8 5:4
+CHECK 13 monotone 1 R_le_D 1
+k 14 sign 1 kept 181 unresolved 0 summ1 3573104 sumc 9455452 W 13028556 contrib 424 W/B2 0.048535 half_ok 1
+D 14 181 79 31 20 8 4 1 1 0
+R 14 126/181 54/79 21/31 11/20 5/8 1/4 0/1 0/1 0/0
+BAND 14 0:229 1:102 2:51 3:25 4:11 5:4 6:2
+CHECK 14 monotone 1 R_le_D 1
+k 15 sign 1 kept 327 unresolved 0 summ1 13065583 sumc 47344280 W 60409863 contrib 740 W/B2 0.056261 half_ok 1
+D 15 327 137 71 32 16 8 3 2 1 0
+R 15 239/327 94/137 38/71 17/32 6/16 3/8 1/3 0/2 0/1 0/0
+BAND 15 0:363 1:204 2:91 3:44 4:16 5:15 6:3 7:4
+CHECK 15 monotone 1 R_le_D 1
+k 16 sign 1 kept 558 unresolved 0 summ1 44597082 sumc 135702516 W 180299598 contrib 1172 W/B2 0.041979 half_ok 1
+D 16 558 244 110 44 22 8 4 3 1 0
+R 16 415/558 177/244 70/110 24/44 13/22 3/8 2/4 2/3 0/1 0/0
+BAND 16 0:625 1:310 2:136 3:50 4:29 5:10 6:8 7:3 8:1
+CHECK 16 monotone 1 R_le_D 1
+k 17 sign 1 kept 1079 unresolved 0 summ1 171115009 sumc 659928535 W 831043544 contrib 2417 W/B2 0.048373 half_ok 1
+D 17 1079 472 210 92 45 19 11 5 2 1 1 0
+R 17 806/1079 324/472 127/210 59/92 20/45 8/19 5/11 2/5 2/2 1/1 0/1 0/0
+BAND 17 0:1268 1:623 2:277 3:138 4:61 5:28 6:11 7:5 8:3 9:3
+CHECK 17 monotone 1 R_le_D 1
+k 18 sign 1 kept 1950 unresolved 0 summ1 622251192 sumc 2607001138 W 3229252330 contrib 4348 W/B2 0.046992 half_ok 1
+D 18 1950 846 393 192 83 45 22 13 5 2 1 0
+R 18 1485/1950 556/846 257/393 110/192 44/83 23/45 12/22 7/13 3/5 0/2 0/1 0/0
+BAND 18 0:2245 1:1087 2:528 3:255 4:123 5:56 6:28 7:17 8:7 9:1 10:1
+CHECK 18 monotone 1 R_le_D 1
+k 19 sign 1 kept 3305 unresolved 0 summ1 2110161802 sumc 9827853290 W 11938015092 contrib 8624 W/B2 0.043430 half_ok 1
+D 19 3305 1476 671 310 147 66 35 16 8 3 2 1 0
+R 19 2559/3305 1122/1476 457/671 190/310 90/147 37/66 18/35 7/16 3/8 1/3 0/2 0/1 0/0
+BAND 19 0:4482 1:2205 2:1023 3:479 4:222 5:104 6:61 7:25 8:12 9:5 10:4 11:2
+CHECK 19 monotone 1 R_le_D 1
+k 20 sign 1 kept 6570 unresolved 0 summ1 8402434816 sumc 39383533656 W 47785968472 contrib 15572 W/B2 0.043461 half_ok 1
+D 20 6570 2908 1316 599 277 144 67 34 17 7 3 1 1 0
+R 20 5117/6570 1982/2908 811/1316 364/599 165/277 77/144 37/67 13/34 5/17 2/7 2/3 1/1 0/1 0/0
+BAND 20 0:8161 1:3991 2:1788 3:818 4:413 5:210 6:99 7:52 8:19 9:13 10:5 11:2 12:1
+CHECK 20 monotone 1 R_le_D 1

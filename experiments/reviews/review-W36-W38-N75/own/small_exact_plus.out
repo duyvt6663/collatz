@@ -1,0 +1,11 @@
+1 2 kept 1 zmax 5 W 5 Dcurve_len 2 candidates 0 thresholds 0 ok
+1 3 kept 1 zmax 13 W 13 Dcurve_len 6 candidates 1 thresholds 2 ok
+1 4 kept 1 zmax 35 W 35 Dcurve_len 20 candidates 3 thresholds 32 ok
+1 5 kept 1 zmax 1367 W 1367 Dcurve_len 1336 candidates 166 thresholds 47440 ok
+1 6 kept 3 zmax 1154 W 1403 Dcurve_len 1091 candidates 136 thresholds 29138 ok
+1 7 kept 5 zmax 911 W 2103 Dcurve_len 784 candidates 78 thresholds 15504 ok
+1 8 kept 7 zmax 911 W 3801 Dcurve_len 656 candidates 47 thresholds 94 ok
+1 9 kept 12 zmax 5536 W 17024 Dcurve_len 5025 candidates 372 thresholds 744 ok
+1 10 kept 17 zmax 31313 W 82179 Dcurve_len 30290 candidates 1892 thresholds 3786 ok
+1 11 kept 28 zmax 119713 W 262874 Dcurve_len 117666 candidates 7354 thresholds 14710 ok
+1 12 kept 57 zmax 119713 W 817867 Dcurve_len 115618 candidates 6381 thresholds 12762 ok

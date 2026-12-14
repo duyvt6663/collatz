@@ -1,0 +1,17 @@
+M_t(29) own DP == author prefixes for t<=1024: True
+M_t(k) explicit words == DP for k=2..7, t<=12: True
+D = 0.949956
+ t 64 M_t*t^1.5/2^(Dt) = 141.3  M_t/2^t = 0.03
+ t 128 M_t*t^1.5/2^(Dt) = 207.1  M_t/2^t = 0.00169
+ t 256 M_t*t^1.5/2^(Dt) = 644.7  M_t/2^t = 2.19e-05
+ t 512 M_t*t^1.5/2^(Dt) = 916.8  M_t/2^t = 1.53e-09
+ t 768 M_t*t^1.5/2^(Dt) = 1572  M_t/2^t = 1.99e-13
+ t 1024 M_t*t^1.5/2^(Dt) = 1439  M_t/2^t = 1.64e-17
+S_k brute force == gate.cap for k=2..16: True; cap(29) = 6385637
+band bound holds for every band, k=2..29; largest actual/bound = 0.5000 (3, 0, 1, 2)
+  k=29 band 19 actual 6 bound 3347912851456 ratio to 2^j S_k 1.0
+  k=29 band 20 actual 5 bound 6695825702912 ratio to 2^j S_k 1.0
+  k=29 band 21 actual 4 bound 13391651405824 ratio to 2^j S_k 1.0
+  k=29 band 22 actual 3 bound 26783302811648 ratio to 2^j S_k 1.0
+  k=29 band 23 actual 1 bound 53566605623296 ratio to 2^j S_k 1.0
+W37 necessary inequalities hold on 6516 actual (u, z) cases, k=4..16
