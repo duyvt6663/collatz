@@ -1,0 +1,7 @@
+grid points 206763 case analysis vs display mismatches 0
+s in [0, beta h], g = 0: least h for which some s >= 0 satisfies the display 0.9465 alpha = 0.946395
+s = 0 exactly, g = 0: least h 1.0 (= 1 - g/alpha)
+s = 0 and h < alpha - g yet display holds: 0
+display vs h >= 1 - g/alpha - sigma/beta mismatches 0
+s = -alpha h vs original h >= beta(1-g/alpha) mismatches 0
+constants alpha beta 0.946395 0.053605 beta(1-0.1/alpha) 0.047941

@@ -1,0 +1,16 @@
+a_closed_form_and_phase_sum_mismatches_of_600 0
+b_positions_checked 4381
+b_failures_integer_relation_lowerbound_omission (0, 0, 0)
+c_section2_failures_of_600 0
+d_transfer_vs_bruteforce_maxdiff 6.350056890855743e-16
+d_bound_violations 0
+d_max_ratio_|E|/kappa^(b/4) 0.06984194924745021
+d_completion_count_below_2^floor((m-1)/2) 0
+e_run_length_bound_violations 0
+e_min_useful_centers_over_h<=m_by_m {20: 13, 40: 28, 80: 58, 160: 124}
+g_rho_kappa_delta (17.654847577085153, 0.9931892398735607, 0.0005838868379118349)
+g_crossing_logphi_over_log(8/phi) 0.30109052538280884
+g_mean_C(37,12)_C(38,12)_C(38,2) (0.29634990928752813, 0.47950422918074764, 4186160.828125)
+g_m_needed_for_one_digit_k=1_in_range 8^10000
+g_m_where_m^-delta_falls_below_1/2 about 10^516
+g_square_root_barrier_j/d 0.1157069856051029

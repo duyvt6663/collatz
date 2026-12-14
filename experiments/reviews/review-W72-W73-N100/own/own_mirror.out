@@ -1,0 +1,7 @@
+collatz triples 2750 obey 8v'=9v-e with e=v mod 8 in {0,1}: 2750 {'101': [0], '110': [1]}
+mirror triples 2750 obey 8v'=9v-e with e=v mod 8 in {0,1}: 2750 {'110': [0], '101': [1]}
+collatz fixed triple-orbit at x = -7 parities 101 v = 0
+collatz fixed triple-orbit at x = -5 parities 110 v = 1
+mirror fixed triple-orbit at x = 5 parities 110 v = 0
+mirror fixed triple-orbit at x = 7 parities 101 v = 1
+mirror 17-cycle shortcut parities 11110111000 length 11 odd 7 in triple family needs 2/3 odd; has 0.6364
