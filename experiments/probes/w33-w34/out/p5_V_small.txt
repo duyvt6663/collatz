@@ -1,0 +1,4 @@
+k=10: kept=105 unresolved(V path above 2^124)=64 V/B^2=124411.075418
+k=16: kept=5925 unresolved(V path above 2^124)=4467 V/B^2=565666.912986
+k=20: kept=90980 unresolved(V path above 2^124)=71491 V/B^2=34947850889.251328
+k=24: kept=1395510 unresolved(V path above 2^124)=1145854 V/B^2=505798206.845400

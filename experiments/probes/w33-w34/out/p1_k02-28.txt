@@ -1,0 +1,612 @@
+RULE p1 K=2 LO=2^(K-1) kept_starts=1 first_band_y=0 distinct_first_band_y=0 phase1_s=0.00
+V K=2 sum_m1/B^2=0.312500 positive_occurrences=0 distinct_contributors=0 V=5 V/B^2=0.312500 every_occurrence_V/B^2=0.312500 target=B^2/2 HOLDS unresolved=0 max_stop_time=3
+  largest single-start V_x/B^2=0.312500 at x=3; largest single gain=0 at u=0; highest value on a stopped path=8 from x=3
+  bands(j: contributors, sum/B^2):
+  window-min group sums/B^2 (groups of K start times): 0.3125
+W33 h=5 H=2^7 n=1 starts=0 successes=0 returns=0 unresolved=0 max_steps=0
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+W33 h=6 H=2^8 n=1 starts=0 successes=0 returns=0 unresolved=0 max_steps=0
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+W33 h=16 H=2^18 n=1 starts=0 successes=0 returns=0 unresolved=0 max_steps=0
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+TIME total_s=0.00 w33_s=0.00 maxrss_MB=2.0
+RULE p1 K=3 LO=2^(K-1) kept_starts=1 first_band_y=0 distinct_first_band_y=0 phase1_s=0.00
+V K=3 sum_m1/B^2=0.171875 positive_occurrences=1 distinct_contributors=1 V=13 V/B^2=0.203125 every_occurrence_V/B^2=0.203125 target=B^2/2 HOLDS unresolved=0 max_stop_time=7
+  largest single-start V_x/B^2=0.203125 at x=7; largest single gain=2 at u=11; highest value on a stopped path=26 from x=7
+  bands(j: contributors, sum/B^2): 0:1,0.031250
+  window-min group sums/B^2 (groups of K start times): 0.5781 0.1562
+W33 h=5 H=2^8 n=1 starts=0 successes=0 returns=0 unresolved=0 max_steps=0
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+W33 h=6 H=2^9 n=1 starts=0 successes=0 returns=0 unresolved=0 max_steps=0
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+W33 h=16 H=2^19 n=1 starts=0 successes=0 returns=0 unresolved=0 max_steps=0
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+TIME total_s=0.01 w33_s=0.01 maxrss_MB=2.0
+RULE p1 K=4 LO=2^(K-1) kept_starts=1 first_band_y=0 distinct_first_band_y=0 phase1_s=0.00
+V K=4 sum_m1/B^2=0.089844 positive_occurrences=1 distinct_contributors=1 V=35 V/B^2=0.136719 every_occurrence_V/B^2=0.136719 target=B^2/2 HOLDS unresolved=0 max_stop_time=7
+  largest single-start V_x/B^2=0.136719 at x=15; largest single gain=12 at u=23; highest value on a stopped path=80 from x=15
+  bands(j: contributors, sum/B^2): 0:1,0.046875
+  window-min group sums/B^2 (groups of K start times): 0.3047
+W33 h=5 H=2^9 n=1 starts=0 successes=0 returns=0 unresolved=0 max_steps=0
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+W33 h=6 H=2^10 n=1 starts=0 successes=0 returns=0 unresolved=0 max_steps=0
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+W33 h=16 H=2^20 n=1 starts=0 successes=0 returns=0 unresolved=0 max_steps=0
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+TIME total_s=0.01 w33_s=0.00 maxrss_MB=2.0
+RULE p1 K=5 LO=2^(K-1) kept_starts=1 first_band_y=0 distinct_first_band_y=0 phase1_s=0.00
+V K=5 sum_m1/B^2=0.045898 positive_occurrences=14 distinct_contributors=14 V=1779 V/B^2=1.737305 every_occurrence_V/B^2=1.737305 target=B^2/2 FAILS unresolved=0 max_stop_time=56
+  largest single-start V_x/B^2=1.737305 at x=31; largest single gain=456 at u=911; highest value on a stopped path=4616 from x=31
+  bands(j: contributors, sum/B^2): 0:1,0.023438 1:3,0.097656 2:4,0.218750 3:4,0.554688 4:2,0.796875
+  window-min group sums/B^2 (groups of K start times): 0.3975 0.4678 0.7646 1.2949 1.0107 1.4873 4.0029 5.1309 2.2900 0.7939 0.0449
+W33 h=5 H=2^10 n=1 starts=0 successes=0 returns=0 unresolved=0 max_steps=0
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+W33 h=6 H=2^11 n=1 starts=0 successes=0 returns=0 unresolved=0 max_steps=0
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+W33 h=16 H=2^21 n=1 starts=0 successes=0 returns=0 unresolved=0 max_steps=0
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+TIME total_s=0.00 w33_s=0.00 maxrss_MB=1.8
+RULE p1 K=6 LO=2^(K-1) kept_starts=3 first_band_y=1 distinct_first_band_y=1 phase1_s=0.00
+V K=6 sum_m1/B^2=0.056885 positive_occurrences=27 distinct_contributors=15 V=1570 V/B^2=0.383301 every_occurrence_V/B^2=0.683594 target=B^2/2 HOLDS unresolved=0 max_stop_time=54
+  largest single-start V_x/B^2=0.344727 at x=63; largest single gain=243 at u=911; highest value on a stopped path=4616 from x=47
+  bands(j: contributors, sum/B^2): 0:4,0.032227 1:5,0.064209 2:4,0.123779 3:2,0.106201
+  window-min group sums/B^2 (groups of K start times): 0.3140 0.3203 0.6245 0.5381 0.9131 2.3252 2.2280 0.7075
+W33 h=5 H=2^11 n=1 starts=1 successes=0 returns=1 unresolved=0 max_steps=1
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+W33 h=6 H=2^12 n=1 starts=1 successes=0 returns=1 unresolved=0 max_steps=1
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+W33 h=16 H=2^22 n=1 starts=1 successes=0 returns=1 unresolved=0 max_steps=1
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+TIME total_s=0.01 w33_s=0.01 maxrss_MB=1.9
+RULE p1 K=7 LO=2^(K-1) kept_starts=5 first_band_y=2 distinct_first_band_y=2 phase1_s=0.00
+V K=7 sum_m1/B^2=0.048523 positive_occurrences=17 distinct_contributors=11 V=2103 V/B^2=0.128357 every_occurrence_V/B^2=0.173767 target=B^2/2 HOLDS unresolved=0 max_stop_time=41
+  largest single-start V_x/B^2=0.061462 at x=103; largest single gain=240 at u=479; highest value on a stopped path=4616 from x=103
+  bands(j: contributors, sum/B^2): 0:5,0.019531 1:5,0.048584 2:1,0.011719
+  window-min group sums/B^2 (groups of K start times): 0.3564 0.4080 0.4204 0.4036 0.1426
+W33 h=5 H=2^12 n=1 starts=2 successes=0 returns=2 unresolved=0 max_steps=1
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+W33 h=6 H=2^13 n=1 starts=2 successes=0 returns=2 unresolved=0 max_steps=1
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+W33 h=16 H=2^23 n=1 starts=2 successes=0 returns=2 unresolved=0 max_steps=1
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+TIME total_s=0.00 w33_s=0.00 maxrss_MB=2.2
+RULE p1 K=8 LO=2^(K-1) kept_starts=7 first_band_y=0 distinct_first_band_y=0 phase1_s=0.00
+V K=8 sum_m1/B^2=0.034439 positive_occurrences=13 distinct_contributors=10 V=3801 V/B^2=0.057999 every_occurrence_V/B^2=0.067032 target=B^2/2 HOLDS unresolved=0 max_stop_time=30
+  largest single-start V_x/B^2=0.014145 at x=223; largest single gain=288 at u=575; highest value on a stopped path=6560 from x=255
+  bands(j: contributors, sum/B^2): 0:7,0.015198 1:3,0.008362
+  window-min group sums/B^2 (groups of K start times): 0.2518 0.2029 0.0573
+W33 h=5 H=2^13 n=1 starts=0 successes=0 returns=0 unresolved=0 max_steps=0
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+W33 h=6 H=2^14 n=1 starts=0 successes=0 returns=0 unresolved=0 max_steps=0
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+W33 h=16 H=2^24 n=1 starts=0 successes=0 returns=0 unresolved=0 max_steps=0
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^1=0
+FULLBAND h=5 H=2^13 n=1 starts=170 successes=1 returns=169 unresolved=0 max_steps=29
+  bins(width n): 0 0 0 0 0 0 1
+FULLBAND h=6 H=2^14 n=1 starts=170 successes=1 returns=169 unresolved=0 max_steps=29
+  bins(width n): 0 0 0 0 0 0 0 0 1
+FULLBAND h=16 H=2^24 n=1 starts=170 successes=0 returns=170 unresolved=0 max_steps=29
+  bins(width n): 0 0 0 0
+TIME total_s=0.00 w33_s=0.00 maxrss_MB=2.1
+RULE p1 K=9 LO=2^(K-1) kept_starts=12 first_band_y=5 distinct_first_band_y=5 phase1_s=0.00
+V K=9 sum_m1/B^2=0.029060 positive_occurrences=23 distinct_contributors=18 V=17024 V/B^2=0.064941 every_occurrence_V/B^2=0.083134 target=B^2/2 HOLDS unresolved=0 max_stop_time=40
+  largest single-start V_x/B^2=0.026405 at x=447; largest single gain=1649 at u=3887; highest value on a stopped path=19682 from x=447
+  bands(j: contributors, sum/B^2): 0:9,0.010723 1:6,0.011772 2:3,0.013386
+  window-min group sums/B^2 (groups of K start times): 0.2749 0.1151 0.0503 0.0396
+W33 h=5 H=2^14 n=2 starts=5 successes=0 returns=5 unresolved=0 max_steps=10
+  bins(width n): 0 0 0 0
+  t=n  survivors=1 distinct_values=1 distinct_residues_mod_2^2=1
+  t=2n survivors=1 distinct_values=1 distinct_residues_mod_2^2=1
+W33 h=6 H=2^15 n=2 starts=5 successes=0 returns=5 unresolved=0 max_steps=10
+  bins(width n): 0 0 0 0
+  t=n  survivors=1 distinct_values=1 distinct_residues_mod_2^2=1
+  t=2n survivors=1 distinct_values=1 distinct_residues_mod_2^2=1
+W33 h=16 H=2^25 n=2 starts=5 successes=0 returns=5 unresolved=0 max_steps=10
+  bins(width n): 0 0 0 0
+  t=n  survivors=1 distinct_values=1 distinct_residues_mod_2^2=1
+  t=2n survivors=1 distinct_values=1 distinct_residues_mod_2^2=1
+FULLBAND h=5 H=2^14 n=2 starts=340 successes=8 returns=332 unresolved=0 max_steps=32
+  bins(width n): 0 0 0 1 1 0 2 1 0 0 0 0 0 0 2 1
+FULLBAND h=6 H=2^15 n=2 starts=340 successes=3 returns=337 unresolved=0 max_steps=41
+  bins(width n): 0 0 0 0 0 0 0 2 1
+FULLBAND h=16 H=2^25 n=2 starts=340 successes=0 returns=340 unresolved=0 max_steps=84
+  bins(width n): 0 0 0 0
+TIME total_s=0.00 w33_s=0.00 maxrss_MB=2.2
+RULE p1 K=10 LO=2^(K-1) kept_starts=17 first_band_y=6 distinct_first_band_y=6 phase1_s=0.00
+V K=10 sum_m1/B^2=0.020640 positive_occurrences=48 distinct_contributors=46 V=98751 V/B^2=0.094176 every_occurrence_V/B^2=0.094939 target=B^2/2 HOLDS unresolved=0 max_stop_time=81
+  largest single-start V_x/B^2=0.045667 at x=703; largest single gain=9322 at u=21991; highest value on a stopped path=125252 from x=703
+  bands(j: contributors, sum/B^2): 0:19,0.010475 1:12,0.014492 2:8,0.014688 3:5,0.022659 4:2,0.011221
+  window-min group sums/B^2 (groups of K start times): 0.2518 0.2158 0.0378 0.1060 0.1544 0.0770 0.0397 0.0012
+W33 h=5 H=2^15 n=3 starts=6 successes=0 returns=6 unresolved=0 max_steps=4
+  bins(width n): 0 0 0 0
+  t=n  survivors=2 distinct_values=2 distinct_residues_mod_2^3=2
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^3=0
+W33 h=6 H=2^16 n=3 starts=6 successes=0 returns=6 unresolved=0 max_steps=4
+  bins(width n): 0 0 0 0
+  t=n  survivors=2 distinct_values=2 distinct_residues_mod_2^3=2
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^3=0
+W33 h=16 H=2^26 n=3 starts=6 successes=0 returns=6 unresolved=0 max_steps=4
+  bins(width n): 0 0 0 0
+  t=n  survivors=2 distinct_values=2 distinct_residues_mod_2^3=2
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^3=0
+FULLBAND h=5 H=2^15 n=3 starts=682 successes=15 returns=667 unresolved=0 max_steps=30
+  bins(width n): 0 0 4 5 4 1 0 0 0 1
+FULLBAND h=6 H=2^16 n=3 starts=682 successes=9 returns=673 unresolved=0 max_steps=44
+  bins(width n): 0 0 1 1 2 2 1 0 0 0 0 0 0 1 1
+FULLBAND h=16 H=2^26 n=3 starts=682 successes=0 returns=682 unresolved=0 max_steps=80
+  bins(width n): 0 0 0 0
+TIME total_s=0.01 w33_s=0.01 maxrss_MB=2.1
+RULE p1 K=11 LO=2^(K-1) kept_starts=28 first_band_y=2 distinct_first_band_y=2 phase1_s=0.00
+V K=11 sum_m1/B^2=0.016534 positive_occurrences=91 distinct_contributors=73 V=275641 V/B^2=0.065718 every_occurrence_V/B^2=0.075253 target=B^2/2 HOLDS unresolved=0 max_stop_time=81
+  largest single-start V_x/B^2=0.028542 at x=2047; largest single gain=37368 at u=74735; highest value on a stopped path=638468 from x=2047
+  bands(j: contributors, sum/B^2): 0:37,0.008289 1:18,0.008158 2:11,0.008818 3:3,0.003296 4:2,0.009899 5:2,0.010724
+  window-min group sums/B^2 (groups of K start times): 0.2346 0.2742 0.1400 0.1152 0.0493 0.0260 0.0039
+W33 h=5 H=2^16 n=4 starts=2 successes=0 returns=2 unresolved=0 max_steps=2
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^4=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^4=0
+W33 h=6 H=2^17 n=4 starts=2 successes=0 returns=2 unresolved=0 max_steps=2
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^4=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^4=0
+W33 h=16 H=2^27 n=4 starts=2 successes=0 returns=2 unresolved=0 max_steps=2
+  bins(width n): 0 0 0 0
+  t=n  survivors=0 distinct_values=0 distinct_residues_mod_2^4=0
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^4=0
+FULLBAND h=5 H=2^16 n=4 starts=1364 successes=35 returns=1329 unresolved=0 max_steps=51
+  bins(width n): 0 5 3 9 5 2 2 2 1 2 3 0 1
+FULLBAND h=6 H=2^17 n=4 starts=1364 successes=11 returns=1353 unresolved=0 max_steps=87
+  bins(width n): 0 0 4 1 0 1 2 2 1
+FULLBAND h=16 H=2^27 n=4 starts=1364 successes=0 returns=1364 unresolved=0 max_steps=87
+  bins(width n): 0 0 0 0
+TIME total_s=0.02 w33_s=0.01 maxrss_MB=2.2
+RULE p1 K=12 LO=2^(K-1) kept_starts=57 first_band_y=16 distinct_first_band_y=16 phase1_s=0.00
+V K=12 sum_m1/B^2=0.016878 positive_occurrences=140 distinct_contributors=127 V=818273 V/B^2=0.048773 every_occurrence_V/B^2=0.055421 target=B^2/2 HOLDS unresolved=0 max_stop_time=51
+  largest single-start V_x/B^2=0.007135 at x=3071; largest single gain=37368 at u=74735; highest value on a stopped path=638468 from x=3071
+  bands(j: contributors, sum/B^2): 0:67,0.008871 1:37,0.008667 2:15,0.006649 3:6,0.005027 4:2,0.002681
+  window-min group sums/B^2 (groups of K start times): 0.2455 0.2105 0.0618 0.0029
+W33 h=5 H=2^17 n=5 starts=16 successes=0 returns=16 unresolved=0 max_steps=36
+  bins(width n): 0 0 0 0
+  t=n  survivors=3 distinct_values=3 distinct_residues_mod_2^5=3
+  t=2n survivors=1 distinct_values=1 distinct_residues_mod_2^5=1
+W33 h=6 H=2^18 n=5 starts=16 successes=0 returns=16 unresolved=0 max_steps=36
+  bins(width n): 0 0 0 0
+  t=n  survivors=3 distinct_values=3 distinct_residues_mod_2^5=3
+  t=2n survivors=1 distinct_values=1 distinct_residues_mod_2^5=1
+W33 h=16 H=2^28 n=5 starts=16 successes=0 returns=16 unresolved=0 max_steps=36
+  bins(width n): 0 0 0 0
+  t=n  survivors=3 distinct_values=3 distinct_residues_mod_2^5=3
+  t=2n survivors=1 distinct_values=1 distinct_residues_mod_2^5=1
+FULLBAND h=5 H=2^17 n=5 starts=2730 successes=46 returns=2684 unresolved=0 max_steps=55
+  bins(width n): 0 18 9 8 4 1 4 1 1
+FULLBAND h=6 H=2^18 n=5 starts=2730 successes=28 returns=2702 unresolved=0 max_steps=73
+  bins(width n): 0 4 6 8 3 0 3 2 2
+FULLBAND h=16 H=2^28 n=5 starts=2730 successes=0 returns=2730 unresolved=0 max_steps=77
+  bins(width n): 0 0 0 0
+TIME total_s=0.01 w33_s=0.01 maxrss_MB=2.1
+RULE p1 K=13 LO=2^(K-1) kept_starts=97 first_band_y=19 distinct_first_band_y=19 phase1_s=0.00
+V K=13 sum_m1/B^2=0.014458 positive_occurrences=241 distinct_contributors=216 V=3733351 V/B^2=0.055631 every_occurrence_V/B^2=0.059253 target=B^2/2 HOLDS unresolved=0 max_stop_time=73
+  largest single-start V_x/B^2=0.008909 at x=8191; largest single gain=157464 at u=314927; highest value on a stopped path=4076810 from x=6887
+  bands(j: contributors, sum/B^2): 0:104,0.006648 1:59,0.007462 2:30,0.006949 3:11,0.005953 4:8,0.007048 5:4,0.007113
+  window-min group sums/B^2 (groups of K start times): 0.2723 0.2689 0.0805 0.0175 0.0041
+W33 h=5 H=2^18 n=6 starts=19 successes=0 returns=19 unresolved=0 max_steps=20
+  bins(width n): 0 0 0 0
+  t=n  survivors=4 distinct_values=4 distinct_residues_mod_2^6=4
+  t=2n survivors=2 distinct_values=2 distinct_residues_mod_2^6=2
+W33 h=6 H=2^19 n=6 starts=19 successes=0 returns=19 unresolved=0 max_steps=20
+  bins(width n): 0 0 0 0
+  t=n  survivors=4 distinct_values=4 distinct_residues_mod_2^6=4
+  t=2n survivors=2 distinct_values=2 distinct_residues_mod_2^6=2
+W33 h=16 H=2^29 n=6 starts=19 successes=0 returns=19 unresolved=0 max_steps=20
+  bins(width n): 0 0 0 0
+  t=n  survivors=4 distinct_values=4 distinct_residues_mod_2^6=4
+  t=2n survivors=2 distinct_values=2 distinct_residues_mod_2^6=2
+FULLBAND h=5 H=2^18 n=6 starts=5460 successes=92 returns=5368 unresolved=0 max_steps=87
+  bins(width n): 0 42 28 10 3 3 2 1 3
+FULLBAND h=6 H=2^19 n=6 starts=5460 successes=37 returns=5423 unresolved=0 max_steps=87
+  bins(width n): 0 13 12 10 1 0 0 0 0 1
+FULLBAND h=16 H=2^29 n=6 starts=5460 successes=0 returns=5460 unresolved=0 max_steps=105
+  bins(width n): 0 0 0 0
+TIME total_s=0.00 w33_s=0.00 maxrss_MB=2.1
+RULE p1 K=14 LO=2^(K-1) kept_starts=181 first_band_y=24 distinct_first_band_y=24 phase1_s=0.01
+V K=14 sum_m1/B^2=0.013311 positive_occurrences=504 distinct_contributors=432 V=13219304 V/B^2=0.049246 every_occurrence_V/B^2=0.055723 target=B^2/2 HOLDS unresolved=0 max_stop_time=83
+  largest single-start V_x/B^2=0.007990 at x=14495; largest single gain=595104 at u=1190207; highest value on a stopped path=13557212 from x=14495
+  bands(j: contributors, sum/B^2): 0:231,0.006517 1:104,0.005847 2:55,0.006971 3:25,0.004750 4:11,0.005741 5:4,0.002553 6:2,0.003556
+  window-min group sums/B^2 (groups of K start times): 0.2661 0.2017 0.0496 0.0339 0.0068
+W33 h=5 H=2^19 n=7 starts=24 successes=0 returns=24 unresolved=0 max_steps=21
+  bins(width n): 0 0 0 0
+  t=n  survivors=2 distinct_values=2 distinct_residues_mod_2^7=2
+  t=2n survivors=1 distinct_values=1 distinct_residues_mod_2^7=1
+W33 h=6 H=2^20 n=7 starts=24 successes=0 returns=24 unresolved=0 max_steps=21
+  bins(width n): 0 0 0 0
+  t=n  survivors=2 distinct_values=2 distinct_residues_mod_2^7=2
+  t=2n survivors=1 distinct_values=1 distinct_residues_mod_2^7=1
+W33 h=16 H=2^30 n=7 starts=24 successes=0 returns=24 unresolved=0 max_steps=21
+  bins(width n): 0 0 0 0
+  t=n  survivors=2 distinct_values=2 distinct_residues_mod_2^7=2
+  t=2n survivors=1 distinct_values=1 distinct_residues_mod_2^7=1
+FULLBAND h=5 H=2^19 n=7 starts=10922 successes=207 returns=10715 unresolved=0 max_steps=72
+  bins(width n): 12 115 52 19 3 1 3 2
+FULLBAND h=6 H=2^20 n=7 starts=10922 successes=113 returns=10809 unresolved=0 max_steps=82
+  bins(width n): 0 35 45 13 7 7 1 5
+FULLBAND h=16 H=2^30 n=7 starts=10922 successes=0 returns=10922 unresolved=0 max_steps=92
+  bins(width n): 0 0 0 0
+TIME total_s=0.04 w33_s=0.03 maxrss_MB=2.3
+RULE p1 K=15 LO=2^(K-1) kept_starts=327 first_band_y=101 distinct_first_band_y=101 phase1_s=0.00
+V K=15 sum_m1/B^2=0.012168 positive_occurrences=869 distinct_contributors=773 V=61943103 V/B^2=0.057689 every_occurrence_V/B^2=0.061641 target=B^2/2 HOLDS unresolved=0 max_stop_time=75
+  largest single-start V_x/B^2=0.009783 at x=26623; largest single gain=2766616 at u=5533231; highest value on a stopped path=60506432 from x=31911
+  bands(j: contributors, sum/B^2): 0:369,0.005697 1:222,0.006693 2:96,0.005950 3:48,0.005647 4:16,0.004132 5:15,0.006398 6:3,0.003848 7:4,0.007157
+  window-min group sums/B^2 (groups of K start times): 0.2396 0.2063 0.1069 0.0210
+W33 h=5 H=2^20 n=8 starts=101 successes=1 returns=100 unresolved=0 max_steps=27
+  bins(width n): 0 0 1 0
+  t=n  survivors=18 distinct_values=18 distinct_residues_mod_2^8=17
+  t=2n survivors=9 distinct_values=9 distinct_residues_mod_2^8=9
+W33 h=6 H=2^21 n=8 starts=101 successes=1 returns=100 unresolved=0 max_steps=27
+  bins(width n): 0 0 1 0
+  t=n  survivors=18 distinct_values=18 distinct_residues_mod_2^8=17
+  t=2n survivors=9 distinct_values=9 distinct_residues_mod_2^8=9
+W33 h=16 H=2^31 n=8 starts=101 successes=0 returns=101 unresolved=0 max_steps=44
+  bins(width n): 0 0 0 0
+  t=n  survivors=18 distinct_values=18 distinct_residues_mod_2^8=17
+  t=2n survivors=9 distinct_values=9 distinct_residues_mod_2^8=9
+FULLBAND h=5 H=2^20 n=8 starts=21844 successes=405 returns=21439 unresolved=0 max_steps=66
+  bins(width n): 75 208 89 20 7 2 4
+FULLBAND h=6 H=2^21 n=8 starts=21844 successes=186 returns=21658 unresolved=0 max_steps=72
+  bins(width n): 0 89 59 20 14 4
+FULLBAND h=16 H=2^31 n=8 starts=21844 successes=0 returns=21844 unresolved=0 max_steps=134
+  bins(width n): 0 0 0 0
+TIME total_s=0.01 w33_s=0.01 maxrss_MB=2.2
+RULE p1 K=16 LO=2^(K-1) kept_starts=558 first_band_y=44 distinct_first_band_y=44 phase1_s=0.00
+V K=16 sum_m1/B^2=0.010384 positive_occurrences=1426 distinct_contributors=1200 V=183227634 V/B^2=0.042661 every_occurrence_V/B^2=0.051447 target=B^2/2 HOLDS unresolved=0 max_stop_time=127
+  largest single-start V_x/B^2=0.006074 at x=60975; largest single gain=7716276 at u=15432551; highest value on a stopped path=296639576 from x=60975
+  bands(j: contributors, sum/B^2): 0:634,0.005075 1:318,0.004952 2:145,0.004495 3:52,0.003440 4:29,0.003426 5:10,0.002539 6:8,0.004331 7:3,0.003345 8:1,0.000674
+  window-min group sums/B^2 (groups of K start times): 0.2217 0.1800 0.0774 0.0625 0.0645 0.0080 0.0010
+W33 h=5 H=2^21 n=9 starts=44 successes=1 returns=43 unresolved=0 max_steps=27
+  bins(width n): 0 1 0 0
+  t=n  survivors=8 distinct_values=8 distinct_residues_mod_2^9=8
+  t=2n survivors=2 distinct_values=2 distinct_residues_mod_2^9=2
+W33 h=6 H=2^22 n=9 starts=44 successes=0 returns=44 unresolved=0 max_steps=27
+  bins(width n): 0 0 0 0
+  t=n  survivors=8 distinct_values=8 distinct_residues_mod_2^9=8
+  t=2n survivors=3 distinct_values=3 distinct_residues_mod_2^9=3
+W33 h=16 H=2^32 n=9 starts=44 successes=0 returns=44 unresolved=0 max_steps=27
+  bins(width n): 0 0 0 0
+  t=n  survivors=8 distinct_values=8 distinct_residues_mod_2^9=8
+  t=2n survivors=3 distinct_values=3 distinct_residues_mod_2^9=3
+FULLBAND h=5 H=2^21 n=9 starts=43690 successes=843 returns=42847 unresolved=0 max_steps=69
+  bins(width n): 172 460 160 36 10 5
+FULLBAND h=6 H=2^22 n=9 starts=43690 successes=398 returns=43292 unresolved=0 max_steps=70
+  bins(width n): 29 210 97 36 15 6 5
+FULLBAND h=16 H=2^32 n=9 starts=43690 successes=0 returns=43690 unresolved=0 max_steps=128
+  bins(width n): 0 0 0 0
+TIME total_s=0.00 w33_s=0.00 maxrss_MB=2.4
+RULE p1 K=17 LO=2^(K-1) kept_starts=1079 first_band_y=203 distinct_first_band_y=203 phase1_s=0.01
+V K=17 sum_m1/B^2=0.009960 positive_occurrences=2875 distinct_contributors=2484 V=853241909 V/B^2=0.049665 every_occurrence_V/B^2=0.056634 target=B^2/2 HOLDS unresolved=0 max_stop_time=110
+  largest single-start V_x/B^2=0.009519 at x=113383; largest single gain=43043608 at u=86087215; highest value on a stopped path=1241055674 from x=113383
+  bands(j: contributors, sum/B^2): 0:1277,0.004908 1:650,0.004854 2:296,0.004400 3:145,0.004435 4:63,0.003723 5:31,0.004152 6:11,0.002728 7:5,0.002596 8:3,0.002356 9:3,0.005554
+  window-min group sums/B^2 (groups of K start times): 0.2315 0.1983 0.1104 0.1436 0.0418 0.0003
+W33 h=5 H=2^22 n=10 starts=203 successes=1 returns=202 unresolved=0 max_steps=33
+  bins(width n): 0 0 1 0
+  t=n  survivors=14 distinct_values=14 distinct_residues_mod_2^10=14
+  t=2n survivors=6 distinct_values=6 distinct_residues_mod_2^10=6
+W33 h=6 H=2^23 n=10 starts=203 successes=1 returns=202 unresolved=0 max_steps=33
+  bins(width n): 0 0 1 0
+  t=n  survivors=14 distinct_values=14 distinct_residues_mod_2^10=14
+  t=2n survivors=6 distinct_values=6 distinct_residues_mod_2^10=6
+W33 h=16 H=2^33 n=10 starts=203 successes=0 returns=203 unresolved=0 max_steps=58
+  bins(width n): 0 0 0 0
+  t=n  survivors=14 distinct_values=14 distinct_residues_mod_2^10=14
+  t=2n survivors=6 distinct_values=6 distinct_residues_mod_2^10=6
+FULLBAND h=5 H=2^22 n=10 starts=87380 successes=1710 returns=85670 unresolved=0 max_steps=74
+  bins(width n): 529 812 286 60 13 7 3
+FULLBAND h=6 H=2^23 n=10 starts=87380 successes=867 returns=86513 unresolved=0 max_steps=99
+  bins(width n): 105 437 191 87 30 10 7
+FULLBAND h=16 H=2^33 n=10 starts=87380 successes=2 returns=87378 unresolved=0 max_steps=122
+  bins(width n): 0 0 0 2
+TIME total_s=0.02 w33_s=0.01 maxrss_MB=2.6
+RULE p1 K=18 LO=2^(K-1) kept_starts=1950 first_band_y=602 distinct_first_band_y=602 phase1_s=0.00
+V K=18 sum_m1/B^2=0.009055 positive_occurrences=5131 distinct_contributors=4426 V=3281731726 V/B^2=0.047755 every_occurrence_V/B^2=0.058997 target=B^2/2 HOLDS unresolved=0 max_stop_time=122
+  largest single-start V_x/B^2=0.004884 at x=239231; largest single gain=99438516 at u=198877031; highest value on a stopped path=8601188876 from x=239231
+  bands(j: contributors, sum/B^2): 0:2265,0.004481 1:1121,0.004353 2:547,0.004276 3:257,0.003790 4:125,0.004150 5:56,0.003602 6:29,0.004489 7:17,0.003909 8:7,0.003661 9:1,0.001447 10:1,0.000543
+  window-min group sums/B^2 (groups of K start times): 0.2238 0.2316 0.1230 0.1352 0.0164 0.0005
+W33 h=5 H=2^23 n=11 starts=602 successes=14 returns=588 unresolved=0 max_steps=46
+  bins(width n): 6 6 1 1
+  t=n  survivors=74 distinct_values=74 distinct_residues_mod_2^11=73
+  t=2n survivors=25 distinct_values=25 distinct_residues_mod_2^11=24
+W33 h=6 H=2^24 n=11 starts=602 successes=4 returns=598 unresolved=0 max_steps=46
+  bins(width n): 0 2 1 1
+  t=n  survivors=80 distinct_values=80 distinct_residues_mod_2^11=79
+  t=2n survivors=33 distinct_values=33 distinct_residues_mod_2^11=32
+W33 h=16 H=2^34 n=11 starts=602 successes=0 returns=602 unresolved=0 max_steps=65
+  bins(width n): 0 0 0 0
+  t=n  survivors=80 distinct_values=80 distinct_residues_mod_2^11=79
+  t=2n survivors=35 distinct_values=35 distinct_residues_mod_2^11=34
+FULLBAND h=5 H=2^23 n=11 starts=174762 successes=3435 returns=171327 unresolved=0 max_steps=76
+  bins(width n): 1387 1513 384 101 39 11
+FULLBAND h=6 H=2^24 n=11 starts=174762 successes=1686 returns=173076 unresolved=0 max_steps=104
+  bins(width n): 220 924 363 114 48 11 2 0 4
+FULLBAND h=16 H=2^34 n=11 starts=174762 successes=0 returns=174762 unresolved=0 max_steps=176
+  bins(width n): 0 0 0 0
+TIME total_s=0.03 w33_s=0.02 maxrss_MB=2.4
+RULE p1 K=19 LO=2^(K-1) kept_starts=3305 first_band_y=36 distinct_first_band_y=36 phase1_s=0.00
+V K=19 sum_m1/B^2=0.007677 positive_occurrences=10353 distinct_contributors=8769 V=12504284750 V/B^2=0.045490 every_occurrence_V/B^2=0.061149 target=B^2/2 HOLDS unresolved=0 max_stop_time=171
+  largest single-start V_x/B^2=0.007691 at x=405407; largest single gain=507107068 at u=1442594407; highest value on a stopped path=12324038948 from x=405407
+  bands(j: contributors, sum/B^2): 0:4514,0.003818 1:2248,0.003712 2:1047,0.003503 3:496,0.003313 4:232,0.003047 5:114,0.003238 6:67,0.003268 7:26,0.003009 8:14,0.002439 9:5,0.002245 10:4,0.003794 11:2,0.002428
+  window-min group sums/B^2 (groups of K start times): 0.2200 0.2144 0.1244 0.0644 0.0387 0.0850 0.0313 0.0004
+W33 h=5 H=2^24 n=12 starts=36 successes=0 returns=36 unresolved=0 max_steps=16
+  bins(width n): 0 0 0 0
+  t=n  survivors=1 distinct_values=1 distinct_residues_mod_2^12=1
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^12=0
+W33 h=6 H=2^25 n=12 starts=36 successes=0 returns=36 unresolved=0 max_steps=16
+  bins(width n): 0 0 0 0
+  t=n  survivors=1 distinct_values=1 distinct_residues_mod_2^12=1
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^12=0
+W33 h=16 H=2^35 n=12 starts=36 successes=0 returns=36 unresolved=0 max_steps=16
+  bins(width n): 0 0 0 0
+  t=n  survivors=1 distinct_values=1 distinct_residues_mod_2^12=1
+  t=2n survivors=0 distinct_values=0 distinct_residues_mod_2^12=0
+FULLBAND h=5 H=2^24 n=12 starts=349524 successes=6912 returns=342612 unresolved=0 max_steps=105
+  bins(width n): 2836 3214 605 173 61 15 4 1 3
+FULLBAND h=6 H=2^25 n=12 starts=349524 successes=3422 returns=346102 unresolved=0 max_steps=133
+  bins(width n): 810 1718 602 179 63 42 8
+FULLBAND h=16 H=2^35 n=12 starts=349524 successes=0 returns=349524 unresolved=0 max_steps=199
+  bins(width n): 0 0 0 0
+TIME total_s=0.01 w33_s=0.01 maxrss_MB=2.4
+RULE p1 K=20 LO=2^(K-1) kept_starts=6570 first_band_y=1357 distinct_first_band_y=1357 phase1_s=0.01
+V K=20 sum_m1/B^2=0.007642 positive_occurrences=18182 distinct_contributors=15825 V=49009635024 V/B^2=0.044574 every_occurrence_V/B^2=0.052545 target=B^2/2 HOLDS unresolved=0 max_stop_time=183
+  largest single-start V_x/B^2=0.005524 at x=1042431; largest single gain=1953900024 at u=3907800047; highest value on a stopped path=45119577824 from x=1042431
+  bands(j: contributors, sum/B^2): 0:8217,0.003773 1:4059,0.003720 2:1842,0.003325 3:853,0.003163 4:438,0.003271 5:220,0.003101 6:102,0.003009 7:54,0.003113 8:19,0.002154 9:13,0.003252 10:5,0.002016 11:2,0.002962 12:1,0.000073
+  window-min group sums/B^2 (groups of K start times): 0.2084 0.1668 0.1027 0.0607 0.0535 0.0870 0.0154 0.0010 0.0000
+W33 h=5 H=2^25 n=13 starts=1357 successes=19 returns=1338 unresolved=0 max_steps=41
+  bins(width n): 9 7 3 0
+  t=n  survivors=68 distinct_values=68 distinct_residues_mod_2^13=68
+  t=2n survivors=12 distinct_values=12 distinct_residues_mod_2^13=12
+W33 h=6 H=2^26 n=13 starts=1357 successes=8 returns=1349 unresolved=0 max_steps=49
+  bins(width n): 3 3 2 0
+  t=n  survivors=74 distinct_values=74 distinct_residues_mod_2^13=74
+  t=2n survivors=19 distinct_values=19 distinct_residues_mod_2^13=19
+W33 h=16 H=2^36 n=13 starts=1357 successes=0 returns=1357 unresolved=0 max_steps=58
+  bins(width n): 0 0 0 0
+  t=n  survivors=77 distinct_values=77 distinct_residues_mod_2^13=77
+  t=2n survivors=25 distinct_values=25 distinct_residues_mod_2^13=25
+FULLBAND h=5 H=2^25 n=13 starts=699050 successes=13840 returns=685210 unresolved=0 max_steps=89
+  bins(width n): 7228 5200 1147 215 36 7 7
+FULLBAND h=6 H=2^26 n=13 starts=699050 successes=6731 returns=692319 unresolved=0 max_steps=122
+  bins(width n): 1970 3465 987 223 52 19 12 3
+FULLBAND h=16 H=2^36 n=13 starts=699050 successes=2 returns=699048 unresolved=0 max_steps=224
+  bins(width n): 0 0 0 2
+TIME total_s=0.05 w33_s=0.03 maxrss_MB=2.9
+RULE p1 K=21 LO=2^(K-1) kept_starts=11812 first_band_y=2068 distinct_first_band_y=2068 phase1_s=0.00
+V K=21 sum_m1/B^2=0.006877 positive_occurrences=31469 distinct_contributors=27263 V=184001327824 V/B^2=0.041837 every_occurrence_V/B^2=0.051607 target=B^2/2 HOLDS unresolved=0 max_stop_time=222
+  largest single-start V_x/B^2=0.002230 at x=1988859; largest single gain=2958174900 at u=5916349799; highest value on a stopped path=78457189112 from x=1988859
+  bands(j: contributors, sum/B^2): 0:14022,0.003393 1:6951,0.003294 2:3235,0.003145 3:1559,0.002985 4:768,0.002907 5:382,0.002868 6:178,0.002773 7:83,0.002759 8:43,0.002817 9:23,0.002667 10:13,0.003486 11:5,0.001840 12:1,0.000028
+  window-min group sums/B^2 (groups of K start times): 0.2073 0.1708 0.1090 0.0932 0.0602 0.0399 0.0092 0.0183 0.0041 0.0004
+W33 h=5 H=2^26 n=14 starts=2068 successes=51 returns=2017 unresolved=0 max_steps=77
+  bins(width n): 32 13 6 0
+  t=n  survivors=169 distinct_values=169 distinct_residues_mod_2^14=167
+  t=2n survivors=36 distinct_values=36 distinct_residues_mod_2^14=36
+W33 h=6 H=2^27 n=14 starts=2068 successes=28 returns=2040 unresolved=0 max_steps=77
+  bins(width n): 13 14 0 1
+  t=n  survivors=188 distinct_values=188 distinct_residues_mod_2^14=186
+  t=2n survivors=47 distinct_values=47 distinct_residues_mod_2^14=47
+W33 h=16 H=2^37 n=14 starts=2068 successes=0 returns=2068 unresolved=0 max_steps=103
+  bins(width n): 0 0 0 0
+  t=n  survivors=201 distinct_values=201 distinct_residues_mod_2^14=199
+  t=2n survivors=66 distinct_values=66 distinct_residues_mod_2^14=66
+FULLBAND h=5 H=2^26 n=14 starts=1398100 successes=27638 returns=1370462 unresolved=0 max_steps=102
+  bins(width n): 15930 9586 1780 292 45 5
+FULLBAND h=6 H=2^27 n=14 starts=1398100 successes=13577 returns=1384523 unresolved=0 max_steps=123
+  bins(width n): 4049 7252 1755 403 85 29 2 2
+FULLBAND h=16 H=2^37 n=14 starts=1398100 successes=6 returns=1398094 unresolved=0 max_steps=223
+  bins(width n): 0 0 0 1 5
+TIME total_s=0.06 w33_s=0.05 maxrss_MB=3.2
+RULE p1 K=22 LO=2^(K-1) kept_starts=21518 first_band_y=1782 distinct_first_band_y=1782 phase1_s=0.01
+V K=22 sum_m1/B^2=0.006207 positive_occurrences=64146 distinct_contributors=55163 V=779433862904 V/B^2=0.044306 every_occurrence_V/B^2=0.053234 target=B^2/2 HOLDS unresolved=0 max_stop_time=213
+  largest single-start V_x/B^2=0.001960 at x=3542887; largest single gain=9564183024 at u=19128366047; highest value on a stopped path=429277584788 from x=3873535
+  bands(j: contributors, sum/B^2): 0:28089,0.003051 1:13993,0.003004 2:6653,0.002873 3:3177,0.002789 4:1596,0.002748 5:791,0.002771 6:427,0.003080 7:218,0.002970 8:104,0.003007 9:66,0.003938 10:29,0.003417 11:16,0.003316 12:4,0.001136
+  window-min group sums/B^2 (groups of K start times): 0.2027 0.2250 0.1861 0.0690 0.0332 0.0114 0.0010 0.0001 0.0000
+W33 h=5 H=2^27 n=15 starts=1782 successes=12 returns=1770 unresolved=0 max_steps=56
+  bins(width n): 8 4 0 0
+  t=n  survivors=52 distinct_values=52 distinct_residues_mod_2^15=52
+  t=2n survivors=9 distinct_values=9 distinct_residues_mod_2^15=9
+W33 h=6 H=2^28 n=15 starts=1782 successes=6 returns=1776 unresolved=0 max_steps=56
+  bins(width n): 2 3 1 0
+  t=n  survivors=58 distinct_values=58 distinct_residues_mod_2^15=58
+  t=2n survivors=15 distinct_values=15 distinct_residues_mod_2^15=15
+W33 h=16 H=2^38 n=15 starts=1782 successes=0 returns=1782 unresolved=0 max_steps=105
+  bins(width n): 0 0 0 0
+  t=n  survivors=60 distinct_values=60 distinct_residues_mod_2^15=60
+  t=2n survivors=17 distinct_values=17 distinct_residues_mod_2^15=17
+FULLBAND h=5 H=2^27 n=15 starts=2796202 successes=55381 returns=2740821 unresolved=0 max_steps=96
+  bins(width n): 32252 20117 2528 411 66 7
+FULLBAND h=6 H=2^28 n=15 starts=2796202 successes=27312 returns=2768890 unresolved=0 max_steps=118
+  bins(width n): 11059 12077 3337 634 165 29 9 2
+FULLBAND h=16 H=2^38 n=15 starts=2796202 successes=19 returns=2796183 unresolved=0 max_steps=304
+  bins(width n): 0 0 7 5 4 0 3
+TIME total_s=0.04 w33_s=0.03 maxrss_MB=3.2
+RULE p1 K=23 LO=2^(K-1) kept_starts=41209 first_band_y=9801 distinct_first_band_y=9801 phase1_s=0.06
+V K=23 sum_m1/B^2=0.005975 positive_occurrences=116793 distinct_contributors=100614 V=4330638872973 V/B^2=0.061542 every_occurrence_V/B^2=0.071503 target=B^2/2 HOLDS unresolved=0 max_stop_time=246
+  largest single-start V_x/B^2=0.013219 at x=7460635; largest single gain=310054279248 at u=620108558495; highest value on a stopped path=30171305459816 from x=7460635
+  bands(j: contributors, sum/B^2): 0:51060,0.002968 1:25681,0.002924 2:12111,0.002811 3:5842,0.002684 4:2914,0.002667 5:1492,0.002792 6:718,0.002706 7:380,0.002874 8:210,0.003117 9:102,0.003106 10:51,0.003419 11:23,0.003336 12:17,0.003316 13:8,0.004928 14:2,0.002615 15:2,0.004896 16:1,0.004406
+  window-min group sums/B^2 (groups of K start times): 0.2000 0.2470 0.1949 0.1313 0.0270 0.0133 0.0019 0.0002 0.0000 0.0000
+W33 h=5 H=2^28 n=16 starts=9801 successes=199 returns=9602 unresolved=0 max_steps=68
+  bins(width n): 135 56 6 2
+  t=n  survivors=496 distinct_values=496 distinct_residues_mod_2^16=492
+  t=2n survivors=69 distinct_values=69 distinct_residues_mod_2^16=69
+W33 h=6 H=2^29 n=16 starts=9801 successes=104 returns=9697 unresolved=0 max_steps=80
+  bins(width n): 43 54 7 0
+  t=n  survivors=585 distinct_values=585 distinct_residues_mod_2^16=581
+  t=2n survivors=112 distinct_values=112 distinct_residues_mod_2^16=112
+W33 h=16 H=2^39 n=16 starts=9801 successes=0 returns=9801 unresolved=0 max_steps=136
+  bins(width n): 0 0 0 0
+  t=n  survivors=628 distinct_values=628 distinct_residues_mod_2^16=624
+  t=2n survivors=194 distinct_values=194 distinct_residues_mod_2^16=193
+FULLBAND h=5 H=2^28 n=16 starts=5592404 successes=110879 returns=5481525 unresolved=0 max_steps=100
+  bins(width n): 74252 31908 4094 526 91 8
+FULLBAND h=6 H=2^29 n=16 starts=5592404 successes=54544 returns=5537860 unresolved=0 max_steps=139
+  bins(width n): 23459 25060 4903 959 151 10 2
+FULLBAND h=16 H=2^39 n=16 starts=5592404 successes=53 returns=5592351 unresolved=0 max_steps=250
+  bins(width n): 0 0 6 12 10 8 5 6 5 0 1
+TIME total_s=0.22 w33_s=0.15 maxrss_MB=4.3
+RULE p1 K=24 LO=2^(K-1) kept_starts=72503 first_band_y=6271 distinct_first_band_y=6271 phase1_s=0.04
+V K=24 sum_m1/B^2=0.005272 positive_occurrences=196519 distinct_contributors=168881 V=11102302646073 V/B^2=0.039443 every_occurrence_V/B^2=0.048079 target=B^2/2 HOLDS unresolved=0 max_stop_time=287
+  largest single-start V_x/B^2=0.002203 at x=12589823; largest single gain=206702852832 at u=413405705663; highest value on a stopped path=30171305459816 from x=12589823
+  bands(j: contributors, sum/B^2): 0:86126,0.002606 1:43262,0.002581 2:20222,0.002429 3:9641,0.002310 4:4814,0.002338 5:2369,0.002306 6:1196,0.002358 7:614,0.002343 8:325,0.002531 9:158,0.002652 10:90,0.002641 11:34,0.002231 12:22,0.002421 13:6,0.001200 14:2,0.001224
+  window-min group sums/B^2 (groups of K start times): 0.1950 0.2198 0.1426 0.0731 0.0348 0.0091 0.0011 0.0002 0.0001 0.0000 0.0000
+W33 h=5 H=2^29 n=17 starts=6271 successes=176 returns=6095 unresolved=0 max_steps=66
+  bins(width n): 110 55 10 1
+  t=n  survivors=356 distinct_values=356 distinct_residues_mod_2^17=356
+  t=2n survivors=45 distinct_values=45 distinct_residues_mod_2^17=45
+W33 h=6 H=2^30 n=17 starts=6271 successes=96 returns=6175 unresolved=0 max_steps=84
+  bins(width n): 41 41 12 2
+  t=n  survivors=411 distinct_values=411 distinct_residues_mod_2^17=410
+  t=2n survivors=76 distinct_values=76 distinct_residues_mod_2^17=76
+W33 h=16 H=2^40 n=17 starts=6271 successes=0 returns=6271 unresolved=0 max_steps=174
+  bins(width n): 0 0 0 0
+  t=n  survivors=451 distinct_values=451 distinct_residues_mod_2^17=450
+  t=2n survivors=140 distinct_values=140 distinct_residues_mod_2^17=140
+FULLBAND h=5 H=2^29 n=17 starts=11184810 successes=221579 returns=10963231 unresolved=0 max_steps=139
+  bins(width n): 153016 60522 7225 741 68 7
+FULLBAND h=6 H=2^30 n=17 starts=11184810 successes=109342 returns=11075468 unresolved=0 max_steps=161
+  bins(width n): 53108 46467 7964 1460 314 28 1
+FULLBAND h=16 H=2^40 n=17 starts=11184810 successes=123 returns=11184687 unresolved=0 max_steps=291
+  bins(width n): 0 2 24 30 31 19 14 1 0 2
+TIME total_s=0.25 w33_s=0.19 maxrss_MB=4.6
+RULE p1 K=25 LO=2^(K-1) kept_starts=138960 first_band_y=18517 distinct_first_band_y=18517 phase1_s=0.11
+V K=25 sum_m1/B^2=0.005006 positive_occurrences=392698 distinct_contributors=338121 V=48979738750013 V/B^2=0.043503 every_occurrence_V/B^2=0.055697 target=B^2/2 HOLDS unresolved=0 max_stop_time=274
+  largest single-start V_x/B^2=0.004036 at x=29457599; largest single gain=1054073737784 at u=2487031123247; highest value on a stopped path=153148462601876 from x=29457599
+  bands(j: contributors, sum/B^2): 0:172477,0.002464 1:86562,0.002433 2:40532,0.002298 3:19491,0.002222 4:9623,0.002179 5:4742,0.002162 6:2373,0.002157 7:1151,0.002133 8:576,0.002177 9:303,0.002139 10:143,0.002156 11:79,0.002448 12:33,0.001925 13:19,0.002097 14:8,0.002256 15:5,0.002785 16:4,0.002465
+  window-min group sums/B^2 (groups of K start times): 0.1931 0.2458 0.1936 0.0676 0.0453 0.0134 0.0111 0.0481 0.0002 0.0000
+W33 h=5 H=2^30 n=18 starts=18517 successes=219 returns=18298 unresolved=0 max_steps=78
+  bins(width n): 143 70 5 1
+  t=n  survivors=475 distinct_values=475 distinct_residues_mod_2^18=475
+  t=2n survivors=55 distinct_values=55 distinct_residues_mod_2^18=55
+W33 h=6 H=2^31 n=18 starts=18517 successes=115 returns=18402 unresolved=0 max_steps=100
+  bins(width n): 56 49 10 0
+  t=n  survivors=555 distinct_values=555 distinct_residues_mod_2^18=554
+  t=2n survivors=96 distinct_values=96 distinct_residues_mod_2^18=96
+W33 h=16 H=2^41 n=18 starts=18517 successes=0 returns=18517 unresolved=0 max_steps=113
+  bins(width n): 0 0 0 0
+  t=n  survivors=611 distinct_values=611 distinct_residues_mod_2^18=610
+  t=2n survivors=177 distinct_values=177 distinct_residues_mod_2^18=177
+FULLBAND h=5 H=2^30 n=18 starts=22369620 successes=443458 returns=21926162 unresolved=0 max_steps=115
+  bins(width n): 323455 107590 11209 1073 121 10
+FULLBAND h=6 H=2^31 n=18 starts=22369620 successes=218866 returns=22150754 unresolved=0 max_steps=161
+  bins(width n): 120731 81327 14107 2299 353 45 4
+FULLBAND h=16 H=2^41 n=18 starts=22369620 successes=262 returns=22369358 unresolved=0 max_steps=275
+  bins(width n): 0 7 68 59 78 21 9 8 8 1 1 2
+TIME total_s=0.86 w33_s=0.67 maxrss_MB=8.4
+RULE p1 K=26 LO=2^(K-1) kept_starts=259277 first_band_y=67305 distinct_first_band_y=67305 phase1_s=0.16
+V K=26 sum_m1/B^2=0.004695 positive_occurrences=713248 distinct_contributors=614127 V=215105833038381 V/B^2=0.047763 every_occurrence_V/B^2=0.060105 target=B^2/2 HOLDS unresolved=0 max_stop_time=376
+  largest single-start V_x/B^2=0.002888 at x=54213823; largest single gain=4335641206944 at u=8671282413887; highest value on a stopped path=237318849425546 from x=54213823
+  bands(j: contributors, sum/B^2): 0:312202,0.002321 1:156572,0.002294 2:74282,0.002198 3:35740,0.002109 4:17705,0.002091 5:8804,0.002074 6:4346,0.002048 7:2122,0.002024 8:1095,0.002094 9:594,0.002279 10:320,0.002492 11:152,0.002245 12:90,0.002854 13:52,0.003644 14:27,0.004032 15:18,0.003354 16:6,0.002916
+  window-min group sums/B^2 (groups of K start times): 0.1879 0.2315 0.1818 0.1237 0.0544 0.0221 0.0292 0.0023 0.0009 0.0000 0.0000 0.0000
+W33 h=5 H=2^31 n=19 starts=67305 successes=1520 returns=65785 unresolved=0 max_steps=101
+  bins(width n): 1198 290 29 3
+  t=n  survivors=2663 distinct_values=2663 distinct_residues_mod_2^19=2656
+  t=2n survivors=245 distinct_values=245 distinct_residues_mod_2^19=245
+W33 h=6 H=2^32 n=19 starts=67305 successes=790 returns=66515 unresolved=0 max_steps=140
+  bins(width n): 434 306 41 8 1
+  t=n  survivors=3364 distinct_values=3364 distinct_residues_mod_2^19=3345
+  t=2n survivors=472 distinct_values=472 distinct_residues_mod_2^19=472
+W33 h=16 H=2^42 n=19 starts=67305 successes=2 returns=67303 unresolved=0 max_steps=188
+  bins(width n): 0 0 0 2
+  t=n  survivors=3789 distinct_values=3789 distinct_residues_mod_2^19=3769
+  t=2n survivors=985 distinct_values=985 distinct_residues_mod_2^19=985
+FULLBAND h=5 H=2^31 n=19 starts=44739242 successes=887685 returns=43851557 unresolved=0 max_steps=128
+  bins(width n): 688168 181602 16339 1409 161 6
+FULLBAND h=6 H=2^32 n=19 starts=44739242 successes=439349 returns=44299893 unresolved=0 max_steps=167
+  bins(width n): 245573 164132 25173 3799 574 92 5 0 1
+FULLBAND h=16 H=2^42 n=19 starts=44739242 successes=452 returns=44738790 unresolved=0 max_steps=377
+  bins(width n): 0 24 119 153 93 34 17 11 1
+TIME total_s=0.93 w33_s=0.69 maxrss_MB=16.3
+RULE p1 K=27 LO=2^(K-1) kept_starts=451767 first_band_y=8231 distinct_first_band_y=8231 phase1_s=0.19
+V K=27 sum_m1/B^2=0.004103 positive_occurrences=1209383 distinct_contributors=1041416 V=951747026202201 V/B^2=0.052833 every_occurrence_V/B^2=0.071304 target=B^2/2 HOLDS unresolved=0 max_stop_time=344
+  largest single-start V_x/B^2=0.013298 at x=120080895; largest single gain=79846474789104 at u=159692949578207; highest value on a stopped path=1638950788059290 from x=120080895
+  bands(j: contributors, sum/B^2): 0:530887,0.002031 1:265874,0.002005 2:125402,0.001905 3:59984,0.001827 4:29632,0.001804 5:14810,0.001801 6:7262,0.001777 7:3728,0.001809 8:1915,0.001850 9:923,0.001863 10:490,0.001879 11:248,0.001915 12:127,0.002015 13:64,0.002187 14:34,0.001836 15:14,0.001801 16:7,0.001863 17:7,0.003698 18:5,0.004819 19:2,0.003612 20:1,0.004432
+  window-min group sums/B^2 (groups of K start times): 0.1802 0.2077 0.3877 0.3176 0.1657 0.0445 0.0222 0.0362 0.0003 0.0001 0.0000 0.0000
+W33 h=5 H=2^32 n=20 starts=8231 successes=247 returns=7984 unresolved=0 max_steps=71
+  bins(width n): 197 48 2 0
+  t=n  survivors=290 distinct_values=290 distinct_residues_mod_2^20=290
+  t=2n survivors=26 distinct_values=26 distinct_residues_mod_2^20=26
+W33 h=6 H=2^33 n=20 starts=8231 successes=116 returns=8115 unresolved=0 max_steps=81
+  bins(width n): 72 40 4 0
+  t=n  survivors=386 distinct_values=386 distinct_residues_mod_2^20=385
+  t=2n survivors=55 distinct_values=55 distinct_residues_mod_2^20=55
+W33 h=16 H=2^43 n=20 starts=8231 successes=0 returns=8231 unresolved=0 max_steps=114
+  bins(width n): 0 0 0 0
+  t=n  survivors=456 distinct_values=456 distinct_residues_mod_2^20=455
+  t=2n survivors=122 distinct_values=122 distinct_residues_mod_2^20=122
+FULLBAND h=5 H=2^32 n=20 starts=89478484 successes=1772705 returns=87705779 unresolved=0 max_steps=135
+  bins(width n): 1387932 357390 25286 1912 171 12 2
+FULLBAND h=6 H=2^33 n=20 starts=89478484 successes=876635 returns=88601849 unresolved=0 max_steps=182
+  bins(width n): 547191 286031 37346 5360 596 95 14 2
+FULLBAND h=16 H=2^43 n=20 starts=89478484 successes=825 returns=89477659 unresolved=0 max_steps=367
+  bins(width n): 0 55 285 211 126 85 40 12 4 2 4 1
+TIME total_s=1.10 w33_s=0.82 maxrss_MB=18.8
+RULE p1 K=28 LO=2^(K-1) kept_starts=894947 first_band_y=147525 distinct_first_band_y=147525 phase1_s=0.71
+V K=28 sum_m1/B^2=0.004053 positive_occurrences=2420460 distinct_contributors=2083156 V=2970918060060927 V/B^2=0.041230 every_occurrence_V/B^2=0.065392 target=B^2/2 HOLDS unresolved=0 max_stop_time=393
+  largest single-start V_x/B^2=0.004383 at x=210964383; largest single gain=70784504992631 at u=159692949578207; highest value on a stopped path=3202398580560632 from x=210964383
+  bands(j: contributors, sum/B^2): 0:1061163,0.002003 1:531719,0.001978 2:251095,0.001883 3:120649,0.001810 4:59780,0.001794 5:29330,0.001761 6:14714,0.001768 7:7432,0.001802 8:3644,0.001761 9:1807,0.001722 10:935,0.001823 11:432,0.001719 12:245,0.001924 13:109,0.001597 14:53,0.001531 15:17,0.001186 16:14,0.001833 17:10,0.002201 18:5,0.002310 19:3,0.002772
+  window-min group sums/B^2 (groups of K start times): 0.1766 0.1967 0.2688 0.1529 0.1390 0.1724 0.0579 0.0097 0.0002 0.0001 0.0000 0.0000
+W33 h=5 H=2^33 n=21 starts=147525 successes=2129 returns=145396 unresolved=0 max_steps=83
+  bins(width n): 1673 432 22 2
+  t=n  survivors=2958 distinct_values=2958 distinct_residues_mod_2^21=2958
+  t=2n survivors=198 distinct_values=198 distinct_residues_mod_2^21=198
+W33 h=6 H=2^34 n=21 starts=147525 successes=1016 returns=146509 unresolved=0 max_steps=125
+  bins(width n): 669 309 33 5
+  t=n  survivors=3806 distinct_values=3806 distinct_residues_mod_2^21=3806
+  t=2n survivors=451 distinct_values=451 distinct_residues_mod_2^21=451
+W33 h=16 H=2^44 n=21 starts=147525 successes=1 returns=147524 unresolved=0 max_steps=191
+  bins(width n): 0 0 1 0
+  t=n  survivors=4463 distinct_values=4463 distinct_residues_mod_2^21=4463
+  t=2n survivors=1012 distinct_values=1012 distinct_residues_mod_2^21=1012
+FULLBAND h=5 H=2^33 n=21 starts=178956970 successes=3549165 returns=175407805 unresolved=0 max_steps=140
+  bins(width n): 2916826 584481 44926 2701 216 15
+FULLBAND h=6 H=2^34 n=21 starts=178956970 successes=1755659 returns=177201311 unresolved=0 max_steps=158
+  bins(width n): 1162506 521389 63147 7436 1010 158 12 1
+FULLBAND h=16 H=2^44 n=21 starts=178956970 successes=1847 returns=178955123 unresolved=0 max_steps=394
+  bins(width n): 0 155 716 486 282 121 33 25 17 4 8
+TIME total_s=3.26 w33_s=2.34 maxrss_MB=41.2

@@ -1,0 +1,28 @@
+RULE m1 K=29 LO=2^(K-1) kept_starts=1642737 first_band_y=313477 distinct_first_band_y=313477 phase1_s=2.73
+V K=29 sum_m1/B^2=0.003728 positive_occurrences=4381670 distinct_contributors=3771100 V=10306030700682439 V/B^2=0.035756 every_occurrence_V/B^2=0.042977 target=B^2/2 HOLDS unresolved=0 max_stop_time=368
+  largest single-start V_x/B^2=0.003042 at x=516557185; largest single gain=247636172424696 at u=558678072282577; highest value on a stopped path=8469967658156470 from x=516557185
+  bands(j: contributors, sum/B^2): 0:1922073,0.001845 1:962842,0.001820 2:454798,0.001734 3:218244,0.001664 4:108002,0.001647 5:52989,0.001616 6:26403,0.001611 7:13036,0.001582 8:6404,0.001560 9:3181,0.001567 10:1543,0.001502 11:817,0.001588 12:387,0.001512 13:209,0.001585 14:95,0.001463 15:41,0.001217 16:16,0.000928 17:8,0.000964 18:6,0.001781 19:5,0.002420 20:1,0.000422
+  window-min group sums/B^2 (groups of K start times): 0.1701 0.1835 0.1744 0.1186 0.0534 0.0128 0.0017 0.0003 0.0001 0.0000 0.0000 0.0000
+W33 h=5 H=2^34 n=22 starts=313477 successes=7780 returns=305697 unresolved=0 max_steps=111
+  bins(width n): 6639 1061 77 3
+  t=n  survivors=8479 distinct_values=8479 distinct_residues_mod_2^22=8474
+  t=2n survivors=539 distinct_values=539 distinct_residues_mod_2^22=539
+W33 h=6 H=2^35 n=22 starts=313477 successes=3868 returns=309609 unresolved=0 max_steps=111
+  bins(width n): 2565 1168 124 10 1
+  t=n  survivors=11699 distinct_values=11699 distinct_residues_mod_2^22=11687
+  t=2n survivors=1224 distinct_values=1224 distinct_residues_mod_2^22=1224
+W33 h=16 H=2^45 n=22 starts=313477 successes=5 returns=313472 unresolved=0 max_steps=271
+  bins(width n): 0 0 1 1 2 1
+  t=n  survivors=14156 distinct_values=14156 distinct_residues_mod_2^22=14138
+  t=2n survivors=3201 distinct_values=3201 distinct_residues_mod_2^22=3199
+FULLBAND h=5 H=2^34 n=22 starts=357913940 successes=7098743 returns=350815197 unresolved=0 max_steps=143
+  bins(width n): 6005657 1023666 65024 4073 310 13
+FULLBAND h=6 H=2^35 n=22 starts=357913940 successes=3511337 returns=354402603 unresolved=0 max_steps=185
+  bins(width n): 2330294 1055962 112393 11291 1257 130 10
+FULLBAND h=16 H=2^45 n=22 starts=357913940 successes=3487 returns=357910453 unresolved=0 max_steps=409
+  bins(width n): 0 390 1274 978 513 187 99 38 7 1
+PROBE x=376081663 kept=0 y=282061247 in_first_band=0
+  h=5 fate=returns_to_<=B at y-time 0 (x-time 29) value=282061247
+  h=6 fate=returns_to_<=B at y-time 0 (x-time 29) value=282061247
+  h=16 fate=returns_to_<=B at y-time 0 (x-time 29) value=282061247
+TIME total_s=14.21 w33_s=10.26 maxrss_MB=83.8

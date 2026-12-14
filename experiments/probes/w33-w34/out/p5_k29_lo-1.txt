@@ -1,0 +1,20 @@
+RULE p5 K=29 LO=1 kept_starts=49137071 first_band_y=960542 distinct_first_band_y=960542 phase1_s=7.86
+W33 h=5 H=2^34 n=22 starts=960542 successes=277897 returns=682645 unresolved=0 max_steps=76
+  bins(width n): 271828 6013 54 2
+  t=n  survivors=8694 distinct_values=8694 distinct_residues_mod_2^22=8677
+  t=2n survivors=97 distinct_values=97 distinct_residues_mod_2^22=97
+W33 h=6 H=2^35 n=22 starts=960542 successes=262356 returns=698186 unresolved=0 max_steps=90
+  bins(width n): 245541 16134 658 22 1
+  t=n  survivors=24123 distinct_values=24123 distinct_residues_mod_2^22=24063
+  t=2n survivors=1052 distinct_values=1052 distinct_residues_mod_2^22=1052
+W33 h=16 H=2^45 n=22 starts=960542 successes=217451 returns=743091 unresolved=0 max_steps=368
+  bins(width n): 14101 79693 61179 31237 16094 7645 3879 1824 972 411 212 101 62 20 13 3 5
+  t=n  survivors=246583 distinct_values=246583 distinct_residues_mod_2^22=239459
+  t=2n survivors=142132 distinct_values=142132 distinct_residues_mod_2^22=139818
+FULLBAND h=5 H=2^34 n=22 starts=536870911 successes=149892152 returns=386978759 unresolved=0 max_steps=99
+  bins(width n): 146519714 3336735 35166 527 10
+FULLBAND h=6 H=2^35 n=22 starts=536870911 successes=141265567 returns=395605344 unresolved=0 max_steps=162
+  bins(width n): 132012922 8854018 385474 12526 603 21 2 1
+FULLBAND h=16 H=2^45 n=22 starts=536870911 successes=117146194 returns=419724717 unresolved=0 max_steps=548
+  bins(width n): 7270802 43388295 32484218 17142929 8635226 4154457 2102969 987652 507542 236305 122865 56116 29311 13723 7209 3263 1707 818 455 192 78 34 21 4 3
+TIME total_s=39.33 w33_s=31.47 maxrss_MB=82.3

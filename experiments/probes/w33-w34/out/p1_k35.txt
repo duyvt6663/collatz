@@ -1,0 +1,24 @@
+RULE p1 K=35 LO=2^(K-1) kept_starts=67182921 first_band_y=2671813 distinct_first_band_y=2671813 phase1_s=68.38
+V K=35 sum_m1/B^2=0.002382 positive_occurrences=181112728 distinct_contributors=155886023 V=32194976057263235183 V/B^2=0.027270 every_occurrence_V/B^2=0.034868 target=B^2/2 HOLDS unresolved=0 max_stop_time=529
+  largest single-start V_x/B^2=0.000730 at x=23035537407; largest single gain=247444197912160992 at u=494888395824321983; highest value on a stopped path=34419078320774113520 from x=23035537407
+  bands(j: contributors, sum/B^2): 0:79436674,0.001179 1:39813620,0.001164 2:18786613,0.001107 3:9013881,0.001063 4:4460686,0.001051 5:2200969,0.001039 6:1090609,0.001030 7:543491,0.001025 8:270338,0.001021 9:134742,0.001017 10:67199,0.001019 11:33615,0.001016 12:16727,0.001016 13:8351,0.001011 14:4202,0.001026 15:2131,0.001034 16:1089,0.001048 17:532,0.001040 18:287,0.001108 19:144,0.001149 20:75,0.001053 21:26,0.000864 22:14,0.000796 23:7,0.000881 24:1,0.000130
+  window-min group sums/B^2 (groups of K start times): 0.1437 0.1612 0.1595 0.0748 0.0313 0.0081 0.0012 0.0003 0.0000 0.0000 0.0000 0.0000
+W33 h=5 H=2^40 n=28 starts=2671813 successes=76999 returns=2594814 unresolved=0 max_steps=117
+  bins(width n): 71493 5370 135 1
+  t=n  survivors=34287 distinct_values=34287 distinct_residues_mod_2^28=34285
+  t=2n survivors=1109 distinct_values=1109 distinct_residues_mod_2^28=1109
+W33 h=6 H=2^41 n=28 starts=2671813 successes=37374 returns=2634439 unresolved=0 max_steps=142
+  bins(width n): 32002 5032 312 27 0 1
+  t=n  survivors=54587 distinct_values=54587 distinct_residues_mod_2^28=54584
+  t=2n survivors=3614 distinct_values=3614 distinct_residues_mod_2^28=3614
+W33 h=16 H=2^51 n=28 starts=2671813 successes=41 returns=2671772 unresolved=0 max_steps=269
+  bins(width n): 0 16 21 3 0 0 1
+  t=n  survivors=81858 distinct_values=81858 distinct_residues_mod_2^28=81846
+  t=2n survivors=15911 distinct_values=15911 distinct_residues_mod_2^28=15911
+FULLBAND h=5 H=2^40 n=28 starts=22906492244 successes=454360998 returns=22452131246 unresolved=0 max_steps=180
+  bins(width n): 418907381 34486671 940609 25553 768 16
+FULLBAND h=6 H=2^41 n=28 starts=22906492244 successes=224725168 returns=22681767076 unresolved=0 max_steps=213
+  bins(width n): 185988260 36508799 2087301 132756 7560 457 33 2
+FULLBAND h=16 H=2^51 n=28 starts=22906492244 successes=216892 returns=22906275352 unresolved=0 max_steps=528
+  bins(width n): 203 68102 89524 39620 13850 4008 1108 354 94 22 4 3
+TIME total_s=876.75 w33_s=777.77 maxrss_MB=2291.0
