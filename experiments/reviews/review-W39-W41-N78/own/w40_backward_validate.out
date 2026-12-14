@@ -1,0 +1,5 @@
+sign 1 small-k validation passed: 8272 (u,z,r) checks
+sign -1 small-k validation passed: 8160 (u,z,r) checks
+top crossing, total pair budget 6 -> [479707247] nodes 64625 0.0s
+top crossing, total pair budget 7 -> [479707247] nodes 187759 0.1s
+top crossing, total pair budget 8 -> [479707247] nodes 542385 0.2s

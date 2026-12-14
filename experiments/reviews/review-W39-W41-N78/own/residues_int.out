@@ -1,0 +1,15 @@
+sign +1 q 12 r 0 words 4096 distinct 4096 bad 0 residues_divisible_by_3 0
+sign +1 q 12 r 1 words 53248 distinct 40986 bad 0 residues_divisible_by_3 0
+sign +1 q 12 r 2 words 372736 distinct 159232 bad 0 residues_divisible_by_3 0
+sign +1 q 14 r 0 words 16384 distinct 16384 bad 0 residues_divisible_by_3 0
+sign +1 q 14 r 1 words 245760 distinct 196638 bad 0 residues_divisible_by_3 0
+sign +1 q 14 r 2 words 1966080 distinct 963262 bad 0 residues_divisible_by_3 0
+sign +1 q 15 r 0 words 32768 distinct 32768 bad 0 residues_divisible_by_3 0
+sign +1 q 15 r 1 words 524288 distinct 426016 bad 0 residues_divisible_by_3 0
+sign +1 q 15 r 2 words 4456448 distinct 2314454 bad 0 residues_divisible_by_3 0
+sign -1 q 14 r 0 words 16384 distinct 16384 bad 0 residues_divisible_by_3 0
+sign -1 q 14 r 1 words 245760 distinct 196638 bad 0 residues_divisible_by_3 0
+sign -1 q 14 r 2 words 1966080 distinct 963262 bad 0 residues_divisible_by_3 0
+sign -1 q 15 r 0 words 32768 distinct 32768 bad 0 residues_divisible_by_3 0
+sign -1 q 15 r 1 words 524288 distinct 426016 bad 0 residues_divisible_by_3 0
+sign -1 q 15 r 2 words 4456448 distinct 2314454 bad 0 residues_divisible_by_3 0

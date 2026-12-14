@@ -1,0 +1,50 @@
+test_all_ones_fragment_is_sharp_by_enumeration (test_join.CheckJoins.test_all_ones_fragment_is_sharp_by_enumeration) ... ok
+test_four_bit_sources_and_the_false_join (test_join.CheckJoins.test_four_bit_sources_and_the_false_join) ... ok
+test_mixed_labels_at_initial_and_later_levels (test_join.CheckJoins.test_mixed_labels_at_initial_and_later_levels) ... ok
+test_valuation_on_all_small_sustained_odd_connections (test_join.CheckJoins.test_valuation_on_all_small_sustained_odd_connections) ... ok
+test_all_short_even_gap_words_have_the_stated_residue_counts (test_pairs.TestPairs.test_all_short_even_gap_words_have_the_stated_residue_counts) ... ok
+test_decoding_finds_exactly_the_small_first_crossings (test_pairs.TestPairs.test_decoding_finds_exactly_the_small_first_crossings) ... ok
+test_rounded_logarithm_is_exact (test_pairs.TestPairs.test_rounded_logarithm_is_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.329s
+
+OK
+width and minimum discarded bits [(1, 2), (2, 5), (3, 8), (4, 10), (5, 13), (6, 16), (7, 18), (8, 21), (9, 24), (10, 27)]
+Four-bit chain [15, 23] alternate [31, 47]
+Mixed example [277076930199551, 415615395299327, 935134639423487, 2104052938702847]
+Next local block [554153860399103, 831230790598655, 1870269278846975, 4208105877405695]
+k, blocks, checkpoints 48 465 8385
+k, blocks, checkpoints 64 449 8321
+k, blocks, checkpoints 96 417 8145
+k, blocks, checkpoints 128 385 7905
+29-bit orders [4, 3, 7, 6, 8, 6, 5, 3, 3, 7, 5, 3, 21, 19, 17, 16, 14, 12, 11, 9, 7, 6, 4, 4] cutoff 21
+j,q,relative ceilings 19 12 [0.0078125, 0.1015625, 0.7109375]
+j,q,relative ceilings 22 14 [0.00390625, 0.05859375, 0.46875]
+j,q,relative ceilings 23 15 [0.00390625, 0.0625, 0.53125]
+j,q,relative ceilings 128 81 [7.105427357601002e-15, 5.826450433232822e-13, 2.417976929791621e-11]
+j,q,relative ceilings 256 162 [5.048709793414476e-29, 8.229396963265595e-27, 6.748105509877788e-25]
+endpoint, source, odd count, pairs, first 14 289865525019263 502840991 84 5 0
+budget 0 []
+budget 1 []
+budget 2 []
+endpoint, source, odd count, pairs, first 14 331907378359535 394393759 61 2 1
+budget 0 []
+budget 1 []
+budget 2 [394393759]
+endpoint, source, odd count, pairs, first 14 4306176991842799 479707247 60 0 0
+budget 0 [479707247]
+Top crossing
+budget 1 [479707247]
+budget 2 [479707247]
+budget 3 [479707247]
+budget 4 [479707247]
+q, distinct counts 12 [4096, 40986, 159232]
+q, distinct counts 14 [16384, 196638, 963262]
+q, distinct counts 15 [32768, 426016, 2314454]
+audited 12 [4096, 40986, 159232]
+audited 14 [16384, 196638, 963262]
+audited 15 [32768, 426016, 2314454]
+502840991 [(289865525019263, 5), (434798287528895, 5), (652197431293343, 5), (978296146940015, 5)]
+394393759 [(331907378359535, 2), (497861067539303, 2), (746791601308955, 2), (840140551472575, 2), (1260210827208863, 2), (1890316240813295, 2)]
+479707247 [(336040637071103, 0), (504060955606655, 0), (756091433409983, 0), (1134137150114975, 0), (1701205725172463, 0), (2551808587758695, 0), (3827712881638043, 0), (4306176991842799, 0), (6459265487764199, 0)]

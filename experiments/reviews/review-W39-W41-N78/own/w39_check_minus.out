@@ -1,0 +1,5 @@
+2. transfer lemma (cutoff min(k+2, power(k))), k=4..12: 404 recorded u checked, 0 failures
+4. sharp criterion for n >= k+C+2: 1188 (k,C,n,h) cases, 180 failures (0 against necessity, 180 against sufficiency); minimum C for h=1..10: [2, 5, 8, 10, 13, 16, 18, 21, 24, 27] ; cases with n < k+C+2 where the criterion differs: 294 [(4, 2, 5, 1, False), (4, 2, 6, 1, False), (4, 2, 7, 1, False), (4, 3, 5, 1, False)]
+5. M_n blocks (own witness code): 1697 blocks, 29083 checkpoints, 0 failures
+   inequalities for 48<=n<=200000: failures 0 []
+SOME CHECK FAILED

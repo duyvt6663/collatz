@@ -1,0 +1,8 @@
+1. k=4 recorded inputs from 4-bit starts at 2^4,2^5,2^6: {4: {15}, 5: {23}, 6: set()}
+   piece at 31 records [(31, 0), (47, 1)] ; 23 mod 8 = 7 , 31 mod 8 = 7
+2. transfer lemma (cutoff min(k+2, power(k))), k=4..12: 463 recorded u checked, 0 failures
+3. 2^n-1 example: 96 (k,n) pairs, 0 failures
+4. sharp criterion for n >= k+C+2: 1188 (k,C,n,h) cases, 0 failures (0 against necessity, 0 against sufficiency); minimum C for h=1..10: [2, 5, 8, 10, 13, 16, 18, 21, 24, 27] ; cases with n < k+C+2 where the criterion differs: 9 [(4, 4, 6, 2, True), (4, 4, 6, 3, True), (4, 4, 7, 2, True), (5, 4, 6, 2, True)]
+5. M_n blocks (own witness code): 1697 blocks, 29083 checkpoints, 0 failures
+   inequalities for 48<=n<=200000: failures 0 []
+ALL OK
