@@ -1,0 +1,51 @@
+(a) plus rule, n=2..16, least start + 2 lifts: (20280, Fraction(9, 8))
+(a) minus rule (3x-1 mirror, x=2u+5, u->floor(9u/8)), n=2..14: (7737, Fraction(9, 8))
+(b) M_n plus, n=1..20: [7, 7, 56, 56, 1927, 3640, 53304, 198535, 198535, 13256071, 13256071, 55756167, 530399743, 5131963960, 5131963960, 418333517944, 1213251456568, 3704130865031, 3704130865031, 4281226692487]
+(b) M_n minus (mirror), n=1..14: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+   n=2 k=1 m_k=1 M_n=7 log10(bound/m_k)=0.92
+   n=3 k=4 m_k=7 M_n=56 log10(bound/m_k)=1.11
+   n=4 k=7 m_k=27 M_n=56 log10(bound/m_k)=0.53
+   n=5 k=10 m_k=27 M_n=1927 log10(bound/m_k)=2.08
+   n=6 k=13 m_k=27 M_n=3640 log10(bound/m_k)=2.36
+   n=7 k=16 m_k=27 M_n=53304 log10(bound/m_k)=3.52
+   n=8 k=19 m_k=27 M_n=198535 log10(bound/m_k)=4.09
+   n=9 k=22 m_k=27 M_n=198535 log10(bound/m_k)=4.09
+   n=10 k=25 m_k=27 M_n=13256071 log10(bound/m_k)=5.92
+   n=11 k=28 m_k=27 M_n=13256071 log10(bound/m_k)=5.92
+   n=12 k=31 m_k=27 M_n=55756167 log10(bound/m_k)=6.54
+   n=13 k=34 m_k=27 M_n=530399743 log10(bound/m_k)=7.52
+   n=14 k=37 m_k=27 M_n=5131963960 log10(bound/m_k)=8.51
+   n=15 k=40 m_k=27 M_n=5131963960 log10(bound/m_k)=8.51
+   n=16 k=43 m_k=27 M_n=418333517944 log10(bound/m_k)=10.42
+   n=17 k=46 m_k=27 M_n=1213251456568 log10(bound/m_k)=10.88
+   n=18 k=49 m_k=27 M_n=3704130865031 log10(bound/m_k)=11.36
+   n=19 k=52 m_k=27 M_n=3704130865031 log10(bound/m_k)=11.36
+   n=20 k=55 m_k=27 M_n=4281226692487 log10(bound/m_k)=11.43
+(b) m_166 = 381727  m_169 = 381727  tau(381727) = 173
+    for 20<=n<=57: m_{3n-5} <= m_166 = 381727 < (27*M_20-56)/16 = 7224570043568 : True
+    mirror: m^-_k = 1 for all k tested: True ; start 7 word = 101101101101 ; restart y = 5 tau^-(5) = None
+(c) 2^k-1 opens with k odd steps, passes >= k steps, letters 2-4 are 111 (k=4..60): True
+(d) record, tau, longest template run (any start), template from restart s<=5?, least positive-block length L (restart<=5), count of 00 in window
+             1 tau=  2 longest_template=  1 restart_fit=True minL=None (s=None) 00s=0
+             3 tau=  4 longest_template=  3 restart_fit=True minL=None (s=None) 00s=0
+             7 tau=  7 longest_template=  6 restart_fit=True minL=None (s=None) 00s=0
+            27 tau= 59 longest_template= 14 restart_fit=False minL=14 (s=3) 00s=6
+           703 tau= 81 longest_template=  9 restart_fit=False minL=19 (s=5) 00s=11
+         10087 tau=105 longest_template=  9 restart_fit=False minL=30 (s=1) 00s=13
+         35655 tau=135 longest_template= 18 restart_fit=False minL=28 (s=2) 00s=17
+        270271 tau=164 longest_template=  9 restart_fit=False minL=33 (s=0) 00s=22
+        362343 tau=165 longest_template=  9 restart_fit=False minL=55 (s=0) 00s=26
+        381727 tau=173 longest_template=  9 restart_fit=False minL=49 (s=0) 00s=27
+        626331 tau=176 longest_template=  9 restart_fit=False minL=None (s=None) 00s=23
+       1027431 tau=183 longest_template= 15 restart_fit=False minL=38 (s=4) 00s=23
+       1126015 tau=224 longest_template=  9 restart_fit=False minL=37 (s=3) 00s=38
+       8088063 tau=246 longest_template= 14 restart_fit=False minL=68 (s=0) 00s=29
+      13421671 tau=287 longest_template= 12 restart_fit=False minL=94 (s=5) 00s=47
+      20638335 tau=292 longest_template= 14 restart_fit=False minL=79 (s=4) 00s=46
+      26716671 tau=298 longest_template= 11 restart_fit=False minL=82 (s=3) 00s=43
+      56924955 tau=308 longest_template= 10 restart_fit=False minL=61 (s=3) 00s=43
+      63728127 tau=376 longest_template= 14 restart_fit=False minL=128 (s=1) 00s=41
+     217740015 tau=395 longest_template= 10 restart_fit=False minL=84 (s=4) 00s=52
+    1200991791 tau=398 longest_template= 18 restart_fit=False minL=133 (s=2) 00s=56
+(e) 84/2075 = 4.0482%, 25529/2075 = 12.303, 2159-2075 = 84
+    log(phi)/log(8/phi) = 0.3011 ; F(40)-1 = 102334154

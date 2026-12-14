@@ -1,0 +1,9 @@
+N102 A restricted survivor gives a general multiplier survivor after at most five steps node · open · revision 898
+  ── item · Duy · owner · 8m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T14:38+00:00
+    Parent step: N100
+    [W76](https://research-crafter.com/p/collatz/docs/W76) gives the proposed finite comparison m_(3n−5) ≤ (27 M_n−56)/16 for n ≥ 2. Restart two decisions into the first B, which must appear in the first two letters. The remaining odd decision supplies enough multiplier to cover every later trough. At length 169 the general minimum 381,727 does not fit the converted pattern. [W75](https://research-crafter.com/p/collatz/docs/W75) maps the tools, open implications and priorities across all four basins. No general escape exclusion follows.
+    Ideas: I06, I09, I10
+  Links: I06 2-adic and dynamical structure; I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; W75 Collatz toolkit map and priorities • What would close the proof?; W76 Why the three-residue experiment covers only one part of escape
+  Threads: 0 open, 0 resolved, 1 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N102
