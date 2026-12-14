@@ -1,0 +1,36 @@
+2 1 0 same-length equal endpoints: 0
+3 2 0 same-length equal endpoints: 0
+4 3 0 same-length equal endpoints: 0
+5 4 0 same-length equal endpoints: 0
+6 8 1 same-length equal endpoints: 0
+7 13 2 same-length equal endpoints: 0
+8 19 3 same-length equal endpoints: 0
+9 38 7 same-length equal endpoints: 0
+10 64 12 same-length equal endpoints: 0
+11 128 25 same-length equal endpoints: 0
+12 226 44 same-length equal endpoints: 0
+13 367 70 same-length equal endpoints: 0
+14 734 141 same-length equal endpoints: 0
+15 1295 246 same-length equal endpoints: 0
+16 2114 394 same-length equal endpoints: 0
+17 4228 789 same-length equal endpoints: 0
+18 7495 1391 same-length equal endpoints: 0
+19 14990 2791 same-length equal endpoints: 0
+20 27328 5070 same-length equal endpoints: 0
+21 46611 8567 same-length equal endpoints: 0
+22 93222 17165 same-length equal endpoints: 0
+23 168807 30955 same-length equal endpoints: 0
+24 286581 52096 same-length equal endpoints: 0
+25 573162 104308 same-length equal endpoints: 0
+26 1037374 188007 same-length equal endpoints: 0
+all earlier same-key witnesses: endpoint equal? {True: 420984}
+relations among equal-endpoint witnesses: {'z+1=2^d(y+1)': 420978, 'other': 6}
+time saved d: {1: 412078, 2: 7825, 3: 1081}
+dominated classes (all lengths, counted per length) by start mod 8: {7: 412084}
+classes whose only witnesses use another relation: [(25, 7963367), (25, 2925287), (26, 7963367), (26, 16351975), (26, 2925287), (26, 11313895)]
+OTHER  z=7963367 (len 25, z mod 8=7, z mod 16=7)  y=995419 (len 22)  a=16 d=3 endpoint=10216145  y<z:True  (z+1)/(y+1)=8.000008
+OTHER  z=2925287 (len 25, z mod 8=7, z mod 16=7)  y=365659 (len 22)  a=16 d=3 endpoint=3752831  y<z:True  (z+1)/(y+1)=8.000022
+OTHER  z=7963367 (len 26, z mod 8=7, z mod 16=7)  y=995419 (len 23)  a=17 d=3 endpoint=15324218  y<z:True  (z+1)/(y+1)=8.000008
+OTHER  z=16351975 (len 26, z mod 8=7, z mod 16=7)  y=2043995 (len 23)  a=17 d=3 endpoint=31466738  y<z:True  (z+1)/(y+1)=8.000004
+OTHER  z=2925287 (len 26, z mod 8=7, z mod 16=7)  y=365659 (len 23)  a=17 d=3 endpoint=5629247  y<z:True  (z+1)/(y+1)=8.000022
+OTHER  z=11313895 (len 26, z mod 8=7, z mod 16=7)  y=1414235 (len 23)  a=17 d=3 endpoint=21771767  y<z:True  (z+1)/(y+1)=8.000006

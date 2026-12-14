@@ -1,0 +1,22 @@
+min gap |A log2 3 - j| for A<=2000: 6.298e-05
+record x=1 tau=2 A=1 glide(standard steps)=3  x%3=1 x%8=1 x%9=1
+record x=3 tau=4 A=2 glide(standard steps)=6  x%3=0 x%8=3 x%9=3
+record x=7 tau=7 A=4 glide(standard steps)=11  x%3=1 x%8=7 x%9=7
+record x=27 tau=59 A=37 glide(standard steps)=96  x%3=0 x%8=3 x%9=0
+record x=703 tau=81 A=51 glide(standard steps)=132  x%3=1 x%8=7 x%9=1
+record x=10087 tau=105 A=66 glide(standard steps)=171  x%3=1 x%8=7 x%9=7
+record x=35655 tau=135 A=85 glide(standard steps)=220  x%3=0 x%8=7 x%9=6
+record x=270271 tau=164 A=103 glide(standard steps)=267  x%3=1 x%8=7 x%9=1
+record x=362343 tau=165 A=104 glide(standard steps)=269  x%3=0 x%8=7 x%9=3
+record x=381727 tau=173 A=109 glide(standard steps)=282  x%3=1 x%8=7 x%9=1
+record x=626331 tau=176 A=111 glide(standard steps)=287  x%3=0 x%8=3 x%9=3
+record x=1027431 tau=183 A=115 glide(standard steps)=298  x%3=0 x%8=7 x%9=0
+record x=1126015 tau=224 A=141 glide(standard steps)=365  x%3=1 x%8=7 x%9=7
+record x=8088063 tau=246 A=155 glide(standard steps)=401  x%3=0 x%8=7 x%9=6
+record x=13421671 tau=287 A=181 glide(standard steps)=468  x%3=1 x%8=7 x%9=7
+record x=20638335 tau=292 A=184 glide(standard steps)=476  x%3=0 x%8=7 x%9=3
+record x=26716671 tau=298 A=188 glide(standard steps)=486  x%3=0 x%8=7 x%9=0
+record x=56924955 tau=308 A=194 glide(standard steps)=502  x%3=0 x%8=3 x%9=0
+record x=63728127 tau=376 A=237 glide(standard steps)=613  x%3=0 x%8=7 x%9=0
+record x=217740015 tau=395 A=249 glide(standard steps)=644  x%3=0 x%8=7 x%9=0
+./own_census 268435456  2.36s user 0.01s system 83% cpu 2.845 total

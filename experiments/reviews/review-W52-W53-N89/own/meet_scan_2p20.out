@@ -1,0 +1,63 @@
+N 1048576 violations of tau(y)>=tau(z): 0
+witness pairs by type {'through': 561601, 'moreOdd': 3756518, 'sameA_rel': 215145, 'sameA_sameLen': 11, 'sameA_other': 1}
+z by set of witness types:
+   [] 249497
+   ['through'] 230302
+   ['sameA_rel', 'through'] 15393
+   ['moreOdd'] 11603
+   ['sameA_rel'] 11511
+   ['moreOdd', 'sameA_rel'] 5980
+   ['moreOdd', 'sameA_sameLen'] 1
+   ['moreOdd', 'sameA_other'] 1
+by z mod 16 (and whether tau(z)>=6):
+   (1, False) {(): 33908, ('through',): 30686, ('moreOdd',): 942}
+   (3, False) {(): 33812, ('through',): 30734, ('moreOdd',): 990}
+   (5, False) {('through',): 30716, (): 33866, ('moreOdd',): 954}
+   (7, False) {('through',): 15351, (): 16933, ('moreOdd',): 484}
+   (7, True) {(): 15842, ('through',): 15358, ('moreOdd',): 1567, ('moreOdd', 'sameA_other'): 1}
+   (9, False) {(): 33873, ('through',): 30724, ('moreOdd',): 939}
+   (11, False) {('through',): 15354, (): 15881, ('moreOdd',): 1533}
+   (11, True) {(): 15783, ('through',): 15366, ('moreOdd',): 1619}
+   (13, False) {('through',): 30699, (): 33911, ('moreOdd',): 926}
+   (15, True) {('sameA_rel',): 11511, ('through',): 15314, ('moreOdd', 'sameA_rel'): 5980, ('sameA_rel', 'through'): 15393, ('moreOdd',): 1649, (): 15688, ('moreOdd', 'sameA_sameLen'): 1}
+z = 3 mod 8 with tau>=6, by (z mod 3, has witness): {(0, False): 9601, (2, True): 10923, (1, True): 4740, (1, False): 6182, (0, True): 1322}
+records (z, tau, witness types): [(1, 2, []), (3, 4, []), (7, 7, []), (27, 59, []), (703, 81, []), (10087, 105, []), (35655, 135, []), (270271, 164, []), (362343, 165, []), (381727, 173, []), (626331, 176, []), (1027431, 183, [])]
+examples through
+    z=5 y=3 V=5 m=1 a_y=1 n=0 a_z=0 tau_y=4 tau_z=2
+    z=11 y=7 V=11 m=1 a_y=1 n=0 a_z=0 tau_y=7 tau_z=5
+    z=13 y=7 V=13 m=4 a_y=3 n=0 a_z=0 tau_y=7 tau_z=2
+    z=13 y=11 V=13 m=3 a_y=2 n=0 a_z=0 tau_y=5 tau_z=2
+    z=17 y=7 V=17 m=2 a_y=2 n=0 a_z=0 tau_y=7 tau_z=2
+    z=17 y=11 V=17 m=1 a_y=1 n=0 a_z=0 tau_y=5 tau_z=2
+examples moreOdd
+    z=5 y=3 V=8 m=2 a_y=2 n=1 a_z=1 tau_y=4 tau_z=2
+    z=11 y=7 V=17 m=2 a_y=2 n=1 a_z=1 tau_y=7 tau_z=5
+    z=11 y=7 V=26 m=3 a_y=3 n=2 a_z=2 tau_y=7 tau_z=5
+    z=11 y=7 V=13 m=4 a_y=3 n=3 a_z=2 tau_y=7 tau_z=5
+    z=11 y=7 V=20 m=5 a_y=4 n=4 a_z=3 tau_y=7 tau_z=5
+    z=13 y=7 V=20 m=5 a_y=4 n=1 a_z=1 tau_y=7 tau_z=2
+examples sameA_rel
+    z=15 y=7 V=20 m=5 a_y=4 n=6 a_z=4 tau_y=7 tau_z=7
+    z=63 y=31 V=182 m=7 a_y=6 n=8 a_z=6 tau_y=56 tau_z=54
+    z=63 y=31 V=91 m=8 a_y=6 n=9 a_z=6 tau_y=56 tau_z=54
+    z=63 y=31 V=137 m=9 a_y=7 n=10 a_z=7 tau_y=56 tau_z=54
+    z=63 y=31 V=206 m=10 a_y=8 n=11 a_z=8 tau_y=56 tau_z=54
+    z=63 y=31 V=103 m=11 a_y=8 n=12 a_z=8 tau_y=56 tau_z=54
+examples 3mod8_nonthrough
+    z=1275 y=447 V=2153 m=12 a_y=9 n=4 a_z=3 tau_y=40 tau_z=15
+    z=2779 y=1951 V=4169 m=10 a_y=7 n=1 a_z=1 tau_y=26 tau_z=8
+    z=3003 y=2811 V=5069 m=15 a_y=10 n=4 a_z=3 tau_y=18 tau_z=7
+    z=3771 y=2751 V=6365 m=40 a_y=26 n=4 a_z=3 tau_y=43 tau_z=7
+    z=3867 y=2715 V=6527 m=13 a_y=9 n=4 a_z=3 tau_y=32 tau_z=23
+    z=5019 y=4399 V=8471 m=26 a_y=17 n=4 a_z=3 tau_y=32 tau_z=10
+    z=6459 y=5103 V=10901 m=10 a_y=7 n=4 a_z=3 tau_y=13 tau_z=7
+    z=7227 y=703 V=12197 m=26 a_y=19 n=4 a_z=3 tau_y=81 tau_z=7
+examples sameA_sameLen
+    z=311295 y=311291 V=648425 m=56 a_y=36 n=56 a_z=36 tau_y=67 tau_z=67
+    z=311295 y=311291 V=972638 m=57 a_y=37 n=57 a_z=37 tau_y=67 tau_z=67
+    z=311295 y=311291 V=486319 m=58 a_y=37 n=58 a_z=37 tau_y=67 tau_z=67
+    z=311295 y=311291 V=729479 m=59 a_y=38 n=59 a_z=38 tau_y=67 tau_z=67
+    z=311295 y=311291 V=1094219 m=60 a_y=39 n=60 a_z=39 tau_y=67 tau_z=67
+    z=311295 y=311291 V=1641329 m=61 a_y=40 n=61 a_z=40 tau_y=67 tau_z=67
+examples sameA_other
+    z=768679 y=192167 V=832052 m=28 a_y=19 n=30 a_z=19 tau_y=32 tau_z=31

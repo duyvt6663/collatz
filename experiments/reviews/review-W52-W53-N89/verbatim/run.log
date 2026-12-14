@@ -1,0 +1,31 @@
+$ python3 -m unittest test_jump test_census test_compress
+...At bound 32768 last record 10087 loses at 105
+....
+----------------------------------------------------------------------
+Ran 7 tests in 2.918s
+
+OK
+python3 -m unittest test_jump test_census test_compress  1.44s user 0.74s system 72% cpu 3.016 total
+$ python3 jump.py
+3 1 2 Row(odd=1, total=0, value=1, room=1, cost=2)
+3 3 4 Row(odd=2, total=1, value=5, room=2, cost=4)
+3 7 7 Row(odd=4, total=4, value=13, room=2, cost=3)
+3 27 59 Row(odd=37, total=56, value=61, room=2, cost=3)
+3 703 81 Row(odd=51, total=77, value=3349, room=3, cost=6)
+3 10087 105 Row(odd=66, total=102, value=20501, room=2, cost=6)
+3 35655 135 Row(odd=85, total=132, value=78413, room=2, cost=3)
+5 1 5 Row(odd=2, total=1, value=3, room=3, cost=4)
+5 5 274 Row(odd=118, total=269, value=83, room=4, cost=5)
+5 7 None censored
+$ ./jump_scan 268435456 < thresholds > jumps.tsv
+At bound 268435456 last record 217740015 loses at 395
+./jump_scan 268435456 < thresholds > jumps.tsv  2.50s user 0.02s system 83% cpu 3.006 total
+$ python3 review_jump.py
+19 16 15
+$ python3 compress.py > shorter.tsv
+(see shorter.tsv)
+$ ./jump_scan 1300000000 < thresholds > jumps_1p3e9.tsv   (reviewer extension, unchanged binary)
+At bound 1300000000 last record 1200991791 loses at 398
+./jump_scan 1300000000 < thresholds > jumps_1p3e9.tsv  11.17s user 0.05s system 99% cpu 11.327 total
+63728127 217740015 376 368 95592191 1
+217740015 1200991791 395 376 63728127 1
