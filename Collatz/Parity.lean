@@ -1,5 +1,5 @@
-import Mathlib
 import Collatz.Statements
+import Mathlib.Algebra.Order.Ring.Star
 
 /-!
 # Terras' parity-vector lemma

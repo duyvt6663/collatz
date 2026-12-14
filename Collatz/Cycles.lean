@@ -1,4 +1,8 @@
 import Collatz.Statements
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Data.Int.Star
 
 /-!
 # Long periods for nontrivial cycles of the shortcut map
