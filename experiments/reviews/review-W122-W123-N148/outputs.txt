@@ -1,0 +1,85 @@
+== author/w122.py (verbatim) ==
+325791 60185693 21 [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+462751 4749293 22 [7, 17, 18, 19]
+
+== author/w123.py (verbatim) ==
+20056
+325791 21 18
+462751 22 16
+27 70 41
+1 200 100
+1606938044258990275541962092341162602522202993782792835301375 180 180
+
+== author/w121_context.py (W121 verbatim, context only) ==
+5750 10 0.9825755742699164 728.932819843839 0.9630890887183073 62869.35080824587
+5780 13 0.9969590400115679 4404.68281923625 0.7364446036586823 54245.61485418658
+5785 15 0.999389599355958 22140.97710642999 0.9273691238327115 992623.9349323472
+python3 w121_context.py  1.56s user 0.01s system 93% cpu 1.681 total
+== check_w122.py 1 ==
+sign 1 hypotheses met: tests 900 violations 0 skipped(depth>44) 1
+no 3^J (J=0) [(4, 1), (4, 1)] K 4 J 0 violations [(1, 2, 483263, 2, 1)]
+no 3^J (J=0) [(4, 1), (4, 1)] K 8 J 0 violations [(1, 2, 483263, 2, 1)]
+no 3^J (J=0) [(4, 2), (4, 1)] K 6 J 0 no violation []
+J one short [(4, 1), (4, 1)] K 8 J 5 no violation []
+L=3 [(3, 1), (3, 1)] K 0 J 0 violations [(9, 1, 75679, 1, 6)]
+L=3 [(3, 2), (3, 2)] K 0 J 0 no violation []
+L=2 [(2, 1), (2, 1)] K 0 J 0 violations [(8, 1, 51055, 1, 5)]
+p=0 [(4, 0), (4, 0)] K 0 J 0 violations [(9, 1, 68799, 1, 6)]
+p=0 [(5, 0), (5, 0), (5, 0)] K 0 J 0 no violation []
+blocks 10 N 590 marks 500 first-competitor-div-by-3 10 of 10 all prefix mult>1 True
+blocks 30 N 300 marks 30 first-competitor-div-by-3 30 of 30 all prefix mult>1 True
+blocks 3 N 100 marks 65 first-competitor-div-by-3 3 of 3 all prefix mult>1 True
+      114.89 real       113.61 user         0.76 sys
+           162004992  maximum resident set size
+           137708096  peak memory footprint
+== check_w122.py -1 (mirror 3n-1) ==
+sign -1 hypotheses met: tests 900 violations 0 skipped(depth>44) 1
+no 3^J (J=0) [(4, 1), (4, 1)] K 4 J 0 no violation []
+no 3^J (J=0) [(4, 1), (4, 1)] K 8 J 0 no violation []
+no 3^J (J=0) [(4, 2), (4, 1)] K 6 J 0 violations [(1, 2, 187969, 2, 1)]
+J one short [(4, 1), (4, 1)] K 8 J 5 no violation []
+L=3 [(3, 1), (3, 1)] K 0 J 0 violations [(9, 1, 421985, 1, 6)]
+L=3 [(3, 2), (3, 2)] K 0 J 0 no violation []
+L=2 [(2, 1), (2, 1)] K 0 J 0 violations [(8, 1, 31889, 1, 5)]
+p=0 [(4, 0), (4, 0)] K 0 J 0 violations [(9, 1, 428865, 1, 6)]
+p=0 [(5, 0), (5, 0), (5, 0)] K 0 J 0 no violation []
+blocks 10 N 590 marks 500 first-competitor-div-by-3 10 of 10 all prefix mult>1 True
+blocks 30 N 300 marks 30 first-competitor-div-by-3 30 of 30 all prefix mult>1 True
+blocks 3 N 100 marks 65 first-competitor-div-by-3 3 of 3 all prefix mult>1 True
+      114.84 real       113.55 user         0.77 sys
+           153223168  maximum resident set size
+           127697472  peak memory footprint
+== check_examples.py ==
+seed 325791 n 21 X 60185693 A 18 gaps [1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] odd dates [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+  parities 1111101111111111111001
+  min prefix multiplier 1.5
+  X/P = 325792.13033396384  w+2 = 325793
+  starts <= w+1 visiting X (start,time): [(325791, 21)]
+  losing odd dates (date, shortest window): [(7, 14), (8, 13), (9, 12), (10, 11), (11, 10), (12, 9), (13, 8), (14, 7), (15, 6), (16, 5), (17, 4), (18, 3)]
+seed 462751 n 22 X 4749293 A 16 gaps [1, 1, 1, 1, 2, 1, 3, 1, 1, 1, 1, 2, 1, 1, 1] odd dates [0, 1, 2, 3, 4, 6, 7, 10, 11, 12, 13, 14, 16, 17, 18, 19]
+  parities 11111011001111101111001
+  min prefix multiplier 1.5
+  X/P = 462752.52015297516  w+2 = 462753
+  starts <= w+1 visiting X (start,time): [(462751, 22)]
+  losing odd dates (date, shortest window): [(7, 3), (17, 5), (18, 4), (19, 3)]
+date 18 state 160495181 rival 53498393 rival 3 steps -> [53498393, 80247590, 40123795, 60185693] odds [1, 0, 1] actual [1, 0, 0]
+date 7 state 1855487 rival start 618495 mod 3 0 T^11(rival)==53498393 True rival meets X at step True
+rival path vs actual relation x=3v+2 on dates 7..18: True
+python3 check_examples.py  11.67s user 0.07s system 99% cpu 11.753 total
+== check_w123.py ==
+(a) 3n+1 paths 2994 worst lhs/rhs 0.9199
+    seed 1, 2000 steps: lhs 6.5853 rhs 7.1589
+(b) mirror cycle 5-7-10, laps 10 : sum 1/|Q_i| = 12.63  W123 rhs = 12.273  Q_last = -1/3
+(b) mirror cycle 5-7-10, laps 50 : sum 1/|Q_i| = 27.37  W123 rhs = 12.273  Q_last = -1/3
+(b) mirror cycle 5-7-10, laps 200 : sum 1/|Q_i| = 78.806  W123 rhs = 12.273  Q_last = -1/3
+(c) violations of z<Q_i: 0
+    (27, 12, 'date', 0, 'Q', 1.5094751816288168, 'maxz H=6', 1.21875, 'H=14', 1.5076904296875, 'H=14 coprime', 1.50762939453125)
+    (97, 14, 'date', 0, 'Q', 3.71960575115582, 'maxz H=6', 2.59375, 'H=14', 3.71368408203125, 'H=14 coprime', 3.713623046875)
+    (325791, 21, 'date', 0, 'Q', 1.130333963829156, 'maxz H=6', 0.859375, 'H=14', 1.12835693359375, 'H=14 coprime', 1.12835693359375)
+    (703, 16, 'date', 0, 'Q', 1.1842938977860822, 'maxz H=6', 0.765625, 'H=14', 1.17340087890625, 'H=14 coprime', 1.17340087890625)
+    (255, 15, 'date', 0, 'Q', 1.3771782756693594, 'maxz H=6', 1.140625, 'H=14', 1.37506103515625, 'H=14 coprime', 1.37506103515625)
+(d) blocks 40 N 400 max Q at block starts 1.908 odd dates with Q<=2: 47  W123 cap 6(1+log(1+3x_j)) = 1862.6
+(d) blocks 6 N 354 max Q at block starts 1.1317 odd dates with Q<=2: 321  W123 cap 6(1+log(1+3x_j)) = 2231.7
+(d) blocks 30 N 410 max Q at block starts 1.5793 odd dates with Q<=2: 188  W123 cap 6(1+log(1+3x_j)) = 2122.1
+python3 check_w123.py  15.13s user 0.10s system 99% cpu 15.344 total
+== trivial (no odd input) paths among W123's 1536: 4
