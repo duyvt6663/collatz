@@ -1,0 +1,90 @@
+== author/n134_checks.py (verbatim)
+Counter({(0,): 6683, (0, 1): 536, (0, 2): 170, (0, 1, 2): 162})
+[523, 785, 1178, 589, 884, 442, 221, 332, 166, 83] [516, 258, 129, 194, 97, 146, 73, 110, 55, 83] [0, 1, 2, 1, 2, 1, 1, 1, 1, 0]
+[26, 13, 20, 10, 5] [24, 12, 6, 3, 5] [0, 0, 1, 1, 0]
+[37, 56, 28, 14, 7, 11] [36, 18, 9, 14, 7, 11] [0, 1, 1, 0, 0, 0]
+[38, 19, 29, 44, 22, 11] [36, 18, 9, 14, 7, 11] [0, 0, 1, 1, 1, 0]
+
+== mine/brute.py plus 512 30
+plus XMAX 512 NMAX 30 random seed None
+  A cases 7551
+  A offsets (0, 1) 536
+  A offsets (0, 1, 2) 162
+  A offsets (0, 2) 170
+  A offsets (0,) 6683
+  B not replaceable 312337
+  B replaceable 871485
+  C excursions at s>=2 16327
+  D dates 95342
+  max offset with max deficit <= 1: 2
+  max offset with max deficit == 2: 121
+  first (X,N) found with deficit-2 offset > 2 (in the order X is scanned): (1, 11, 2, 7, [0, 1, 1, 2, 1, 2, 1, 1, 1, 1, 0, 0])
+ALL ASSERTIONS PASSED
+
+== mine/brute.py minus 512 30
+minus XMAX 512 NMAX 30 random seed None
+  A cases 7537
+  A offsets (0, 1) 519
+  A offsets (0, 1, 2) 165
+  A offsets (0, 2) 171
+  A offsets (0,) 6682
+  B not replaceable 298137
+  B replaceable 865221
+  C excursions at s>=2 16826
+  D dates 95315
+  max offset with max deficit <= 1: 2
+  max offset with max deficit == 2: 7
+  first (X,N) found with deficit-2 offset > 2 (in the order X is scanned): (80, 10, 1020, 1013, [0, 1, 2, 1, 2, 1, 1, 1, 1, 0, 0])
+ALL ASSERTIONS PASSED
+
+== mine/brute.py plus 0 26 7 (400 random X < 2^64)
+plus XMAX 0 NMAX 26 random seed 7
+  A cases 5496
+  A offsets (0, 1) 363
+  A offsets (0, 1, 2) 111
+  A offsets (0, 2) 141
+  A offsets (0,) 4881
+  B not replaceable 75629
+  B replaceable 205993
+  C excursions at s>=2 9378
+  D dates 60163
+  max offset with max deficit <= 1: 2
+  max offset with max deficit == 2: 7
+  first (X,N) found with deficit-2 offset > 2 (in the order X is scanned): (14700062396717990684, 14, 36708706341689919108, 36708706341689919115, [0, 1, 2, 1, 2, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0])
+ALL ASSERTIONS PASSED
+
+== mine/brute.py minus 0 26 7
+minus XMAX 0 NMAX 26 random seed 7
+  A cases 5559
+  A offsets (0, 1) 391
+  A offsets (0, 1, 2) 137
+  A offsets (0, 2) 112
+  A offsets (0,) 4919
+  B not replaceable 74626
+  B replaceable 205241
+  C excursions at s>=2 9647
+  D dates 59073
+  max offset with max deficit <= 1: 2
+  max offset with max deficit == 2: 7
+  first (X,N) found with deficit-2 offset > 2 (in the order X is scanned): (1797276903956378116, 9, 11360565121304513532, 11360565121304513525, [0, 1, 2, 1, 2, 1, 1, 1, 1, 0])
+ALL ASSERTIONS PASSED
+
+== mine/criterion.py
+3n+1: admissible words 1^k0 = 18; others = 391, all contain 000; their offsets [5, 21, 29, 57, 77, 85, 105, 117]
+3n-1: admissible words 1^k0 = 18; others = 391, all contain 000; their offsets [-87381, -58709, -58261, -30037, -29141, -21845, -20053, -20025]
+forward identity checked on 40000 random lifts (both signs)
+
+== mine/examples.py
+36 5 (11, [0, 0, 0, 0, 0, 0])
+37 5 (11, [0, 1, 1, 0, 0, 0])
+38 5 (11, [0, 0, 1, 1, 1, 0])
+516 9 (83, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+523 9 (83, [0, 1, 2, 1, 2, 1, 1, 1, 1, 0])
+24 4 (5, [0, 0, 0, 0, 0])
+26 4 (5, [0, 0, 1, 1, 0])
+X 11 depth 5 initial winners [36, 37, 38] max deficits [0, 1, 1]
+X 83 depth 9 initial winners [516, 517, 518, 523] max deficits [0, 1, 1, 2]
+
+== mine/mirror_cycle.py
+3n-1 cycle through 5,7,10: continuous winner and near set at every horizon 1..30 as predicted
+[(1, 5, [5]), (2, 10, [10]), (3, 7, [7]), (4, 5, [5]), (5, 10, [9, 10]), (6, 7, [7]), (7, 5, [5]), (8, 10, [9, 10])]
