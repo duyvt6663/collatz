@@ -1,0 +1,12 @@
+N135 A one-step return forces another loss within four earlier dates, with explicit competitors for every long gap node · open · revision 968
+  ── item · Duy · owner · 20m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T18:17+00:00
+    Parent step: N133
+    [W118](https://research-crafter.com/p/collatz/docs/W118) gives exact alternative starts at every odd u coprime to three followed by two or more evens. With sufficient time to see the merger, one of (u−2)/3, (u−4)/3, (u−13)/3 gains an odd step, or u+1 ties, giving a gain from (2u+1)/3 against 2u one date earlier. Therefore if every odd date wins, every fully observed interior long gap forces a loss at 2u requiring a delayed merger. This local result uses no height or computational assumptions.
+    
+    For W117's immediate drops from deficit one to zero, apart from explicit boundaries, one of the preceding four dates has an odd deficit of one or two, an even deficit of two, or an even delayed drop at residue two. Under the N131 and W117 finite hypotheses this forces more than six million distinct dates below 2^103 at which no immediate merger attains the maximum gain. The bound is necessary only. Repeated delayed mergers are possible, and there is no upper bound yet. W118 contains both proofs and exhaustive local checks. Independent review of this deduction is pending.
+    Ideas: I10, I12
+  Links: I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N131 Adjacent evens are forced in 19 million disjoint blocks and six million dates have deficit one or two; W117 Where the actual path must lose at low values; W118 Why a one-step merger forces another loss nearby
+  Linked from: I12 Integral points and first descent across all path lengths
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N135

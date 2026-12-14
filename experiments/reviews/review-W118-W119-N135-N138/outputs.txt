@@ -1,0 +1,204 @@
+=== author/w117_cap_check.py
+real 0.19
+user 0.18
+sys 0.00
+exit 0
+=== author/w117_replay.py
+97 22636885.816798706 477537 238769
+98 259320397.1778113 5470500 2735250
+99 291333701.08963686 6145838 3072919
+real 0.27
+user 0.26
+sys 0.00
+exit 0
+=== author/w118_table.py
+Counter({(3, 2): 21845, (3, 4): 10924, (4, 2): 10923, (4, 0): 10923, (5, 2): 10923, (5, 13): 10922, (3, 0): 10922}) {(4, 2): (5, 1, 3, 2), (3, 4): (13, 3, 6, 2), (3, 2): (29, 9, 3, 11), (4, 0): (37, 38, 5, 11), (5, 2): (53, 17, 3, 20), (5, 13): (85, 24, 5, 8), (3, 0): (109, 110, 6, 47)} 87382
+real 0.27
+user 0.26
+sys 0.00
+exit 0
+=== author/w118_four_step.py
+Counter({'one': 23030, 'two': 13516, 'earlier': 12286, 'four': 6145, 'three': 2261}) Counter({('double',): 19068, ('double', 'odd'): 18570, ('odd',): 12505, ('delayed',): 5665, 'short-end': 3263, ('delayed', 'double'): 1430}) {'one': (20480, 1, 14, 4), 'earlier': (108544, 4, 15, 10), 'two': (35328, 4, 11, 52), 'four': (1184, 4, 7, 28), 'three': (1256, 11, 5, 118)}
+real 1.20
+user 1.19
+sys 0.01
+exit 0
+=== author/w119_certificates.py
+37675 3773 16
+13099 875 15
+246571 18515 18
+738091 36947 17
+70368744177665 125524238437 44
+29320310074027 156905298047 44
+real 0.62
+user 0.61
+sys 0.00
+exit 0
+=== author/w119_length.py
+1 9 5
+2 13 13
+3 31 25
+4 55 42
+5 79 63
+6 107 87
+7 137 110
+8 147 120
+9 124 103
+10 113 97
+11 109 96
+12 108 99
+13 105 94
+14 99 81
+15 96 80
+16 92 79
+17 93 76
+18 83 64
+19 85 52
+20 47 26
+21 27 20
+22 21 9
+23 0 0
+real 0.44
+user 0.43
+sys 0.00
+exit 0
+=== mine/table_and_mirror.py
+(-1, 'mult3') 127382
+(-1, 'row1') 127381
+(-1, 'row2') 31956
+(-1, 'row3') 31725
+(-1, 'row4') 31965
+(-1, 'row5') 31735
+(-1, 'two') 382144
+(1, 'mult3') 127381
+(1, 'row1') 127382
+(1, 'row2') 31832
+(1, 'row3') 31974
+(1, 'row4') 31717
+(1, 'row5') 31858
+(1, 'two') 382143
+all table identities hold for both signs
+real 4.11
+user 4.04
+sys 0.02
+exit 0
+=== mine/four_step_bruteforce.py
+stats {'immediate': 209275, 'found': 199268, 'j=2, d_u=1': 60260, 'j=2, d_u=0': 34048, 'short-time exception is the last witness': 9953, 'j=2, d_u=2': 802}
+no useful date found, by reason {'length-three tie row beyond horizon': 9953, 'u has no preceding step (s=2)': 54}
+real 3.21
+user 3.13
+sys 0.02
+exit 0
+=== mine/constants_check.py
+G = 47.403418587984994  G < 47.404: True
+W117 retained weight = 291333701.08963686
+W118 distinct useful dates below 2^103 >= 6018862 (claim: more than 6 million)
+W118 dates >= 65 steps apart          >= 3072917 (claim: more than 3.07 million)
+   with only two exceptional heads: 6018865 3072918
+N131 blocks >= 19309737 ; W118 odd dates with explicit competitor >= 19309735
+r = 1 : u >= 7/3 + 128/9 B; chain weight bound 1 - 3/8 (3/4)^r = 23/32
+r = 2 : u >= 7/3 + 512/27 B; chain weight bound 1 - 3/8 (3/4)^r = 101/128
+max over r = 1, 2: 101/128 = 101/128 ? True
+r = 1  bound at v-1 = 4B: 23/32
+r = 2  bound at v-1 = 4B: 101/128
+37675 True seed mod 3 = 1
+13099 True seed mod 3 = 1
+246571 True seed mod 3 = 1
+738091 True seed mod 3 = 1
+70368744177665 True seed mod 3 = 2
+29320310074027 True seed mod 3 = 1
+70368744177665 = 2^46 + 1: True ; its 23rd gap: 4
+real 0.20
+user 0.19
+sys 0.00
+exit 0
+=== mine/mirror_cycle.py
+mirror cycle wins at every date for 30 horizons; gap word 1,2 repeating
+real 0.06
+user 0.05
+sys 0.00
+exit 0
+=== mine/w119_length_int.py 1
+sign 1 survivor (word, class) counts by length: [5, 13, 25, 42, 63, 87, 110, 120, 103, 97, 96, 99, 94, 81, 80, 79, 76, 64, 52, 26, 20, 9, 0]
+cross-checked against full inverse trees: 1278
+longest: 22 survivors there: 9
+   2222222222222222222222 [False, False]
+   2222222222222222222223 [False, False]
+   2222222222222222222224 [False, False]
+   2222222222222222222422 [False]
+   2222222222222222222423 [False]
+   2222222222222222222424 [False]
+length 22 survivors that stay winning with one more step: 0
+length 21 survivors that stay winning with one more step: 3
+max twos after a final long gap (incomplete runs allowed): {3: 5, 4: 3}
+real 5.36
+user 5.27
+sys 0.03
+=== mine/w119_length_int.py -1
+sign -1 survivor (word, class) counts by length: [5, 13, 25, 42, 63, 87, 110, 120, 103, 97, 96, 99, 94, 81, 80, 79, 76, 64, 52, 26, 20, 9, 0]
+cross-checked against full inverse trees: 1278
+longest: 22 survivors there: 9
+   2222222222222222222222 [False, False]
+   2222222222222222222223 [False, False]
+   2222222222222222222224 [False, False]
+   2222222222222222222422 [False]
+   2222222222222222222423 [False]
+   2222222222222222222424 [False]
+length 22 survivors that stay winning with one more step: 0
+length 21 survivors that stay winning with one more step: 3
+max twos after a final long gap (incomplete runs allowed): {3: 5, 4: 3}
+real 5.52
+user 5.46
+sys 0.03
+=== mine/w119_paths.py
+(-1, 'UNOBSERVED tie, pattern outside W119: 2222243') 5
+(-1, 'UNOBSERVED tie, pattern outside W119: 2224223') 5
+(-1, 'UNOBSERVED tie, pattern outside W119: 22243') 15
+(-1, 'UNOBSERVED tie, pattern outside W119: 22322223') 5
+(-1, 'UNOBSERVED tie, pattern outside W119: 22322323') 5
+(-1, 'UNOBSERVED tie, pattern outside W119: 2232323') 5
+(-1, 'UNOBSERVED tie, pattern outside W119: 224223') 12
+(-1, 'UNOBSERVED tie, pattern outside W119: 2243') 5
+(-1, 'UNOBSERVED tie, pattern outside W119: 2322223') 5
+(-1, 'UNOBSERVED tie, pattern outside W119: 243') 10
+(-1, 'max weight/B ratio x1000, 1 long') 822
+(-1, 'max weight/B ratio x1000, 2 long') 700
+(-1, 'pattern 3223') 6
+(-1, 'pattern 3224') 41
+(-1, 'pattern 323') 57
+(-1, 'pattern 324') 31
+(-1, 'qualifying run, 0 long') 5604
+(-1, 'qualifying run, 1 long') 685
+(-1, 'qualifying run, 2 long') 135
+(-1, 'run with a losing odd input') 17842
+(-1, 'winning run, a tie not observed') 368
+(1, 'UNOBSERVED tie, pattern outside W119: 2222243') 6
+(1, 'UNOBSERVED tie, pattern outside W119: 2224223') 5
+(1, 'UNOBSERVED tie, pattern outside W119: 22243') 15
+(1, 'UNOBSERVED tie, pattern outside W119: 22322223') 5
+(1, 'UNOBSERVED tie, pattern outside W119: 22322323') 5
+(1, 'UNOBSERVED tie, pattern outside W119: 2232323') 5
+(1, 'UNOBSERVED tie, pattern outside W119: 224223') 10
+(1, 'UNOBSERVED tie, pattern outside W119: 2243') 6
+(1, 'UNOBSERVED tie, pattern outside W119: 2322223') 6
+(1, 'UNOBSERVED tie, pattern outside W119: 243') 12
+(1, 'max weight/B ratio x1000, 1 long') 822
+(1, 'max weight/B ratio x1000, 2 long') 700
+(1, 'pattern 3223') 6
+(1, 'pattern 3224') 32
+(1, 'pattern 323') 61
+(1, 'pattern 324') 34
+(1, 'qualifying run, 0 long') 5492
+(1, 'qualifying run, 1 long') 734
+(1, 'qualifying run, 2 long') 133
+(1, 'run with a losing odd input') 17749
+(1, 'winning run, a tie not observed') 424
+real 105.39
+user 104.44
+sys 0.62
+=== mine/w119_unobserved_example.py
+run 2232323 seed 1020715 horizon 19 odd-start deficits [0, 0, 0, 0, 0, 0, 0, 0] last merger observed: False
+run 243 seed 3019 horizon 11 odd-start deficits [0, 0, 0, 0] last merger observed: False
+real 0.02
+user 0.01
+sys 0.00

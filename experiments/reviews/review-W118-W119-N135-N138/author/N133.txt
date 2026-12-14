@@ -1,0 +1,12 @@
+N133 At least 6,145,838 actual dates below 2⁹⁹ admit a gain of one or two under the finite test node · open · revision 968
+  ── item · Duy · owner · 30m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T18:07+00:00
+    Parent step: N131
+    [W117](https://research-crafter.com/p/collatz/docs/W117) adds a height restriction to the deficit count of [N131](https://research-crafter.com/p/collatz/map?step=N131). Assume N131’s finite hypotheses including the predecessor floor and its second numerical upper sum, still subject to review. At least 6,145,838 distinct actual dates below 2⁹⁹ have maximum gain one or two. At least 3,072,919 can be selected 65 shortcut steps apart. The proof bounds how quickly a zero-deficit run can descend from a large value to a small odd input by counting possible odd residues. The linked script verifies the constants using the supplied N131 aggregate.
+    
+    Removing the endpoint height condition permits paths with the same length, odd count, distinctness and predecessor floor whose score exceeds 12.6 billion. A count-only argument using those remaining hypotheses fails. A cap on the retained weight below 291,333,700 would contradict the full finite hypotheses. No such cap or all-length conclusion has been proved. Forced switches among optimal paths in [N132](https://research-crafter.com/p/collatz/map?step=N132) need not occur at these dates.
+    Ideas: I10, I12
+  Links: I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N131 Adjacent evens are forced in 19 million disjoint blocks and six million dates have deficit one or two; N132 Every choice of winners requires over 19.5 million switches in disjoint intervals of at most 72 steps; W117 Where the actual path must lose at low values
+  Linked from: I12 Integral points and first descent across all path lengths
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N133
