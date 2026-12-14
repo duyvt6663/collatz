@@ -1,0 +1,7 @@
+records rows 98 (rows 0 .. 97 ) paths 1275 retained crossings used 24434
+pairs (l,h) found: 5845 ; with l>32: 5540 ; max l: 179
+early-route found where cutoff says impossible: 0
+pairs with l>32 within a factor 8 of 2^(l-h)  (l,h,R_found,L_found,revised limit):
+max over pairs with l>32 of R_found*2^h/2^l: (0.015625, 42, 36, 1)
+max h-l: (0, 5, 5)
+violations: []
