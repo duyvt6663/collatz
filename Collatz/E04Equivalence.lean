@@ -1,5 +1,5 @@
-import Mathlib
 import Collatz.Statements
+import Mathlib.Algebra.Order.Ring.Star
 
 /-!
 # E04: Equivalence of Collatz Conjecture with No Nontrivial Cycles and No Divergent Orbits
