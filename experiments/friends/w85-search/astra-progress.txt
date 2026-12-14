@@ -1,0 +1,5 @@
+./astra/fast 5 2026-12-14T16:09:17.332106+00:00
+0 / 406
+256 / 406
+nodes 31142870320 exact 7287615191 max odds 94 unresolved 0
+exit 0 wall_ns 176516525541 peak_rss_bytes 2129920

@@ -1,0 +1,2 @@
+W86 checked 9841 nontrivial 4552 longest witness 12
+independent checked 29524 nontrivial 13697 longest witness 14

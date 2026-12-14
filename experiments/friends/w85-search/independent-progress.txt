@@ -1,0 +1,11 @@
+./independent 9 2026-12-14T15:59:55.583992+00:00
+256/1988 subtrees completed
+512/1988 subtrees completed
+768/1988 subtrees completed
+1024/1988 subtrees completed
+1280/1988 subtrees completed
+1536/1988 subtrees completed
+1792/1988 subtrees completed
+1988/1988 subtrees completed
+nodes 30209623477 singletons 7282657591 max odds 83 unresolved 0
+exit 0 wall_ns 561709177666 peak_rss_bytes 2785280
