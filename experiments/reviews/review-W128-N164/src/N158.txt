@@ -1,0 +1,90 @@
+N158 Equality in the mean bound forces a sine-squared log-height distribution in almost every logarithmic window node · open · revision 994
+  ── item · Duy · owner · 15m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T19:11+00:00
+    Parent step: N152
+    **Equality at the mean scale forces a specific distribution of log heights.** In particular the central half of the limiting range must contain about 81.83% of dates, even locally in almost every logarithmic window. This is conditional rigidity for [N152](https://research-crafter.com/p/collatz/map?step=N152). Independent project review pending.
+    
+    Use natural logs, q = ln 2 / ln 3, h = −q ln q − (1−q) ln(1−q), β = h/ln 2, V = q(1−q)(ln 3)² and C = (27π²V/(8hβ))^(1/3).
+    
+    Put w = (ln N)^(1/3), b = (ln N)/β, m = C/3, d = C−m, k₀ = ⌊(ln N)/h⌋. Suppose a sequence of N distinct consecutive shortcut states has arithmetic mean M satisfying
+    
+        ln M ≤ b + (C+o(1)) w.
+    
+    Then the empirical law of Zᵢ = (ln xᵢ−b−mw)/(dw) converges to the density 2 sin²(πz) on [0,1]. More strongly, for any fixed bounded continuous test φ and any tolerance ε > 0, all but O(N exp(−c w)) of the windows of length k₀ have φ-average within ε of
+    
+        μ = ∫₀¹ 2 φ(z) sin²(πz) dz,
+    
+    where c > 0 depends on the test and tolerance. This holds simultaneously for all subintervals of each such window of length at least θk₀, for each fixed θ > 0, allowing c to depend on θ. Equivalently, if a positive proportion of the windows violate any one of these tests, the mean constant must strictly exceed C. The same conclusions apply to fixed interval indicators by continuous upper and lower approximation.
+    
+    For instance the central half of the normalized log strip contains a limiting fraction 1/2+1/π of the dates. The logarithm of the geometric mean, (Σ ln xᵢ)/N, is b+(2C/3+o(1))w. The arithmetic and geometric means differ by a factor exp((C/3+o(1))w). For each fixed δ>0, a positive fraction of the log heights lie within δw of each edge. These are necessary conditions at the asymptotic lower bound. No such sequence is assumed to exist.
+    
+    ### A useful form of the strip count
+    
+    Write A(z)=b+zw and J = π² V/(2h). The equality βm = J/d² follows from N152. The function
+    
+        f(z)=βz−J/(C−z)²
+    
+    is strictly negative for z<C except at z=m, by the cubic maximization in N152.
+    
+    Consider any starts with log heights at most A(z), z bounded, having k(z) = ⌈A(z)/ln 2⌉ steps available. Suppose the log heights throughout these steps, including endpoints, stay in [A(l),A(u)] with u−l a fixed positive width, and terminal minus initial log height is ≥ −τw−O(1). The number of such starts is at most
+    
+        N exp( [βz + Bτ − J/(u−l)² + o(1)] w ),      B = ln(q/(1−q))/ln 3.      (1)
+    
+    Indeed, partition initial log heights into O(w) bins of width one. In each bin the centered walk S_j from N152 is confined to a translated interval of width (u−l)w+O(1). Total log correction is o(1). The word probability is at least exp(−h k(z)−Bτw−O(1)), and words are distinct. The N152 sine estimate proves (1), uniformly on fixed compact parameter sets with width bounded below. Widening a strip by O(1) costs only o(1) in the coefficient.
+    
+    ### Almost all heights are in the limiting strip
+    
+    For every small fixed δ>0, only O(N exp(−c(δ) w)) dates lie outside [A(m−δ),A(C+δ)] for some c(δ)>0. The upper assertion follows from the mean. For the lower assertion choose a smaller upper margin η∈(0,δ) and a small fixed step τ>0 so that
+    
+        βz+Bτ − J/(C+η−z+τ)² < −ρ
+    
+    uniformly on [−1,m−δ], with some ρ>0. This is possible by strict negativity of f. Write G(z) for the number of dates at or below A(z). If G(m−δ) ≥ N exp(−c w) with 0<c<min(β,η,ρ)/3, descend by τ starting from m−δ until G(z−τ) ≤ G(z)/(ln N)³. This occurs before z crosses −1, since there are O(1) steps and G(−1) = O(N exp(−βw)) by N152. Now G(z) ≥ N exp(−cw−o(w)). Discard the final k(z) starts and windows touching states below A(z−τ) or above A(C+η). Only o(G(z)) starts are lost. Applying (1) with l=z−τ and u=C+η contradicts this lower count.
+    
+    ### A near-bottom start always lies nearby for almost all dates
+    
+    Fix λ=m+γ, with γ>0 sufficiently small and fixed. Call a date low if its log height is ≤A(λ), and set k=k(λ). There are O(N exp(−c(γ)w)) dates in maximal runs of more than k consecutive nonlow dates, for some c(γ)>0.
+    
+    First bound the number of such runs. Apart from a possible initial run, the low date just before a run starts within O(1) log units of A(λ) because increases per step are bounded. Its k-step window stays above A(λ)−O(1) and has nonnegative net growth. If it touches any height above A(C+η), the number of such starts is O(k N exp(−ηw/2)). Otherwise (1) with z=l=λ, τ=0 gives exponential savings because f(λ)<0 and η can be chosen small relative to γ. Thus run count is O(N exp(−c₁ w)).
+    
+    To bound total length, restrict G to the union of these runs. Suppose there are at least N exp(−c₂ w) dates in them with c₂>0 small. Remove heights above A(C+η) from the starting count. Descend from C+η by a small constant step τ, stopping as before when the ratio is at most (ln N)^−3. The selected z is in [λ,C+η] because these runs have no low dates. The coefficient
+    
+        βz+Bτ − J/(C+η−z+τ)²
+    
+    is uniformly negative over this range for small enough η,τ. Indeed in the limit the coefficient is f(z) for z<C, and diverges negatively as z tends to C from either side within the range. At the selected z discard the last k(z) dates of each run. The count of runs above makes this negligible for c₂<c₁. Likewise discard windows hitting a high outlier or the restricted lower tail, using c₂<η/3. The remaining count contradicts (1) for c₂ below the fixed coefficient gap. This proves the claim, and also bounds the number of dates within O(k) steps of such runs up to a smaller exponential constant.
+    
+    ### The occupation penalty in the sine estimate
+    
+    For a centered walk with the bounded increments of N152 confined to [0,W], scale the position x to y=(x+√W)/(W+2√W), and write L=W+2√W. Fix smooth φ, and put μ=2∫₀¹φ sin²(πy). Define g up to a constant by
+    
+        g'(y) = ∫₀ʸ (φ(v)−μ) sin²(πv) dv / sin²(πy),
+    
+    where the denominator applies to the whole integral. Both endpoint singularities are removable since the numerator vanishes to at least third order at either endpoint. Use
+    
+        F_s(y)=sin(πy) exp(s g(y)),
+        F_s''/F_s=−π²+s(φ−μ)+s²(g')².
+    
+    As in N152 the test remains positive one jump outside the unpadded interval. For y in the allowed region, F_s ≥ c/√W. Taylor's formula with the exit value set to zero shows
+    
+        E[F_s(y_next) 1_survival | y] / F_s(y)
+           ≤ exp{ V/(2L²) [−π²+s(φ(y)−μ)+s² sup(g')²+o(1)] }.
+    
+    The relative Taylor error is O(W^(−5/2)) before factoring out L^−2. Apply this bound on a specified subinterval of at least θk steps, weighting each surviving step by exp(−s V (φ(y)−μ)/(2L²)), and use the ordinary s=0 bound before and after it. Switching test functions costs a bounded factor since their ratio is bounded, and removing the test at the end costs O(√W). For paths with |average φ−μ|≥ε on that subinterval, choose the sign of s opposite to the deviation and |s| sufficiently small to absorb the quadratic term. This improves the probability upper bound in N152 to
+    
+        O(√W) exp{ −V/(2L²) [π² + c(φ,ε,θ) + o(1)] k },
+    
+    with strictly positive c. Union over the O(k²) intervals is harmless since k=Θ(w³) and W=Θ(w). Smooth approximation on a compact interval proves the same result for any continuous test up to halving the tolerance.
+    
+    ### From selected starts to almost all dates
+    
+    Take a target tolerance and a minimum relative length θ. For windows beginning at low dates, apply the occupation penalty, with fixed smaller tolerance and smaller relative length, in the strip [A(m−δ),A(C+δ)]. The exceptional starts touching the outside are exponentially few by the lower and upper tail bound. Binning the initial levels as in (1) changes the normalized coordinate from Z to the padded y by O(δ)+o(1), so φ changes uniformly little. The exponent coefficient in (1) with penalty is
+    
+        β(m+γ) + B(γ+δ) − (J+κ)/(d+2δ)²
+    
+    for some κ>0 independent of small γ,δ. Since βm=J/d² we can fix γ,δ sufficiently small to make this strictly negative. Consequently all but exponentially few low starts have good averages on every desired subinterval of their next k steps.
+    
+    Now take any length-k window. Ignore windows meeting a run of more than k nonlow dates or within O(k) of a bad low start or the two path boundaries. These exceptions retain an exponential saving. The part before the next low date is covered by the preceding low start's k-step window. If the two low starts are separated by k+1 steps, at most one date is uncovered. The part from the next low date is covered by its own k-step window. Thus every subinterval is covered by at most two controlled pieces up to a single date. Choose the minimum relative length in the low-start test small enough to ignore any shorter pieces by boundedness of φ. This proves the claim since k/k₀→1. Averaging windows recovers the full empirical law. For the geometric mean use ln xᵢ = O(ln N) by the mean bound, so the exponential tail bound absorbs any unbounded normalized values.
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N152 Distinct consecutive states force a stretched exponential factor above the entropy power in their arithmetic mean
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N158

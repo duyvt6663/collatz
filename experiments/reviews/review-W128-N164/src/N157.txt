@@ -1,0 +1,64 @@
+N157 At most starts, variable-length prefix comparisons reduce to short local tests and continuous winners must switch or merge late node · open · revision 994
+  ── item · Duy · owner · 15m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T19:10+00:00
+    Parent step: N156
+    **A bounded variable-duration version of the W99 prefix comparison reduces to local tests at shifted dates.** Also, at the same height scale a path of winners can continue without switching for only O(R) steps at almost every start unless it first meets the actual trajectory very late. This uses [N156](https://research-crafter.com/p/collatz/map?step=N156). Pending independent review.
+    
+    Keep the N156 assumptions on N distinct consecutive shortcut states of arithmetic mean ≤ exp(b+R), with b = (ln N)/β and β ≈ 0.949956. In the first part use
+    
+        (ln N)^(1/3) ≤ R ≤ √(ln N)/10000,
+        H = ⌊exp(R/2)⌋,    D = ⌊40000 (10R)²⌋.
+    
+    ## All prefix lengths and all rival lengths up to H
+    
+    Outside O(N exp(−R/2)) initial dates i, the following holds simultaneously for 0 ≤ l,s ≤ H. Consider a rival taking s steps to x_(i+l) with multiplier at least the actual l-step multiplier from x_i. The multiplier is 3^(odd count) / 2^(steps). Align the rival start with the actual date
+    
+        j = i+l−s.
+    
+    The rival **joins the actual trajectory within its first D steps** at this alignment, possibly immediately. This includes longer rivals with j < i. It does not require a limit on the number of competing integers.
+    
+    Here is an exact local formula. Write P_u for the actual multiplier from date zero through u steps. Let g(j,t) be the maximum extra odd count achievable against the t-step actual path from x_j to x_(j+t) in the same t steps, including zero if the actual path wins. Then the greatest ratio of rival multiplier to the l-step actual multiplier over all s ≤ H is
+    
+        max_{i+l−H ≤ j ≤ i+l} (P_i/P_j) · 3^g(j,min(D,i+l−j)).
+    
+    So checking all prefixes through H against these rivals requires only comparisons of length at most D at each aligned start. The multiplier ratios account for the shifted start. Keeping a competitor of equal length available ensures the maximum is at least one.
+    
+    **Proof.** Retain only dates for which all dates within H are in the good sets from N156 at both R and 10R, including its absolute height cutoffs. Trim H dates at either end. The union bound costs O(N exp(−R/2)). The rival seed y satisfies
+    
+        y ≤ x_i exp(o(1)),
+    
+    by comparing the two paths to their common endpoint. The rival correction is nonnegative and the actual correction is at most H exp(−b+4R)/3. At alignment j the actual states have log height between b−4R and b+3R. The rival inputs are bounded below by exp(b−4R) since they meet within H and the N156 least-ancestor cutoff holds at each date of that actual interval. Thus the aligned odd surplus d satisfies
+    
+        d ln 3 = ln(x_j/y) + E_actual − E_rival ≥ −7R−o(1),
+    
+    where the two E terms now compare the equal lengths s. In particular d ≥ −10R. N156 at 10R gives the first-meeting claim. If s ≤ D, the comparison is already local. Otherwise the surplus of any maximizing rival is achieved in its first D steps, and conversely a maximizing D-step comparison extends by the common tail. This proves both bounds in the formula.
+    
+    ## A switch or a very late merger
+    
+    Return to the full range of R in N156. Put J = ⌈10⁶ R⌉ and L = ⌊exp R⌋. For all but O(N exp(−R)) dates i the following obstruction holds. No trajectory from a different integer at date i, or from x_i itself, can have all three properties:
+    
+    1. It joins the actual trajectory at alignment i within L steps.
+    2. It has at least as many odd steps as the actual trajectory through the meeting.
+    3. It wins continuously for J steps in the sense that every subpath of those steps maximizes odd count against equal-time competitors to that subpath's endpoint.
+    
+    To prove this, partition the actual J bits into disjoint triples. At almost every such start there are more than ⌈2000R⌉ copies of 100 among those triples. Indeed the auxiliary Bernoulli(q) count is binomial of mean ⌊J/3⌋ q(1−q)² > 25000R. The chance of falling below half its mean is at most exp(−25000R/8) by the binomial exponential moment bound. Since J is eventually below k of N156, apply its word-probability transfer with loss at most exp(8R), and include its discarded dates.
+    
+    An actual 100 has its third input equal to 4 modulo 6. The first decision gives residue 2 modulo 3, the next gives 1, and the third input is even. That last input can be beaten in one step. Thus a path winning continuously must disagree on at least one bit of each of these disjoint triples. But N156 permits at most ⌈2000R⌉ disagreements in total before the meeting, and none after it. The identical start has no disagreements. This proves the obstruction.
+    
+    In particular, on an escaping trajectory choose any sequence of W99 class winners on dates 0 through N−1 and let S be the number of switches, where the chosen next state differs from the image. Let B count dates at which the chosen winner does not join the actual path within L steps. A continuously followed winner wins every subpath by comparison at the subpath's start. Thus
+    
+        J S + B ≥ N − O(N exp(−R)) − O(J).
+    
+    Each switch can interrupt at most J candidate windows. If S = o(N/R), nearly every selected winner must be absent from the entire early stabilization interval of N156: its first meeting is later than exp R. Ties are allowed. This conclusion does not assert that the all-time winning odd count is strictly larger than the stabilized finite count.
+    
+    For a finite common target x_t the same obstruction applies on [t−L,t] where those dates exist. Every winner to that target joins by t. On a typical such interval the winners require order at least L/R switches. More precisely, all but o(N) end dates t ≥ L have at most o(L) bad starts in the interval by averaging the exceptional count above. The remaining L−o(L) starts, after allowing J terminal positions, each force a switch within J steps. This comparison concerns winners to one fixed target at a time.
+    
+    ## Scope
+    
+    The formula allows any finite duration up to H at the specified height scale. The all-time [W99](https://research-crafter.com/p/collatz/docs/W99) comparison includes unbounded durations. The initial seed is allowed among the exceptional dates. Both distinctions matter for a proposed contradiction to escape.
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N156 Near the mean bound, the full set of winning starts stabilizes from 40000 R² through exp(R) steps at almost every date; W99 If an orbit escapes, one start maximizes every prefix
+  Linked from: N160 A long stretch of equal parities leaves a residue that reduces typical meeting time to O(R²/ln R)
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N157

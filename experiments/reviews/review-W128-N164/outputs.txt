@@ -1,0 +1,74 @@
+== author/w128_table.py (verbatim, run unchanged; 1.1 s, 63 MB) ==
+1 9949295 0 0 0
+3 26175898 925272 51231 0
+6 35581569 2883719 624344 93072
+9 40689158 5947277 1644363 403063
+10 41960471 7005958 2063505 531072
+
+== mine/indep_law.py 1,3,6,9,10 (10 s) ==
+p=q sign=+ t= 1 gain>=1..4 % = 9.949296 0.000000 0.000000 0.000000  P(first meet at exactly t, gain>=0) = 0.269577  stat.err<=2.6e-87  (0.0s)
+p=q sign=+ t= 3 gain>=1..4 % = 26.175898 0.925273 0.051232 0.000000  P(first meet at exactly t, gain>=0) = 0.401292  stat.err<=1.5e-82  (0.0s)
+p=q sign=+ t= 6 gain>=1..4 % = 35.581569 2.883719 0.624345 0.093072  P(first meet at exactly t, gain>=0) = 0.373624  stat.err<=9.9e-77  (0.0s)
+p=q sign=+ t= 9 gain>=1..4 % = 40.689158 5.947277 1.644364 0.403063  P(first meet at exactly t, gain>=0) = 0.357549  stat.err<=1.1e-71  (0.4s)
+p=q sign=+ t=10 gain>=1..4 % = 41.960471 7.005959 2.063505 0.531073  P(first meet at exactly t, gain>=0) = 0.355058  stat.err<=4.0e-70  (2.2s)
+p=q sign=- t= 1 gain>=1..4 % = 9.949296 0.000000 0.000000 0.000000  P(first meet at exactly t, gain>=0) = 0.269577  stat.err<=2.6e-87  (0.0s)
+p=q sign=- t= 3 gain>=1..4 % = 26.175898 0.925273 0.051232 0.000000  P(first meet at exactly t, gain>=0) = 0.401292  stat.err<=1.5e-82  (0.0s)
+p=q sign=- t= 6 gain>=1..4 % = 35.581569 2.883719 0.624345 0.093072  P(first meet at exactly t, gain>=0) = 0.373624  stat.err<=9.9e-77  (0.0s)
+p=q sign=- t= 9 gain>=1..4 % = 40.689158 5.947277 1.644364 0.403063  P(first meet at exactly t, gain>=0) = 0.357549  stat.err<=1.1e-71  (0.4s)
+p=q sign=- t=10 gain>=1..4 % = 41.960471 7.005959 2.063505 0.531073  P(first meet at exactly t, gain>=0) = 0.355058  stat.err<=4.0e-70  (2.2s)
+p=1/2 sign=+ t= 1 gain>=1..4 % = 16.666667 0.000000 0.000000 0.000000  P(first meet at exactly t, gain>=0) = 0.333333  stat.err<=6.2e-61  (0.0s)
+p=1/2 sign=+ t= 3 gain>=1..4 % = 41.666667 3.571429 0.304795 0.000000  P(first meet at exactly t, gain>=0) = 0.494048  stat.err<=1.3e-56  (0.0s)
+p=1/2 sign=+ t= 6 gain>=1..4 % = 52.604167 10.342262 3.157425 0.629207  P(first meet at exactly t, gain>=0) = 0.452667  stat.err<=1.6e-51  (0.0s)
+p=1/2 sign=+ t= 9 gain>=1..4 % = 60.156250 19.782366 7.728399 2.455999  P(first meet at exactly t, gain>=0) = 0.454891  stat.err<=3.6e-47  (0.4s)
+p=1/2 sign=+ t=10 gain>=1..4 % = 62.369792 22.989521 9.570320 3.263156  P(first meet at exactly t, gain>=0) = 0.460854  stat.err<=7.7e-46  (2.2s)
+p=1/2 sign=- t= 1 gain>=1..4 % = 16.666667 0.000000 0.000000 0.000000  P(first meet at exactly t, gain>=0) = 0.333333  stat.err<=6.2e-61  (0.0s)
+p=1/2 sign=- t= 3 gain>=1..4 % = 41.666667 3.571429 0.304795 0.000000  P(first meet at exactly t, gain>=0) = 0.494048  stat.err<=1.3e-56  (0.0s)
+p=1/2 sign=- t= 6 gain>=1..4 % = 52.604167 10.342262 3.157425 0.629207  P(first meet at exactly t, gain>=0) = 0.452667  stat.err<=1.6e-51  (0.0s)
+p=1/2 sign=- t= 9 gain>=1..4 % = 60.156250 19.782366 7.728399 2.455999  P(first meet at exactly t, gain>=0) = 0.454891  stat.err<=3.6e-47  (0.4s)
+p=1/2 sign=- t=10 gain>=1..4 % = 62.369792 22.989521 9.570320 3.263156  P(first meet at exactly t, gain>=0) = 0.460854  stat.err<=7.7e-46  (2.2s)
+       10.32 real        10.23 user         0.06 sys
+
+== mine/indep_law_t11.py (14 s, 630 MB) ==
+t=11 gain>=1..4 % = 43.094738 8.041852 2.488523 0.669143  P(first meet at exactly t, gain>=0) = 0.352008  (13.5s)
+       13.57 real        13.46 user         0.08 sys
+           627884032  maximum resident set size
+
+== mine/empirical_paths.py (81 s, 130 MB) ==
+sign=+ natural path, odd share 0.5006: gain>=1..4 = 62.433%±0.256  22.745%±0.212  9.473%±0.117  3.209%±0.057
+sign=+ q-word path,  odd share 0.6308: gain>=1..4 = 41.918%±0.218  6.947%±0.141  2.049%±0.064  0.488%±0.029
+sign=- natural path, odd share 0.4976: gain>=1..4 = 62.608%±0.253  23.268%±0.234  9.832%±0.164  3.385%±0.072
+sign=- q-word path,  odd share 0.6299: gain>=1..4 = 41.987%±0.276  7.107%±0.119  2.115%±0.067  0.566%±0.023
+full-integer and residue-representative searches agreed on the first 2000 dates of every path
+       81.18 real        80.37 user         0.27 sys
+           128729088  maximum resident set size
+                   0  signals received
+
+== mine/steps_check.py (7 s) ==
+sign=+ (1) counting: 24575 (rival word, d) buckets, all distinct/integer/inside interval; max |S|/(1+span) = 1.000
+sign=+ (2) offsets: 1626 nonnegative-gain first-meeting rivals (e <= 18) checked; max |z_j|/bound = 1.000
+sign=+ (3) support: (g, min best gain over 300 pasts after 4g evens) = [(1, 1), (2, 3), (3, 5), (4, 6), (5, 9)]
+sign=- (1) counting: 24575 (rival word, d) buckets, all distinct/integer/inside interval; max |S|/(1+span) = 1.000
+sign=- (2) offsets: 2145 nonnegative-gain first-meeting rivals (e <= 18) checked; max |z_j|/bound = 1.000
+sign=- (3) support: (g, min best gain over 300 pasts after 4g evens) = [(1, 1), (2, 3), (3, 5), (4, 6), (5, 8)]
+        6.68 real         6.60 user         0.04 sys
+
+== mine/constants.py (<1 s) ==
+q=0.630930 r=0.369070 h=0.658459 beta=0.949956 r/q=0.584963
+tail-lemma exponent from step 1: c = eps^2/(4 ln^2 3) = 2.071e-09 (eps=1e-4)
+step 1 decay: ln[e (r/q)^4] = -1.1448 per unit R (<0 needed)
+step 2 offset exponent: 1 + 4 ln 3 = 5.3944 per unit R (<10 needed); pair count exponent 10 (+ln of (4R+1)*3)
+ratio test: ln 3 - 3 = -1.9014 (< -1 needed)
+  n=1e+08: R=4.292e+00  D(R)/n=0.2529  (limit 4e6 eps^2 = 0.04); W126 needs R >= 2^30: False
+  n=1e+20: R=6.786e+06  D(R)/n=0.0586  (limit 4e6 eps^2 = 0.04); W126 needs R >= 2^30: False
+  n=1e+50: R=1.073e+22  D(R)/n=0.0454  (limit 4e6 eps^2 = 0.04); W126 needs R >= 2^30: True
+  n=1e+200: R=2.146e+97  D(R)/n=0.0411  (limit 4e6 eps^2 = 0.04); W126 needs R >= 2^30: True
+log-series tail bound = 1.041e-32 (< 1e-30)
+N152 constant C = 2.4644  (so C0 >= C for the hypothesis to be satisfiable)
+  C0=2.464 lnN=1e+30: piece relative entropy beta*R0*4D/k = 1.816e+07, Pinsker TV <= 3.013e+03
+  C0=2.464 lnN=1e+100: piece relative entropy beta*R0*4D/k = 5.690e+06, Pinsker TV <= 1.687e+03
+  C0=2.464 lnN=1e+300: piece relative entropy beta*R0*4D/k = 1.921e+06, Pinsker TV <= 9.801e+02
+  C0=2.464: TV bound < 0.1 needs ln((C0+2) w) > 2.226e+10, i.e. ln ln N > 6.679e+10
+  C0=5.000 lnN=1e+30: piece relative entropy beta*R0*4D/k = 6.873e+07, Pinsker TV <= 5.862e+03
+  C0=5.000 lnN=1e+100: piece relative entropy beta*R0*4D/k = 2.181e+07, Pinsker TV <= 3.302e+03
+  C0=5.000 lnN=1e+300: piece relative entropy beta*R0*4D/k = 7.392e+06, Pinsker TV <= 1.922e+03
+  C0=5.000: TV bound < 0.1 needs ln((C0+2) w) > 8.582e+10, i.e. ln ln N > 2.575e+11
