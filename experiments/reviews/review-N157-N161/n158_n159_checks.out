@@ -1,0 +1,24 @@
+N158 constants: C=2.46437515  beta*m=0.78034893  J/d^2=0.78034893
+max f(z) on [-1,C) away from m: -8.744e-07 (must be <0); f(m)=0.00e+00
+central half of 2 sin^2: 0.818310  (1/2+1/pi=0.818310)
+mean of 2 sin^2 law = 0.5 -> log GM = b + (m + d/2) w = b + 1.642917 w ; 2C/3 = 1.642917
+g' near ends (removable): g'(1e-3)=2.188e-04 g'(0.5)=6.475e-02 g'(1-1e-3)=1.098e-04
+F''/F identity, max abs discrepancy (finite differences): 9.06e-06
+N159: kappa(1)/(h beta) = 0.12691
+N159 tilted test function f(z)=sin(lam(z+p)) - A e^{-tz}:
+  W=    200 t=1.0000: min f on overshoot range 0.00e+00 (>=0), min on [0,W]*W/(tp) 1.435, W^2*max rel. error 4.40e-03, min subtraction factor below cutoff 0.4588
+  W=    200 t=0.3000: min f on overshoot range 0.00e+00 (>=0), min on [0,W]*W/(tp) 1.710, W^2*max rel. error 1.25e-03, min subtraction factor below cutoff 0.4170
+  W=    200 t=0.1500: min f on overshoot range 0.00e+00 (>=0), min on [0,W]*W/(tp) 1.712, W^2*max rel. error 3.90e-04, min subtraction factor below cutoff 0.4294
+  W=   2000 t=1.0000: min f on overshoot range 0.00e+00 (>=0), min on [0,W]*W/(tp) 1.537, W^2*max rel. error 2.20e-03, min subtraction factor below cutoff 0.6556
+  W=   2000 t=0.3000: min f on overshoot range -1.39e-17 (>=0), min on [0,W]*W/(tp) 1.897, W^2*max rel. error 9.49e-04, min subtraction factor below cutoff 0.5606
+  W=   2000 t=0.0150: min f on overshoot range -5.55e-17 (>=0), min on [0,W]*W/(tp) 1.823, W^2*max rel. error 2.10e-05, min subtraction factor below cutoff 0.4364
+  W=  20000 t=1.0000: min f on overshoot range 0.00e+00 (>=0), min on [0,W]*W/(tp) 1.567, W^2*max rel. error 8.26e-04, min subtraction factor below cutoff 0.8456
+  W=  20000 t=0.3000: min f on overshoot range -6.94e-18 (>=0), min on [0,W]*W/(tp) 1.956, W^2*max rel. error 4.18e-04, min subtraction factor below cutoff 0.7505
+  W=  20000 t=0.0015: min f on overshoot range 0.00e+00 (>=0), min on [0,W]*W/(tp) 1.831, W^2*max rel. error 6.76e-07, min subtraction factor below cutoff 0.4371
+N159 (2) on a zero-mean lattice walk: -ln(spectral radius) * W^2 / (pi^2 V/2), tilt kappa_lat(t) e^{-tz}
+  t=1.0 W=  10: ratio 0.7419 ; untilted ratio would approach 1 from below as W grows
+  t=1.0 W=  20: ratio 0.7339 ; untilted ratio would approach 1 from below as W grows
+  t=1.0 W=  40: ratio 0.8924 ; untilted ratio would approach 1 from below as W grows
+  t=0.5 W=  10: ratio 0.6770 ; untilted ratio would approach 1 from below as W grows
+  t=0.5 W=  20: ratio 0.7113 ; untilted ratio would approach 1 from below as W grows
+  t=0.5 W=  40: ratio 0.7092 ; untilted ratio would approach 1 from below as W grows

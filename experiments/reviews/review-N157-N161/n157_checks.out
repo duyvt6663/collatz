@@ -1,0 +1,6 @@
+100-triple obstruction, sign +1: residue 4 mod 6, counterexamples in odd u0<200000: 0
+100-triple obstruction, sign -1: residue 2 mod 6, counterexamples in odd u0<200000: 0
+alignment identity ratio = 3^d P_i/P_j: 354651 rival paths checked, 0 violations
+rivals with ratio >= 1: y <= x_i*prod(1+1/(3u)) violations: 0 (of which longer rivals s>l: 14026)
+max formula vs brute force over s<=14: 0 mismatches
+q(1-q)^2 = 0.085941 ; (1e6/3) q(1-q)^2 = 28646.9  (> 25000 needed); exp(-25000/8 R) vs loss exp(8R): exponent -3117 R

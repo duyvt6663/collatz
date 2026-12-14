@@ -1,0 +1,8 @@
+t=1.0 W= 10: decay/J untilted 0.7667, tilted 0.5200, relative loss 0.3218, (tW)^-1 = 0.1000
+t=1.0 W= 20: decay/J untilted 0.8864, tilted 0.6910, relative loss 0.2204, (tW)^-1 = 0.0500
+t=1.0 W= 40: decay/J untilted 0.9539, tilted 0.8258, relative loss 0.1342, (tW)^-1 = 0.0250
+t=1.0 W= 80: decay/J untilted 0.9802, tilted 0.9053, relative loss 0.0764, (tW)^-1 = 0.0125
+t=0.5 W= 10: decay/J untilted 0.7667, tilted 0.5047, relative loss 0.3418, (tW)^-1 = 0.2000
+t=0.5 W= 20: decay/J untilted 0.8864, tilted 0.5896, relative loss 0.3348, (tW)^-1 = 0.1000
+t=0.5 W= 40: decay/J untilted 0.9539, tilted 0.7037, relative loss 0.2623, (tW)^-1 = 0.0500
+t=0.5 W= 80: decay/J untilted 0.9802, tilted 0.8125, relative loss 0.1711, (tW)^-1 = 0.0250

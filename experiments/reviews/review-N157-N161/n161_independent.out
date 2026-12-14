@@ -1,0 +1,18 @@
+h = 0.6584589953279278  delta = 0.0030125382212776173  q = 0.6309297535714574
+clipped P=1.06 lam=1e-08 J=1731 rho=0.994348 A=1.1921 bound=78733.74437 claimed>78000 OK
+clipped P=1.10 lam=0.0003 J=936 rho=0.959814 A=1.2050 bound=41.12195 claimed>41 OK
+clipped P=1.15 lam=0.003 J=777 rho=0.913321 A=1.2198 bound=11.52255 claimed>23/2 OK
+clipped P=1.20 lam=0.01 J=871 rho=0.859736 A=1.2352 bound=6.98921 claimed>349/50 OK
+clipped P=1.30 lam=0.032 J=765 rho=0.765537 A=1.2631 bound=4.42076 claimed>22/5 OK
+clipped P=1.40 lam=0.06 J=565 rho=0.686595 A=1.2904 bound=3.53621 claimed>353/100 OK
+clipped P=1.50 lam=0.095 J=512 rho=0.612742 A=1.3224 bound=3.08335 claimed>77/25 OK
+clipped P=1.60 lam=0.14 J=459 rho=0.539845 A=1.3646 bound=2.79028 claimed>269/100 OK
+fraction R>6 P=1.06 lam=0.07 J=1759 rho=0.932394 A=1.2113 bound=0.92984 claimed>0.92 OK
+fraction R>6 P=1.10 lam=0.11 J=1759 rho=0.898814 A=1.2165 bound=0.70892 claimed>0.7 OK
+fraction R>6 P=1.15 lam=0.16 J=1759 rho=0.872170 A=1.2159 bound=0.50423 claimed>0.5 OK
+fraction R>6 P=1.20 lam=0.22 J=1759 rho=0.851348 A=1.2118 bound=0.36242 claimed>0.36 OK
+fraction R>6 P=1.30 lam=0.22 J=1759 rho=0.851348 A=1.2118 bound=0.16045 claimed>0.16 OK
+fraction R>6 P=1.40 lam=0.55 J=1659 rho=0.800505 A=1.1973 bound=0.10694 claimed>0.1 OK
+fraction R>100 P=1.10 lam=0.10 J=1971 rho=0.963193 A=1.2058 bound=0.08821 claimed>0.08 OK
+fraction R>10000 P=1.06 lam=0.02 J=2342 rho=0.990936 A=1.1935 bound=0.21113 claimed>0.21 OK
+ALL ROWS CONFIRMED

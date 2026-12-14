@@ -1,0 +1,136 @@
+crafter 0.6.16 is older than the server's 0.6.17: update with curl -fsSL https://research-crafter.com/install.sh | sh
+N161 At mean exponent 1.2, a path with growing prefixes spends more than 36% of dates above six times its seed node · open · revision 990
+  ── item · Duy · owner · 1m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T19:12+00:00
+    Parent step: N159
+    **At mean exponent 1.20, more than 36% of dates must exceed six times the seed on paths with every prefix multiplier at least one.** The bounds are asymptotic along the given horizons. They apply to the prefix condition used in [W99](https://research-crafter.com/p/collatz/docs/W99), with no assumption that the seed wins every suffix. Pending independent review.
+    
+    Let x_0,…,x_{N−1} be distinct positive shortcut states. Suppose their arithmetic mean is at most N^(P+o(1)) and let R_i=3^(odd steps in the first i decisions)/2^i. Require only the W99 condition R_i≥1 through N−1. Seeds may vary. Then the lower limit of the mean of min(R_i,1/λ) is strictly greater than the entry below. In particular these are lower bounds for the ratio of arithmetic mean to starting value because x_i ≥ x_0 R_i.
+    
+    | P | λ | Lower bound |
+    |---|---|---|
+    | 1.06 | 0.00000001 | 78000 |
+    | 1.10 | 0.0003 | 41 |
+    | 1.15 | 0.003 | 11.5 |
+    | 1.20 | 0.01 | 6.98 |
+    | 1.30 | 0.032 | 4.4 |
+    | 1.40 | 0.06 | 3.53 |
+    | 1.50 | 0.095 | 3.08 |
+    | 1.60 | 0.14 | 2.69 |
+    
+    A second weighting bounds the **fraction of dates with R_i > T** directly, hence also the fraction with x_i > T x_0. These lower limits are strict.
+    
+    | P | T | λ | Lower bound |
+    |---|---|---|---|
+    | 1.06 | 6 | 0.07 | 92% |
+    | 1.10 | 6 | 0.11 | 70% |
+    | 1.15 | 6 | 0.16 | 50% |
+    | 1.20 | 6 | 0.22 | 36% |
+    | 1.30 | 6 | 0.22 | 16% |
+    | 1.40 | 6 | 0.55 | 10% |
+    | 1.10 | 100 | 0.10 | 8% |
+    | 1.06 | 10000 | 0.02 | 21% |
+    
+    This gives no explicit finite crossover. It excludes a low absolute mean together with excessive occupation close to the seed, without requiring that local gains propagate.
+    
+    ### A weighted word estimate
+    
+    Use q=ln 2/ln 3, r=1−q and binary entropy h=−q ln q−r ln r in nats. Put δ=53 log₂(3/2)−31 ≈ 0.00301254. On the grid j_i=⌊53 log₂ R_i⌋ ≥0, an even step takes j to j−53 and an odd takes j to j+31 or j+32. In any k-step word with a odd decisions, the larger jump occurs at most δa+1 times. Indeed the fractional part simply advances by δ modulo one on each odd step. Given the starting grid index and the ordinal numbers of odd decisions with the extra jump, grid transitions are deterministic for every word. As the initial fractional part varies, the possible schedules through k odd decisions number at most k+1 by the k wrap thresholds.
+    
+    Use φ(j)=min(1,λ 2^(j/53)) for the first table. For the second take φ(j)=λ if 2^j > T^53 and zero otherwise. Find numbers ρ>0 and A≥1 and a vector f_j>0 for j≥0, bounded above and away from zero, with f_j=0 for j<0, satisfying
+    
+        f_{j+1} ≤ A f_j,
+        q f_{j+31} + r f_{j−53} ≤ ρ exp(φ(j)) f_j    (j≥0).
+    
+    For fixed starting index and schedule, sum the weights
+    
+        q^a r^(k−a) A^(−δa−1) exp(−Σ_{i<k} φ(j_i))
+    
+    over legal k-letter words that remain nonnegative. The sum is at most ρ^k max(f)/min(f) with extrema on nonnegative indices. Indeed pay 1/A at each actual extra jump, more generous than A^(−δa−1), and telescope the second inequality along the tree. The first inequality covers a potential extra odd jump at each node after this payment.
+    
+    ### From words to heights
+    
+    Take k=⌈(P+ε) ln N / ln 2⌉ for fixed ε>0. Sample a uniform k-step window ending by date N−1. Only o(1) start at heights ≥2^k. Conditional on lower heights, the words are distinct by the parity residue modulo 2^k. Thus the Shannon entropy of the word is at least ln N−o(ln N). The starting index and schedule have O((ln N)²) choices, since all x_i are polynomially bounded and x_i ≥ R_i. For each such choice, comparison with the normalized weights above gives an entropy upper bound by the mean negative log weight plus k ln ρ + O(1). Including the choice costs O(ln ln N) in total.
+    
+    The expected odd count is qk+o(k), by the stepwise log identity and total log correction O(ln N) from distinctness. The expected sum of φ is at most (1+o(1)) k λ times the empirical mean T_N of min(R_i,1/λ) for the first table. For the second table replace T_N by the empirical fraction with R_i > T. Here 2^(j_i/53) ≤ R_i makes both upper bounds valid. Divide the entropy comparison by k and let ε decrease to zero to obtain
+    
+        λ liminf T_N ≥ ln 2 / P − h − ln ρ − δ q ln A.
+    
+    ### Exact replay
+    
+    The code proposes f by power iteration with geometric averaging over 84 steps and rounds to integers. Only the displayed inequalities matter. For the finite array indices 0 through J, extend f by f_J at all higher indices. Check rows up to J+53 since after that both vector entries are constant and φ is nondecreasing. For the clipped table (T=0 in the code) the integer t checks a lower bound for 10^12·2^(j/53) by taking 53rd powers. The truncated exponential with integer downward rounding gives a lower bound for exp(φ(j)), hence an upper bound on ρ as required. Every log argument has series ratio at most 1/2 and omitted tail below 10^−45. The margins on the upper and lower bounds exceed this error.
+    
+    ~~~python
+    import math
+    from fractions import Fraction as F
+    
+    def ln(x):
+        a=(x-1)/(x+1)
+        assert abs(a)<=F(1,2)
+        return 2*sum(a**j/j for j in range(1,161,2))
+    l2,l3=ln(F(2)),ln(F(3))
+    qu=F(630930,10**6)
+    ql=F(630929,10**6)
+    eu=F(3013,10**6)
+    tiny=F(1,10**12)
+    assert ql+tiny<l2/l3<qu-tiny
+    assert tiny<53*l3/l2-84<eu-tiny
+    hmax=-ql*ln(ql)-(1-ql)*ln(1-ql)+tiny
+    
+    # Floating point proposal only
+    def proposal(L,n,T):
+        J=53*math.ceil(math.log2(T))+1400 if T else 53*math.ceil(math.log2(2000/L))
+        q=math.log(2)/math.log(3)
+        def phi(j):
+            if T: return L if 2**j>T**53 else 0
+            return min(1,L*2**(j/53))
+        c=[q*math.exp(-phi(j)) for j in range(J+1)]
+        d=[w*(1-q)/q for w in c]
+        f=[1.]*(J+1)
+        G=[0.]*(J+1)
+        for i in range(n):
+            v=[max(1e-11 if T else 1e-20,x*u+y*w) for x,y,u,w in zip(c,d,f[31:]+[f[-1]]*31,[0]*53+f)]
+            m=max(v)
+            f=[x/m for x in v]
+            if i>=n-84:G=[x+math.log(y) for x,y in zip(G,f)]
+        return [round(10**34*math.exp(z/84)) for z in G]
+    
+    def check(P,L,goal,n,T=0):
+        f=proposal(float(L),n,T)
+        assert min(f)>0
+        A=max(F(y,x) for x,y in zip(f,f[1:]))
+        assert A>=1
+        scale=10**24
+        R=F(0)
+        for j,z in enumerate(f+[f[-1]]*53):
+            u=f[min(j+31,len(f)-1)]
+            v=f[j-53] if j>=53 else 0
+            t=int(10**12*2**(j/53)*(1-1e-13))
+            assert 0<t and t**53<=2**j*10**636
+            x=min(int(scale*L*t/10**12),scale)
+            if T: x=int(scale*L) if 2**j>T**53 else 0
+            s=a=scale
+            for m in range(1,120):
+                a=a*x//(m*scale)
+                s+=a
+            R=max(R,(qu*u+(1-ql)*v)*scale/(s*z))
+        # Remaining rows have identical vector entries and no larger weights.
+        lower=(l2/P-hmax-ln(R)-eu*qu*ln(A))/L
+        print(T,float(P),float(L),len(f),float(R),float(A),float(lower))
+        assert lower>goal+tiny
+    
+    for P,den,num,g,n in [(106,10**8,1,78000,1800),(110,10000,3,41,800),
+     (115,1000,3,11.5,500),(120,100,1,6.98,400),(130,1000,32,4.4,400),
+     (140,100,6,3.53,400),(150,1000,95,3.08,400),(160,100,14,2.69,400)]:
+        check(F(P,100), F(num,den), F(str(g)), n)
+    
+    for P,T,l,g in [(106,6,7,92),(110,6,11,70),(115,6,16,50),
+                    (120,6,22,36),(130,6,22,16),(140,6,55,10),
+                    (110,100,10,8),(106,10000,2,21)]:
+        check(F(P,100),F(l,100),F(g,100),1200,T)
+    ~~~
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; W99 If an orbit escapes, one start maximizes every prefix
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N161

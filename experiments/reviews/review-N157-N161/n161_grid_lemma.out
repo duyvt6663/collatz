@@ -1,0 +1,6 @@
+grid move / extra-jump violations in 2000 random words: 0
+k=10 odd steps: 11 distinct schedules (claim <= k+1)
+k=50 odd steps: 51 distinct schedules (claim <= k+1)
+k=200 odd steps: 201 distinct schedules (claim <= k+1)
+weighted-word lemma: max of (word weight sum)/(rho^k max f/min f) = 8.01e-06 (claim <= 1); rho=0.60655 A=1.2271
+telescoped form: max of sum w A^-extra f(end) / (rho^k f(j0)) = 0.980957 (claim <= 1)
