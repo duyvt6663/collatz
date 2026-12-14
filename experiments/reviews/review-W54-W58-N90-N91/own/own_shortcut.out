@@ -1,0 +1,18 @@
+3n+1 W54 barrier 110^k, k<=12, h in 1,2,3,7, all prefixes: 936 prefixes, 0 shortcuts
+3n+1 W56 rule AAAB+no-AA tails, total length 4..14 letters: 375 words, 0 with a failure/shortcut None
+3n+1 W56 rule, 60 random allowed words of 23 letters, 3 lifts each: 0 with a shortcut
+3n+1 control AAABAABBBBBB -> None
+3n+1 control AAABBBBAABBB -> None
+3n+1 control AAAABBBBBBBBB -> None
+3n+1 control AABBBBBBBBBB -> ('fails', 0, 8)
+3n+1 control AAAABBBBBBBBBAABB -> ('shortcut', 0, 51, (621855145125887, 49, 33))
+3n+1 control AAABBABBABBABAAB -> None
+3n-1 W54 barrier 110^k, k<=12, h in 1,2,3,7, all prefixes: 936 prefixes, 0 shortcuts
+3n-1 W56 rule AAAB+no-AA tails, total length 4..14 letters: 375 words, 0 with a failure/shortcut None
+3n-1 W56 rule, 60 random allowed words of 23 letters, 3 lifts each: 0 with a shortcut
+3n-1 control AAABAABBBBBB -> None
+3n-1 control AAABBBBAABBB -> None
+3n-1 control AAAABBBBBBBBB -> None
+3n-1 control AABBBBBBBBBB -> ('fails', 0, 8)
+3n-1 control AAAABBBBBBBBBAABB -> ('shortcut', 0, 51, (1066994715138049, 49, 33))
+3n-1 control AAABBABBABBABAAB -> None

@@ -1,0 +1,10 @@
+3n+1 allowed words AAAB+tail (<=8), 2 lifts: 284 scans; C at d=0 (C, previous letter): count = {(0, '-'): 284, (0, 'A'): 1298, (0, 'B'): 1402} ; positive savings: 0
+3n+1 control AAAABBBBBBBBBAABB C-values {(0, '-'): 1, (0, 'A'): 6, (0, 'B'): 10, (4, '-'): 1, (4, 'A'): 1} first positive savings [('AAAABBBBBBBBBAABB', 17, 1, 414570096750591)]
+3n+1 control AAABAABBBBB C-values {(0, '-'): 1, (0, 'A'): 5, (0, 'B'): 5} first positive savings []
+3n+1 control AAABBBBAABBB C-values {(0, '-'): 1, (0, 'A'): 5, (0, 'B'): 6} first positive savings []
+3n+1 control AAAAABBBBBBB C-values {(0, '-'): 1, (0, 'A'): 5, (0, 'B'): 6} first positive savings []
+3n-1 allowed words AAAB+tail (<=8), 2 lifts: 284 scans; C at d=0 (C, previous letter): count = {(0, '-'): 284, (0, 'A'): 1298, (0, 'B'): 1402} ; positive savings: 0
+3n-1 control AAAABBBBBBBBBAABB C-values {(-4, '-'): 1, (-4, 'A'): 1, (0, '-'): 1, (0, 'A'): 6, (0, 'B'): 10} first positive savings [('AAAABBBBBBBBBAABB', 17, 1, 711329810092033)]
+3n-1 control AAABAABBBBB C-values {(0, '-'): 1, (0, 'A'): 5, (0, 'B'): 5} first positive savings []
+3n-1 control AAABBBBAABBB C-values {(0, '-'): 1, (0, 'A'): 5, (0, 'B'): 6} first positive savings []
+3n-1 control AAAAABBBBBBB C-values {(0, '-'): 1, (0, 'A'): 5, (0, 'B'): 6} first positive savings []

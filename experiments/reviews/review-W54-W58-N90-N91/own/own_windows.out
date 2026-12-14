@@ -1,0 +1,4 @@
+m=32: min disagreements 0, min agreements 0, min B count 16, min A count 8, longest run 3
+m=64: min disagreements 1, min agreements 8, min B count 36, min A count 21, longest run 3
+m=128: min disagreements 3, min agreements 24, min B count 76, min A count 40, longest run 3
+m=256: min disagreements 16, min agreements 42, min B count 149, min A count 87, longest run 3
