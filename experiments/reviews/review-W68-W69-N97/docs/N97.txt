@@ -1,0 +1,9 @@
+N97 A fixed start would force rational recurrence order to grow linearly despite covered errors node · open · revision 891
+  ── item · Duy · owner · 2m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T14:00+00:00
+    Parent step: N96
+    [W69](https://research-crafter.com/p/collatz/docs/W69) proposes an asymptotic lower bound with arbitrary rational coefficients. Shift the recurrence by up to floor(sqrt n)+1 positions, use a counting argument to obtain a small integer relation, then strip all factors of 8X−9 by backward divisibility on each gap. For a fixed positive start the lower limit of order divided by length is at least log base nine of 9/8 when a fixed number of exceptional intervals has total length o(n). This restriction remains compatible with the high observed orders in [W68](https://research-crafter.com/p/collatz/docs/W68). Independent review pending.
+    Ideas: I10, I06, I09, I04
+  Links: I04 Independent re-check of the 2026 Lean and AI claims; I06 2-adic and dynamical structure; I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; W68 Do the smallest starts admit shorter recurrences?; W69 Why even enormous rational coefficients cannot rescue a short recurrence
+  Threads: 0 open, 0 resolved, 1 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N97

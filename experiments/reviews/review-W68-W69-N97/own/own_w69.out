@@ -1,0 +1,25 @@
+alpha=log_9 8=0.946395 beta=log_9(9/8)=0.053605
+beta*(1-0.1/alpha)=0.04794  alpha/2=0.4732  alpha/beta=17.655
+witness k=0 order 29: 8X-9 factors 0, ||S||_1=57911, log9|S(9/8)|=5.011, max|S(E)y_i|=10.545 <= B, first t with lam^t A>=nB: 0, f nonzero at []
+   telescoping identity holds over m=28 steps with 0 intervals
+witness k=1 order 27: 8X-9 factors 0, ||S||_1=24, log9|S(9/8)|=1.553, max|S(E)y_i|=1.061 <= B, first t with lam^t A>=nB: 0, f nonzero at [0, 1, 2, 3]
+   telescoping identity holds over m=30 steps with 1 intervals
+witness k=2 order 25: 8X-9 factors 0, ||S||_1=2, log9|S(9/8)|=1.115, max|S(E)y_i|=0.145 <= B, first t with lam^t A>=nB: 0, f nonzero at [13, 14, 15, 29]
+   telescoping identity holds over m=32 steps with 2 intervals
+Section 1: w=8, l=33, retained rows 10, rank 10 <= r=25
+Section 2 divisibility: 1885 gap entries checked
+ n   log8(M_n)  n-log8(F(n+2))  x_n=log9(M_n+1)/n
+24     19.02     18.37  0.750
+28     21.61     21.44  0.730
+32     24.17     24.52  0.715
+36     28.00     27.59  0.736
+40     30.19     30.67  0.714
+44     34.35     33.74  0.739
+48     36.25     36.82  0.715
+52     40.03     39.89  0.728
+56     43.46     42.96  0.734
+57     43.46     43.73  0.722
+mean log8(M_n) - [n - log8 F(n+2)] over n=24..57: -0.06 (sd 0.59)
+plateaus M_{n+1}=M_n for n=24..56: 7 of 33; uniform-digit expectation 6.5
+minima: log9|S(9/8)|/n min -0.047 median 0.054; witnesses with an 8X-9 factor 0 of 34
+controls: log9|S(9/8)|/n min -0.086 median 0.037; witnesses with an 8X-9 factor 0 of 2176

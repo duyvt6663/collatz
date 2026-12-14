@@ -1,0 +1,21 @@
+words 2210 order mismatches vs batch68 0
+all34 34
+  r0       minima 20.529 controls 20.532  below/at/above control median 0/33/1
+  r1       minima 18.176 controls 18.145  below/at/above control median 4/28/2
+  r2       minima 17.088 controls 17.205  below/at/above control median 10/16/8
+  capped   minima 21.529 controls 22.302  below/at/above control median 15/3/16
+  anchored minima 27.235 controls 27.421  below/at/above control median 11/5/18
+distinct27 27
+  r0       minima 20.556 controls 20.589  below/at/above control median 0/27/0
+  r1       minima 18.296 controls 18.252  below/at/above control median 3/23/1
+  r2       minima 17.444 controls 17.373  below/at/above control median 6/13/8
+  capped   minima 22.481 controls 22.595  below/at/above control median 10/3/14
+  anchored minima 28.444 controls 27.630  below/at/above control median 7/5/15
+distinct>=40 15
+  r0       minima 24.200 controls 24.195  below/at/above control median 0/15/0
+  r1       minima 22.133 controls 22.129  below/at/above control median 1/14/0
+  r2       minima 21.800 controls 21.639  below/at/above control median 2/10/3
+  capped   minima 28.067 controls 28.850  below/at/above control median 7/1/7
+  anchored minima 35.867 controls 34.747  below/at/above control median 3/2/10
+n=57 minimum (29, 27, 25, 25, 46) controls with r2<=25: 1  controls with anchored<=46: 56
+r2/n for minima at n=57: 0.439; mean r2/n over controls at n=57: 0.465
