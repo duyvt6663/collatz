@@ -1,7 +1,7 @@
 import Collatz.WindowPacked
 
 /-!
-The packed computation in WindowPacked uses 128-bit radix digits.
+The packed computation in WindowPacked uses 136-bit radix digits.
 Only a congruence is needed at intermediate stages. We bound the final
 representative strictly below the modulus before extracting its top digit.
 -/

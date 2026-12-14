@@ -271,18 +271,18 @@ lemma excludeB (hv : VerifiedBelow levelB) {n L t : ℕ} (hr : T₁^[L] n = n)
     (hc : oddCount n L = t*137528045312) : False := by
   apply exclude (need := 188412158061071) coverB0 (fun _ => ⟨by decide,hv⟩)
     (by unfold Scheme.valid; decide +kernel) _ _ hr hg ht hl hc
-  · norm_num [levelB,filtered,Row.d,Row.den]
+  · intro _
+    norm_num [levelB,filtered,Row.d,Row.den]
     linarith only [log_two_gt]
-  · norm_num [levelB,filtered,Row.delta,Row.num,Row.den,Grid.weight]
+  · norm_num [levelB,filtered,Scheme.slots,Scheme.len,Scheme.last,Row.delta,Row.num,Row.den,Grid.weight]
     linarith only [log_two_gt,log_three_lt]
 
 lemma excludeA (hv : VerifiedBelow levelA) {n : ℕ} (hr : T₁^[P] n = n)
     (hg : ∀ k, levelA ≤ T₁^[k] n) (hc : oddCount n P = Q) : False := by
   apply exclude (need := 110203595481982) (t := 1) coverA0 (fun _ => ⟨by decide,hv⟩)
     (by unfold Scheme.valid; decide +kernel) _ _ hr hg (by decide) (by rfl) hc
-  · norm_num [levelA,filtered,Row.d,Row.den,Q]
-    linarith only [log_two_gt]
-  · norm_num [levelA,filtered,Row.delta,Row.num,Row.den,P,Q,Grid.weight]
+  · exact fun h => (h rfl).elim
+  · norm_num [levelA,filtered,Scheme.slots,Scheme.len,Scheme.last,Row.delta,Row.num,Row.den,P,Q,Grid.weight]
     linarith only [log_two_gt,log_three_lt]
 
 end Window.Packed
