@@ -1,0 +1,28 @@
+t=39 count=2
+t=40 count=4
+t=41 count=7
+t=42 count=10
+t=43 count=17
+t=44 count=35
+t=45 count=67
+t=46 count=124
+t=47 count=209
+t=48 count=336
+t=49 count=586
+t=50 count=1017
+t=51 count=1752
+t=52 count=3076
+t=53 count=5197
+t=54 count=8716
+t=55 count=14520
+t=56 count=23997
+t=57 count=39218
+t=58 count=63805
+t=59 count=102639
+t=60 count=163405  <= 5*2^(t-37)
+t=61 count=258345  <= 5*2^(t-37)
+t=62 count=405562  <= 5*2^(t-37)
+t=63 count=630486  <= 5*2^(t-37)
+t=64 count=971879  <= 5*2^(t-37)
+t=65 count=1488207  <= 5*2^(t-37)
+t=66 count=2262448  <= 5*2^(t-37)

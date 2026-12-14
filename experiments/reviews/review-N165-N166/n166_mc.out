@@ -1,0 +1,15 @@
+mode=random samples=300 starts(t<=50)=2414 K=10
+failure share 0.1600 (s.e. 0.0212); success share 0.8400; deepest failing odd count 70
+mean pruned mass per sample 3.45e-02; omitted start mass (t>50 incl. author tail) 2.69e-03; nodes/sample 7612
+mode=random samples=300 starts(t<=50)=2414 K=14
+failure share 0.1600 (s.e. 0.0212); success share 0.8400; deepest failing odd count 70
+mean pruned mass per sample 7.00e-03; omitted start mass (t>50 incl. author tail) 2.69e-03; nodes/sample 109296
+mode=random samples=1500 starts(t<=50)=2414 K=10
+failure share 0.1427 (s.e. 0.0090); success share 0.8573; deepest failing odd count 75
+mean pruned mass per sample 3.55e-02; omitted start mass (t>50 incl. author tail) 2.69e-03; nodes/sample 7837
+mode=consecutive samples=1500 starts(t<=50)=2414 K=10
+failure share 0.1467 (s.e. 0.0091); success share 0.8533; deepest failing odd count 99
+mean pruned mass per sample 3.54e-02; omitted start mass (t>50 incl. author tail) 2.69e-03; nodes/sample 7814
+mode=consecutive samples=1 starts(t<=50)=2414 K=12
+failure share 0.0000 (s.e. 0.0000); success share 1.0000; deepest failing odd count 0
+mean pruned mass per sample 1.49e-02; omitted start mass (t>50 incl. author tail) 2.69e-03; nodes/sample 25498

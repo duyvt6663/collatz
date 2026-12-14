@@ -1,0 +1,1 @@
+mirror Y=2^16 starts<=64*2Y: paths into (Y,2Y] with multiplier>=1: start<=2Y 210958, start>2Y 0mirror Y=2^20 starts<=8*2Y: paths into (Y,2Y] with multiplier>=1: start<=2Y 3626230, start>2Y 0

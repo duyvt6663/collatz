@@ -1,0 +1,2 @@
+3x+1: multiplier>=1 and start>end (starts<=20000, n<=300): all 0, endpoint off the cycles 0, max start/end there 0.0000, e.g. []
+3x-1: multiplier>=1 and start>end (starts<=20000, n<=300): all 2121970, endpoint off the cycles 32, max start/end there 1.0156, e.g. [(65, 19, 64), (87, 19, 86), (165, 19, 163), (173, 19, 172)]
