@@ -1,0 +1,150 @@
+===== author/w100/residue.py
+depth b winners D z
+1 1 [7] 0 7
+2 0 [14] 0 14
+3 1 [9] 0 9
+4 0 [18, 19] 0 18
+5 0 [36, 37, 38] 0 36
+6 1 [25] -4 71/3
+incompatible out of 11264 5097
+        0.37 real         0.29 user         0.00 sys
+            16859136  maximum resident set size
+
+===== author/w101/replay.py
+32771 odd inputs, 16385 first case, 16386 second case
+        0.12 real         0.09 user         0.00 sys
+            15745024  maximum resident set size
+
+===== author/w102/blocks.py
+(8,) 13 10 33215 1
+(9,) 14 11 33215 1
+(8, 8) 26 20 2424644204 3
+(9, 8) 27 21 5271396494 3
+(8, 9) 27 21 9398213006 3
+(10, 9) 29 23 93224350553 3
+(8, 8, 8) 39 30 198745648716803 5
+(9, 8, 9) 41 32 1166721686599505 5
+        0.49 real         0.45 user         0.01 sys
+            87212032  maximum resident set size
+
+===== author/w103/replay.py
+X, k, depth, min switches 8034710 15 33 12
+depth boundaries [1, 5, 8, 10, 13, 17, 19, 21, 23, 25, 27, 31, 33]
+minima by depth [0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 10, 10, 11, 11, 12]
+extended seed and endpoint 1187601434193967135739346943 72941589105352080473413608081514520
+        0.06 real         0.03 user         0.00 sys
+            18464768  maximum resident set size
+
+===== author/w104/seeds.py (full 2^76)
+[(0, 75557863725914323419136), (1, 18446744073709551617), (2, 4503599627370493), (3, 1099511627785), (4, 268435374), (5, 65487), (6, 23)]
+0 1 [] 1
+1 2047 [10] 33215
+2 45091839 [9, 9] 5271396494
+3 27375176703 [9, 10, 8] 34601786255327
+4 133016681189887 [8, 9, 10, 8] 1211909805295359341
+5 643723067584940031 [10, 11, 8, 8, 9] 142678864492097250732233
+6 886236482089156874751 [8, 9, 10, 8, 8, 8] 419526136361359733671110011
+        8.25 real         8.09 user         0.03 sys
+            15122432  maximum resident set size
+
+===== author/w104/prefix.py
+56994 [(0, 2), (1, 175), (2, 3007), (3, 18099), (4, 28868), (5, 6820), (6, 23)] 23 886236482089156874751
+        1.00 real         0.93 user         0.01 sys
+            21741568  maximum resident set size
+
+===== w100_indep.py
+sign 1 pairs, incompatible pairs, identities checked: (11264, 5097, 17487)
+sign -1 pairs, incompatible pairs, identities checked: (11264, 5119, 17002)
+
+===== w101_indep.py
+sign 1 lemma checked on 85535 odd u; tie case 42719
+sign -1 lemma checked on 85535 odd u; tie case 42807
+finite pattern counts (dates >= 8 before endpoint), exact trees: {1: {'0001': 0, '000': 660, '1001': 96}, -1: {'0001': 0, '000': 570, '1001': 119}}
+python3 w101_indep.py  14.59s user 0.21s system 98% cpu 15.097 total
+
+===== switch_checks.py
+(12,) depth 17 switches 1 (2q-1 = 1 ) bits ok max layer 3
+(8, 12) depth 30 switches 3 (2q-1 = 3 ) bits ok max layer 10
+(15, 8) depth 33 switches 3 (2q-1 = 3 ) bits ok max layer 10
+(11, 9, 13) depth 48 switches 5 (2q-1 = 5 ) bits ok max layer 32
+(8, 8, 8, 8) depth 52 switches 7 (2q-1 = 7 ) bits ok max layer 93
+(9, 20, 8) depth 52 switches 5 (2q-1 = 5 ) bits ok max layer 32
+W102 lists done 0.1s
+W103 X=8034710 depth 33: switches 12 C33 = 15
+W104 smallest seed: depth 81, unique full-depth winner: True switches 11 max pruned layer 1038 0.2s
+   bits 111111110100111111111101001111111111101001111111110100111111111010011111111110001
+mirror cycle through 5 laps 3 depth 9 switches 0 at depths []
+   bits 110110110
+mirror cycle through 5 laps 5 depth 15 switches 0 at depths []
+   bits 110110110110110
+mirror cycle through 17 laps 3 depth 33 switches 3 at depths [27, 16, 5]
+   bits 111100110101111001101011110011010
+mirror cycle through 17 laps 5 depth 55 switches 5 at depths [49, 38, 27, 16, 5]
+   bits 1111001101011110011010111100110101111001101011110011010
+
+===== prune_crosscheck.py
+pruned == full on 206 cases
+python3 prune_crosscheck.py  5.58s user 0.09s system 91% cpu 6.185 total
+
+===== w104_brute.c vs w104_census_small.py (2^30+5, 2^36, 2^36+6320717, 2^40)
+limit 68719476736
+1 16777217 2047
+2 4098 45091839
+3 2 27375176703
+limit 68725797453
+1 16778760 2047
+2 4098 45091839
+3 2 27375176703
+limit 1073741829
+1 262144 2047
+2 63 45091839
+limit 68719476736
+1 16777217 2047
+2 4098 45091839
+3 2 27375176703
+limit 68725797453
+1 16778760 2047
+2 4098 45091839
+3 2 27375176703
+limit 1073741829
+1 262144 2047
+2 63 45091839
+limit 1099511627776
+1 268435457 2047
+2 65530 45091839
+3 20 27375176703
+limit 1099511627776
+1 268435457 2047
+2 65530 45091839
+3 20 27375176703
+
+===== w104_brute.c -DSIGN=-1 (mirror) vs +1 at 2^36
+limit 68719476736
+1 16777216 3585
+2 4096 5239809
+3 1 19079360001
+limit 68719476736
+1 16777217 2047
+2 4098 45091839
+3 2 27375176703
+
+===== w104_seven.py 80 84 86
+2^80 {5: 1048661, 6: 243} 24s
+2^84 {5: 16777120, 6: 4115} 39s
+2^86 {5: 67108716, 6: 16446, 7: 3} 58s
+  smallest 7-block seed 20026414258413234297508351 ~2^84.04 blocks by direct iteration: 7 lengths [8, 10, 9, 9, 9, 11, 8]
+
+===== w104_restriction.py
+M 8 liminf P(k)/k >= 4.56200376088111
+M 9 liminf P(k)/k >= 3.785025121641088
+M 10 liminf P(k)/k >= 3.234192875324777
+M 12 liminf P(k)/k >= 2.505070353881336
+M 20 liminf P(k)/k >= 1.317232694637751
+seed 886236482089156874751 blocks 6 all block identities hold
+seed 20026414258413234297508351 blocks 7 all block identities hold
+
+===== mirror_marks.py
+cycle through 5 depth 36 marks at depths [] | zero bits 12 with adjacent winners 10
+   winners at the first zero depths: [(1, [10]), (4, [10]), (7, [9, 10])]
+cycle through 17 depth 66 marks at depths [8, 19, 30, 41, 52, 63] | zero bits 24 with adjacent winners 22
+   winners at the first zero depths: [(1, [34]), (3, [46]), (6, [41, 42])]
