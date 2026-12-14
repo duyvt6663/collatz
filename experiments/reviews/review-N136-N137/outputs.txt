@@ -1,0 +1,96 @@
+$ (author) python3 n136_certificate.py    [exit 0, 0.3 s]
+54 {(1, 1, False), (1, 2, False)}
+$ (author) python3 n136_lift40.py    [exit 0, 0.4 s]
+verified [2, 3, 7, 9, 39, 123, 219, 519]
+$ (author) python3 n136_finite.py    [exit 0, 0.3 s]
+Counter({'necessary': 25, 'sufficient': 18})
+$ (author) python3 n137_finite.py    [exit 0, 0.9 s]
+Counter({'sufficient': 36, (5, True): 28, (7, True): 17})
+Counter({(5, True): 31, (5, False): 21, 'sufficient': 16})
+$ (mine) python3 precut.py    [exit 0, 0.3 s]
+e=+1: closed with 36 states, max |z| 68, returns [(1, False)], stops at A(11): 1
+   states: [(0, 1), (0, 1), (1, 1), (1, 2), (1, 2), (1, 4), (1, 4), (1, 7), (1, 8), (1, 8), (1, 11), (1, 13), (1, 13), (1, 14), (2, 5), (2, 7), (2, 10), (2, 10), (2, 11), (2, 14), (2, 14), (2, 16), (2, 17), (2, 20), (2, 20), (2, 22), (2, 28), (2, 28), (2, 32), (2, 34), (2, 40), (2, 40), (2, 44), (2, 56), (2, 64), (2, 68)]
+e=-1: closed with 36 states, max |z| 68, returns [(-1, False)], stops at A(-11): 1
+   states: [(0, -1), (0, -1), (1, -1), (1, -2), (1, -2), (1, -4), (1, -4), (1, -7), (1, -8), (1, -8), (1, -11), (1, -13), (1, -13), (1, -14), (2, -5), (2, -7), (2, -10), (2, -10), (2, -11), (2, -14), (2, -14), (2, -16), (2, -17), (2, -20), (2, -20), (2, -22), (2, -28), (2, -28), (2, -32), (2, -34), (2, -40), (2, -40), (2, -44), (2, -56), (2, -64), (2, -68)]
+$ (mine) python3 graph.py 20000    [exit 0, 0.4 s]
+sign e=+1, |z| cap 20000: reachable states 35656; returns without reaching 2: ['E(1)']; returns after reaching 2: 3067 distinct offsets, smallest [5, 7, 9, 11, 13, 15, 17, 19]
+  cut at A(11): hit returns still reachable = 0
+  useful states before the cut: [('A(1)', 0, False), ('A(2)', 0, False), ('A(2)', 1, False), ('A(4)', 1, False), ('A(7)', 1, True), ('B(11)', 0, True), ('B(17)', 0, True)]
+    A(1)    zz=0 hit=0  --b=0,a=0-->  A(2)    hit=0
+    A(2)    zz=0 hit=0  --b=0,a=0-->  A(4)    hit=0
+    A(2)    zz=0 hit=0  --b=1,a=1-->  A(2)    hit=0
+    A(2)    zz=1 hit=0  --b=1,a=1-->  A(2)    hit=0
+    A(4)    zz=1 hit=0  --b=1,a=0-->  B(11)   hit=1
+    A(7)    zz=1 hit=1  --b=1,a=0-->  B(17)   hit=1
+    A(10)   zz=0 hit=1  --b=0,a=0-->  A(20)   hit=1
+    B(11)   zz=0 hit=1  --b=0,a=1-->  A(7)    hit=1
+    A(11)   zz=1 hit=1  --b=0,a=1-->  E(7)    hit=1
+    A(11)   zz=1 hit=1  --b=1,a=1-->  A(8)    hit=1
+    A(14)   zz=0 hit=1  --b=0,a=1-->  E(9)    hit=1
+    A(14)   zz=0 hit=1  --b=1,a=0-->  B(31)   hit=1
+    A(14)   zz=0 hit=1  --b=1,a=1-->  A(10)   hit=1
+    A(16)   zz=0 hit=1  --b=0,a=0-->  A(32)   hit=1
+    A(16)   zz=0 hit=1  --b=1,a=0-->  B(35)   hit=1
+    A(16)   zz=1 hit=1  --b=1,a=0-->  B(35)   hit=1
+    A(17)   zz=1 hit=1  --b=0,a=1-->  E(11)   hit=1
+    B(17)   zz=0 hit=1  --b=0,a=1-->  A(11)   hit=1
+sign e=-1, |z| cap 20000: reachable states 35656; returns without reaching 2: ['E(-1)']; returns after reaching 2: 3067 distinct offsets, smallest [-5, -7, -9, -11, -13, -15, -17, -19]
+  cut at A(-11): hit returns still reachable = 0
+  useful states before the cut: [('A(-1)', 0, False), ('A(-2)', 0, False), ('A(-2)', 1, False), ('A(-4)', 1, False), ('A(-7)', 1, True), ('B(-11)', 0, True), ('B(-17)', 0, True)]
+    A(-1)   zz=0 hit=0  --b=0,a=0-->  A(-2)   hit=0
+    A(-2)   zz=0 hit=0  --b=0,a=0-->  A(-4)   hit=0
+    A(-2)   zz=0 hit=0  --b=1,a=1-->  A(-2)   hit=0
+    A(-2)   zz=1 hit=0  --b=1,a=1-->  A(-2)   hit=0
+    A(-4)   zz=1 hit=0  --b=1,a=0-->  B(-11)  hit=1
+    A(-7)   zz=1 hit=1  --b=1,a=0-->  B(-17)  hit=1
+    A(-10)  zz=0 hit=1  --b=0,a=0-->  A(-20)  hit=1
+    A(-11)  zz=1 hit=1  --b=0,a=1-->  E(-7)   hit=1
+    A(-11)  zz=1 hit=1  --b=1,a=1-->  A(-8)   hit=1
+    B(-11)  zz=0 hit=1  --b=0,a=1-->  A(-7)   hit=1
+    A(-14)  zz=0 hit=1  --b=0,a=1-->  E(-9)   hit=1
+    A(-14)  zz=0 hit=1  --b=1,a=0-->  B(-31)  hit=1
+    A(-14)  zz=0 hit=1  --b=1,a=1-->  A(-10)  hit=1
+    A(-16)  zz=1 hit=1  --b=1,a=0-->  B(-35)  hit=1
+    A(-16)  zz=0 hit=1  --b=0,a=0-->  A(-32)  hit=1
+    A(-16)  zz=0 hit=1  --b=1,a=0-->  B(-35)  hit=1
+    B(-17)  zz=0 hit=1  --b=0,a=1-->  A(-11)  hit=1
+    A(-17)  zz=1 hit=1  --b=0,a=1-->  E(-11)  hit=1
+$ (mine) python3 lift.py    [exit 0, 1.2 s]
+t=0: c_0=20, lifted 2 wins at every date: True, number of starts 203444,
+   date-0 winners with all deficits <= 2 (offset from y, max deficit, first meeting date): [(0, 0, 0), (1, 1, 4), (5, 2, 10), (7, 2, 12), (37, 2, 22), (121, 2, 30), (217, 2, 34), (517, 2, 40)]
+t=1: c_0=20, lifted 2 wins at every date: True, number of starts 203444,
+   date-0 winners with all deficits <= 2 (offset from y, max deficit, first meeting date): [(0, 0, 0), (1, 1, 4), (5, 2, 10), (7, 2, 12), (37, 2, 22), (121, 2, 30), (217, 2, 34), (517, 2, 40)]
+t=2: c_0=20, lifted 2 wins at every date: True, number of starts 203444,
+   date-0 winners with all deficits <= 2 (offset from y, max deficit, first meeting date): [(0, 0, 0), (1, 1, 4), (5, 2, 10), (7, 2, 12), (37, 2, 22), (121, 2, 30), (217, 2, 34), (517, 2, 40)]
+t=12345: c_0=20, lifted 2 wins at every date: True, number of starts 203444,
+   date-0 winners with all deficits <= 2 (offset from y, max deficit, first meeting date): [(0, 0, 0), (1, 1, 4), (5, 2, 10), (7, 2, 12), (37, 2, 22), (121, 2, 30), (217, 2, 34), (517, 2, 40)]
+t=10^30+7: c_0=20, lifted 2 wins at every date: True, number of starts 203444,
+   date-0 winners with all deficits <= 2 (offset from y, max deficit, first meeting date): [(0, 0, 0), (1, 1, 4), (5, 2, 10), (7, 2, 12), (37, 2, 22), (121, 2, 30), (217, 2, 34), (517, 2, 40)]
+$ (mine) python3 brute.py plus 1 512 30    [exit 0, 3.4 s]
+plus ['1', '512', '30'] {'horizons with a continuous winner': 7551, 'rivals with max deficit 2': 492, 'second pattern, x_t = y_t+5': 429, '(endpoint, horizon, r) with rivals': 256, 'pattern dates': 256, 'second pattern, x_t = 3y_t+16': 46, 'first pattern': 17}
+largest start offset |x_i - y_i| among deficit-2 rivals: [121, (2, 30, 0, 123, 2)]
+most rivals for one first-meeting date: [4, (2, 30, 30, [(0, 123, 11), (8, 39, 11), (18, 9, 11), (20, 7, 11)])]
+$ (mine) python3 brute.py plus 3 512 30    [exit 0, 3.8 s]
+plus ['3', '512', '30'] {'horizons with a continuous winner': 7491, 'rivals with max deficit 2': 25, 'first pattern': 17, '(endpoint, horizon, r) with rivals': 25, 'pattern dates': 25, 'second pattern, x_t = y_t+5': 8}
+largest start offset |x_i - y_i| among deficit-2 rivals: [7, (83, 9, 0, 523, 516)]
+most rivals for one first-meeting date: [1, (83, 9, 9, [(0, 523, 523)])]
+$ (mine) python3 brute.py minus 1 512 30    [exit 0, 3.6 s]
+minus ['1', '512', '30'] {'horizons with a continuous winner': 7537, 'rivals with max deficit 2': 18, 'first pattern': 16, '(endpoint, horizon, r) with rivals': 18, 'pattern dates': 18, 'second pattern, x_t = y_t-5': 2}
+largest start offset |x_i - y_i| among deficit-2 rivals: [7, (80, 10, 0, 1013, 1020)]
+most rivals for one first-meeting date: [1, (80, 10, 9, [(0, 1013, 1013)])]
+$ (mine) python3 brute.py plus 1 64 40    [exit 0, 7.9 s]
+plus ['1', '64', '40'] {'horizons with a continuous winner': 1174, 'rivals with max deficit 2': 1216, 'second pattern, x_t = y_t+5': 931, '(endpoint, horizon, r) with rivals': 496, 'pattern dates': 496, 'second pattern, x_t = 3y_t+16': 285}
+largest start offset |x_i - y_i| among deficit-2 rivals: [517, (2, 40, 0, 519, 2)]
+most rivals for one first-meeting date: [6, (2, 40, 40, [(0, 519, 11), (6, 219, 11), (10, 123, 11), (18, 39, 11), (28, 9, 11), (30, 7, 11)])]
+$ (mine) python3 brute.py minus 1 64 40    [exit 0, 8.5 s]
+minus ['1', '64', '40'] {'horizons with a continuous winner': 1257}
+largest start offset |x_i - y_i| among deficit-2 rivals: [0, None]
+most rivals for one first-meeting date: [0, None]
+$ (mine) python3 brute.py plus 0 0 28 random 300 1    [exit 0, 1.7 s]
+plus ['0', '0', '28', 'random', '300', '1'] {'horizons with a continuous winner': 4256, 'rivals with max deficit 2': 15, 'second pattern, x_t = y_t+5': 9, '(endpoint, horizon, r) with rivals': 14, 'pattern dates': 14, 'first pattern': 6}
+largest start offset |x_i - y_i| among deficit-2 rivals: [7, (1844679518563690324, 10, 0, 23320392926039739403, 23320392926039739396)]
+most rivals for one first-meeting date: [2, (9158691471437509924, 16, 13, [(0, 30494538651228402697, 34306355982631953035), (2, 22870903988421302023, 34306355982631953035)])]
+$ (mine) python3 brute.py minus 0 0 28 random 300 2    [exit 0, 1.8 s]
+minus ['0', '0', '28', 'random', '300', '2'] {'horizons with a continuous winner': 3965, 'rivals with max deficit 2': 51, 'second pattern, x_t = y_t-5': 41, '(endpoint, horizon, r) with rivals': 41, 'pattern dates': 41, 'first pattern': 10}
+largest start offset |x_i - y_i| among deficit-2 rivals: [15, (7376179538923252019, 17, 0, 147357202335886067469, 147357202335886067484)]
+most rivals for one first-meeting date: [5, (7376179538923252019, 17, 16, [(0, 147357202335886067469, 93249479603177902069), (0, 147357202335886067470, 93249479603177902069), (1, 73678601167943033735, 93249479603177902069), (3, 55258950875957275301, 93249479603177902069), (6, 62166319735451934713, 93249479603177902069)])]
