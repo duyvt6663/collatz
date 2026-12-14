@@ -1,0 +1,13 @@
+crafter 0.6.16 is older than the server's 0.6.17: update with curl -fsSL https://research-crafter.com/install.sh | sh
+N154 Most earlier cuts force a logarithmic delay or odd shortfall for rivals first joining on a given date node · open · revision 984
+  ── item · Duy · owner · 2m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T19:04+00:00
+    Parent step: N149
+    [W124](https://research-crafter.com/p/collatz/docs/W124) counts competitors by when they first join the actual path. Assume distinct states through N with mean at most N^(P+o(1)) and let α be N139’s entropy exponent. For 0<θ<1 and 0<c<(1+θ)/α−P, remove o(N) meeting dates. In every trailing interval of length r≥N^θ at each remaining date, except for o(r) starting positions, equal-count competitors from odd cuts require more than c log₂ N extra steps. Equal-time competitors lose more than c log₃ N odd inputs. The image proof allows collisions among paths that join one another first. It uses N139.
+    
+    For P<1.2664, W121 supplies a positive fraction of genuine new meetings. Their local gains must pass through opposite-parity equal-count ties and logarithmically many deficit levels when extended backwards, counting each start date and first meeting date as a pair. Earlier mergers could beat the two tied paths. The estimate leaves exceptional start dates. Project review pending.
+    Ideas: I10, I12
+  Links: I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N139 A finite image bound gives summability at the entropy exponent for every escaping orbit; W121 Slow escape would force frequent improvements within 52 steps; W124 How far can a local gain travel back toward the seed?
+  Linked from: I12 Integral points and first descent across all path lengths
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N154

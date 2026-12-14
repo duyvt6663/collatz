@@ -1,0 +1,48 @@
+===== author/w124_examples.py (exit 0)
+325791 21 40123795 deficits [3, 3, 2, 1, 1, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1] crossings [(1, 17, 14, 3, 13194564), (2, 16, 14, 2, 6597282), (4, 14, 13, 1, 4947960), (6, 13, 13, 0, 1236990)]
+462751 10 658879 deficits [3, 3, 2, 1, 1, 0, 0, -1, -1, -1] crossings [(1, 6, 3, 3, 18741444), (2, 5, 3, 2, 9370722), (4, 3, 2, 1, 7028040), (6, 2, 2, 0, 1757010)]
+462751 22 3166195 deficits [4, 4, 4, 3, 2, 2, 2, 2, 2, 2, 3, 3, 2, 1, 1, 0, 0, -1, -1, -1, -1, -1] crossings [(2, 14, 10, 4, 84336612), (3, 13, 10, 3, 42168306), (11, 8, 5, 3, 40026948), (12, 7, 5, 2, 20013474), (14, 5, 4, 1, 15010104), (16, 4, 4, 0, 3752526)]
+325791 21 {0: 4, 1: 4, 2: 3, 3: 3, 4: 1, 6: -1, 7: -1, 8: -1, 9: -1, 10: -1, 11: -1, 12: -1, 13: -1, 14: -1, 15: -1, 16: -1, 17: -1, 18: -2}
+462751 10 {0: 4, 1: 4, 2: 3, 3: 3, 4: 1, 6: -1, 7: -2}
+462751 22 {0: 9, 1: 8, 2: 6, 3: 5, 4: 4, 6: 5, 7: 3, 10: 4, 11: 4, 12: 3, 13: 3, 14: 1, 16: -1, 17: -1, 18: -1, 19: -2}
+===== author/w124_collisions.py (exit 0)
+(56574, 9918)
+exit 0 (rational log-bound assertions passed)
+===== mine/indep_checks.py (exit 0)
+W124 table (D(0,e), h(0,e)):
+  325791 21 (3, 4) claimed (3, 4) OK
+  462751 10 (3, 4) claimed (3, 4) OK
+  462751 22 (4, 9) claimed (4, 9) OK
+  x_6 = 1236991  odd count of x_6..x_20 = 13  1236990 -> (60185693, 13)
+structural sign 1 {'paths': 150, 'meetings': 2185, 'steps': 23007, 'up': 6887, 'ties': 752}
+structural sign -1 {'paths': 150, 'meetings': 2174, 'steps': 22965, 'up': 6768, 'ties': 714}
+collision lemma sign 1 (60, 486794, {'count': 6, 'count_tdates': 1, 'time': 1, 'time_tdates': 1})
+collision lemma sign -1 (60, 442002, {'count': 6, 'count_tdates': 1, 'time': 1, 'time_tdates': 1})
+W125 multiplicity (chosen, all rivals) for L = 3 : (1, 3)  bound L = 3
+W125 multiplicity (chosen, all rivals) for L = 5 : (1, 5)  bound L = 5
+W125 multiplicity (chosen, all rivals) for L = 8 : (1, 8)  bound L = 8
+W125 multiplicity mirror L = 3 : (1, 3)
+W125 multiplicity mirror L = 5 : (2, 5)
+exact multiplier identity checked on 3286 rival paths (both signs)
+cycle 1 1 period states [1, 2] one alternative ancestor meets at dates [1, 3, 5, 7, 9, 11] ...
+cycle -1 5 period states [5, 7, 10] one alternative ancestor meets at dates [1, 4, 7, 10, 13, 16] ...
+cycle -1 17 period states [17, 25, 34, 37, 41, 55, 61, 68, 82, 91, 136] one alternative ancestor meets at dates [1, 12, 23, 34] ...
+unit predecessor within 4 gap lengths, sign 1 True
+unit predecessor within 4 gap lengths, sign -1 True
+===== mine/constants.py (exit 0)
+q = 0.63092975357145743709952711434276085429958564013191
+alpha = 0.94995552718833063481390057953871769319511943966308
+example 1: (1+0.14)/alpha - 1.2 = 0.0000561788130873815441125029860545717675751441276 (must be > 0)
+example 2: 2/alpha - 1.2 = 0.9053617172159427746387938648878150381887283230309 (sup of c as theta -> 1; claim c = 0.90)
+  theta needed for c = 0.90 at P = 1.2: 0.9949066070954943331091912170313071557097508232925
+W121 range: 1/(-log2 0.5785) = 1.2664461720105208368419601462574978346109591650780
+2/alpha (upper end for any c>0 with theta<1): 2.1053617172159427746387938648878150381887283230309
+W99 shell bases (must be < 2): 1.9331820449317627515248789432661681460618606284023 1.5 1.9792618661593413890610029568444601995502035197902
+lambda = 0.77358395182831292807789799982128355516718407754999
+===== mine/author_collision_multikey.py (exit 0)
+(56574, 9918) image groups with >1 aligned date: 0
+===== mine/end_trimming.py (exit 0, 65 s)
+sign 1 image groups 1464473 groups with >1 aligned date 834695
+   violations of "|t1-t2|<=R => t1=t2" when both e<=N-R, by R (only R with any): {}
+sign -1 image groups 4006679 groups with >1 aligned date 1611430
+   violations of "|t1-t2|<=R => t1=t2" when both e<=N-R, by R (only R with any): {}
