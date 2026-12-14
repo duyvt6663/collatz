@@ -1,0 +1,13 @@
+(a) residues agree (lifting, lift(), inverse of 9^n) on 208 words
+(a) own burst schedule = regions65 schedule (free groups) for n = 2^12, 2^14
+(b) 3x+1: x = 2 R_n - 7 follows the n letters (A=110 when e=1) for 151 words
+(b) 3x-1: x = 2 R_n + 5 follows the mirrored letters for 150 words
+(b) mirror: all-B (c = 1...) has R_n = 1 at every n, x = 7, the cycle 7 -> 10 -> 5 -> 7
+(b) 3x+1: all-A (e = 1...) has R_n = 1 (x = -5), all-B has R_n = 0 (x = -7): the negative cycle
+(c) W66 section 3 on burst words, lag 2; columns: n eta K G/n  (log9 R+p+G)/n  log9 S  log9 bound
+   n=16384 eta=0.2500 K=129 eta-cover G/n=0.3280 optimal G/n=0.1308  (log9R+2+Gopt)/n=1.0773 >= 0.9464?  aux=93 log9S=4125.8 <= log9bound=5376.2
+   n=16384 eta=0.0625 K=257 eta-cover G/n=0.2030 optimal G/n=0.0527  (log9R+2+Gopt)/n=0.9992 >= 0.9464?  aux=160 log9S=1195.7 <= log9bound=3328.2
+   n=65536 eta=0.2500 K=129 eta-cover G/n=0.2773 optimal G/n=0.1806  (log9R+2+Gopt)/n=1.1270 >= 0.9464?  aux=106 log9S=16647.7 <= log9bound=18176.3
+   n=65536 eta=0.0625 K=257 eta-cover G/n=0.1093 optimal G/n=0.0339  (log9R+2+Gopt)/n=0.9803 >= 0.9464?  aux=199 log9S=4640.2 <= log9bound=7168.3
+(c) log_8 R_n / n for these words: [0.999699, 0.999989, 0.999991, 1.0]
+time 41.4s

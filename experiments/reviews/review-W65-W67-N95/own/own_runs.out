@@ -1,0 +1,6 @@
+a=4 prefix=160 longest=31 (shift 32, start 15)  32M=160  per shift mod 8: 31 14 13 12 19 12 13 14
+a=8 prefix=736 longest=63 (shift 64, start 175)  32M=288  per shift mod 8: 63 14 13 12 19 12 13 14
+a=16 prefix=2912 longest=127 (shift 128, start 751)  32M=544  per shift mod 8: 127 14 13 12 19 12 13 14
+a=32 prefix=11360 longest=255 (shift 256, start 2927)  32M=1056  per shift mod 8: 255 14 13 12 19 12 13 14
+a=64 prefix=44640 longest=511 (shift 512, start 11375)  32M=2080  per shift mod 8: 511 14 13 12 19 12 13 14
+a=128 prefix=176736 longest=1023 (shift 1024, start 44655)  32M=4128  per shift mod 8: 1023 14 13 12 19 12 13 14

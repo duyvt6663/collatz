@@ -1,0 +1,32 @@
+M56: u = 1757005233341168997617774376331015505287, realises 57 letters, R_n = u+1, log8 R_n / n = 0.7624, log9 R_n = 41.13, n log9 8 = 53.94
+    K=1: largest uncovered share 0.316 (lag 30, mismatches covered, G=9); implied n log9 8 - p - G = 14.94 vs log9 R_n 41.13
+    K=2: largest uncovered share 0.421 (lag 15, mismatches covered, G=18); implied n log9 8 - p - G = 20.94 vs log9 R_n 41.13
+    K=3: largest uncovered share 0.544 (lag 15, mismatches covered, G=11); implied n log9 8 - p - G = 27.94 vs log9 R_n 41.13
+    K=4: largest uncovered share 0.614 (lag 8, mismatches covered, G=14); implied n log9 8 - p - G = 31.94 vs log9 R_n 41.13
+    least order of a rational recurrence across the whole word: 29 (n = 57)
+M58: u = 20693163619743062435978042030089743254919, realises 58 letters, R_n = u+1, log8 R_n / n = 0.7697, log9 R_n = 42.25, n log9 8 = 54.89
+    K=1: largest uncovered share 0.172 (lag 38, mismatches covered, G=10); implied n log9 8 - p - G = 6.89 vs log9 R_n 42.25
+    K=2: largest uncovered share 0.224 (lag 2, mismatches covered, G=43); implied n log9 8 - p - G = 9.89 vs log9 R_n 42.25
+    K=3: largest uncovered share 0.310 (lag 2, mismatches covered, G=38); implied n log9 8 - p - G = 14.89 vs log9 R_n 42.25
+    K=4: largest uncovered share 0.397 (lag 5, mismatches covered, G=30); implied n log9 8 - p - G = 19.89 vs log9 R_n 42.25
+    least order of a rational recurrence across the whole word: 29 (n = 58)
+heuristic least residue exponent 1 - log8(phi) = 0.7686; M56: 0.7760, M58: 0.7697
+Fibonacci tail (A isolated): shift test at lag p = F_k, K = 1, on the longest prefix with G = 0
+    p=8: prefix length n=19 (n/p=2.375); uncovered share 0.579 > 0.0536; theorem: log9 R_n >= 10.0 - o(n); actual log9 R_n = 17.6
+    p=13: prefix length n=32 (n/p=2.462); uncovered share 0.594 > 0.0536; theorem: log9 R_n >= 17.3 - o(n); actual log9 R_n = 29.8
+    p=21: prefix length n=53 (n/p=2.524); uncovered share 0.604 > 0.0536; theorem: log9 R_n >= 29.2 - o(n); actual log9 R_n = 50.1
+    p=34: prefix length n=87 (n/p=2.559); uncovered share 0.609 > 0.0536; theorem: log9 R_n >= 48.3 - o(n); actual log9 R_n = 81.9
+    p=55: prefix length n=142 (n/p=2.582); uncovered share 0.613 > 0.0536; theorem: log9 R_n >= 79.4 - o(n); actual log9 R_n = 134.4
+    p=89: prefix length n=231 (n/p=2.596); uncovered share 0.615 > 0.0536; theorem: log9 R_n >= 129.6 - o(n); actual log9 R_n = 218.4
+    p=144: prefix length n=375 (n/p=2.604); uncovered share 0.616 > 0.0536; theorem: log9 R_n >= 210.9 - o(n); actual log9 R_n = 354.3
+    p=233: prefix length n=608 (n/p=2.609); uncovered share 0.617 > 0.0536; theorem: log9 R_n >= 342.4 - o(n); actual log9 R_n = 574.9
+    p=377: prefix length n=985 (n/p=2.613); uncovered share 0.617 > 0.0536; theorem: log9 R_n >= 555.2 - o(n); actual log9 R_n = 932.0
+    p=610: prefix length n=1595 (n/p=2.615); uncovered share 0.618 > 0.0536; theorem: log9 R_n >= 899.5 - o(n); actual log9 R_n = 1508.7
+    p=987: prefix length n=2582 (n/p=2.616); uncovered share 0.618 > 0.0536; theorem: log9 R_n >= 1456.6 - o(n); actual log9 R_n = 2442.8
+    p=1597: prefix length n=4179 (n/p=2.617); uncovered share 0.618 > 0.0536; theorem: log9 R_n >= 2358.0 - o(n); actual log9 R_n = 3954.9
+    p=2584: prefix length n=6763 (n/p=2.617); uncovered share 0.618 > 0.0536; theorem: log9 R_n >= 3816.5 - o(n); actual log9 R_n = 6399.7
+    p=4181: prefix length n=10944 (n/p=2.618); uncovered share 0.618 > 0.0536; theorem: log9 R_n >= 6176.3 - o(n); actual log9 R_n = 10357.3
+    p=6765: prefix length n=17709 (n/p=2.618); uncovered share 0.618 > 0.0536; theorem: log9 R_n >= 9994.7 - o(n); actual log9 R_n = 16759.3
+    log8 R_n / n at n = 1000, 5000, 20000: [0.99958, 0.99999, 1.0]
+200 random allowed 57-letter words: log8 R / n min 0.9575, median 0.9927
+time 0.9s

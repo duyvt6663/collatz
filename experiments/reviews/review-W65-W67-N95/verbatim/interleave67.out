@@ -1,0 +1,5 @@
+a prefix_length longest_run prefix_octal_length
+4 160 31 160
+8 736 63 736
+16 2912 127 2911
+32 11360 255 11359

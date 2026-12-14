@@ -1,0 +1,18 @@
+a=4: stage length 160, log8 Q = 67.8 (bound 16a+8 log8 9 = 76.1), states in [0,1], recurrence exact, Q*R >= 8^l on all tested rotations/truncations (min slack 64.00 octal digits)
+a=8: stage length 576, log8 Q = 135.5 (bound 16a+8 log8 9 = 143.7), states in [0,1], recurrence exact, Q*R >= 8^l on all tested rotations/truncations (min slack 133.21 octal digits)
+a=16: stage length 2176, log8 Q = 270.7 (bound 16a+8 log8 9 = 279.0), states in [0,1], recurrence exact, Q*R >= 8^l on all tested rotations/truncations (min slack 267.62 octal digits)
+W67 word: (n range, min log8 R_n / n, max octal-digit deficit n - len8(R_n))
+   (100, 736, 0.98042, 3)
+   (737, 2912, 0.99634, 3)
+   (2913, 11360, 0.99912, 4)
+   (11361, 44640, 0.99965, 5)
+W65 burst word (seed 65):
+   (100, 1024, 0.98702, 3)
+   (1025, 4096, 0.99776, 3)
+   (4097, 16384, 0.99932, 5)
+   (16385, 32768, 0.9998, 4)
+W47 windows (length m, starts 0..18m): min disagreements, min agreements over all pairs
+   m=32: burst word (0, 0)   W67 word (0, 6)
+   m=64: burst word (0, 0)   W67 word (0, 14)
+   m=128: burst word (0, 0)   W67 word (1, 30)
+time 6.6s

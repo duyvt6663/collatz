@@ -1,0 +1,5 @@
+mirror cycle word c = 1^n: R_n = 1 ; x = 2R+5 = 7 ; follows 200 B blocks: True
+  K=1, lag 1: G = 0, so the shift bound would claim log9 R_n >= n log9 8 - 1 - o(n) = 188.3 but log9 R_n = 0
+  one-block bound (W67): Q = 1, H_i = 1, v = 1 gives Q v - H_0 = 0, the only case not forced to be a positive multiple of 8^l
+mirror burst (W65): n=8192, log8 R_n / n = 0.999995, min over n>=1000 = 0.99662; 3x-1 replay of first 80 letters: True
+mirror stage word (W67): n=11360, log8 R_n / n = 0.999998, min over n>=1000 = 0.99794; 3x-1 replay of first 80 letters: True
