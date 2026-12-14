@@ -1,0 +1,27 @@
+W86 H=20 nodes 5035 exact 0 max odds 15 unresolved 1088
+independent H=20 K=8 nodes 5035 singletons 0 max odds 15 unresolved 1088 identical residues
+independent H=20 K=9 nodes 5035 singletons 0 max odds 15 unresolved 1088 identical residues
+B=256 sign=+1 H=4 N=4 K=5 d=10 nodes 14 singletons 0 max odds 4 unresolved 5 kept=23 brute=23 extra=0
+B=256 sign=+1 H=8 N=11 K=5 d=10 nodes 31 singletons 10 max odds 8 unresolved 0 kept=0 brute=0 extra=0
+B=256 sign=+1 H=8 N=50 K=5 d=10 nodes 31 singletons 10 max odds 8 unresolved 0 kept=0 brute=0 extra=0
+B=4096 sign=+1 H=6 N=6 K=5 d=10 nodes 37 singletons 0 max odds 5 unresolved 10 kept=164 brute=164 extra=0
+B=4096 sign=+1 H=12 N=15 K=5 d=10 nodes 131 singletons 31 max odds 11 unresolved 2 kept=2 brute=2 extra=0
+B=4096 sign=+1 H=12 N=50 K=5 d=10 nodes 131 singletons 31 max odds 12 unresolved 0 kept=0 brute=0 extra=0
+B=65536 sign=+1 H=8 N=8 K=5 d=10 nodes 84 singletons 0 max odds 7 unresolved 22 kept=1111 brute=1111 extra=0
+B=65536 sign=+1 H=16 N=19 K=5 d=10 nodes 490 singletons 112 max odds 14 unresolved 6 kept=6 brute=6 extra=0
+B=65536 sign=+1 H=16 N=50 K=5 d=10 nodes 490 singletons 112 max odds 16 unresolved 0 kept=0 brute=0 extra=0
+B=256 sign=-1 H=4 N=4 K=5 d=10 nodes 14 singletons 0 max odds 4 unresolved 5 kept=24 brute=23 extra=1
+B=256 sign=-1 H=8 N=11 K=5 d=10 nodes 37 singletons 11 max odds 7 unresolved 0 kept=0 brute=0 extra=0
+B=256 sign=-1 H=8 N=50 K=5 d=10 nodes 37 singletons 11 max odds 7 unresolved 0 kept=0 brute=0 extra=0
+B=4096 sign=-1 H=6 N=6 K=5 d=10 nodes 37 singletons 0 max odds 5 unresolved 10 kept=165 brute=165 extra=0
+B=4096 sign=-1 H=12 N=15 K=5 d=10 nodes 133 singletons 33 max odds 10 unresolved 1 kept=1 brute=1 extra=0
+B=4096 sign=-1 H=12 N=50 K=5 d=10 nodes 133 singletons 33 max odds 10 unresolved 0 kept=0 brute=0 extra=0
+B=65536 sign=-1 H=8 N=8 K=5 d=10 nodes 84 singletons 0 max odds 7 unresolved 22 kept=1111 brute=1111 extra=0
+B=65536 sign=-1 H=16 N=19 K=5 d=10 nodes 484 singletons 95 max odds 14 unresolved 6 kept=6 brute=6 extra=0
+B=65536 sign=-1 H=16 N=50 K=5 d=10 nodes 484 singletons 95 max odds 17 unresolved 0 kept=0 brute=0 extra=0
+B=1 sign=-1 H=12 N=220 K=9 d=24 nodes 1 singletons 1 max odds 220 unresolved 1 kept=1 brute=1 extra=0
+remaining starts [1]
+B=5 sign=-1 H=12 N=220 K=9 d=24 nodes 4 singletons 2 max odds 147 unresolved 2 kept=2 brute=2 extra=0
+remaining starts [5, 7]
+B=17 sign=-1 H=12 N=220 K=9 d=24 nodes 8 singletons 3 max odds 10 unresolved 0 kept=0 brute=0 extra=0
+remaining starts []
