@@ -1,0 +1,60 @@
+all/qualified/common 262144 [7495, 7495, 59850] 7495
+3 1 distinct launch values 7495
+alive_128 8
+alive_256 0
+alive_64 167
+change_total 243990
+different 0
+different_surviving 0
+equal 0
+gain8_surviving 0
+odd_total 239972
+same_d 716
+same_d_surviving 18
+same_d_up 14
+same_da 82
+same_da_surviving 0
+same_da_up 0
+slope_up 111
+up 111
+up_surviving 67
+3 -1 distinct launch values 7495
+alive_128 1
+alive_256 0
+alive_64 164
+change_total 231548
+different 10
+different_surviving 0
+equal 0
+gain8_surviving 0
+odd_total 246485
+same_d 641
+same_d_surviving 9
+same_d_up 4
+same_da 81
+same_da_surviving 0
+same_da_up 0
+slope_up 122
+up 112
+up_surviving 60
+5 1 distinct launch values 7495
+alive_128 7175
+alive_256 7125
+alive_64 7287
+change_total 235695
+different 0
+different_surviving 0
+equal 0
+gain8_surviving 4160
+odd_total 240156
+same_d 734
+same_d_surviving 723
+same_d_up 656
+same_da 59
+same_da_surviving 59
+same_da_up 59
+slope_up 6563
+up 6563
+up_surviving 6536
+matched up patterns in rule order (1=gain)
+[((0, 0, 0), 901), ((0, 0, 1), 6374), ((0, 1, 0), 14), ((0, 1, 1), 95), ((1, 0, 0), 17), ((1, 0, 1), 91), ((1, 1, 1), 3)]

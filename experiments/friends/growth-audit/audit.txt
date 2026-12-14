@@ -1,0 +1,32 @@
+div 3 4 224 (1, 3, 6, 1)
+div 3 8 2997 (1, 5, 16, 3)
+div 3 12 11242 (4, 9, 64, 972)
+div 3 16 22638 (10, 8, 54, 128)
+div 3 20 34097 (4, 19, 128, 708588)
+div 5 4 300 (1, 3, 4, 1)
+div 5 8 3537 (1, 6, 1, 10)
+div 5 12 12611 (1, 10, 15625, 2)
+div 5 16 24948 (4, 10, 62500, 8)
+div 5 20 37515 (26, 18, 16384, 10)
+sparse 9 4 56 below_or_equal True
+sparse 9 8 159744 below_or_equal True
+sparse 9 16 439134411328 below_or_equal False
+sparse 9 32 6939017765325569699872768 below_or_equal False
+sparse 9 64 67652828480822803575788152559531953516310911202099200 below_or_equal False
+sparse 25 4 64 below_or_equal True
+sparse 25 8 7680 below_or_equal True
+sparse 25 16 549755813888 below_or_equal False
+sparse 25 32 13168954588501892575105024 below_or_equal False
+sparse 25 64 1534463944129091216370745326936968576774285469595729920 below_or_equal False
+triples 3 1 32768
+triples 3 -1 32768
+triples 5 1 32768
+windows 9 4096 147456
+windows 25 4096 147456
+W49 witness OK
+boundaries 3 1 49152 311920 302
+boundaries 3 -1 49152 311920 1126
+boundaries 5 1 49152 311920 13
+finite 3 1 161 (65535, 65535, 20)
+finite 3 -1 111 (61441, 61441, 20)
+finite 5 1 191 (54613, 54613, 20)
