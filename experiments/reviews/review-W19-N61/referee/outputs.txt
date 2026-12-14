@@ -1,0 +1,45 @@
+$ python3 tables.py > tables.txt && cc -O2 count.c -o count && ./count < tables.txt
+A-ind F=59932960598 cheap_paths=13900772153
+A-3781 F=4370290748713 cheap_paths=43005182938
+A-2343 F=3166001837835 cheap_paths=43005182938
+B-ind F=59332961198 cheap_paths=26764055930
+B-44247 F=6895383550123 cheap_paths=120188416216
+B-27527 F=5892994361352 cheap_paths=120188416216
+        1.60 real         0.57 user         0.01 sys
+$ python3 chain.py
+--- row A: a/b=103768467013/65470613321 p/q=114208327604/72057431991
+ a/b < log2 3 < p/q: True
+ (a+p-1)ln2 < (b+q)ln3: True  slack in units of ln2: 0.9999999999987035
+  upper-side exclusion ratio at C=2331: 1.1805253907268096
+  upper-side exclusion ratio at C=2075: 1.0508752405654782
+  upper-side exclusion ratio at C=2048: 1.0372012012906504
+ delta=5.510890e-12  R=3780.385041  eta=1.555103e-11  4q*eta=4.4823  2qE=3.2333
+ grid-only bound (U=0): M/V < 2726.9714
+ F=0 ceiling: mean >= 0.607971, M/V < 2298.3645
+ pass cap=3781 F=4370290748713 U=0.1018197 mean=0.6195278 M/V<2342.053626 -> new cap 2343
+ pass cap=2343 F=3166001837835 U=0.1050043 mean=0.6163432 M/V<2330.014524 -> new cap 2331
+ final: need U > 0.1047437; deficit may grow to 3.264580e+12 (have 3166001837835, factor 1.03114)
+ section 6: positive-height fraction >= 0.248006, fraction below 2B < 0.751994
+ needed mean at C=2075 for this row: 0.548886
+--- row B: a/b=1193652440098/753110839881 p/q=217976794617/137528045312
+ a/b < log2 3 < p/q: True
+ (a+p-1)ln2 < (b+q)ln3: True  slack in units of ln2: 0.9999999999988751
+  upper-side exclusion ratio at C=27470: 1.158507851408875
+  upper-side exclusion ratio at C=2075: 0.08751014895061578
+  upper-side exclusion ratio at C=2048: 0.0863714626751138
+ delta=8.986549e-13  R=44246.339083  eta=2.006116e-11  4q*eta=11.0359  2qE=7.9607
+ grid-only bound (U=0): M/V < 31916.9870
+ F=0 ceiling: mean >= 0.613215, M/V < 27132.5373
+ pass cap=44247 F=6895383550123 U=0.0992298 mean=0.6221178 M/V<27526.433586 -> new cap 27527
+ pass cap=27527 F=5892994361352 U=0.1005239 mean=0.6208236 M/V<27469.172471 -> new cap 27470
+ final: need U > 0.1005052; deficit may grow to 5.907481e+12 (have 5892994361352, factor 1.00246)
+ section 6: positive-height fraction >= 0.240195, fraction below 2B < 0.759805
+ needed mean at C=2075 for this row: 0.046897
+$ python3 toy_checks.py
+part 1: 74226 (cell, h0, word) classes, both signs; max count/bound = 1.000; no violation
+part 2: 400 real segments (3x+1 and 3x-1); sandwich, cost and window inequality hold; min slack 15206.1
+        9.36 real         7.28 user         0.07 sys
+$ python3 rational_control.py
+p/q=485/306: k has 476 bits, M/k = 72058.065, mean(M/x) = 0.722164, 1/(2 ln 2) = 0.721348
+p/q=24727/15601: k has 24712 bits, M/k = 206178386.866, mean(M/x) = 0.721364, 1/(2 ln 2) = 0.721348
+        3.48 real         2.38 user         0.04 sys
