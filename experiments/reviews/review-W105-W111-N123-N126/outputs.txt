@@ -1,0 +1,185 @@
+=== author/w106: python3 repeat.py  (exit 0, 0.3 s)
+balanced comparisons 1600
+six realizations and rational estimates passed
+
+=== author/w107: python3 replay.py  (exit 0, 0.3 s)
+bounds 0.026578056357017658 20.10833
+2200
+1760
+1408
+1126
+900
+720
+576
+460
+368
+294
+
+=== author/w108: python3 verify.py  (exit 0, 0.3 s)
+21 212121221221212121221 111111111121121221433 9174765561 4587382783 11172528425
+individual date checks 1316
+
+=== author/w109: python3 replay.py  (exit 0, 0.6 s)
+65,536 identities and all contraction bounds passed
+
+=== author/w110: python3 join.py  (exit 0, 1.2 s)
+1 80 3
+2 162 50
+3 244 254
+4 323 1064
+5 408 35360
+6 485 255524
+8 650 60534332
+10 814 6623155453
+12 973 025266652220
+129975227672278176856400231788695241240556538121351838341214481665013040887161106808486312664248129199949238816452821571570902346126800543144335203062593029346185615749125022178243094404790192450654961929277485825695509518284361669032238508618190336065409202319536601175005911072515659796649503
+
+=== author/w110: python3 crosscheck.py  (exit 0, 2.6 s)
+all pairs 13841287201
+973 0
+974 1
+975 1
+980 30
+990 26302
+1009 13841287201
+
+=== author/w111: python3 triples.py  (exit 0, 8.7 s)
+[(19, 229530), (20, 28577), (21, 3583), (22, 479), (23, 51), (24, 5), (25, 1)]
+maximum and smallest witness 25 33126589661139282692263
+e68372fe5ce53ab3887b51d043cce4d72b568902b473d3d2f3cc55905d65c837
+both methods agree
+
+=== author/n123: python3 replay.py  (exit 0, 5.6 s)
+1911762 22
+1911762 22
+
+=== author/n124: python3 critical.py  (exit 0, 6.1 s)
+22102 54 0
+
+=== author/n125: python3 replay.py  (exit 0, 0.4 s)
+3219579587.8826175 43.832530068697885 73451831
+0 290 73451825
+1 17690 73451428
+2 530990 73439729
+3 10454790 73213548
+4 151868940 69990461
+5 1735707420 33891888
+3 3 135047046 70373863
+4 4 1961727756 28740472
+5 3 1860299676 31052203
+4 3 276461196 67150776
+5 2 1742035356 33747663
+
+=== mine: python3 w105_107_check.py  (exit 0, 0.7 s)
+W105 identity (own affine numerators, both signs, 1-3 balanced intervals): 800 passed
+3n+1 cycle through 1: rows identical (G=0) for m=p=40: True; z = x_p - x = 0; m=40 vs log2 x_p = 1: conclusion fails, as it must (no escape, no dominance)
+3n-1 cycle through 5: rows identical (G=0) for m=p=60: True; z = x_p - x = 0; m=60 vs log2 x_p = 3: conclusion fails, as it must (no escape, no dominance)
+3n-1 cycle through 17: rows identical (G=0) for m=p=220: True; z = x_p - x = 0; m=220 vs log2 x_p = 5: conclusion fails, as it must (no escape, no dominance)
+climb from 2^120-1: p=20: z=4.419e+39, unshifted correction=1.0000, shifted=1.0000
+climb from 2^120-1: p=40: z=1.470e+43, unshifted correction=1.0000, shifted=1.0000
+W106: 230-139q in 9.68917 9.69056
+  per-block A,C: 2t-qa {8: 10.1504, 9: 10.5654}
+  per-block B: 2(t-qa) {8: -5.6993, 9: -6.8692}
+  per-block D: t-qa {8: -2.8496, 9: -3.4346}
+  4(26-10q)+9(14-11q) = 9.690212399781
+W106 r=1: realized (230 bits), identity ok, corrections < 2; log2 seed = 230, bound 9.69r = 9.7
+W106 r=2: realized (458 bits), identity ok, corrections < 2; log2 seed = 449, bound 9.69r = 19.4
+W106 r=3: realized (694 bits), identity ok, corrections < 2; log2 seed = 694, bound 9.69r = 29.1
+W106 r=4: realized (915 bits), identity ok, corrections < 2; log2 seed = 911, bound 9.69r = 38.8
+W107: (dG-5)/Q >= 0.026578056357017658 ; 5dG-1 >= 46.50128975422007 ; 9+10q-f-5d >= 20.10624 ; 14/f > 4.076083000695846 ; 15/(12q-15) > 3.7316774636534613
+W108: 72-42q > 5.43126 ; 11 log2(27/16) > 8.30368
+
+=== mine: python3 w108_check.py  (exit 0, 3.3 s)
+no-22 family: paths 200 (14-40 gaps), dates checked 7459 violations 0
+U/V words: paths 30, dates checked 624 violations 0
+control words containing 22: paths with some date violating the law 15
+21-gap example: endpoints 11172528425 11172528425 odd counts 21 21 steps 33 32 222 in actual: False rival start = (x+5)/2: True
+odd-date offsets: states reached 87 reach (0,0): False all in predicted families: True
+even-date offsets c=3,5,7,9: states 85 reach (0,0): False
+even-date offset c=1 (the adjacent winner): reaches (0,0): True
+3n-1 loop 5,7,10 over 30 steps: parity 110110110 ... W108 law (mirror form {x}, {x,x-1}) at all 30 dates: True ; even dates with the pair {9,10}: 8 of 10
+
+=== mine: python3 w108_sharp.py  (exit 0, 5.0 s)
+10 words 504 faster 0 []
+15 words 10609 faster 0 []
+20 words 223317 faster 0 []
+21 words 410744 faster 1 ['212121221221212121221']
+
+=== mine: python3 w108_no22_words.py  (exit 0, 15.0 s)
+no-22 words of 1..28 gaps: 2178306 words, faster routes: 0
+
+=== mine: python3 w109_check.py  (exit 0, 1.6 s)
+identities 101010, 1101101, T^7(4u-1)=T^5(u)-6, T^2(2u-1)=T(u)-1 on 131275 values of u = 31 mod 32
+R-3 worst over 300 random sequences 3.2153934406306353 ; all (5 ones, 00) units -> 3.3391304347826085 ; 384/115 = 3.3391304347826085
+isolated zeros, runs of 3 ones -> 2.909090909090909 ; 32/11 = 2.909090909090909
+{'dates': 1707, 'one_unique': 1375, 'one_total': 1375, 'pair': 198, 'pair_total': 198, 'triple': 72, 'triple_total': 72, 'marks_ok': 1375, 'marks_total': 1375, 'bmatch': 1569}
+triple: W109 claims (contains 4u..4u+2, even members exactly 4u,4u+2, only 4u+2 is 2 mod 3) hold in 72 of 72
+notes [('extra winner at first zero', 13, 30, 'u mod 3 =', 0, 'extra - 4u:', [3], 'extra mod 3:', [0], 'claims hold:', True)]
+
+=== mine: python3 w110_small.py  (exit 0, 5.5 s)
+1 min seed bits 80 word 3 expected ~ 82.2
+2 min seed bits 162 word 50 expected ~ 163.4
+3 min seed bits 244 word 254 expected ~ 244.6
+4 min seed bits 323 word 1064 expected ~ 325.8
+5 min seed bits 408 word 35360 expected ~ 407.0
+6 min seed bits 485 word 255524 expected ~ 488.2
+12-block witness: 2^973 <= x < 2^974: True ; contains 6->0: False ; heuristic minimum ~ 2^(1009 - 12 log2 7) = 2^975.3
+
+=== mine: python3 w110_witness_compare.py  (exit 0, 5.4 s)
+W110 k=12 minimum printed by join.py equals my residue for 025266652220: True ; bits 974
+
+=== mine: python3 w111_compare.py  (exit 0, 1.7 s)
+depth 5 author affine(): [(5, 14), (6, 1)]  brute force: [(5, 14), (6, 1)]  equal: True
+depth 6 author affine(): [(6, 29), (7, 2)]  brute force: [(6, 29), (7, 2)]  equal: True
+depth 7 author affine(): [(7, 63), (8, 11), (9, 2)]  brute force: [(7, 63), (8, 11), (9, 2)]  equal: True
+witness: triples 25 UVUVVUUVVUUVVVUUUVUVUUVVU state after 100 steps 15895392845198765620993748509 next 4 bits 1001
+
+=== mine: python3 n123_windows.py  (exit 0, 14.9 s)
+distinct windows 4456 ; faster windows 12 ; DFS nodes max 1083765 total 607490971
+pairs whose boundary-crossing windows include a faster one: [(6, 0)]
+faster windows lying inside one block: 0
+N123 word u found faster: True ; shortest faster window (gaps, steps): (40, 66)
+
+=== mine: python3 n124_windows.py  (exit 0, 116.3 s)
+N124 windows 22102 faster 0
+
+=== mine: python3 mirror_probe.py  (exit 0, 0.3 s)
+0 5 [5] 20
+1 7 [7] 19
+2 10 [9, 10] 18
+3 5 [5] 18
+4 7 [7] 17
+5 10 [9, 10] 16
+6 5 [5] 16
+7 7 [7] 15
+8 10 [9, 10] 14
+9 5 [5] 14
+10 7 [7] 13
+11 10 [9, 10] 12
+12 5 [5] 12
+13 7 [7] 11
+14 10 [9, 10] 10
+15 5 [5] 10
+16 7 [7] 9
+17 10 [9, 10] 8
+18 5 [5] 8
+19 7 [7] 7
+20 10 [9, 10] 6
+21 5 [5] 6
+22 7 [7] 5
+23 10 [9, 10] 4
+24 5 [5] 4
+25 7 [7] 3
+26 10 [10] 2
+27 5 [5] 2
+28 7 [7] 1
+29 10 [10] 0
+
+=== mine: python3 misc_numbers.py  (exit 0, 0.3 s)
+N124: A/16 = 8595502832 True ; long blocks N - 25A/16 = 3089223817
+N126: 230-139q = 9.690212399759304 ; 72-42q = 5.431574969711448
+W105: (2-q)/q = 0.26185950714291495
+W111: table total 262226 ; ratios [0.125, 0.126, 0.13, 0.106, 0.105, 0.167] ; expected 1/8
+W111: expected seeds <= 2^76 with >= 26 triples ~ 0.12503910064697266
+W110: expected number of seeds below 2^973 ~ 0.2014172380004311 ; below 2^990 ~ 26400.160219192505
+
