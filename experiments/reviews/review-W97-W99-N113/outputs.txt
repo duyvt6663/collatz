@@ -1,0 +1,149 @@
+# Outputs (referee run, 14-15 December 2026, Python 3.15.2, Apple clang)
+
+## Author scripts, extracted verbatim and run unchanged (author/)
+
+### w99ties
+all finite tie checks passed
+        0.03 real         0.02 user         0.00 sys
+            14467072  maximum resident set size
+### w98offsets
+2121212222121221 1111111111221433 27955193 13977599 17931755
+2121211222222221 1111111122411233 89785337 44892671 28796231
+2121212222121222 1111111111221434 95064057 47532031 30489238
+2121211222222222 1111111122411234 224003065 112001535 35921476
+Direct all-suffix control passed for 2048 odd starts
+        0.16 real         0.13 user         0.01 sys
+            65273856  maximum resident set size
+### w97blocks
+75 3 2 12992281917/380000000000 120217961/3800000000 284444845
+75 4 9 14778589971/395000000000 11311081309/197500000000 24590364
+75 5 15 13983263473/375000000000 2933217969/50000000000 15681997
+75 6 20 27697909447/770000000000 1685426833/96250000000 18955219
+75 7 25 1041760313/30400000000 59436049343/760000000000 22559293
+        1.68 real         1.65 user         0.00 sys
+            16629760  maximum resident set size
+### w97verify
+75 3 2 12992281917/380000000000 120217961/3800000000 284444845
+75 4 9 14778589971/395000000000 11311081309/197500000000 24590364
+75 5 15 13983263473/375000000000 2933217969/50000000000 15681997
+75 6 20 27697909447/770000000000 1685426833/96250000000 18955219
+75 7 25 1041760313/30400000000 59436049343/760000000000 22559293
+Bridge verification passed
+        3.35 real         3.30 user         0.01 sys
+            17186816  maximum resident set size
+### w98residues
+1221212222121212 (3, 3, 4, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) 17931755 26 25
+1222222221121212 (3, 3, 2, 1, 1, 4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1) 28796231 27 26
+2221212222121212 (4, 3, 4, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) 30489238 27 26
+2222222221121212 (4, 3, 2, 1, 1, 4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1) 35921476 28 27
+critical factors without faster routes: 1430
+       30.52 real        30.39 user         0.04 sys
+            14827520  maximum resident set size
+
+### W96 exact arithmetic check (author/w96, horizon.py from W95)
+W96-OK
+
+### N114 replay (author/n114, context only)
+608 1.138540452987 0.6071557067185152
+low weight exceeds 3832896403
+low dates >= 6304105926
+low weight exceeds 328500244
+low dates >= 540296451
+minima >= 3191
+minima >= 535
+
+## w97_independent.py
+Z = 4B(N ln2 - A ln3) = 8599451764.44087
+s=3 k=2: exact rho=0.034190215517 F=0.031636305 | author rho=0.034190215571 F=0.031636306 | author>=exact: True | count(exact)=284444848 count(author consts, my Z)=284444845 claimed=284444845
+s=4 k=9: exact rho=0.037414151767 F=0.057271297 | author rho=0.037414151825 F=0.057271298 | author>=exact: True | count(exact)=24590364 count(author consts, my Z)=24590364 claimed=24590364
+s=5 k=15: exact rho=0.037288702533 F=0.058664359 | author rho=0.037288702595 F=0.058664359 | author>=exact: True | count(exact)=15681997 count(author consts, my Z)=15681997 claimed=15681997
+s=6 k=20: exact rho=0.035971310910 F=0.017510928 | author rho=0.035971310970 F=0.017510928 | author>=exact: False | count(exact)=18955219 count(author consts, my Z)=18955219 claimed=18955219
+s=7 k=25: exact rho=0.034268431292 F=0.078205328 | author rho=0.034268431349 F=0.078205328 | author>=exact: False | count(exact)=22559293 count(author consts, my Z)=22559293 claimed=22559293
+anchor reduction s=3 k=2: 150 random phases never exceed the anchored maximum (max ratio 0.999289)
+anchor reduction s=4 k=9: 150 random phases never exceed the anchored maximum (max ratio 0.998933)
+
+## w97_trajectory.py
+s=3 k=2: 5924068 real stretches tested, max (sum / bound) = 0.8838, longest stretch 394
+s=4 k=9: 5735557 real stretches tested, max (sum / bound) = 0.7214, longest stretch 391
+s=5 k=15: 5502301 real stretches tested, max (sum / bound) = 0.3460, longest stretch 390
+s=6 k=20: 5294161 real stretches tested, max (sum / bound) = 0.2215, longest stretch 385
+s=7 k=25: 5054848 real stretches tested, max (sum / bound) = 0.0725, longest stretch 383
+segment lemma held on every real stretch
+       26.82 real        26.75 user         0.02 sys
+
+## w98_words.c (3n+1)
+k=1 words=2 with a faster route: 0
+k=2 words=4 with a faster route: 0
+k=3 words=8 with a faster route: 0
+k=4 words=16 with a faster route: 0
+k=5 words=32 with a faster route: 0
+k=6 words=64 with a faster route: 0
+k=7 words=128 with a faster route: 0
+k=8 words=256 with a faster route: 0
+k=9 words=512 with a faster route: 0
+k=10 words=1024 with a faster route: 0
+k=11 words=2048 with a faster route: 0
+k=12 words=4096 with a faster route: 0
+k=13 words=8192 with a faster route: 0
+k=14 words=16384 with a faster route: 0
+k=15 words=32768 with a faster route: 0
+k=16 forbidden (forward gaps) 2121212222121221  start 27955193  endpoint 17931755  time 26
+k=16 forbidden (forward gaps) 2121211222222221  start 89785337  endpoint 28796231  time 27
+k=16 forbidden (forward gaps) 2121212222121222  start 95064057  endpoint 30489238  time 27
+k=16 forbidden (forward gaps) 2121211222222222  start 224003065  endpoint 35921476  time 28
+k=16 words=65536 with a faster route: 4
+k=17 words=131072 with a faster route: 22
+backward nodes visited: 71857769
+
+## w98_words.c -DSIGN=-1 (3n-1 mirror)
+k=1 words=2 with a faster route: 0
+k=2 words=4 with a faster route: 0
+k=3 words=8 with a faster route: 0
+k=4 words=16 with a faster route: 0
+k=5 words=32 with a faster route: 0
+k=6 words=64 with a faster route: 0
+k=7 words=128 with a faster route: 0
+k=8 words=256 with a faster route: 0
+k=9 words=512 with a faster route: 0
+k=10 words=1024 with a faster route: 0
+k=11 words=2048 with a faster route: 0
+k=12 words=4096 with a faster route: 0
+k=13 words=8192 with a faster route: 0
+k=14 words=16384 with a faster route: 0
+k=15 words=32768 with a faster route: 0
+k=16 forbidden (forward gaps) 2121212222121221  start 39153671  endpoint 25114966  time 26
+k=16 forbidden (forward gaps) 2121211222222221  start 44432391  endpoint 14250490  time 27
+k=16 forbidden (forward gaps) 2121212222121222  start 39153671  endpoint 12557483  time 27
+k=16 forbidden (forward gaps) 2121211222222222  start 44432391  endpoint 7125245  time 28
+k=16 words=65536 with a faster route: 4
+k=17 words=131072 with a faster route: 22
+backward nodes visited: 71857769
+
+## w98_factors.py
+factors tested 1430 (all attain the least time for their odd count)
+min time of 52 gaps 82  min time of 53 gaps 84
+gap counts: ones 57079296007 twos 80448749305 max run of 2s in factors of length 60: 2
+      104.24 real       103.18 user         0.25 sys
+
+## w98_characterization.py
+{'paths': 220, 'all_zero': 109, 'cond1_fail': 55, 'cond2_fail_only': 56}
+characterization held on every path; deficits nonnegative and change by at most one per date
+       20.14 real        19.87 user         0.19 sys
+
+## w99_checks.py
+(1) 3n-1, seed 5: orbit [5, 7, 10, 5, 7, 10, 5] | all prefix multipliers > 1 for n<=300: True | prefix-optimal for n<=45: True
+    3n-1 seed 7 first n with multiplier <= 1: 2
+    3n-1 seed 10 first n with multiplier <= 1: 1
+    3n-1 seed 17 first n with multiplier <= 1: None
+    3n-1 cycle 5->7->10: every contiguous subpath (length <= 39, all three phases) optimal: True
+(2) 3n+1 seed 1: multiplier first below one at n = 2
+    2000 random 64-bit starts: every one fails the multiplier test, by n <= 92
+(3) deficit monotone in N: violations 0 of 26100
+(4) tie family X=9t+5: maxima 0,1,1,1,1,2 confirmed for 301 values of t
+(5) shell ratios 0.9666 0.7500 0.98963; eta = 0.01504; sum bound C0 ~ 256.7, so C = exp(C0/3) ~ 10^37
+    finite W96 version: sum 1/u_i over u_i >= B bounded by ~96.3; the trivial bound N/B = 9.112e-11; the budget needs sum 1/x_i > 3.595e-12
+
+## n113_check.py
+27B(1-E) dates below V exceed 3615985951.3265511870414693576434020960835841169705398669162179440389631792999521 -> at least 3615985952
+16B dates below V exceed 189853205.06587119827719063478881497029807021541664644905560809001911635148800 -> at least 189853206
+4z = 8599451764.44087119827719063478881497029807021541664644905560809001911635148800  E = 3.0371844404842153692695308520166899066373526331890060240963855421686746987951807E-11
