@@ -1,0 +1,8 @@
+A identity h_n(T^i x) = P_i(x) h_{i+n}(x): passed 900
+B T^j(x) >= P_j(x) x violations (map: violations/trials): {(3, 1): (0, 2000), (5, 1): (0, 2000), (3, -1): (1949, 2000)}
+lab seeds (5x+1, no repeat in 4000 steps): 40 [7, 9, 11, 21, 23, 25, 29, 31, 35, 37]
+C-F 5x+1 lab: {'runs': 320, 'one_two_ok': 320, 'i_le_i0': 320, 'three_two_exact': 320, 'four_two_ok': 320, 'two_one_agree': 40, 'Gfalse': 13}
+mirror cycle [1] length 1 lap multiplier 3/2 > 1: True ; every prefix > 1 for 3 laps: True
+mirror cycle [5, 7, 10] length 3 lap multiplier 9/8 > 1: True ; every prefix > 1 for 3 laps: True
+mirror cycle [17, 25, 37, 55, 82, 41, 61, 91, 136, 68, 34] length 11 lap multiplier 2187/2048 > 1: True ; every prefix > 1 for 3 laps: True
+3x+1 cycle (1,2): lap multiplier 3/4 < 1: True

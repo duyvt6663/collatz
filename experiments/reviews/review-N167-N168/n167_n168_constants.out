@@ -1,0 +1,11 @@
+bases 0.966591 0.75 0.989631 all < 0.99: True
+shell bound <= 6*0.99^k for k=1..5000: True
+K 0 partial sum/closed form 1.0  <=1: True
+K 10 partial sum/closed form 1.0  <=1: True
+K 100 partial sum/closed form 1.0  <=1: True
+ln(1+t)<=t and 1-exp(-r)<=r on grid (80-digit decimals): True
+w 7 m 10 K 36722 condition holds: True
+w 1000000 m 50 K 40662 condition holds: True
+w 1267650600228229401496703205376 m 200 K 56529 condition holds: True
+margin: w/(3Y) - w/(6Y) = w/(6Y) > 0, so the search for n terminates
+594/3 = 198.0 < 512 ln2 = 354.891356446692
