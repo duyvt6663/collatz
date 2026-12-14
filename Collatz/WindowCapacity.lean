@@ -37,70 +37,68 @@ lemma progression {s : Finset ℕ} {x : ℕ → ℕ} {a m : ℕ}
   simp only [id, mem_coe, mem_range, f]
   split_ifs <;> omega
 
-def turns (z j : ℕ) := (z+j*P)/Q
-def pos (z j : ℕ) := (z+j*P)%Q
+variable (G : Row)
+
+def turns (z j : ℕ) := (z+j*G.num)/G.den
+def pos (z j : ℕ) := (z+j*G.num)%G.den
 def good (z w : ℕ) : Prop :=
-  z < w ∧ w ≤ Q ∧ ∀ j ≤ 41, pos z j + (w-z) ≤ Q
+  z < w ∧ w ≤ G.den ∧ ∀ j ≤ 41, pos G z j + (w-z) ≤ G.den
 
-variable {B z w : ℕ} (A : Path B)
+variable {G} {B z w : ℕ} (A : Path G B)
 
-lemma rlt (i : ℕ) (hi : i < Q) : A.r i < Q := by
+lemma rlt (i : ℕ) (hi : i < G.den) : A.r i < G.den := by
   apply mem_range.mp
   rw [← A.perm]
   exact mem_image_of_mem _ (mem_range.mpr hi)
 
-lemma carry (z j : ℕ) :
-    pos z (j+1) + Q * turns z (j+1) = pos z j + P + Q * turns z j ∧
-    turns z (j+1) ≤ turns z j + 2 := by
-  have h := Nat.mod_add_div (z+j*P) Q
-  have h' := Nat.mod_add_div (z+(j+1)*P) Q
-  have := Nat.mod_lt (z+j*P) (by decide : Q > 0)
+lemma carry (G : Row) (z j : ℕ) :
+    pos G z (j+1) + G.den * turns G z (j+1) = pos G z j + G.num + G.den * turns G z j ∧
+    turns G z (j+1) ≤ turns G z j + 2 := by
+  have h := Nat.mod_add_div (z+j*G.num) G.den
+  have h' := Nat.mod_add_div (z+(j+1)*G.num) G.den
+  have := Nat.mod_lt (z+j*G.num) (den_pos G : G.den > 0)
   unfold pos turns
-  unfold Q P at *
-  omega
+  cases G <;> simp only [Row.den,Row.num,Window.P,Window.Q] at * <;> omega
 
-def inside (A : Path B) (z w i : ℕ) := i+41 < Q ∧ z ≤ A.r i ∧ A.r i < w
+def inside (A : Path G B) (z w i : ℕ) := i+41 < G.den ∧ z ≤ A.r i ∧ A.r i < w
 
-lemma follow (g : good z w) {i : ℕ} (hi : inside A z w i) (j : ℕ) (hj : j ≤ 41) :
-    A.r (i+j) = pos z j + (A.r i-z) := by
+lemma follow (g : good G z w) {i : ℕ} (hi : inside A z w i) (j : ℕ) (hj : j ≤ 41) :
+    A.r (i+j) = pos G z j + (A.r i-z) := by
   obtain ⟨hi,hl,hu⟩ := hi
   induction j with
   | zero =>
-    have hz : z < Q := g.1.trans_le g.2.1
+    have hz : z < G.den := g.1.trans_le g.2.1
     simp [pos, Nat.mod_eq_of_lt hz, Nat.add_sub_of_le hl]
   | succ j ih =>
     specialize ih (by omega)
     have hb := g.2.2 _ hj
-    have hc := (carry z j).1
+    have hc := (carry G z j).1
     obtain ⟨a,_,_,e⟩ := A.step (i+j) (by omega)
     have := rlt A (i+j+1) (by omega)
     rw [← add_assoc]
-    unfold Q at hi e hc hb this
-    unfold P at e hc
-    omega
+    cases G <;> simp only [Row.den,Row.num,Window.P,Window.Q] at * <;> omega
 
-lemma jump (g : good z w) {i : ℕ} (hi : inside A z w i) (j : ℕ) (hj : j < 41) :
+lemma jump (g : good G z w) {i : ℕ} (hi : inside A z w i) (j : ℕ) (hj : j < 41) :
     ∃ a : ℕ, 0 < a ∧ 2^a * A.x (i+j+1) = 3 * A.x (i+j) + 1 ∧
-      A.h (i+j+1) + a + turns z j = A.h (i+j) + turns z (j+1) := by
+      A.h (i+j+1) + a + turns G z j = A.h (i+j) + turns G z (j+1) := by
   have he := hi.1
   obtain ⟨a,ha,hx,e⟩ := A.step (i+j) (by omega)
   refine ⟨a,ha,hx,?_⟩
   have h := follow A g hi (j+1) hj
   rw [← add_assoc] at h
   rw [h,follow A g hi j hj.le] at e
-  have hc := (carry z j).1
-  unfold P Q at e hc
-  omega
+  have hc := (carry G z j).1
+  cases G <;> simp only [Row.den,Row.num,Window.P,Window.Q] at * <;> omega
 
 /-- Two starts with the same height word in one cell have identical
 division exponents. The affine constants cancel when we subtract. -/
-lemma word (g : good z w) {i k : ℕ} (hi : inside A z w i) (hk : inside A z w k)
+lemma word (g : good G z w) {i k : ℕ} (hi : inside A z w i) (hk : inside A z w k)
     (j : ℕ) (hj : j ≤ 41) (eq : ∀ t ≤ j, A.h (i+t) = A.h (k+t)) :
-    ∃ s : ℕ, s + A.h (i+j) = A.h i + turns z j ∧
+    ∃ s : ℕ, s + A.h (i+j) = A.h i + turns G z j ∧
       2^s * A.x (i+j) + 3^j * A.x k = 2^s * A.x (k+j) + 3^j * A.x i := by
   induction j with
   | zero =>
-    have hz : z < Q := g.1.trans_le g.2.1
+    have hz : z < G.den := g.1.trans_le g.2.1
     exact ⟨0, by simp [turns, Nat.div_eq_of_lt hz], by simp [add_comm]⟩
   | succ j ih =>
     obtain ⟨s,hs,he⟩ := ih (by omega) fun t ht => eq t (by omega)
@@ -119,19 +117,19 @@ lemma word (g : good z w) {i k : ℕ} (hi : inside A z w i) (hk : inside A z w k
 /-- Oddness at the far endpoint fixes one class modulo twice the
 denominator. The initial power of two in the width cancels against
 the same power in this stride. -/
-lemma capacity (hb : 0 < B) (g : good z w) (s : Finset ℕ)
+lemma capacity (hb : 0 < B) (g : good G z w) (s : Finset ℕ)
     (hs : ∀ i ∈ s, inside A z w i)
     (eq : ∀ i ∈ s, ∀ k ∈ s, ∀ t ≤ 41, A.h (i+t) = A.h (k+t))
     (H : ℕ) (hH : ∀ i ∈ s, A.h (i+41) = H) :
-    s.card ≤ cap B z w (turns z 41) H := by
+    s.card ≤ cap G B z w (turns G z 41) H := by
   rcases s.eq_empty_or_nonempty with e|ne
   · simp [e]
   obtain ⟨k,hk,hm⟩ := exists_min_image s A.x ne
-  have lt (i) (hi : i ∈ s) : i < Q := by have := (hs i hi).1; omega
-  let f := turns z 41
+  have lt (i) (hi : i ∈ s) : i < G.den := by have := (hs i hi).1; omega
+  let f := turns G z 41
   let a := A.h k + f - H
   apply progression (x := A.x) (fun i hi => A.unit i (lt i hi))
-    (A.distinct.mono (show ↑s ⊆ ↑(range Q) from fun i hi => mem_range.mpr (lt i hi)))
+    (A.distinct.mono (show ↑s ⊆ ↑(range G.den) from fun i hi => mem_range.mpr (lt i hi)))
     (a := 2^(a+1)) _ (A.x k)
   · intro i hi
     have l := hm i hi
@@ -156,21 +154,21 @@ lemma capacity (hb : 0 < B) (g : good z w) (s : Finset ℕ)
     have hh := eq k hk i hi 0 (by decide)
     simp only [add_zero] at hh
     rw [← hh] at hu'
-    have low := mul_le_mul_of_nonneg_right (Nat.cast_le (α := ℝ) |>.mpr (hs k hk).2.1) dpos.le
-    have up := mul_le_mul_of_nonneg_right (Nat.cast_le (α := ℝ) |>.mpr (hs i hi).2.2.le) dpos.le
-    have hw := width_le (h := A.h k) hb g.1.le g.2.1
+    have low := mul_le_mul_of_nonneg_right (Nat.cast_le (α := ℝ) |>.mpr (hs k hk).2.1) (dpos G).le
+    have up := mul_le_mul_of_nonneg_right (Nat.cast_le (α := ℝ) |>.mpr (hs i hi).2.2.le) (dpos G).le
+    have hw := width_le G (h := A.h k) hb g.1.le g.2.1
       (show 0 < A.x k by have := A.odd k (lt k hk); omega)
       (show 0 < A.x i by have := A.odd i (lt i hi); omega) l
       (by linarith only [hl,low]) (by linarith only [hu',up])
     rw [hv] at hw
-    have cancel_height : (2^(a+1)*v)*2^H = (v*2^(turns z 41+1))*2^(A.h k) := by
-      rw [mul_right_comm, ← pow_add, show a+1+H = turns z 41+1+A.h k by omega, pow_add]
+    have cancel_height : (2^(a+1)*v)*2^H = (v*2^(turns G z 41+1))*2^(A.h k) := by
+      rw [mul_right_comm, ← pow_add, show a+1+H = turns G z 41+1+A.h k by omega, pow_add]
       ring
     have hlt := (Nat.div_lt_iff_lt_mul (by positivity)).mp (Nat.lt_succ_of_le hw)
     apply Nat.lt_succ_of_le
     apply (Nat.le_div_iff_mul_le (by positivity)).mpr
     apply le_of_mul_le_mul_right _ (show 0 < 2^(A.h k) by positivity)
-    rw [← cancel_height, mul_right_comm (width B z w + 1)]
+    rw [← cancel_height, mul_right_comm (width G B z w + 1)]
     exact Nat.mul_le_mul_right _ hlt.le
   · exact fun h0 => (by
       have h := Nat.dvd_of_mod_eq_zero h0
