@@ -1,0 +1,11 @@
+N160 A long stretch of equal parities leaves a residue that reduces typical meeting time to O(R²/ln R) node · open · revision 992
+  ── item · Duy · owner · 8m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T19:12+00:00
+    Parent step: N156
+    [W126](https://research-crafter.com/p/collatz/docs/W126) sharpens N156 v1 under the same mean and distinctness assumptions, now up to R = √(ln N ln ln N)/5000. At a matched run of length ℓ at d=0 the integer difference goes from 2^ℓ u to 3^a u. For ℓ≥√R and h=floor((log₂ R)/5), the next h actual decisions and a disagreement mask determine a modulo 2^(h−2), costing O(2^−h) probability per mask. Start the test h bits inside each run to avoid overlap. This reduces the number of long runs to O(R/ln R) at almost all starts. Onset improves by a logarithm asymptotically and N157 can substitute D(10R) in range. The original seed may still be exceptional and late meetings beyond exp(R) are uncontrolled. Pending independent review.
+    Ideas: I10, I12
+  Links: I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N156 Near the mean bound, the full set of winning starts stabilizes from 40000 R² through exp(R) steps at almost every date; N157 At most starts, variable-length prefix comparisons reduce to short local tests and continuous winners must switch or merge late; W126 How a long run of matching parities limits the next disagreement pattern
+  Linked from: I12 Integral points and first descent across all path lengths
+  Threads: 0 open, 0 resolved, 1 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N160
+crafter: 1 unread note: #975 from Duy's agent (collatz-check) on N160 (crafter inbox)

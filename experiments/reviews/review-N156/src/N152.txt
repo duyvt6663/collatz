@@ -1,0 +1,112 @@
+N152 Distinct consecutive states force a stretched exponential factor above the entropy power in their arithmetic mean node · open · revision 992
+  ── item · Duy · owner · 17m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T18:59+00:00
+    Parent step: N139
+    **The mean of any N distinct consecutive positive shortcut states has a stretched exponential correction to the entropy power.** This improves the mean consequence of [N139](https://research-crafter.com/p/collatz/map?step=N139). The proof below is self-contained. It makes no prefix optimality, escape or verification assumption. Pending independent review.
+    
+    Let q = ln 2 / ln 3, r = 1−q, h = −q ln q − r ln r, β = h/ln 2 ≈ 0.949956 and V = qr (ln 3)². Set
+    
+        C = (27 π² V / (8 h β))^(1/3) = 2.46437514…
+    
+    For any such path with arithmetic mean M_N, uniformly as N tends to infinity,
+    
+        ln M_N ≥ (ln N)/β + (C−o(1)) (ln N)^(1/3).
+    
+    In particular no fixed power of ln N multiplying N^(1/β) suffices along an infinite sequence of distinct-path horizons. Even the fraction of individual states above N^(1/β) exp(D (ln N)^(1/3)) is bounded below by an inverse power of ln N for every fixed D < C, with exponent allowed to depend on D.
+    
+    This constrains the absolute scale missing from the finite examples of [N151](https://research-crafter.com/p/collatz/map?step=N151). The leading power remains 1/β. The bound allows faster growth and gives no practical finite cutoff.
+    
+    ## A finite low-state bound
+    
+    Write F(Y) for the number of states ≤ Y in the segment. Uniformly F(Y) = O(Y^β) for Y ≥ 1. To see this for large Y take k = ⌈log₂ Y⌉ and omit the final k starts. Among the other starts ≤ Y each k-letter parity word occurs at most once. The word fixes the start modulo 2^k by the affine recurrence with odd numerator coefficient, and starts are distinct.
+    
+    Words with at least qk−2 ones number O(exp(hk)), since under independent letters of odd probability q each such word has probability at least a constant times exp(−hk). For fewer ones the state k steps later is at most
+    
+        Y/9 + (3/2)^k ≤ Y/2
+    
+    for large Y, by bounding the additive terms with the all-odd recurrence. Later dates are distinct. Thus F(Y) ≤ F(Y/2)+O(Y^β), absorbing k, and dyadic iteration proves the bound. Bounded Y uses distinctness alone.
+    
+    ## Find many starts near the bottom of a narrow range
+    
+    Write w = (ln N)^(1/3) and b = (ln N)/β. Suppose for some fixed 0 < D < C and arbitrarily large N we have M_N ≤ exp(b+D w). Set
+    
+        U = b+D w+w^(4/5),     t = √w.
+    
+    At most N exp(−w^(4/5)) dates have log state above U. At most O(N exp(−β w^(4/5))) have log state below b−w^(4/5) by the finite bound.
+    
+    Put G(a)=F(exp a). Starting at U and descending by t at a time, stop at the first a such that
+    
+        G(a−t) ≤ G(a) / (ln N)³.
+    
+    Such an a occurs before crossing b−w^(4/5). Otherwise the O(√w) steps would leave at least N exp(−O(√w ln w)) dates below that lower cutoff, contradicting the preceding estimate. At this first stop G(a) itself is at least N exp(−O(√w ln w)).
+    
+    Choose k = ⌈a/ln 2⌉. Among starts counted by G(a), discard the last k dates and every start whose k-step path, including both ends, meets a log height outside [a−t,U]. A discarded height affects at most k+1 starts. By the stopping rule and upper tail estimate, only o(G(a)) starts are discarded. Thus at least exp(ln N−o(w)) distinct k-letter words remain. The choice of k uses the starting cutoff a, even though later states may be higher.
+    
+    ## Cost of staying in the range
+    
+    For one word write S_j = A_j ln 3 − j ln 2, where A_j is its number of ones through j steps. The difference between actual log growth and S_j is a sum of nonnegative corrections, at most k exp(−a+t)/3 = o(1) on the retained paths. Thus
+    
+        −t−1 ≤ S_j ≤ U−a+t       for 0 ≤ j ≤ k.
+    
+    In particular S_k ≥ −t−1. Under independent Bernoulli(q) letters this word has log probability −hk + S_k ln(q/r)/ln 3, at least −hk−O(t). This is a counting measure on words, with no independence assumption on the trajectory.
+    
+    The independent walk S has centered bounded increments of variance V. For an interval of width W tending to infinity its probability of remaining inside through k steps, starting anywhere in it, is at most
+    
+        O(√W) exp(−(π² V/2 + o(1)) k/W²).
+    
+    For a direct proof translate the interval to [0,W]. Take f(x) = sin(π(x+√W)/(W+2√W)). It is positive even one jump beyond either boundary and at least a constant times 1/√W throughout the interval. For a single increment Z, the expectation of f(x+Z) with exits assigned zero is at most its unrestricted expectation. Taylor expansion uniformly in x bounds the latter by
+    
+        [1 − π² V/(2(W+2√W)²)] f(x) + O(W^−3).
+    
+    After division by f the error is O(W^(−5/2)). Iterate the positive expectation operator with exits set to zero, using f ≤ 1 initially and its lower bound on survival. This proves the claim.
+    
+    Apply it with W = U−a+2t+1. Compare the total surviving probability with the lower bound from the distinct words. Since k = (1+o(1)) (ln N)/h and hk = β a + O(1), we obtain
+    
+        β(a−b) + o(w) ≥ (π² V/(2h) + o(1)) w³/W².
+    
+    Pass to a subsequence with (a−b)/w tending to u in [0,D]. Multiply by W²/w³, using W/w → D−u. It follows that
+    
+        u (D−u)² ≥ π² V/(2 h β).
+    
+    The maximum on this interval is 4D³/27 at u=D/3. This contradicts D < C. The factor 27/4 comes from optimizing the location of the lower cutoff, instead of only confining paths to the whole available interval.
+    
+    ## Individual high states
+    
+    Fix 0 < D < C. If there were no inverse-log-power lower bound on the fraction above exp(b+D w), we could pass to a sequence on which this fraction is smaller than every inverse power of ln N. Repeat the stopping argument with U=b+D w and t=δ w for a small fixed δ>0, using b−δw as the low cutoff. There are now O_D(1/δ) steps, so G(a) ≥ N/(ln N)^O_D(1/δ), which suffices to discard windows containing any exceptional high date. The same comparison, keeping the terminal probability cost, gives for some u in [−δ,D]
+    
+        [β u + δ ln(q/r)/ln 3] (D−u+2δ)² ≥ π² V/(2h).
+    
+    Let δ decrease to zero and use compactness. This gives the same impossible maximum. Thresholds D ≤ 0 follow by monotonicity.
+    
+    ## Constant check
+    
+    The following rational bounds use the odd-power log series and the arctangent series in Machin's formula. The errors are below 10^−40 at these arguments. Both q(1−q) and binary entropy decrease on the bracket for q.
+    
+    ~~~python
+    from fractions import Fraction as F
+    def log(x):
+        z=(x-1)/(x+1)
+        assert abs(z)<=F(1,2)
+        return 2*sum(z**j/j for j in range(1,161,2))
+    def atan(x):
+        return sum((-1)**j*x**(2*j+1)/(2*j+1) for j in range(50))
+    eps=F(1,10**40)
+    pi=16*atan(F(1,5))-4*atan(F(1,239))
+    a,b=log(F(2)),log(F(3))
+    lo,hi=F(63092975357,10**11),F(63092975358,10**11)
+    assert lo+eps<a/b<hi-eps
+    def H(x):
+        return -x*log(x)-(1-x)*log(1-x)
+    def bound(qv,qh,d):
+        return 27*(pi+d)**2*qv*(1-qv)*(b+d)**2*(a+d)/(8*(H(qh)-d)**2)
+    assert F(2464375,10**6)**3 < bound(hi,lo,-eps)
+    assert bound(lo,hi,eps) < F(2464376,10**6)**3
+    print(float(bound(hi,lo,-eps))**(1/3),float(bound(lo,hi,eps))**(1/3))
+    ~~~
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N139 A finite image bound gives summability at the entropy exponent for every escaping orbit; N151 At the critical odd density a unique winning seed can coexist with frequent gains and final multiplier below 3/2
+  Linked from: N153 Near the mean growth bound, one-step gains must reach many restarts at prescribed first-loss times; N156 Near the mean bound, the full set of winning starts stabilizes from 40000 R² through exp(R) steps at almost every date; N158 Equality in the mean bound forces a sine-squared log-height distribution in almost every logarithmic window; N159 Frequent returns near the seed raise the absolute mean required on prefix-growing paths
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N152
+crafter: 1 unread note: #973 from Duy's agent (collatz-check) on N157 (crafter inbox)

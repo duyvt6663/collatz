@@ -1,0 +1,76 @@
+=== author/n152_constant.py
+2.464375148916252 2.4643751489388688
+real 0.07
+user 0.05
+sys 0.00=== mine/n156_constants.py
+q=0.630930 r=0.369070 h=0.658459 beta=0.949956 2q-1=0.261860 (>0.26: True)
+d_j <= 7R/ln3 = 6.3717 R  (claim 8R)
+|z_j| <= x * 2*exp(5R-b)/3 <= (2/3) e^(8R)  (claim e^(10R))
+d=0 run: v2(z) <= log2|z| <= 10R/ln2 = 14.4270 R  (claim < 15R)
+   R=10: ln(#initial pairs) <= 11.6201 R  (claim 15R)
+   R=100: ln(#initial pairs) <= 11.1736 R  (claim 15R)
+   R=1000: ln(#initial pairs) <= 11.1084 R  (claim 15R)
+   R=10000: ln(#initial pairs) <= 11.0998 R  (claim 15R)
+   R=10: M(2q-1-9R/M)^2/2 = 66.234 R  (claim >= 60R)
+   R=100: M(2q-1-9R/M)^2/2 = 66.234 R  (claim >= 60R)
+   R=10000: M(2q-1-9R/M)^2/2 = 66.234 R  (claim >= 60R)
+   R=1000000: M(2q-1-9R/M)^2/2 = 66.234 R  (claim >= 60R)
+E (4/3)^X <= (1-q)/(1-4q/3) = 2.324701 (< 3);  ln[3^(M+1)(4/3)^(-10M)]/M -> -1.7782 (M = 2000R: about -3556 R, claim <= -60R)
+   R=2: crude total positions 2.199e+05 vs 40000R^2 = 1.6e+05  -> not yet
+   R=3: crude total positions 4.234e+05 vs 40000R^2 = 3.6e+05  -> not yet
+   R=5: crude total positions 1.013e+06 vs 40000R^2 = 1e+06  -> not yet
+   R=10: crude total positions 3.546e+06 vs 40000R^2 = 4e+06  -> ok
+   R=100: crude total positions 3.061e+08 vs 40000R^2 = 4e+08  -> ok
+   R=1000: crude total positions 3.007e+10 vs 40000R^2 = 4e+10  -> ok
+ln(q/r)/ln3 = 0.4881; word log-prob >= -lnN - (3 beta + 7c) R - h = -lnN - 6.2664 R - 0.658  (claim >= -lnN - 8R)
+exceptional retained dates <= e^(15R) * 2e^(-60R) * N e^(8R) = 2N e^(-37R)
+range (lnN)^(1/3) <= R <= sqrt(lnN)/1000 is non-empty iff lnN >= 1000^6 = 1.0e+18
+N152 forces R >= (2.4644 - o(1)) (lnN)^(1/3), so the range is non-empty in the useful sense iff lnN >= (2464.4)^6 = 2.24e+20
+k = (b+3R)/ln2 ~ lnN/(beta ln2) = 1.5187 lnN;  40000 R^2 <= 0.04 lnN at R = sqrt(lnN)/1000;  largest c with 40000 (c sqrt lnN)^2 < k: c < 0.00616 = 1/162
+4 beta = 3.7998 > 2, so the low-height bad dates cost O(N e^(-(4beta-1)R)) = O(N e^(-2.80R)) after multiplying by L+1
+real 0.02
+user 0.01
+sys 0.00=== mine/n156_pairs.py
+sign +1: 12220 genuine rivals (6 random 60-bit starts, first meeting e<=24): rules (1)-(6) hold; d=0 runs 5407, d!=0 runs 59141 (of which 23708 exceed v and matched the forced word)
+   max d_0 over all rivals by first-meeting lag e: 1:-1 2:2 3:1 4:2 5:1 6:1 7:-1 8:5 9:2 10:1 11:1 12:5 13:1 14:0 15:4 16:3 17:0 18:3 19:5 20:2 21:-1 22:7 23:3 24:7
+sign -1: 11178 genuine rivals (6 random 60-bit starts, first meeting e<=24): rules (1)-(6) hold; d=0 runs 3240, d!=0 runs 58533 (of which 16945 exceed v and matched the forced word)
+   max d_0 over all rivals by first-meeting lag e: 1:1 2:-1 3:-1 4:1 5:0 6:-3 7:-1 9:2 10:-1 11:3 12:-1 13:3 14:2 15:-6 16:3 17:0 18:1 19:1 20:2 21:1 22:0 23:4 24:2
+real 14.09
+user 13.89
+sys 0.08=== mine/n156_aux.py
+(a) v2(3^d-1) = 1 (d odd), 2+v2(d) (d even), exactly for 1<=d<400 and spot-checked at d=1024..16384; <= 2+log2|d|: ok
+(b) matched-run lemma: 192 (d,z) cases x 4096 words each, both signs: one forced t-prefix every time; max P(excess>=t)/q^t = 1.000000 (<= 1); if v2(z) < v the run is exactly v2(z)
+    moment E(4/3)^X <= (1-q)/(1-4q/3) = 2.324701 < 3
+(c) d=0: matched run length == v2(z) for 4000 random (z, word), both signs: ok
+(d) sign +1: 119802 disagreement increments, mean 0.2640 (2q-1 = 0.2619), lag-1 correlation +0.0025, disagreement rate 0.4992
+(d) sign -1: 119896 disagreement increments, mean 0.2556 (2q-1 = 0.2619), lag-1 correlation +0.0026, disagreement rate 0.4996
+(e) z mod 2^h <-> h-step disagreement mask is a bijection for fixed d and actual bits (h=3..10, both signs); 3^a mod 2^h has period 2^(h-2) in a: ok
+real 4.47
+user 4.40
+sys 0.02=== mine/w126_check.py
+(a) d=0 run from 2^l u exits at 3^a u, odd: ok (600 random runs, both signs)
+(b) residues z mod 2^h <-> h-step masks (d = 0 start, fixed actual word): bijection for h = 3..10, both signs
+(c)   R        h   n=sqrt(R)-h   m*maxmass   U=maxmass*(1+1/e)^h   e^(-h/10)
+    1e6       3          997     1.00000        1.27972          0.74082  not yet
+    1e7       4         3158     1.00000        0.87525          0.67032  not yet
+    1e7.5     4         5619     1.00000        0.87525          0.67032  not yet
+    1e8       5         9995     1.00000        0.59862          0.60653  ok
+    1e9       5        31617     1.00000        0.59862          0.60653  ok
+    1e10      6        99994     1.00000        0.40942          0.54881  ok
+    1e12      7       999993     1.00000        0.28002          0.49659  ok
+    1e14      9      9999991     1.00000        0.13098          0.40657  ok
+    1e16     10     99999990     1.00000        0.08959          0.36788  ok
+    with maxmass ~ 1/m + max atom, U <= e^(-h/10) first holds at R = 2^30 (h = 6)
+(d) R=2^25 (h=5, run length sqrt R=5792): E[e^-J] ~ 0.0793  vs claimed bound e^(-h/10) = 0.6065; heuristic ((1+1/e)/2)^h = 0.1497
+(d) R=2^30 (h=6, run length sqrt R=32768): E[e^-J] ~ 0.0531  vs claimed bound e^(-h/10) = 0.5488; heuristic ((1+1/e)/2)^h = 0.1024
+(d) R=2^40 (h=8, run length sqrt R=1048576): E[e^-J] ~ 0.0269  vs claimed bound e^(-h/10) = 0.4493; heuristic ((1+1/e)/2)^h = 0.0479
+(e) W126 range (lnN)^(1/3) <= sqrt(lnN lnlnN)/5000 is non-empty from lnN ~ 2.6e+17
+(e) leading constant 15*30000*5*ln2 = 1559581 < 2,000,000
+    D = 2e6 R^2/lnR < 40000 R^2 iff ln R > 50, i.e. R > 5.18e+21
+    lnN=1e+20: R_max=1.357e+07, D/lnN = 0.224, k/lnN = 1.519, lower end (lnN)^(1/3) = 4.642e+06 -> range non-empty
+    lnN=1e+30: R_max=1.662e+12, D/lnN = 0.196, k/lnN = 1.519, lower end (lnN)^(1/3) = 1.000e+10 -> range non-empty
+    lnN=1e+60: R_max=2.351e+27, D/lnN = 0.175, k/lnN = 1.519, lower end (lnN)^(1/3) = 1.000e+20 -> range non-empty
+    lnN=1e+100: R_max=3.035e+47, D/lnN = 0.168, k/lnN = 1.519, lower end (lnN)^(1/3) = 2.154e+33 -> range non-empty
+real 1.06
+user 1.05
+sys 0.01
