@@ -1,0 +1,134 @@
+# Outputs (review-W120-W121-N143-N144), run 14 December 2026, Python 3
+
+## author/w120_replay.py (W120 replay, verbatim)
+36107 10847 16
+26059 6959 13
+(all assertions pass; 0.02 s)
+
+## author/w121_reproduction.py (W121 exact reproduction, verbatim)
+5750 10 0.9825755742699164 728.932819843839 0.9630890887183073 62869.35080824587
+5780 13 0.9969590400115679 4404.68281923625 0.7364446036586823 54245.61485418658
+5785 15 0.999389599355958 22140.97710642999 0.9273691238327115 992623.9349323472
+(all assertions pass, including list sizes (842,48),(242,42),(135,40); 1.4 s, 18 MB)
+
+## mine/lists_int.py 1
+sign 1 D words 842 max L 48 max L of a rejected extension 52
+gap >=5 (all residues), long gap at bad residue: always beaten within 5 steps
+E words 242 max L 42
+R words 135 max L 40
+E\R words 107 cases 1498 without a mark at a start of w: 0
+R words still directly beaten in some (j in {1,7}) context: 32
+D re-test on fresh lifts, mismatches: 0
+residue-method lists for this sign: 842 242 135
+integer lists equal residue lists: True True True
+python3 lists_int.py 1  7.99s user 0.05s system 99% cpu 8.096 total
+## mine/lists_int.py -1
+sign -1 D words 842 max L 48 max L of a rejected extension 52
+gap >=5 (all residues), long gap at bad residue: always beaten within 5 steps
+E words 242 max L 42
+R words 135 max L 40
+E\R words 107 cases 1498 without a mark at a start of w: 0
+R words still directly beaten in some (j in {1,7}) context: 32
+D re-test on fresh lifts, mismatches: 0
+residue-method lists for this sign: 842 242 135
+integer lists equal residue lists: True True True
+python3 lists_int.py -1  8.13s user 0.04s system 99% cpu 8.225 total
+## mine/markfree_dfs.py 22 1   (134 s)
+sign 1 NMAX 22
+0 classes 3 distinct strings 1 bound 54*t^-n = 54.0 ratio 0.0185
+1 classes 6 distinct strings 2 bound 54*t^-n = 93.3 ratio 0.0214
+2 classes 12 distinct strings 4 bound 54*t^-n = 161.4 ratio 0.0248
+3 classes 22 distinct strings 8 bound 54*t^-n = 278.9 ratio 0.0287
+4 classes 39 distinct strings 15 bound 54*t^-n = 482.1 ratio 0.0311
+5 classes 69 distinct strings 27 bound 54*t^-n = 833.4 ratio 0.0324
+6 classes 122 distinct strings 48 bound 54*t^-n = 1440.7 ratio 0.0333
+7 classes 214 distinct strings 85 bound 54*t^-n = 2490.4 ratio 0.0341
+8 classes 374 distinct strings 150 bound 54*t^-n = 4304.9 ratio 0.0348
+9 classes 651 distinct strings 263 bound 54*t^-n = 7441.6 ratio 0.0353
+10 classes 1132 distinct strings 459 bound 54*t^-n = 12863.5 ratio 0.0357
+11 classes 1966 distinct strings 798 bound 54*t^-n = 22236.0 ratio 0.0359
+12 classes 3413 distinct strings 1386 bound 54*t^-n = 38437.3 ratio 0.0361
+13 classes 5914 distinct strings 2401 bound 54*t^-n = 66443.1 ratio 0.0361
+14 classes 10232 distinct strings 4153 bound 54*t^-n = 114854.1 ratio 0.0362
+15 classes 17672 distinct strings 7171 bound 54*t^-n = 198537.8 ratio 0.0361
+16 classes 30474 distinct strings 12363 bound 54*t^-n = 343194.2 ratio 0.036
+17 classes 52474 distinct strings 21283 bound 54*t^-n = 593248.4 ratio 0.0359
+18 classes 90239 distinct strings 36591 bound 54*t^-n = 1025494.2 ratio 0.0357
+19 classes 155015 distinct strings 62839 bound 54*t^-n = 1772678.0 ratio 0.0354
+20 classes 266065 distinct strings 107823 bound 54*t^-n = 3064266.2 ratio 0.0352
+21 classes 456357 distinct strings 184883 bound 54*t^-n = 5296916.5 ratio 0.0349
+22 classes 782283 distinct strings 316840 bound 54*t^-n = 9156294.8 ratio 0.0346
+parse failures: {} {}
+W120 (observed): after 3, twos before the first 1: {0: 191229, 1: 55611, 2: 14305, 3: 3894}  after 4: {0: 96654, 1: 26518}
+W120 (y's run not observed through a+2): {0: 64390, 1: 16753, 2: 5119, 3: 1876, 4: 615} {0: 28780, 1: 9657, 2: 3244}
+## mine/markfree_dfs.py 20 -1   (36 s)
+sign -1 NMAX 20
+0 classes 3 distinct strings 1 bound 54*t^-n = 54.0 ratio 0.0185
+1 classes 6 distinct strings 2 bound 54*t^-n = 93.3 ratio 0.0214
+2 classes 12 distinct strings 4 bound 54*t^-n = 161.4 ratio 0.0248
+3 classes 22 distinct strings 8 bound 54*t^-n = 278.9 ratio 0.0287
+4 classes 39 distinct strings 15 bound 54*t^-n = 482.1 ratio 0.0311
+5 classes 69 distinct strings 27 bound 54*t^-n = 833.4 ratio 0.0324
+6 classes 122 distinct strings 48 bound 54*t^-n = 1440.7 ratio 0.0333
+7 classes 214 distinct strings 85 bound 54*t^-n = 2490.4 ratio 0.0341
+8 classes 374 distinct strings 150 bound 54*t^-n = 4304.9 ratio 0.0348
+9 classes 651 distinct strings 263 bound 54*t^-n = 7441.6 ratio 0.0353
+10 classes 1132 distinct strings 459 bound 54*t^-n = 12863.5 ratio 0.0357
+11 classes 1966 distinct strings 798 bound 54*t^-n = 22236.0 ratio 0.0359
+12 classes 3413 distinct strings 1386 bound 54*t^-n = 38437.3 ratio 0.0361
+13 classes 5914 distinct strings 2401 bound 54*t^-n = 66443.1 ratio 0.0361
+14 classes 10232 distinct strings 4153 bound 54*t^-n = 114854.1 ratio 0.0362
+15 classes 17672 distinct strings 7171 bound 54*t^-n = 198537.8 ratio 0.0361
+16 classes 30474 distinct strings 12363 bound 54*t^-n = 343194.2 ratio 0.036
+17 classes 52474 distinct strings 21283 bound 54*t^-n = 593248.4 ratio 0.0359
+18 classes 90239 distinct strings 36591 bound 54*t^-n = 1025494.2 ratio 0.0357
+19 classes 155015 distinct strings 62839 bound 54*t^-n = 1772678.0 ratio 0.0354
+20 classes 266065 distinct strings 107823 bound 54*t^-n = 3064266.2 ratio 0.0352
+parse failures: {} {}
+W120 (observed): after 3, twos before the first 1: {0: 55315, 1: 15570, 2: 3865, 3: 974}  after 4: {0: 27748, 1: 7445}
+W120 (y's run not observed through a+2): {0: 21820, 1: 5766, 2: 1815, 3: 652, 4: 213} {0: 9892, 1: 3346, 2: 1129}
+python3 markfree_dfs.py 20 -1  35.27s user 0.09s system 97% cpu 36.209 total
+## mine/segments_all.py 15 1
+sign 1 n 15 classes 98304 {'ok': 341471, 'marks': 261597} {}
+python3 segments_all.py 15 1  6.07s user 0.01s system 99% cpu 6.128 total
+## mine/segments_all.py 13 -1
+sign -1 n 13 classes 24576 {'ok': 71580, 'marks': 51610} {}
+python3 segments_all.py 13 -1  0.98s user 0.01s system 97% cpu 1.012 total
+## mine/constants_w120_w121.py   (2.3 s)
+lists identical for 3n+1 and 3n-1: 842 242 135
+t=0.575 d=10: A=2.3102 Z=0.982576 G=728.93 r=0.9631 C=62869.4 (2^20=1048576) fixed-length=48.659
+t=0.578 d=13: A=2.3450 Z=0.996959 G=4404.68 r=0.7364 C=54245.6 (2^20=1048576) fixed-length=52.062
+t=0.5785 d=15: A=2.3509 Z=0.999390 G=22140.98 r=0.9274 C=992623.9 (2^20=1048576) fixed-length=52.657
+Z(t)=1 at t*=0.578625 -> P limit 1/(-log2 t*) = 1.26695, s-limit 0.789299
+P 1.2 ['0.34967%', '0.32673%', '0.29148%'] max 0.34967%
+P 1.25 ['0.01634%', '0.07032%', '0.06926%'] max 0.07032%
+P threshold 1/(-log2 .5785) = 1.266446 ; s threshold -log2 .5785 = 0.789611
+n=103, m=N: log2 m - 20 + n log2 t = -64.57
+n=103, m=N: log2 m - 20 + n log2 t = -63.79
+n=103, m=N: log2 m - 20 + n log2 t = -63.66
+N=1e6 bound M_N/N >= -0.080120
+N=1e12 bound M_N/N >= -0.038455
+N=1e30 bound M_N/N >= -0.013455
+N=1e100 bound M_N/N >= -0.001593
+sign 1 alternative ending verified on 99997 odd y < 400001
+sign 1 recovery bound: max lhs/rhs over 5000 random words = 0.792968
+sign 1 descent bound: max ratio 0.999997
+sign -1 alternative ending verified on 100002 odd y < 400001
+sign -1 recovery bound: max lhs/rhs over 5000 random words = 0.758553
+sign -1 descent bound: max ratio 0.999994
+111/64 = 111/64  3/4 = 3/4
+python3 -u constants_w120_w121.py  2.26s user 0.02s system 99% cpu 2.295 total
+## mine/boundary_and_mirror_cycles.py 20   (45 s)
+n 20 {'windows with an exceptional run': 247142, 'exceptional run in E but not in R': 3970}
+map 3n-1 start 1: marks in the first 120 steps (improvements up to 52 steps): 0
+map 3n-1 start 5: marks in the first 120 steps (improvements up to 52 steps): 0
+map 3n-1 start 17: marks in the first 120 steps (improvements up to 52 steps): 22
+map 3n+1 start 1: marks in the first 120 steps (improvements up to 52 steps): 39
+python3 boundary_and_mirror_cycles.py 20  40.64s user 0.23s system 89% cpu 45.417 total
+## positivity of the finite-N bound (log2 N - 20 + ceil(P log2 N) log2 t > 0, m ~ N)
+P=1.2 t=0.575 d=10: first positive at log2 N = 480 (N ~ 10^144.5)
+P=1.2 t=0.578 d=13: first positive at log2 N = 395 (N ~ 10^118.9)
+P=1.2 t=0.5785 d=15: first positive at log2 N = 385 (N ~ 10^115.9)
+P=1.25 t=0.575 d=10: first positive at log2 N = 9796 (N ~ 10^2948.9)
+P=1.25 t=0.578 d=13: first positive at log2 N = 1752 (N ~ 10^527.4)
+P=1.25 t=0.5785 d=15: first positive at log2 N = 1544 (N ~ 10^464.8)

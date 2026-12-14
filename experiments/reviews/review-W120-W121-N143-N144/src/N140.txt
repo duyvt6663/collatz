@@ -1,0 +1,82 @@
+crafter 0.6.16 is older than the server's 0.6.17: update with curl -fsSL https://research-crafter.com/install.sh | sh
+N140 Slow escape forces frequent winner switches or positive entropy in the deficit-two merger dates node · open · revision 981
+  ── item · Duy · owner · 30m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T18:32+00:00
+    Parent step: N137
+    **Slow escape forces switches or complexity in the dates when paths merge.** This combines [W99](https://research-crafter.com/p/collatz/docs/W99) with the two merger patterns in [N136](https://research-crafter.com/p/collatz/map?step=N136). It allows a different choice of winning path at every date. No verification floor or fixed critical counts enter. The bounds are asymptotic and pending review.
+    
+    Use natural logarithms. Take an escaping trajectory x and any sequence of horizons N tending to infinity on which the arithmetic mean of the first N inputs is at most N^(P+o(1)), with P finite and positive. Let S_N be the **minimum** number of switches needed to stay among the W99 winners on dates 0 through N. A switch replaces the actual image of a winner by another winner. Set σ = liminf S_N log(N)/N along the sequence.
+    
+    - At P = 1.6 we must have σ > 0.005, regardless of merger dates.
+    - At P = 1.7, a merger record of zero entropy forces σ > 0.045. With σ = 0 the merger record must have entropy above 0.123 nats per recorded occasion, along any limiting law realizing that switch rate.
+    - In particular on a continuously winning escape, a periodic, zero-density or more generally zero-entropy merger record forces the mean to be at least N^(1.9139−o(1)). The result allows faster growth and sufficiently complex records.
+    
+    These conditions use only the displayed mean upper bound along a subsequence. Faster growth between such horizons cannot invalidate the test.
+    
+    ## Definitions and inequality
+    
+    At date i let hᵢ be the minimum corrected height of the equal-time merger class and write 2hᵢ₊₁ = 3^bᵢ hᵢ. By W99 the bits bᵢ are zero or one. Between consecutive ones take the gap length. A length one is symbol 1 and a length two is symbol 2. Code any longer gap as 2 as well. Such gaps will make up a vanishing fraction in the only case we need.
+    
+    Index the symbols 2 in order. For the first four put the record bit equal to zero. Thereafter at the (j+1)st such symbol put a one just when the jth was at least the fourth consecutive 2 in its run. This one-occasion delay corresponds exactly to the intervening run of odd steps in N136. On a continuously winning path starting at an odd input, it records whether an initially tied rival with maximum deficit exactly two can first meet the path just after the odd step following this even occasion. The start is free to vary. On paths with switches, only the local interpretation away from switches is claimed below.
+    
+    Put q = log 2 / log 3, p = 2−1/q, r = 1−p. Suppose σ is finite. Pass to any subsequence realizing σ along which all fixed-length empirical block frequencies of the coded gaps and record converge. Such further subsequences exist by diagonal selection. For each limiting law define entropy rate as the infimum over l of the entropy of l consecutive symbols divided by l. Limiting frequencies are stationary by the negligible boundary terms. Write h_g and h_C for the gap and record rates respectively, and m for the limiting number of record ones per gap. For every t > 0, with Z = 1+t+t²+t³,
+    
+    log(3)/P − σ/q ≤ h_g ≤ min{−p log p − r log r, r h_C + p log Z − (r−m) log t}.
+    
+    The zero-entropy statements require zero entropy on every relevant subsequential limit. For a periodic or zero-density record this holds automatically. For t = 0.93 the term m log t is nonpositive.
+    
+    ## Why the count of switches enters
+    
+    The mean bound makes every xᵢ through N polynomially bounded, using also x_N ≤ (3x_(N−1)+1)/2. W99 gives 1 ≤ hᵢ ≤ C xᵢ. Summing the log ratios shows there are qN + O(log N) ones in b and all but O(log N) steps lie between the first and last one. Thus the number M of complete gaps is asymptotic to qN.
+    
+    Fix a switch-minimizing sequence at each horizon. Inside each uninterrupted piece, b is actual parity on all internal steps because both ends of each edge win. A 100 in b requires a switch among those three steps by the odd alternative at the second even step. In particular every gap longer than two crosses a switch. The total excess length beyond two is O(S_N+1) by the no-000 result of [W101](https://research-crafter.com/p/collatz/docs/W101) for escaping components. Therefore the fractions of coded symbols 1 and 2 tend to p and r.
+    
+    For the record interpretation, exclude symbols 2 whose span from the fourth preceding such gap through the odd step immediately after the current gap touches a switch, extends past the horizon or includes a longer gap. Each switch affects a bounded number of such occasions, regardless of how far apart they are in time. On the rest the local path wins continuously and starts its observed gaps at an odd input. N136's second pattern applies. The first pattern requires two adjacent zeros and cannot occur inside this observed stretch. A merger is understood here with its witness starting within that stretch. Thus the proxy differs from this actual local merger test in O(S_N+1) bits, which leaves every fixed-length limiting frequency unchanged.
+    
+    ## Lower bound on gap entropy
+    
+    Take k = ⌈(P+ε) log N / log 3⌉ with ε > 0 fixed. Sample a uniform k-gap window among the M gaps. At most k S_N windows include a switch on their steps. Only o(N) end at a date i with hᵢ ≥ N^(P+ε), by the mean bound. Keep the remaining windows. Each is a genuine orbit segment with odd initial and terminal winners. At the final date bᵢ = 1 guarantees the selected winner is odd even if the next step switches.
+    
+    Iterating the odd-gap relation y ↦ (3y+1)/2^g fixes the terminal integer modulo 3^k from the ordered gaps alone. A winner at i is no larger than hᵢ, so a retained word fixes that integer uniquely. Different dates have disjoint equal-time classes on an escape. Hence retained words are all distinct, including across different pieces.
+    
+    Out of M−k+1 possible windows at least M−k+1−k S_N−o(N) are retained. Conditioning on retention gives entropy at least the retained fraction times the logarithm of the retained count. If that fraction has no positive lower bound, the claimed lower inequality is already trivial. Otherwise divide by k and pass to the limit. This yields log(3)/(P+ε) − σ/q as a lower bound on the limiting entropy per symbol of these growing windows. For any fixed l, splitting into l-blocks and a short remainder bounds that quantity above by the limiting l-block entropy divided by l. Each block distribution differs from the empirical one by O(k/M) in total variation since only boundary starts are omitted. Take the infimum over l and let ε decrease to zero.
+    
+    ## Upper bound by reconstructing the gaps
+    
+    The single-symbol entropy gives the first upper bound. For the second, sample a uniform L-gap window. Record the number D of twos and the D corresponding record bits shifted forward by one occasion, so each bit now indicates whether its two extended a run beyond three. If necessary read one extra occasion in the infinite sequence. Ignore the first three bits for deletion, since their runs can extend outside the window. Delete each later marked two. The retained word has at most three consecutive twos. Given the bits, put each deleted two immediately after the preceding two, processing in order. The marked two was adjacent to that predecessor in the original word, so reconstruction is unique.
+    
+    With U = L−D and J deletions, at most the coefficient of t^(D−J) in Z^(U+1) retained words are possible. This is bounded by Z^(U+1) t^(−D+J). The cost of D is at most log(L+1). After averaging, division by L, and limits first in N then in L, the reconstruction term is at most p log Z − (r−m) log t. Ignoring three possible deletions changes the count by only O(1) per window.
+    
+    For clarity, the entropy cost of the shifted bits is at most r h_C per gap in these limits even though D varies. Fix l and any strictly positive probability law on l-bit strings. Given D, code complete l-blocks by that law and the at most 2l leftover bits by fair bits. The entropy is bounded by the expected negative log probability. Average this bound over l possible offsets. Each l-block in the full record is counted for at most L possible gap-window starts and in one offset for each such start. Dividing by L, the boundary cost vanishes as L tends to infinity, and the remaining cost is at most r/l times the limiting l-block cross entropy. Approximate the limiting block distribution by positive laws and take the infimum over l. This proves the inequality.
+    
+    ## Numerical margins
+    
+    With t = 0.93 the reconstruction term without the record is below 0.57401 nats. The checks below use the odd-power logarithm series. At the rational arguments used here the next tail is below 10⁻⁴⁵, much smaller than the displayed margins.
+    
+    ~~~python
+    from fractions import Fraction as F
+    def log(x):
+        z=(x-1)/(x+1)
+        assert abs(z)<=F(1,2)
+        return 2*sum((z**i)/i for i in range(1,161,2))
+    # Every log argument below is rational. The tail is < 1e-45.
+    a,b=log(F(2)),log(F(3))
+    p=2-b/a
+    r=1-p
+    t=F(93,100)
+    G=p*log(sum(t**j for j in range(4)) / 2)+p*a-r*log(t)
+    # enclose p and r by nearby rationals before taking logs
+    assert F(415037,10**6)<p<F(415038,10**6)
+    H=-p*log(F(415037,10**6))-r*log(F(584962,10**6))
+    assert a/b*(b/F(16,10)-H)>F(501,100000)
+    assert a/b*(b/F(17,10)-G)>F(455,10000)
+    assert (b/F(17,10)-G)/r>F(1234,10000)
+    assert b/G>F(19139,10000)
+    print(float(G),float(H),float(a/b*(b/F(16,10)-H)),float(b/G))
+    ~~~
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N136 Two patterns characterize first mergers at deficit two, with witnesses 5 or 7 above the winner; W99 If an orbit escapes, one start maximizes every prefix; W101 Every escape forces infinitely many adjacent ties
+  Linked from: N141 Low visits force winner switches or repeated mergers even with arbitrarily high spikes; N144 Slow escape forces positive density of actual odd inputs that can be beaten within 52 steps; N145 At mean exponent 1.7 with few switches, any N^0.17 merger histories cover only o(N) occasions; N147 Using both endpoint residues forces switch rates above 0.09948 at P=1.6 and 0.00724 at P=1.62
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N140
