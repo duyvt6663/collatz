@@ -1,0 +1,7 @@
+[(19, 229530), (20, 28577), (21, 3583), (22, 479), (23, 51), (24, 5), (25, 1)]
+maximum and smallest witness 25 33126589661139282692263
+e68372fe5ce53ab3887b51d043cce4d72b568902b473d3d2f3cc55905d65c837
+both methods agree
+real 9.94
+user 9.58
+sys 0.08

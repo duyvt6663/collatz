@@ -1,0 +1,15 @@
+W110 output and full minima matched
+W108, W111 and low-seed totals matched
+excluded (6, 0) roots 390688 nodes 1911762 edges 1738743 max h 22 mergers 0
+1911762 22
+1911762 22
+matched twice: 390688 roots, 1911762 states, 1738743 edges
+excluded None roots 390688 nodes 1941502 edges 1772711 max h 22 mergers 1
+positions (6, 46) to (0, 32)
+actual 2222222111122222221112222111222211122221 66 137451238383767945217
+rival  1111221211131221211211213113111114131153 65 68725619191883972639
+end 22647440742463882235
+N123 witness words matched
+real 23.76
+user 23.30
+sys 0.27
