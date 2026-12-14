@@ -58,27 +58,27 @@ lemma sum_slots {B : ℕ} (A : Path G B) (hB : 0 < B) :
   exact le_trans (mul_nonpos_of_nonpos_of_nonneg (not_le.mp hu).le (by norm_num)) (by positivity)
 
 /-- All quantities in the remaining comparison are natural numbers.
-The threshold 'need' is measured in units of 1/(41*S). -/
+The threshold 'need' is measured in units of 1/(C.slots*S). -/
 lemma mean {B n L need : ℕ} (C : Scheme) (cs : List (ℕ × ℕ)) (hB : 0 < B)
-    (v : C.valid) (hcheck : need + 2*41*C.top + (C.grid.den+41)*C.tip ≤ C.check B 0 cs)
+    (v : C.valid) (hcheck : need + 2*C.len*C.top + (C.grid.den+C.len)*C.tip ≤ C.check B 0 cs)
     (hv : C.inputs B) (hc : oddCount n L = C.grid.den)
     (hu : ∀ k, T₁^[k] n % 3 ≠ 0) (ha : 4 < B → ∀ k, ¬ ReachesOne (T₁^[k] n))
     (hs : corr n L < C.grid.d) (hg : ∀ k, B ≤ T₁^[k] n) :
-    Grid.weight * (41 * C.S * total B n L + need) * (69314718 / 10^8) ≤
-      (41 : ℝ) * C.S * C.grid.den / 2 := by
+    Grid.weight * (C.slots * C.S * total B n L + need) * (69314718 / 10^8) ≤
+      (C.slots : ℝ) * C.S * C.grid.den / 2 := by
   obtain ⟨A,e⟩ := makePath C.grid hB hc hu ha hs hg
   have he := hcheck.trans (C.lower A hv v hB cs)
-  have hn : (need : ℝ) ≤ 41 * ∑ i ∈ range C.grid.den, (C.raw A i : ℝ) := by
-    exact_mod_cast (show need ≤ 41 * ∑ i ∈ range C.grid.den, C.raw A i by omega)
+  have hn : (need : ℝ) ≤ C.slots * ∑ i ∈ range C.grid.den, (C.raw A i : ℝ) := by
+    exact_mod_cast (show need ≤ C.slots * ∑ i ∈ range C.grid.den, C.raw A i by omega)
   have hraw (i : ℕ) (_ : i ∈ range C.grid.den) : (C.raw A i : ℝ) ≤ C.S * loss C.grid (A.r i) (A.h i) := by
     apply Nat.floor_le
     exact mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (exp_pos _).le
       (sub_nonneg.mpr (div_le_self (by norm_num) (one_le_pow₀ (by norm_num)))))
-  have hh := hn.trans (mul_le_mul_of_nonneg_left (sum_le_sum hraw) (by norm_num))
+  have hh := hn.trans (mul_le_mul_of_nonneg_left (sum_le_sum hraw) (Nat.cast_nonneg C.slots))
   rw [← mul_sum] at hh
   have hw : (0:ℝ) ≤ Grid.weight := by norm_num [Grid.weight]
   have hi := mul_le_mul_of_nonneg_left (sum_slots A hB)
-    (show (0:ℝ) ≤ 41 * C.S from mul_nonneg (by norm_num) (Nat.cast_nonneg _))
+    (show (0:ℝ) ≤ C.slots * C.S from mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
   rw [e]
   linarith only [hi, mul_le_mul_of_nonneg_left hh hw]
 

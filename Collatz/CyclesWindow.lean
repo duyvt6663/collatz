@@ -144,9 +144,8 @@ lemma no_return {n : ℕ} (hr : T₁^[P] n = n) (hc : oddCount n P = Q)
   apply exclude (need := 323288420338136) (t := 1) cover0
     (by simp [Scheme.inputs,config]) (by unfold Scheme.valid; decide +kernel)
     _ _ hr hg (by decide) (by rfl) (by exact hc)
-  · norm_num [cutoff,config,Row.d,Row.den,Q]
-    linarith only [log_two_gt]
-  · norm_num [cutoff,config,Row.delta,Row.num,Row.den,P,Q,Grid.weight]
+  · exact fun h => (h rfl).elim
+  · norm_num [cutoff,config,Scheme.slots,Scheme.len,Scheme.last,Row.delta,Row.num,Row.den,P,Q,Grid.weight]
     linarith only [log_two_gt,log_three_lt]
 
 end Window.Packed

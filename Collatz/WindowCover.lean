@@ -17,9 +17,9 @@ lemma finish {z : ℕ} : Cover C B z 0 := ⟨[], Nat.zero_le _⟩
 
 lemma join {z w t cost rest n : ℕ} (e : short C B z w t = cost)
     (h : Cover C B w rest)
-    (test : (z < w && w ≤ C.grid.den && fits C.grid z w 42 && t+C.tip ≤ C.top) = true ∧
-      width C.grid B z w + 1 ≤ 128 * 2^(turns C.grid z 41 + 1) ∧
-      C.top < 8192 ∧ C.cut ≤ 16 ∧ n ≤ (w-z)*(t+C.tip) - cost + rest) : Cover C B z n := by
+    (test : (z < w && w ≤ C.grid.den && fits C.grid z w (C.len+1) && t+C.tip ≤ C.top) = true ∧
+      width C.grid B z w + 1 ≤ 128 * 2^(turns C.grid z C.len + 1) ∧
+      C.top < 8192 ∧ C.cut ≤ 20 ∧ n ≤ (w-z)*(t+C.tip) - cost + rest) : Cover C B z n := by
   obtain ⟨cs,hc⟩ := h
   obtain ⟨ok,hs,hb,hcut,hn⟩ := test
   have ht := ok
@@ -66,14 +66,15 @@ lemma blocks {n q : ℕ} {δ : ℝ} (hq : 0 < q)
     rw [splitCorr,Nat.cast_succ,add_mul,one_mul]
     exact add_lt_add (ih k he) (h k _ (by omega))
 
-/-- The level makes the error over any one block less than one grid slot.
+/-- For one block the exact correction is already below a grid slot.
+For multiple blocks use the level to bound each correction separately.
 Then the checked lower bound on the loss contradicts the cycle identity. -/
 lemma exclude {n L t score need : ℕ}
     (hcover : Cover C B 0 score) (hv : C.inputs B)
-    (test : 0 < B ∧ C.valid ∧ need + 2*41*C.top + (C.grid.den+41)*C.tip ≤ score)
-    (spacing : (C.grid.den : ℝ) < 3 * B * C.grid.d)
-    (gap : (41 : ℝ)*C.S*C.grid.den/2 <
-      Grid.weight * (41*C.S*(3*B*C.grid.delta) + need) * (69314718 / 10^8))
+    (test : 0 < B ∧ C.valid ∧ need + 2*C.len*C.top + (C.grid.den+C.len)*C.tip ≤ score)
+    (spacing : t ≠ 1 → (C.grid.den : ℝ) < 3 * B * C.grid.d)
+    (gap : (C.slots : ℝ)*C.S*C.grid.den/2 <
+      Grid.weight * (C.slots*C.S*(3*B*C.grid.delta) + need) * (69314718 / 10^8))
     (hr : T₁^[L] n = n) (hg : ∀ k, B ≤ T₁^[k] n) (ht : 0 < t)
     (hl : L = t*C.grid.num) (hc : oddCount n L = t*C.grid.den) : False := by
   obtain ⟨cs,hcs⟩ := hcover
@@ -95,6 +96,22 @@ lemma exclude {n L t score need : ℕ}
     rw [← cycle_log_identity hn hr,hc,hl,Row.delta]
     push_cast
     ring
+  have contradict {x k : ℕ} (hx : 0 < x) (hk : oddCount x k = C.grid.den)
+      (hu' : ∀ j, T₁^[j] x % 3 ≠ 0) (ha' : 4 < B → ∀ j, ¬ ReachesOne (T₁^[j] x))
+      (hs : corr x k < C.grid.d) (hg' : ∀ j, B ≤ T₁^[j] x) :
+      corr x k < C.grid.delta := by
+    have upper := mean C cs hb v (ok.trans hcs) hv hk hu' ha' hs hg'
+    by_contra! h
+    have low := (mul_le_mul_of_nonneg_left h (show (0:ℝ) ≤ 3*B by positivity)).trans
+      (corr_le_total hx)
+    have hw : 0 ≤ Grid.weight := by norm_num [Grid.weight]
+    exact gap.not_ge (le_trans (by gcongr) upper)
+  by_cases single : t = 1
+  · subst t
+    rw [Nat.cast_one, one_mul] at he
+    rw [one_mul] at hc
+    exact he.not_lt (contradict hn hc hu ha (he.trans_lt (tiny _).2.1) hg)
+  specialize spacing single
   apply he.not_lt
   apply blocks hq _ ht L hc
   intro i k hk
@@ -106,11 +123,6 @@ lemma exclude {n L t score need : ℕ}
     have hy := (corr_bounds hb hg' (hk.symm ▸ hq : 0 < oddCount (T₁^[i] n) k)).2
     rw [hk] at hy
     exact lt_of_mul_lt_mul_left (hy.trans spacing) (by positivity)
-  have upper := mean C cs hb v (ok.trans hcs) hv hk hu' ha' hs hg'
-  by_contra! h
-  have low := (mul_le_mul_of_nonneg_left h (show (0:ℝ) ≤ 3*B by positivity)).trans
-    (corr_le_total (iterate_T₁_pos hn i))
-  have hw : 0 ≤ Grid.weight := by norm_num [Grid.weight]
-  exact gap.not_ge (le_trans (by gcongr) upper)
+  exact contradict (iterate_T₁_pos hn i) hk hu' ha' hs hg'
 
 end Collatz.Cycles.Window.Packed

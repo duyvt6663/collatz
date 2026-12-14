@@ -80,4 +80,44 @@ lemma restrict_jump (hb : 4 < B) (hv : VerifiedBelow B) {i a : ℕ} (hi : i < G.
   rw [← eq]
   exact reaches_next h
 
+/-- For odd exponents 3, 5, 7 the immediate predecessor with exponent
+one is x divided by 4, 16, 64 respectively, rounding down. -/
+lemma smaller {x y a : ℕ} (e : 2^a * y = 3*x+1) :
+    (a = 3 → 2*y = 3*(x/4)+1) ∧ (a = 5 → 2*y = 3*(x/16)+1) ∧
+    (a = 7 → 2*y = 3*(x/64)+1) := by
+  refine ⟨?_,?_,?_⟩ <;> rintro rfl <;> norm_num at e <;> omega
+
+lemma smaller_mark (hb : 4 < B) (hv : VerifiedBelow B) {i a : ℕ}
+    (hi : i+1 < G.den) (e : 2^a * A.x (i+1) = 3*A.x i+1)
+    (test : (A.h i = 2 ∧ a = 3) ∨ (A.h i = 4 ∧ a = 5)) :
+    ReachesOne (A.x (i+1)/2) := by
+  have hy := A.odd _ hi
+  rcases test with ⟨hh,ha⟩ | ⟨hh,ha⟩
+  · have hu := below_band A (by omega) (by omega) hh.le
+    norm_num at hu
+    have eq := (smaller e).1 ha
+    apply transport eq hy
+    apply hv <;> omega
+  · have hu := below_band A (by omega) (by omega) hh.le
+    norm_num at hu
+    have eq := (smaller e).2.1 ha
+    apply transport eq hy
+    apply hv <;> omega
+
+lemma smaller_exclude (hb : 4 < B) (hv : VerifiedBelow B) {i a : ℕ}
+    (hi : i+1 < G.den) (e : 2^a * A.x (i+1) = 3*A.x i+1)
+    (test : (A.h i = 3 ∧ a = 5) ∨ (A.h i = 5 ∧ a = 7)) : False := by
+  have no (u : ℕ) (eq : 2*A.x (i+1) = 3*u+1) (hu : u < B) : False := by
+    have et : T (T u) = A.x (i+1) := by unfold T; split_ifs <;> omega
+    apply A.avoids _ hi hb
+    rw [← et]
+    exact reaches_next (reaches_next (hv u (by omega) hu))
+  rcases test with ⟨hh,ha⟩ | ⟨hh,ha⟩
+  · have hu := below_band A (by omega) (by omega) hh.le
+    norm_num at hu
+    exact no _ ((smaller e).2.1 ha) (by omega)
+  · have hu := below_band A (by omega) (by omega) hh.le
+    norm_num at hu
+    exact no _ ((smaller e).2.2 ha) (by omega)
+
 end Collatz.Cycles.Window
