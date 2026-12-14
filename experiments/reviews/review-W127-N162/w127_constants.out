@@ -1,0 +1,6 @@
+bases: [0.966591, 0.75, 0.989631] all < 0.99: True
+doc bound 2*3*sum 0.99^n = 594.0 <= 594: True
+actual sum of the three series = 254.7455
+ln C <= 594/3 = 198 ; 512 ln 2 = 354.8914 ; 198 < 512 ln 2: True
+sharper: ln C <= exact/3 = 84.9152
+additive max = 3^n-2^n and sum 2^A = 3^n and low-A outputs below bound, n=1..16: True

@@ -1,0 +1,5 @@
+3x+1 {'pairs': 3000, 'meet': 1385, 'e0': 465, 's0': 303, 'both': 617, 'backtrack_ok': 1385, 'unique_new_ok': 1385, 'fork_ok': 920, 'ratio_ok': 920, 'timezero_ab': 11}
+3x-1 mirror {'pairs': 3000, 'meet': 1176, 'e0': 503, 's0': 238, 'both': 435, 'backtrack_ok': 1176, 'unique_new_ok': 1176, 'fork_ok': 673, 'ratio_ok': 673, 'timezero_ab': 9}
+5x+1 {'pairs': 3000, 'meet': 2197, 'e0': 473, 's0': 854, 'both': 870, 'backtrack_ok': 2197, 'unique_new_ok': 2197, 'fork_ok': 1724, 'ratio_ok': 1724, 'timezero_ab': 1}
+5x+1: apparently-escaping a vs cycling b, intersections found with arbitrary b-side bounds: 0
+all assertions passed
