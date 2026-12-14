@@ -1,0 +1,209 @@
+# Outputs of the N131 review scripts (14 December 2026)
+
+## author/direct_test.py (verbatim, against author/replay built from verbatim replay.cpp)
+4 4 1 1 0
+4 3 4 8 2197
+5 2 10 22 104698
+5 3 6 7 1258
+6 1 6 26 178200
+6 2 5 16 31913
+7 0 1 16 58598
+7 1 1 15 34593
+6 6 1 1 0
+6 5 6 11 0
+7 5 15 10 0
+7 4 35 46 113728
+8 3 56 93 1632866
+8 4 35 37 142814
+9 3 28 64 817026
+9 2 36 99 3648274
+10 1 10 63 1723342
+10 2 9 57 807202
+11 1 1 32 79043
+11 0 1 32 85552
+7 7 1 1 0
+8 7 7 1 0
+8 6 28 11 0
+9 6 56 10 0
+9 5 126 46 814
+10 4 210 93 1332085
+10 5 126 37 1139
+11 3 165 99 5983976
+11 4 120 64 593384
+12 2 66 63 4664220
+12 3 55 57 1909975
+13 1 13 32 470709
+13 2 12 32 561301
+14 0 1 16 4057
+14 1 1 16 6178
+11 (562, 411457)
+16 (14893, 9049847)
+18 (63004, 15527838)
+python3 direct_test.py  2.00s user 0.02s system 80% cpu 2.515 total
+## author/claimed/certify.py (verbatim; run.txt and second.txt hold the author's CLAIMED outputs, not a replay)
+residual 915347499.6121228 groups 19309737
+run.txt 103613635.19089393 48.45041968285247 0.05641763939220996 2138550 1836546802
+separated 1432104
+second.txt 295460979.8616188 48.45041968285247 0.05641763939220996 6098214 5237031947
+separated 4083736
+## mine/constants_check.py
+3B(N log2 - A log3) = 6449588823.33065339870789297609161122772355266156248483679170606751433726361600
+rho 0.49224124548553194 R 0.5077587545144681
+max phase sum 47.403418587984994 at anchor 11 G 47.403418587984994
+h 0.01371481526079446 7/512 0.013671875 lambda<=h True True
+words 3957549605648789530
+first run: marked signed charge > 915347499.6121228  groups > 19309736.024906218  floor+1 = 19309737
+J 295460979.8616188 coeffs: t 48.28116676467584 M1 0.16925291817662988 M2 0.05641763939220996  p 48.45041968285247
+dates with d in {1,2} > J/p = 6098213.014369164  spaced > J/(G+64h+RG) = 4083735.3666592934  spacing coeff 72.35066754663909
+alternative: 48.3*3e6+0.170*880e6 = 294500000.0 < 295e6
+first-run J (lambda=1/128 table, needs 1/128<=h) 103613635.19089393  dates > 2138549.7972799763
+L range: 2^37(B-1)/P = 31.918768261952465  128*2^37 B/P = 4085.6023375299155
+128B<2P True  31+66/2^26 < 31.00000098347664
+## mine/heuristic.py
+lambda 0.0078125 grid-price expectation (units) 1.347430e+15 claimed 1347472347410049 ratio claimed/expected 1.0000312780195546   exact-weight expectation (charge) 1.254389e+09 claimed/2^20 1285049769.7926035
+lambda 0.013671875 grid-price expectation (units) 1.146267e+15 claimed 1146305826124599 ratio claimed/expected 1.0000336521934388   exact-weight expectation (charge) 1.063251e+09 claimed/2^20 1093202425.1218786
+2^37 B/P = 31.918768261952465  128*that = 4085.6023375299155
+words 3957549605648789530
+## mine/heuristic_sd.py
+base 8192 mean 1.347430e+15 sd 1.756e+10 (claim-mean)/sd 2.3994292797711525 expected hits 58540160158.6199
+base 14336 mean 1.146267e+15 sd 1.713e+10 (claim-mean)/sd 2.2523532577329997 expected hits 58540160158.6199
+## mine/lemma_check.py seed 1, 20000 words
+part1 words 20000 violations 0 min(L-e) -0.9896774314395546 max(L-e) 1.0 (float display of a value below 1+66/2^26)
+(part2 rows identical to the seed-2 run for the first three configurations)
+## mine/lemma_check.py seed 2, 100000 words
+part1 words 100000 violations 0 min(L-e) -0.9973219746769402 max(L-e) 1.0
+part2 n=14 K=2^18 B=1164 hits=91 violations=0 min slack=0.000e+00 sum exact=1.48 sum price=1.50
+part2 n=16 K=2^20 B=2619 hits=113 violations=0 min slack=0.000e+00 sum exact=2.33 sum price=2.36
+part2 n=17 K=2^20 B=7857 hits=155 violations=0 min slack=0.000e+00 sum exact=5.00 sum price=5.10
+part2 n=16 K=2^14 B=167625 hits=6468 violations=0 min slack=0.000e+00 sum exact=124.69 sum price=126.90
+part2 n=18 K=2^15 B=754316 hits=13088 violations=0 min slack=0.000e+00 sum exact=263.62 sum price=268.16
+python3 lemma_check.py 2 100000  25.07s user 0.07s system 98% cpu 25.428 total
+## mine/deficit_paths.py seed 7, 300 paths
+{'paths': 300, 'trans': 257, 'zero_runs': 535, 'pos_runs': 353, 'gap3': 507, 'fail': 0}   (90 s)
+## mine/mirror_check.py
+immediate gain holds: 3n+1 cases 25000  3n-1 cases 25000
+N log2 - A log3 = 8.98654870861792470401313662021552567E-13 > 0, so for 3n-1 x_N < x_0 always: hypotheses empty
+mirror cycle [5, 7, 10, 5] no adjacent evens in 30 steps, all prefix multipliers > 1
+## replay_mod (verbatim replay.cpp + test-only SH/Z/ZV knobs) vs mine/brute.c with mine/gen_terms.py tables, 122 cases
+n=11 cut=7 s=4 shift=30 Z=0x0 ZV=0x0 lambda=7/512  replay_mod: 562 411457  brute: 562 411457  AGREE
+n=16 cut=11 s=6 shift=30 Z=0x0 ZV=0x0 lambda=7/512  replay_mod: 14893 9049847  brute: 14893 9049847  AGREE
+n=18 cut=14 s=7 shift=30 Z=0x0 ZV=0x0 lambda=7/512  replay_mod: 63004 15527838  brute: 63004 15527838  AGREE
+n=22 cut=15 s=9 shift=30 Z=0x0 ZV=0x0 lambda=7/512  replay_mod: 1097790 12918018  brute: 1097790 12918018  AGREE
+n=22 cut=15 s=9 shift=30 Z=0x100000000000000 ZV=0x100000000000000 lambda=7/512  replay_mod: 1097790 12918018  brute: 1097790 12918018  AGREE
+n=22 cut=15 s=9 shift=30 Z=0x2500000000000000 ZV=0x2500000000000000 lambda=7/512  replay_mod: 1097790 12918018  brute: 1097790 12918018  AGREE
+n=22 cut=15 s=9 shift=30 Z=0xff00000000000000 ZV=0xff00000000000000 lambda=7/512  replay_mod: 1097790 12918018  brute: 1097790 12918018  AGREE
+n=22 cut=15 s=9 shift=30 Z=0x8002800000000000 ZV=0x8002800000000000 lambda=7/512  replay_mod: 1097790 12918018  brute: 1097790 12918018  AGREE
+n=22 cut=15 s=9 shift=30 Z=0xc8ff800000000000 ZV=0xc8ff800000000000 lambda=7/512  replay_mod: 1097790 12918018  brute: 1097790 12918018  AGREE
+n=22 cut=15 s=9 shift=30 Z=0x4d96010000000000 ZV=0x4d96010000000000 lambda=7/512  replay_mod: 1097790 12918018  brute: 1097790 12918018  AGREE
+n=22 cut=15 s=9 shift=30 Z=0xdeadbeefcafebabe ZV=0xdeadbeefcafebabe lambda=7/512  replay_mod: 1097790 12918891  brute: 1097790 12918891  AGREE
+n=22 cut=15 s=9 shift=30 Z=0xfffffffffff00000 ZV=0xfffffffffff00000 lambda=7/512  replay_mod: 1097790 12918476  brute: 1097790 12918476  AGREE
+n=22 cut=15 s=9 shift=27 Z=0x0 ZV=0x0 lambda=7/512  replay_mod: 1097790 0  brute: 1097790 0  AGREE
+n=22 cut=15 s=9 shift=27 Z=0x100000000000000 ZV=0x100000000000000 lambda=7/512  replay_mod: 1097790 0  brute: 1097790 0  AGREE
+n=22 cut=15 s=9 shift=27 Z=0x2500000000000000 ZV=0x2500000000000000 lambda=7/512  replay_mod: 1097790 0  brute: 1097790 0  AGREE
+n=22 cut=15 s=9 shift=27 Z=0xff00000000000000 ZV=0xff00000000000000 lambda=7/512  replay_mod: 1097790 0  brute: 1097790 0  AGREE
+n=22 cut=15 s=9 shift=27 Z=0x8002800000000000 ZV=0x8002800000000000 lambda=7/512  replay_mod: 1097790 0  brute: 1097790 0  AGREE
+n=22 cut=15 s=9 shift=27 Z=0xc8ff800000000000 ZV=0xc8ff800000000000 lambda=7/512  replay_mod: 1097790 0  brute: 1097790 0  AGREE
+n=22 cut=15 s=9 shift=27 Z=0x4d96010000000000 ZV=0x4d96010000000000 lambda=7/512  replay_mod: 1097790 0  brute: 1097790 0  AGREE
+n=22 cut=15 s=9 shift=27 Z=0xdeadbeefcafebabe ZV=0xdeadbeefcafebabe lambda=7/512  replay_mod: 1097790 0  brute: 1097790 0  AGREE
+n=22 cut=15 s=9 shift=27 Z=0xfffffffffff00000 ZV=0xfffffffffff00000 lambda=7/512  replay_mod: 1097790 0  brute: 1097790 0  AGREE
+n=24 cut=17 s=10 shift=30 Z=0x0 ZV=0x0 lambda=7/512  replay_mod: 4540386 490789  brute: 4540386 490789  AGREE
+n=24 cut=17 s=10 shift=30 Z=0x100000000000000 ZV=0x100000000000000 lambda=7/512  replay_mod: 4540386 490789  brute: 4540386 490789  AGREE
+n=24 cut=17 s=10 shift=30 Z=0x2500000000000000 ZV=0x2500000000000000 lambda=7/512  replay_mod: 4540386 490789  brute: 4540386 490789  AGREE
+n=24 cut=17 s=10 shift=30 Z=0xff00000000000000 ZV=0xff00000000000000 lambda=7/512  replay_mod: 4540386 490789  brute: 4540386 490789  AGREE
+n=24 cut=17 s=10 shift=30 Z=0x8002800000000000 ZV=0x8002800000000000 lambda=7/512  replay_mod: 4540386 490789  brute: 4540386 490789  AGREE
+n=24 cut=17 s=10 shift=30 Z=0xc8ff800000000000 ZV=0xc8ff800000000000 lambda=7/512  replay_mod: 4540386 490789  brute: 4540386 490789  AGREE
+n=24 cut=17 s=10 shift=30 Z=0x4d96010000000000 ZV=0x4d96010000000000 lambda=7/512  replay_mod: 4540386 490789  brute: 4540386 490789  AGREE
+n=24 cut=17 s=10 shift=30 Z=0xdeadbeefcafebabe ZV=0xdeadbeefcafebabe lambda=7/512  replay_mod: 4540386 488171  brute: 4540386 488171  AGREE
+n=24 cut=17 s=10 shift=30 Z=0xfffffffffff00000 ZV=0xfffffffffff00000 lambda=7/512  replay_mod: 4540386 490961  brute: 4540386 490961  AGREE
+n=24 cut=17 s=10 shift=27 Z=0x0 ZV=0x0 lambda=7/512  replay_mod: 4540386 0  brute: 4540386 0  AGREE
+n=24 cut=17 s=10 shift=27 Z=0x100000000000000 ZV=0x100000000000000 lambda=7/512  replay_mod: 4540386 0  brute: 4540386 0  AGREE
+n=24 cut=17 s=10 shift=27 Z=0x2500000000000000 ZV=0x2500000000000000 lambda=7/512  replay_mod: 4540386 0  brute: 4540386 0  AGREE
+n=24 cut=17 s=10 shift=27 Z=0xff00000000000000 ZV=0xff00000000000000 lambda=7/512  replay_mod: 4540386 0  brute: 4540386 0  AGREE
+n=24 cut=17 s=10 shift=27 Z=0x8002800000000000 ZV=0x8002800000000000 lambda=7/512  replay_mod: 4540386 0  brute: 4540386 0  AGREE
+n=24 cut=17 s=10 shift=27 Z=0xc8ff800000000000 ZV=0xc8ff800000000000 lambda=7/512  replay_mod: 4540386 0  brute: 4540386 0  AGREE
+n=24 cut=17 s=10 shift=27 Z=0x4d96010000000000 ZV=0x4d96010000000000 lambda=7/512  replay_mod: 4540386 0  brute: 4540386 0  AGREE
+n=24 cut=17 s=10 shift=27 Z=0xdeadbeefcafebabe ZV=0xdeadbeefcafebabe lambda=7/512  replay_mod: 4540386 0  brute: 4540386 0  AGREE
+n=24 cut=17 s=10 shift=27 Z=0xfffffffffff00000 ZV=0xfffffffffff00000 lambda=7/512  replay_mod: 4540386 0  brute: 4540386 0  AGREE
+n=24 cut=20 s=12 shift=30 Z=0x0 ZV=0x0 lambda=7/512  replay_mod: 9740686 565511  brute: 9740686 565511  AGREE
+n=24 cut=20 s=12 shift=30 Z=0x100000000000000 ZV=0x100000000000000 lambda=7/512  replay_mod: 9740686 565511  brute: 9740686 565511  AGREE
+n=24 cut=20 s=12 shift=30 Z=0x2500000000000000 ZV=0x2500000000000000 lambda=7/512  replay_mod: 9740686 565511  brute: 9740686 565511  AGREE
+n=24 cut=20 s=12 shift=30 Z=0xff00000000000000 ZV=0xff00000000000000 lambda=7/512  replay_mod: 9740686 565511  brute: 9740686 565511  AGREE
+n=24 cut=20 s=12 shift=30 Z=0x8002800000000000 ZV=0x8002800000000000 lambda=7/512  replay_mod: 9740686 565511  brute: 9740686 565511  AGREE
+n=24 cut=20 s=12 shift=30 Z=0xc8ff800000000000 ZV=0xc8ff800000000000 lambda=7/512  replay_mod: 9740686 565511  brute: 9740686 565511  AGREE
+n=24 cut=20 s=12 shift=30 Z=0x4d96010000000000 ZV=0x4d96010000000000 lambda=7/512  replay_mod: 9740686 565511  brute: 9740686 565511  AGREE
+n=24 cut=20 s=12 shift=30 Z=0xdeadbeefcafebabe ZV=0xdeadbeefcafebabe lambda=7/512  replay_mod: 9740686 563982  brute: 9740686 563982  AGREE
+n=24 cut=20 s=12 shift=30 Z=0xfffffffffff00000 ZV=0xfffffffffff00000 lambda=7/512  replay_mod: 9740686 565607  brute: 9740686 565607  AGREE
+n=24 cut=20 s=12 shift=27 Z=0x0 ZV=0x0 lambda=7/512  replay_mod: 9740686 0  brute: 9740686 0  AGREE
+n=24 cut=20 s=12 shift=27 Z=0x100000000000000 ZV=0x100000000000000 lambda=7/512  replay_mod: 9740686 0  brute: 9740686 0  AGREE
+n=24 cut=20 s=12 shift=27 Z=0x2500000000000000 ZV=0x2500000000000000 lambda=7/512  replay_mod: 9740686 0  brute: 9740686 0  AGREE
+n=24 cut=20 s=12 shift=27 Z=0xff00000000000000 ZV=0xff00000000000000 lambda=7/512  replay_mod: 9740686 0  brute: 9740686 0  AGREE
+n=24 cut=20 s=12 shift=27 Z=0x8002800000000000 ZV=0x8002800000000000 lambda=7/512  replay_mod: 9740686 0  brute: 9740686 0  AGREE
+n=24 cut=20 s=12 shift=27 Z=0xc8ff800000000000 ZV=0xc8ff800000000000 lambda=7/512  replay_mod: 9740686 0  brute: 9740686 0  AGREE
+n=24 cut=20 s=12 shift=27 Z=0x4d96010000000000 ZV=0x4d96010000000000 lambda=7/512  replay_mod: 9740686 0  brute: 9740686 0  AGREE
+n=24 cut=20 s=12 shift=27 Z=0xdeadbeefcafebabe ZV=0xdeadbeefcafebabe lambda=7/512  replay_mod: 9740686 0  brute: 9740686 0  AGREE
+n=24 cut=20 s=12 shift=27 Z=0xfffffffffff00000 ZV=0xfffffffffff00000 lambda=7/512  replay_mod: 9740686 0  brute: 9740686 0  AGREE
+n=26 cut=18 s=11 shift=30 Z=0x0 ZV=0x0 lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=30 Z=0x100000000000000 ZV=0x100000000000000 lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=30 Z=0x2500000000000000 ZV=0x2500000000000000 lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=30 Z=0xff00000000000000 ZV=0xff00000000000000 lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=30 Z=0x8002800000000000 ZV=0x8002800000000000 lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=30 Z=0xc8ff800000000000 ZV=0xc8ff800000000000 lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=30 Z=0x4d96010000000000 ZV=0x4d96010000000000 lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=30 Z=0xdeadbeefcafebabe ZV=0xdeadbeefcafebabe lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=30 Z=0xfffffffffff00000 ZV=0xfffffffffff00000 lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=27 Z=0x0 ZV=0x0 lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=27 Z=0x100000000000000 ZV=0x100000000000000 lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=27 Z=0x2500000000000000 ZV=0x2500000000000000 lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=27 Z=0xff00000000000000 ZV=0xff00000000000000 lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=27 Z=0x8002800000000000 ZV=0x8002800000000000 lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=27 Z=0xc8ff800000000000 ZV=0xc8ff800000000000 lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=27 Z=0x4d96010000000000 ZV=0x4d96010000000000 lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=27 Z=0xdeadbeefcafebabe ZV=0xdeadbeefcafebabe lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=26 cut=18 s=11 shift=27 Z=0xfffffffffff00000 ZV=0xfffffffffff00000 lambda=7/512  replay_mod: 18696432 0  brute: 18696432 0  AGREE
+n=24 cut=17 s=10 shift=30 Z=0x500001000000000 ZV=0x500000000000000 lambda=7/512  replay_mod: 4540386 0  brute: 4540386 0  AGREE
+n=24 cut=17 s=10 shift=30 Z=0x900000000000000 ZV=0x900002000000000 lambda=7/512  replay_mod: 4540386 49651721139  brute: 4540386 49651721139  AGREE
+n=24 cut=17 s=10 shift=24 Z=0x300000000000000 ZV=0x300000000000000 lambda=7/512  replay_mod: 4540386 0  brute: 4540386 0  AGREE
+n=24 cut=18 s=10 shift=30 Z=0x2500000000000000 ZV=0x2500000000000000 lambda=1/128  replay_mod: 4540386 4355392565  brute: 4540386 4355392565  AGREE
+n=22 cut=16 s=9 shift=27 Z=0x0 ZV=0x0 lambda=1/128  replay_mod: 1097790 0  brute: 1097790 0  AGREE
+n=22 cut=15 s=9 shift=27 Z=0xfffffeb81acf1642 ZV=0x0 lambda=7/512  replay_mod: 1097790 13588286913  brute: 1097790 13588286913  AGREE
+n=22 cut=15 s=9 shift=27 Z=0x24fffeb81acf1642 ZV=0x2500000000000000 lambda=7/512  replay_mod: 1097790 13588286913  brute: 1097790 13588286913  AGREE
+n=22 cut=15 s=9 shift=27 Z=0x80027eb81acf1642 ZV=0x8002800000000000 lambda=7/512  replay_mod: 1097790 13588286913  brute: 1097790 13588286913  AGREE
+n=22 cut=15 s=9 shift=27 Z=0xc8ff5eb81acf1642 ZV=0xc8ff600000000000 lambda=7/512  replay_mod: 1097790 13588286913  brute: 1097790 13588286913  AGREE
+n=22 cut=15 s=9 shift=27 Z=0xdeadbda7e5cdd100 ZV=0xdeadbeefcafebabe lambda=7/512  replay_mod: 1097790 13574909017  brute: 1097790 13574909017  AGREE
+n=22 cut=15 s=9 shift=27 Z=0xffffeeb81acf1642 ZV=0xfffff00000000000 lambda=7/512  replay_mod: 1097790 13588286913  brute: 1097790 13588286913  AGREE
+n=24 cut=17 s=10 shift=27 Z=0xfffffe9df9d83139 ZV=0x0 lambda=7/512  replay_mod: 4540386 51364321374  brute: 4540386 51364321374  AGREE
+n=24 cut=17 s=10 shift=27 Z=0x24fffe9df9d83139 ZV=0x2500000000000000 lambda=7/512  replay_mod: 4540386 51364321374  brute: 4540386 51364321374  AGREE
+n=24 cut=17 s=10 shift=27 Z=0x80027e9df9d83139 ZV=0x8002800000000000 lambda=7/512  replay_mod: 4540386 51364321374  brute: 4540386 51364321374  AGREE
+n=24 cut=17 s=10 shift=27 Z=0xc8ff5e9df9d83139 ZV=0xc8ff600000000000 lambda=7/512  replay_mod: 4540386 51364321374  brute: 4540386 51364321374  AGREE
+n=24 cut=17 s=10 shift=27 Z=0xdeadbd8dc4d6ebf7 ZV=0xdeadbeefcafebabe lambda=7/512  replay_mod: 4540386 51371013545  brute: 4540386 51371013545  AGREE
+n=24 cut=17 s=10 shift=27 Z=0xffffee9df9d83139 ZV=0xfffff00000000000 lambda=7/512  replay_mod: 4540386 51364321374  brute: 4540386 51364321374  AGREE
+n=24 cut=20 s=12 shift=26 Z=0xfffffd1cb3b0626e ZV=0x0 lambda=7/512  replay_mod: 9740686 46146292403  brute: 9740686 46146292403  AGREE
+n=24 cut=20 s=12 shift=26 Z=0x24fffd1cb3b0626e ZV=0x2500000000000000 lambda=7/512  replay_mod: 9740686 46146292403  brute: 9740686 46146292403  AGREE
+n=24 cut=20 s=12 shift=26 Z=0x80027d1cb3b0626e ZV=0x8002800000000000 lambda=7/512  replay_mod: 9740686 46146292403  brute: 9740686 46146292403  AGREE
+n=24 cut=20 s=12 shift=26 Z=0xc8ff5d1cb3b0626e ZV=0xc8ff600000000000 lambda=7/512  replay_mod: 9740686 46146292403  brute: 9740686 46146292403  AGREE
+n=24 cut=20 s=12 shift=26 Z=0xdeadbc0c7eaf1d2c ZV=0xdeadbeefcafebabe lambda=7/512  replay_mod: 9740686 46125548804  brute: 9740686 46125548804  AGREE
+n=24 cut=20 s=12 shift=26 Z=0xffffed1cb3b0626e ZV=0xfffff00000000000 lambda=7/512  replay_mod: 9740686 46146292403  brute: 9740686 46146292403  AGREE
+n=26 cut=18 s=11 shift=30 Z=0xffffffeb7aad61f9 ZV=0x0 lambda=7/512  replay_mod: 18696432 18780059410  brute: 18696432 18780059410  AGREE
+n=26 cut=18 s=11 shift=30 Z=0x24ffffeb7aad61f9 ZV=0x2500000000000000 lambda=7/512  replay_mod: 18696432 18780059410  brute: 18696432 18780059410  AGREE
+n=26 cut=18 s=11 shift=30 Z=0x80027feb7aad61f9 ZV=0x8002800000000000 lambda=7/512  replay_mod: 18696432 18780059410  brute: 18696432 18780059410  AGREE
+n=26 cut=18 s=11 shift=30 Z=0xc8ff5feb7aad61f9 ZV=0xc8ff600000000000 lambda=7/512  replay_mod: 18696432 18780059410  brute: 18696432 18780059410  AGREE
+n=26 cut=18 s=11 shift=30 Z=0xdeadbedb45ac1cb7 ZV=0xdeadbeefcafebabe lambda=7/512  replay_mod: 18696432 18778407091  brute: 18696432 18778407091  AGREE
+n=26 cut=18 s=11 shift=30 Z=0xffffefeb7aad61f9 ZV=0xfffff00000000000 lambda=7/512  replay_mod: 18696432 18780059410  brute: 18696432 18780059410  AGREE
+n=26 cut=20 s=11 shift=28 Z=0xffffff502ab587d8 ZV=0x0 lambda=7/512  replay_mod: 18696432 156312451627  brute: 18696432 156312451627  AGREE
+n=26 cut=20 s=11 shift=28 Z=0x24ffff502ab587d8 ZV=0x2500000000000000 lambda=7/512  replay_mod: 18696432 156312451627  brute: 18696432 156312451627  AGREE
+n=26 cut=20 s=11 shift=28 Z=0x80027f502ab587d8 ZV=0x8002800000000000 lambda=7/512  replay_mod: 18696432 156312451627  brute: 18696432 156312451627  AGREE
+n=26 cut=20 s=11 shift=28 Z=0xc8ff5f502ab587d8 ZV=0xc8ff600000000000 lambda=7/512  replay_mod: 18696432 156312451627  brute: 18696432 156312451627  AGREE
+n=26 cut=20 s=11 shift=28 Z=0xdeadbe3ff5b44296 ZV=0xdeadbeefcafebabe lambda=7/512  replay_mod: 18696432 156305899919  brute: 18696432 156305899919  AGREE
+n=26 cut=20 s=11 shift=28 Z=0xffffef502ab587d8 ZV=0xfffff00000000000 lambda=7/512  replay_mod: 18696432 156312451627  brute: 18696432 156312451627  AGREE
+n=26 cut=15 s=12 shift=29 Z=0xffffffb7b55ac3ee ZV=0x0 lambda=7/512  replay_mod: 28354132 54222961151  brute: 28354132 54222961151  AGREE
+n=26 cut=15 s=12 shift=29 Z=0x24ffffb7b55ac3ee ZV=0x2500000000000000 lambda=7/512  replay_mod: 28354132 54222961151  brute: 28354132 54222961151  AGREE
+n=26 cut=15 s=12 shift=29 Z=0x80027fb7b55ac3ee ZV=0x8002800000000000 lambda=7/512  replay_mod: 28354132 54222961151  brute: 28354132 54222961151  AGREE
+n=26 cut=15 s=12 shift=29 Z=0xc8ff5fb7b55ac3ee ZV=0xc8ff600000000000 lambda=7/512  replay_mod: 28354132 54222961151  brute: 28354132 54222961151  AGREE
+n=26 cut=15 s=12 shift=29 Z=0xdeadbea780597eac ZV=0xdeadbeefcafebabe lambda=7/512  replay_mod: 28354132 54216324582  brute: 28354132 54216324582  AGREE
+n=26 cut=15 s=12 shift=29 Z=0xffffefb7b55ac3ee ZV=0xfffff00000000000 lambda=7/512  replay_mod: 28354132 54222961151  brute: 28354132 54222961151  AGREE
+n=25 cut=19 s=10 shift=25 Z=0xfffff9e1f6019fdf ZV=0x0 lambda=7/512  replay_mod: 7119516 21506996238  brute: 7119516 21506996238  AGREE
+n=25 cut=19 s=10 shift=25 Z=0x24fff9e1f6019fdf ZV=0x2500000000000000 lambda=7/512  replay_mod: 7119516 21506996238  brute: 7119516 21506996238  AGREE
+n=25 cut=19 s=10 shift=25 Z=0x800279e1f6019fdf ZV=0x8002800000000000 lambda=7/512  replay_mod: 7119516 21506996238  brute: 7119516 21506996238  AGREE
+n=25 cut=19 s=10 shift=25 Z=0xc8ff59e1f6019fdf ZV=0xc8ff600000000000 lambda=7/512  replay_mod: 7119516 21506996238  brute: 7119516 21506996238  AGREE
+n=25 cut=19 s=10 shift=25 Z=0xdeadb8d1c1005a9d ZV=0xdeadbeefcafebabe lambda=7/512  replay_mod: 7119516 21501299713  brute: 7119516 21501299713  AGREE
+n=25 cut=19 s=10 shift=25 Z=0xffffe9e1f6019fdf ZV=0xfffff00000000000 lambda=7/512  replay_mod: 7119516 21506996238  brute: 7119516 21506996238  AGREE
