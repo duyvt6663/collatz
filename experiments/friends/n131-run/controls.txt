@@ -1,0 +1,9 @@
+sign 1 cut 11 words, prices, hits [26333, 2459044, 2100942, 113] actual 113 positive charges across prices 116 wrap hits 0 rotation 520319 forced first-price wraps 1 wrong floor changes 26333
+sign 1 cut 10 words, prices, hits [26333, 2459044, 2100942, 113] actual 113 positive charges across prices 116 wrap hits 0 rotation 520319 forced first-price wraps 1 wrong floor changes 26333
+sign 1 dates d0,d1,d2, immediate gains, transitions, 5-spaced [32189, 26779, 8599, 8211, 4532, 10044]
+sign -1 cut 11 words, prices, hits [26333, 1749251, 1371271, 121] actual 121 positive charges across prices 0 wrap hits 0 rotation 72558 forced first-price wraps 1 wrong floor changes 26333
+sign -1 cut 10 words, prices, hits [26333, 1749251, 1371271, 121] actual 121 positive charges across prices 0 wrap hits 0 rotation 478766 forced first-price wraps 1 wrong floor changes 26333
+sign -1 dates d0,d1,d2, immediate gains, transitions, 5-spaced [31778, 24126, 7207, 8008, 3919, 8918]
+minus cycle [1]
+minus cycle [5, 7, 10]
+minus cycle [17, 25, 37, 55, 82, 41, 61, 91, 136, 68, 34]
