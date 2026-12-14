@@ -1,0 +1,153 @@
+
+$ (cd w61) python3 -m unittest test_scale59   [exit 0, 0.5 s]
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.019s
+
+OK
+$ (cd w61) python3 scale59.py   [exit 0, 3.0 s]
+40 (0, -7)
+41 (0, 5)
+42 (0, -4)
+43 (0, 2)
+44 (9, -8)
+45 None
+9 5071608920966050005620106935276329911688 0.9315074431524233
+10 5705560036086806256322620302185871150649 1.0479458735464762
+lower 1676618304144928883090623684038080586395 0.9542477576783456
+range (0, 152850489)
+control 497 2
+$ (cd w64) python3 replay62.py   [exit 0, 10.2 s]
+[(0, -8), (17, -8), (35, -8), (35, 2)]
+$ (cd w64) python3 -m unittest test_runs62   [exit 0, 8.0 s]
+......
+----------------------------------------------------------------------
+Ran 6 tests in 7.485s
+
+OK
+$ (cd w64) python3 sample62.py   [exit 0, 1.3 s]
+65536 [('0', 8041), ('1', 8151), ('2', 8390), ('3', 8181), ('4', 8199), ('5', 8137), ('6', 8132), ('7', 8305)]
+minus eight at comparison one 901 out of 65535 limiting fraction 0.013888888888888888
+$ (cd own) python3 own1_carries.py 20   [exit 0, 6.1 s]
+winner R57 == U+1: True
+first carries d=40..45: [(0, -7), (0, 5), (0, -4), (0, 2), (9, -8), None]
+lower bound 8^54//9^10 = 1676618304144928883090623684038080586395  ratio 0.9542477576783456
+c_{0,d} = h_d mod 8 violations: 0
+exhaustive n<=20: windows 805785, successes 33063, adjacent success pairs 0, violations 0 []
+$ (cd own) python3 own2_random.py 48000 1   [exit 0, 5.3 s]
+octal digit counts [(0, 6185), (1, 5956), (2, 5968), (3, 5955), (4, 5924), (5, 5961), (6, 5963), (7, 6088)]
+octal pair counts min/max 696 814 expected 749.984375
+widths 47958 censored(J>=40) 0 max J 4
+successes 776 fraction 0.01618 limit 1/64 = 0.01562
+  T=1 count 689 frac 0.01437 limit 0.01389
+  T=2 count 81 frac 0.00169 limit 0.00154
+  T=3 count 6 frac 0.00013 limit 0.00017
+overlap-rule violations (success but R_{d+T} >= 8^d): 0
+$ (cd own) python3 own2_random.py 48000 2   [exit 0, 5.3 s]
+octal digit counts [(0, 5961), (1, 5870), (2, 5984), (3, 6048), (4, 5994), (5, 6017), (6, 5889), (7, 6237)]
+octal pair counts min/max 678 845 expected 749.984375
+widths 47958 censored(J>=40) 0 max J 5
+successes 761 fraction 0.01587 limit 1/64 = 0.01562
+  T=1 count 686 frac 0.01430 limit 0.01389
+  T=2 count 67 frac 0.00140 limit 0.00154
+  T=3 count 5 frac 0.00010 limit 0.00017
+  T=4 count 3 frac 0.00006 limit 0.00002
+overlap-rule violations (success but R_{d+T} >= 8^d): 0
+$ (cd own) python3 own2_random.py 48000 3   [exit 0, 5.3 s]
+octal digit counts [(0, 5977), (1, 6074), (2, 5985), (3, 5939), (4, 6020), (5, 5996), (6, 6044), (7, 5965)]
+octal pair counts min/max 687 829 expected 749.984375
+widths 47958 censored(J>=40) 0 max J 4
+successes 742 fraction 0.01547 limit 1/64 = 0.01562
+  T=1 count 666 frac 0.01389 limit 0.01389
+  T=2 count 69 frac 0.00144 limit 0.00154
+  T=3 count 6 frac 0.00013 limit 0.00017
+  T=4 count 1 frac 0.00002 limit 0.00002
+overlap-rule violations (success but R_{d+T} >= 8^d): 0
+$ (cd own) python3 own2_random.py 48000 4   [exit 0, 5.3 s]
+octal digit counts [(0, 6128), (1, 5825), (2, 5957), (3, 5911), (4, 6102), (5, 6017), (6, 5938), (7, 6122)]
+octal pair counts min/max 683 815 expected 749.984375
+widths 47958 censored(J>=40) 0 max J 5
+successes 782 fraction 0.01631 limit 1/64 = 0.01562
+  T=1 count 697 frac 0.01453 limit 0.01389
+  T=2 count 74 frac 0.00154 limit 0.00154
+  T=3 count 10 frac 0.00021 limit 0.00017
+  T=4 count 1 frac 0.00002 limit 0.00002
+overlap-rule violations (success but R_{d+T} >= 8^d): 0
+$ (cd own) python3 own3_witness.py ../w64/mask62.txt   [exit 0, 2.2 s]
+letters 8192 R bit length 24462 R < 8^8154: True
+first crossing steps {8154: 1, 8155: 18, 8156: 36} gaps 17 18
+remainder of orbit after 8192 letters mod 8: 7
+R_d constant for d=8154..8192: True  R_8153 == R: False
+R_8193 - R_8192 == 2*8^8192: True
+first carries, 8192 letters, widths 8154..8157: [(0, -8), (17, -8), (35, -8), None]
+first carries, 8193 letters, widths 8154..8157: [(0, -8), (17, -8), (35, -8), (35, 2)]
+v_i == ceil(alpha*lambda^i) for i<60: True
+d 8154 log_lambda((8^d-1)/alpha) = 0.274716 predicted T 1 actual 1
+d 8155 log_lambda((8^d-1)/alpha) = 17.929564 predicted T 18 actual 18
+d 8156 log_lambda((8^d-1)/alpha) = 35.584411 predicted T 36 actual 36
+$ (cd own) python3 own4_fourier.py   [exit 0, 1.2 s]
+cases 40, violations {'lower': 0, 'relation': 0, 'run': 0, 'product': 0} max |brute - product| = 6.55e-12
+n 200 h 1 free 50 nonsmall 50 (log bound ~1.8) |E| = exp(-36.3)
+n 200 h 3 free 50 nonsmall 50 (log bound ~1.8) |E| = exp(-34.2)
+n 200 h 32769 free 50 nonsmall 50 (log bound ~1.8) |E| = exp(-37.8)
+n 400 h 1 free 100 nonsmall 100 (log bound ~2.0) |E| = exp(-78.0)
+n 400 h 3 free 100 nonsmall 100 (log bound ~2.0) |E| = exp(-75.1)
+n 400 h 32769 free 100 nonsmall 100 (log bound ~2.0) |E| = exp(-70.3)
+n 800 h 1 free 200 nonsmall 200 (log bound ~2.3) |E| = exp(-133.4)
+n 800 h 3 free 200 nonsmall 200 (log bound ~2.3) |E| = exp(-147.4)
+n 800 h 32769 free 200 nonsmall 200 (log bound ~2.3) |E| = exp(-143.1)
+$ (cd own) python3 own4b_adversarial.py   [exit 0, 1.3 s]
+cases 40, violations {'lower': 0, 'relation': 0, 'run': 0, 'product': 0} max |brute - product| = 6.55e-12
+n 200 h 1 free 50 nonsmall 50 (log bound ~1.8) |E| = exp(-36.3)
+n 200 h 3 free 50 nonsmall 50 (log bound ~1.8) |E| = exp(-34.2)
+n 200 h 32769 free 50 nonsmall 50 (log bound ~1.8) |E| = exp(-37.8)
+n 400 h 1 free 100 nonsmall 100 (log bound ~2.0) |E| = exp(-78.0)
+n 400 h 3 free 100 nonsmall 100 (log bound ~2.0) |E| = exp(-75.1)
+n 400 h 32769 free 100 nonsmall 100 (log bound ~2.0) |E| = exp(-70.3)
+n 800 h 1 free 200 nonsmall 200 (log bound ~2.3) |E| = exp(-133.4)
+n 800 h 3 free 200 nonsmall 200 (log bound ~2.3) |E| = exp(-147.4)
+n 800 h 32769 free 200 nonsmall 200 (log bound ~2.3) |E| = exp(-143.1)
+n 120 h=9^1 nonsmall 30 of 30 guarantee ~1.6
+n 120 h=9^36 nonsmall 21 of 30 guarantee ~1.6
+n 120 h=9^71 nonsmall 12 of 30 guarantee ~1.6
+n 120 h=9^106 nonsmall 4 of 30 guarantee ~1.6
+n 240 h=9^1 nonsmall 60 of 60 guarantee ~1.9
+n 240 h=9^36 nonsmall 51 of 60 guarantee ~1.9
+n 240 h=9^71 nonsmall 42 of 60 guarantee ~1.9
+n 240 h=9^106 nonsmall 34 of 60 guarantee ~1.9
+n 240 h=9^141 nonsmall 25 of 60 guarantee ~1.9
+n 240 h=9^176 nonsmall 16 of 60 guarantee ~1.9
+n 240 h=9^211 nonsmall 7 of 60 guarantee ~1.9
+longest small run 54 max run/bound 0.609 violations 0
+$ (cd own) python3 own5_w60.py   [exit 0, 1.3 s]
+57-letter start: beta*lambda^i in the three bands for i<56 (v_56 mod 64 is outside S because letter 57 fails): True  residues mod 64 in S: True
+two-band picture (scale 1/8) holds on the prefix: True  1/17+(1/9-1/17) = 1/9  1/9+1/17 = 26/153
+three bands total length 27/1088 = 0.024816176470588234
+t = 1      covering arc of {t a_N mod 1} over 6764 points: 0.5000  (1/9 = 0.1111)
+t = 2      covering arc of {t a_N mod 1} over 6764 points: 0.8750  (1/9 = 0.1111)
+t = 1/8    covering arc of {t a_N mod 1} over 6764 points: 0.1875  (1/9 = 0.1111)
+t = 3/8    covering arc of {t a_N mod 1} over 6764 points: 0.7500  (1/9 = 0.1111)
+t = 1/64   covering arc of {t a_N mod 1} over 6764 points: 0.2500  (1/9 = 0.1111)
+t = 5/64   covering arc of {t a_N mod 1} over 6764 points: 0.6250  (1/9 = 0.1111)
+t = 7/512  covering arc of {t a_N mod 1} over 6764 points: 0.6484  (1/9 = 0.1111)
+t = 1/3    covering arc of {t a_N mod 1} over 20294 points: 0.8281  (1/9 = 0.1111)
+t = 2/7    covering arc of {t a_N mod 1} over 47354 points: 0.9375  (1/9 = 0.1111)
+t = 5/24   covering arc of {t a_N mod 1} over 20294 points: 0.8906  (1/9 = 0.1111)
+t = 9/8    covering arc of {t a_N mod 1} over 6764 points: 0.5000  (1/9 = 0.1111)
+t = 8/9    covering arc of {t a_N mod 1} over 60884 points: 0.9375  (1/9 = 0.1111)
+P(9/8) == 8^-9: True  weights of R_i: [14913081, 13256072, 26696256, 68469248, 31035392, 42500096, 52690944, 2097152, 16777216]  any negative: False
+3n-1 start 7 parities 101101101101 -> v = 0
+3n-1 start 5 parities 110110110110 -> v = 1
+$ (cd own) python3 own6_pk.py   [exit 0, 0.4 s]
+k=1 s=1 p_k=1.562500e-02  per-T sum (T<400) matches closed form within 8^-399: True
+k=2 s=18 p_k=3.805316e-19  per-T sum (T<400) matches closed form within 8^-399: True
+k=3 s=36 p_k=4.453400e-36  per-T sum (T<400) matches closed form within 8^-399: True
+k=4 s=53 p_k=5.272680e-53  per-T sum (T<400) matches closed form within 8^-399: True
+rho = log_{9/8} 8 = 17.654848, share of 18-step gaps -> 0.65485
+T=1 frequency 1/72 = True
+$ (cd own) python3 own7_mirror.py   [exit 0, 0.4 s]
+n=30 negative start v=R_n-8^n, 3n-1 start x'=797135166208840690833108757 digits: parities follow the word: True
+n=120 3n-1 start with 109 digits follows the word: True
+v=0 word B..., alpha = v - E_0 ~ 0.00e+00 (3n-1 start 7)
+v=1 word A..., alpha = v - E_0 ~ 1.81e-11 (3n-1 start 5)
+example v=-12352: (v mod 8 =0); width 8 initial carry = -1
