@@ -1,0 +1,24 @@
+W27 161987869099237 2322.129032971769
+referee 161987869099237 2322.129032954974
+cyclic 161987869099237 2322.129032417623
+cyclic N64 161988204496418 2322.128194188306
+cyclic D=2322 161992393260291 2322.117725571166
+cyclic phase credit 162011946060831 2322.068858939126
+      205.39 real        38.15 user         0.34 sys
+            87261184  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                6105  page reclaims
+                  48  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+               53222  involuntary context switches
+        283437992929  instructions retired
+         72351412489  cycles elapsed
+            48923104  peak memory footprint

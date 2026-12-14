@@ -1,0 +1,2 @@
+A f and 16 prices identical in all 50 cells; author lo - referee lo in [0] ; author hi - referee hi in [0, 1]
+B f and 16 prices identical in all 50 cells; author lo - referee lo in [0] ; author hi - referee hi in [0]

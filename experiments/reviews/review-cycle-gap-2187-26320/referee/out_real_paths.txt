@@ -1,0 +1,5 @@
+{'tested': 1741, 'skipped_below_D': 1259, 'sandwich': 1741, 'legal': 1741, 'interval': 1741, 'residue_plus': 1741, 'price': 87050, 'cost_nonneg': 1741, 'minus_identity_fail': 0, 'cheap': 0, 'minus_tested': 1355, 'minus_identity_holds': 1355, 'minus_word_passes_plus_test': 63}
+prices checked per tested window: 50
+       45.56 real        34.56 user         0.36 sys
+            30703616  maximum resident set size
+            21791176  peak memory footprint

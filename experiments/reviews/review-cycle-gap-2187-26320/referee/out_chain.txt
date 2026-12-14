@@ -1,0 +1,12 @@
+Row A: C=2187, T=30720, period a+p=217976794617, bracket ratio lhs/rhs=1.1076, 4q*eta=4.482, R=3780.3850, t forced to 1: True
+  grid only (U=0): 2726.971376
+  zero deficit, open-group ends: 2159.913621;  ceiling with no ends and F=0: 2159.913620
+  loss needed for 2075: 0.17246 (cap of this T: 0.15000)
+  author: F=104464301045248, loss=0.142921207493, coefficient bound=2186.674181090 -> PROVES C=2187; F may grow by 1.218% before failing
+  referee: F=104464301045248, loss=0.142921207493, coefficient bound=2186.674181090 -> PROVES C=2187; F may grow by 1.218% before failing
+Row B: C=26320, T=26828, period a+p=1411629234715, bracket ratio lhs/rhs=1.1100, 4q*eta=11.036, R=44246.3391, t forced to 1: False
+  grid only (U=0): 31916.986988
+  zero deficit, open-group ends: 26120.889409;  ceiling with no ends and F=0: 26120.889405
+  loss needed for 2075: 0.67445 (cap of this T: 0.13100)
+  author: F=124885751932928, loss=0.126562134683, coefficient bound=26317.075861327 -> PROVES C=26320; F may grow by 1.490% before failing
+  referee: F=124885751932928, loss=0.126562134683, coefficient bound=26317.075861327 -> PROVES C=26320; F may grow by 1.490% before failing

@@ -1,0 +1,10 @@
+n=5: exact 8088  referee upper 12800  author upper 12800  per-cell equal: True
+n=6: exact 6433  referee upper 8704  author upper 8704  per-cell equal: True
+n=7: exact 23906  referee upper 35840  author upper 35840  per-cell equal: True
+n=8: exact 12000  referee upper 23552  author upper 23552  per-cell equal: True
+n=9: exact 19985  referee upper 28672  author upper 28672  per-cell equal: True
+n=10: exact 3558  referee upper 8704  author upper 8704  per-cell equal: True
+totals [73970, 118272, 118272]
+       11.59 real         8.38 user         0.13 sys
+            57606144  maximum resident set size
+            12157408  peak memory footprint

@@ -1,0 +1,30 @@
+1 1 1 2
+-1 1 1 1
+-1 5 2 3
+-1 17 7 11
+Signed scaled residue checks 1000
+5 odd starts, exact deficit 13207 upper 26624
+6 odd starts, exact deficit 11808 upper 20480
+7 odd starts, exact deficit 11286 upper 16896
+8 odd starts, exact deficit 15400 upper 21504
+9 odd starts, exact deficit 16797 upper 21504
+10 odd starts, exact deficit 3168 upper 6144
+11 odd starts, exact deficit 1972 upper 3072
+       10.81 real         3.07 user         0.05 sys
+            26755072  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                8577  page reclaims
+                  55  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  10  voluntary context switches
+                3347  involuntary context switches
+         25457753532  instructions retired
+          4871974105  cycles elapsed
+            12321248  peak memory footprint

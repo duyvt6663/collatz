@@ -1,0 +1,24 @@
+Reproduced A 10 15
+A 2187 T 30720 deficit 104464301045248 period 217976794617
+grid 2726.971375996069 (truncated)
+loss 0.142921207493 (truncated)
+coefficient 2186.674181089640 (truncated)
+no deficit or ends 2159.913619785173 (truncated)
+       26.94 real         7.21 user         0.25 sys
+          1054588928  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               67518  page reclaims
+                  50  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   6  voluntary context switches
+                6748  involuntary context switches
+          1549547106  instructions retired
+           479122652  cycles elapsed
+            15876576  peak memory footprint
