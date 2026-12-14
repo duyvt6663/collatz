@@ -1,0 +1,80 @@
+# Referee outputs, 14 December 2026 (Apple clang 21, Python 3.15, 14-core Mac)
+
+## author/horizon.py (verbatim)
+normalized ceiling 0.5488858879017819
+excess after tail 6188641.641502616
+excess for a strictly larger ratio 69037614219.20866
+sufficient verification level for this average 2075
+
+## author/small_test.py (verbatim)
+workers 1 nodes 5035 exact 0 max odds 15 unresolved 1088 rational model 1088
+workers 4 nodes 5035 exact 0 max odds 15 unresolved 1088 rational model 1088
+python3 small_test.py  1.27s user 0.14s system 66% cpu 2.115 total
+
+## author/audit.py (verbatim)
+all factors and both child maps passed
+global size bounds passed
+python3 audit.py  0.87s user 0.15s system 69% cpu 1.474 total
+
+## author/fast.cpp, full search split into four quarters of the 406 depth-17 jobs (fast_sampled.cpp, 12 threads)
+root part only (STRIDE=1000 OFFSET=999): jobs 406 stride 1000 offset 999 nodes 1466 exact 0 max odds 13 unresolved 0
+jobs 406 stride 4 offset 1 nodes 8613897709 exact 2014700584 max odds 94 unresolved 0   (45.4 s)
+jobs 406 stride 4 offset 0 nodes 6790577676 exact 1585127106 max odds 88 unresolved 0 (44.726s)
+jobs 406 stride 4 offset 2 nodes 8681683932 exact 2035108225 max odds 88 unresolved 0 (61.433s)
+jobs 406 stride 4 offset 3 nodes 7056715401 exact 1652679276 max odds 86 unresolved 0 (41.122s)
+sum: nodes 31142870320 (= sum - 3 x 1466 root nodes), exact 7287615191, max odds 94, unresolved 0
+author reference: nodes 31142870320 exact 7287615191 max odds 94 unresolved 0  -> identical
+
+## check_arith.py
+P*S-Q*R = 1
+R/S < log2(3) < P/Q: True
+P+R = 217976794617  Q+S = 137528045312
+identity n=P(Sn-Ra)+R(Pa-Qn) holds on 1000 random pairs
+3B(P log2 - Q log3)/Q (normalized ceiling) = 0.54888588790225967832233635222525808419516951368682084437274653661616049629714038
+margin 3B(P log2-Q log3) - theta Q - 220 = 6188641.675926425933288676698555914316379203204636666390378616099776233472000
+allowed mean theta+220/Q = 0.54880000305312018373730112465894857482473892732428558300438142518095056213810888
+3B log2 / Q = 69037614439.208668268796925014448474606364031268279616425325713842846258041224985
+mean needed at next pair (P+R,Q+S) = 0.046896533639367409776131560118800237948978904059030772744381736621554065119526215  ratio 0.5488/that = 11.702357453969870787268602624884370353353091503509951037053506506907560028361520
+(P+R)/(Q+S) > log2 3: True
+cf(log2 3) = [1, 1, 1, 2, 2, 3, 1, 5, 2, 23, 2, 2, 1, 1, 55, 1, 4, 3, 1, 1, 15, 1, 9, 2, 5]
+convergents containing P/Q or R/S: [(103768467013, 65470613321), (217976794617, 137528045312)]
+first failing upper approximant (smallest n): {'trivial theta=1,boundary 0': (114208327604, 72057431991), 'W85 theta=0.5488,boundary 220': (217976794617, 137528045312)}
+mirror cycle through 1 : n = 1 a = 1  3^a > 2^n: True
+mirror cycle through 5 : n = 3 a = 2  3^a > 2^n: True
+mirror cycle through 17 : n = 11 a = 7  3^a > 2^n: True
+
+## check_predecessor.py
+exhaustive l=0..5, u=1..60000: 360000 cases, violations: 0
+random u in [2^70,2^76), l=6,7,8: 180 cases, violations: 0
+min slack ratio u/(min*f/F) over exhaustive cases: 1.0
+python3 check_predecessor.py  7.02s user 0.08s system 71% cpu 9.941 total
+
+## check_tree.py vs fast.cpp truncated at depth H
+0 / 406
+256 / 406
+nodes 5035 exact 0 max odds 15 unresolved 1088 | H 20 independent survivors 1088
+python3 check_tree.py 20  0.86s user 0.02s system 69% cpu 1.262 total
+0 / 406
+256 / 406
+nodes 19259 exact 0 max odds 18 unresolved 4249 | H 24 independent survivors 4249
+python3 check_tree.py 24  3.73s user 0.03s system 83% cpu 4.499 total
+0 / 406
+256 / 406
+nodes 74700 exact 0 max odds 21 unresolved 16838 | H 28 independent survivors 16838
+python3 check_tree.py 28  16.28s user 0.09s system 91% cpu 17.803 total
+subtrees (one depth-17 job each, H=42):
+JOB 200 22635 17 ; jobs 406 stride 406 offset 200 nodes 4147 exact 0 max odds 29 unresolved 508 ; [exit 1] || H 42 independent survivors 508
+JOB 37 42055 17 ; jobs 406 stride 406 offset 37 nodes 14529 exact 0 max odds 29 unresolved 2799 ; [exit 1] || H 42 independent survivors 2799
+JOB 391 94369 17 ; jobs 406 stride 406 offset 391 nodes 1478 exact 0 max odds 14 unresolved 0 || H 42 independent survivors 0
+
+## check_singletons.py (singletons dumped by fast_dump.cpp, jobs 3,104,205,306 of 406)
+singletons 680 exact success 680 state below B 0 exact success earlier than code 0 max m 77
+
+## mutation: predecessor table switched off (mut_nopred.cpp, jobs id%203==5)
+mut_nopred: jobs 1069 stride 203 offset 5 nodes 3351975056 exact 883213061 max odds 95 unresolved 0 ; real 72.88 ; user 76.27 ; sys 0.38
+(baseline same sample: base_203_5: jobs 406 stride 203 offset 5 nodes 33423783 exact 7229021 max odds 80 unresolved 0 ; real 1.12 ; user 0.82 ; sys 0.00)
+
+## check_scope.py
+mirror 3x-1: violations of 3^a<2^n => T^n(x)<x for x<=20000, n<=300: 0
+Collatz converging starts x<=200000 with some n<=400, 3^a<2^n and T^n(x)>=x: 552
+smallest: [(1, 2, 1, 1), (2, 2, 1, 2), (7, 8, 5, 8), (9, 8, 5, 10), (18, 8, 5, 20), (19, 8, 5, 20)]
