@@ -1,0 +1,27 @@
+p                            0.415037499279
+s                            0.617724415894
+t*                           0.929999340356
+v                            0.522478268151
+tZ(t*)                       3.347303289483
+lambda_s                     0.495102450986
+lambda_v                     1.742999275378
+max child sum (r=0)          0.03509711105593224
+claimed bound 2*2^-6*pi^2/6  0.051404189589007075
+depth n=100                  (4, 78)
+depth n=1000                 (19, 116)
+depth n=10000                (51, 154)
+depth n=100000               (88, 192)
+depth n=1000000              (126, 230)
+depth n=1000000000           (240, 344)
+C0                           0.575543491632
+U                            0.617744526299
+D                            1.951312500777
+U_minus_D100                 0.598231401292
+e_start                      0.599383265893
+e_merge                      0.599760341331
+slack start                  0.000416734107
+slack merge                  0.000039658669
+slack exceptions             0.000768598708
+slack one-occurrence         0.024256508368
+binding exponent             0.599760341331
+all independent constant checks passed

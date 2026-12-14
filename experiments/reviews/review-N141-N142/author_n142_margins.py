@@ -1,0 +1,25 @@
+from fractions import Fraction as F
+def ln(x):
+    z=(x-1)/(x+1)
+    assert abs(z)<=F(2,3)
+    return 2*sum(z**j/j for j in range(1,321,2))
+p=2-ln(F(3))/ln(F(2))
+def Z(t):return sum(t**i for i in range(4))
+def avg(t):return sum(i*t**i for i in range(4))/Z(t)
+a,b=F(92999934,10**8),F(92999935,10**8)
+assert avg(a)<(1-p)/p<avg(b)
+assert a*Z(a)>1 and b*Z(b)<4
+lo=(p*ln(Z(a))-(1-p)*ln(b))/ln(F(3))
+hi=(p*ln(Z(b))-(1-p)*ln(a))/ln(F(3))
+assert F(5224782,10**7)<lo<hi<F(5224783,10**7)
+print(float(lo),float(hi))
+# Pricing with no or one 2222 occurrence.
+t,u=F(3,2),F(7,10)
+v=1/(t*Z(t))
+C=(-ln(t)-p*(ln(16*v)-4*ln(F(2))))/ln(F(3))
+U=(ln(1+u)-p*ln(u))/ln(F(3))
+D=(ln(u)-ln(16*v)+4*ln(F(2)))/ln(F(3))
+print(float(C),float(U),float(U-D/100),float(F(596,1000)*(1+ln(F(2))/ln(F(3))/100)))
+assert C<F(576,1000)<U and U-D/100<F(599,1000)
+assert F(596,1000)*(1+ln(F(2))/ln(F(3))/100)<F(5998,10000)
+assert F(475,1000)*2*ln(F(2))/ln(F(3))<F(5998,10000)

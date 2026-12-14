@@ -1,0 +1,4 @@
+(1) N136 second-row witness: 4000 random cases (k=1..40, both signs, y ~ 2^200): all merge at r with max deficit 2
+(2) sign +1: 52689 distinct 7-gap words among odd starts < 400000; each fixes the end mod 3^7
+(2) sign -1: 52671 distinct 7-gap words among odd starts < 400000; each fixes the end mod 3^7
+(3) 3417901 backward bounds y_(-j) <= y * 2^(pj - o_j) checked on 120-bit trajectories
