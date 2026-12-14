@@ -1,0 +1,75 @@
+### author/n140_margins.py (verbatim)  (exit 0, 0.3 s)
+0.5740010459528544 0.678640634312378 0.005042419679679624 1.9139552034167273
+
+### author/n136_block1.py (verbatim)  (exit 0, 0.3 s)
+54 {(1, 1, False), (1, 2, False)}
+
+### author/n136_block2.py (verbatim)  (exit 0, 0.4 s)
+verified [2, 3, 7, 9, 39, 123, 219, 519]
+
+### author/n136_block3.py (verbatim)  (exit 0, 0.3 s)
+Counter({'necessary': 25, 'sufficient': 18})
+
+### author/w101_replay.py (verbatim)  (exit 0, 0.3 s)
+32771 odd inputs, 16385 first case, 16386 second case
+
+### mine/n139_check.py  (exit 0, 8.5 s)
+q=0.630929754 alpha=0.949955527 lambda=0.773583952 alpha-1/2-lambda/8=0.353258
+word-weight identity ok
+max child relative cost over tested (k,r): 0.06790  (claimed < 0.11)
+levels*n <= L for n in 2..1e6
+leaf counting fits B_r for all n >= 39
+affine bound and breach implication hold on 92492 breach dates
+ k   r   log2(count)  ratio_to_bound  max two-sided ratio
+  60   0      59.811     3268.52787      0.28914
+  60  16      59.932        4.20651      0.21750
+  60  48      59.996        0.06196      0.13583
+ 120   0     118.065    22081.19471      0.57855
+ 120  16     118.650       39.20888      0.43455
+ 120  48     119.435        0.95235      0.27084
+ 240   0     232.578    89476.87322      1.16969
+ 240  16     233.599      214.96761      0.87857
+ 240  48     235.377       10.38723      0.54758
+ 480   0     460.964   333011.15911      2.33698
+ 480  16     462.225      945.08005      1.75533
+ 480  48     464.603       69.23602      1.09404
+k-step parity words are distinct on [1,2^k] for k<=16
+n=12 L=288 3n+1: |image| = 2  (2^(alpha n)/n^1.5 = 65)
+n=12 L=288 3n-1: |image| = 15  (2^(alpha n)/n^1.5 = 65)
+n=16 L=416 3n+1: |image| = 2  (2^(alpha n)/n^1.5 = 588)
+n=16 L=416 3n-1: |image| = 15  (2^(alpha n)/n^1.5 = 588)
+
+### mine/n140_check.py  (exit 0, 0.9 s)
+q=0.630929754 p=0.415037499 r=0.584962501
+H(p,r) = 0.678639634 nats;  G(0.93) = 0.574001046;  best t = 0.929999, G = 0.574001046
+P=1.6: sigma >= q(log3/P - H) = 0.005043;  zero-entropy record: sigma >= q(log3/P - G) = 0.071063 (best t: 0.071063)
+P=1.7: sigma >= q(log3/P - H) = -0.020440;  zero-entropy record: sigma >= q(log3/P - G) = 0.045579 (best t: 0.045579)
+sigma=0, P=1.7: h_C >= 0.123498 (best t: 0.123498)
+continuous winner, zero-entropy record: P >= log3/G = 1.913955 (best t: 1.913955)
+continuous winner, no record hypothesis: P >= log3/H = 1.618845
+N139 floor for any escape: P >= 1/alpha = 1.052681
+record rule == N136 pattern 0101010 1^k 01 on 46367 (word, occasion) pairs; 2567 positives
+reconstruction unique and runs<=3 on 65520 (context, window) pairs, L<=12
+terminal residue mod 3^k determined by the gaps: 3000 random cases
+each switch edge meets at most k windows
+3n-1 cycle 5,7,10 bits: 110110110110 ... distinct 6-gap words: 1
+
+### mine/barrier_dp.c (args "5 3", then "7 1" last two rows)  (exit 0, 26.6 s)
+k   r   P(survive)    two-sided    count/bound sqrt(k)P/(1+a)
+    480   0     0.878278      2.33698     333011.159      1.48016
+    480  16     0.912097      1.75533        945.080      1.33220
+    480  48     0.957988      1.09404         69.236      1.10466
+   1920   0     0.713435      9.38840    1523622.550      2.40470
+   1920  16     0.744670      7.05178       5019.244      2.17532
+   1920  48     0.801341      4.39517        533.306      1.84805
+   7680   0     0.604914     36.60795    6864193.690      4.07785
+   7680  16     0.623856     27.66845      23577.436      3.64480
+   7680  48     0.660508     17.39343       2773.161      3.04653
+  30720   0     0.469451    101.91025   14756480.264      6.32933
+  30720  16     0.482884     79.26564      51903.055      5.64238
+  30720  48     0.509060     52.53978       6423.869      4.69598
+ 122880   0     0.298951    167.21441   30135955.609      8.06115
+ 122880  16     0.307979    132.54464     107088.601      7.19731
+ 122880  48     0.325732     91.31139      13543.091      6.00963
+ 491520   0     0.166104    206.63239   35685375.902      8.95792
+1966080   0     0.086924    226.89939   34682376.415      9.37559
