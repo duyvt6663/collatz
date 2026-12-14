@@ -1,0 +1,19 @@
+argmax beta=0.0994929567  q*max f=0.658458995328  H(q)=0.658458995328
+P=1.06  beta*=8.447903%  claimed >8.447%  ok=True
+P=1.10  beta*=6.190254%  claimed >6.190%  ok=True
+P=1.20  beta*=3.647440%  claimed >3.647%  ok=True
+P=1.2664  beta*=2.617650%  claimed >2.617%  ok=True
+P=1.30  beta*=2.198319%  claimed >2.198%  ok=True
+P=1.40  beta*=1.220696%  claimed >1.220%  ok=True
+P=1.50  beta*=0.529970%  claimed >0.529%  ok=True
+P=1.60  beta*=0.058180%  claimed >0.0581%  ok=True
+P=1.61  beta*=0.024684%  claimed >0.0246%  ok=True
+P=1.618  beta*=0.001844%  claimed >0.0018%  ok=True
+P at beta=0: ln3/H(p) = 1.618844867176
+word-count identity exact for all k<=16
+sign +1: 30000 windows, max |B - true count| = 1
+sign -1: 30000 windows, max |B - true count| = 1
+perspective-Jensen inequality: 20000 random mixtures ok
+binomial entropy bounds ok
+       11.81 real         8.92 user         0.10 sys
+            17432576  maximum resident set size

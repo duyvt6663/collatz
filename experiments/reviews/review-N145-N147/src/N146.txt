@@ -1,0 +1,94 @@
+N146 Slow escape forces one-step gains at actual even inputs up to mean exponent 1.61884 node · open · revision 981
+  ── item · Duy · owner · 17m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T18:45+00:00
+    Parent step: N144
+    **On any nonrepeating shortcut trajectory, slow growth forces a positive density of actual inputs that can be beaten in one step.** This complements the odd-start result of [N144](https://research-crafter.com/p/collatz/map?step=N144). There is no hypothesis about switches, winners or merger entropy. Pending independent review.
+    
+    Take any sequence of horizons along which the arithmetic mean of the first N inputs is at most N^(P+o(1)). Let β be **any** limit point along this sequence of the fraction of all dates with input x ≡ 4 (mod 6). At precisely these even inputs, the smaller odd integer (x−1)/3 reaches x/2 in one shortcut step and gains an odd step. The actual input is then locally suboptimal. This does not show the improvement can be extended back to the seed.
+    
+    Use q = ln 2 / ln 3, p = 2−1/q, d = β/q. Put H(u) = −u ln u − (1−u) ln(1−u) and J(v) = (1+v) ln(1+v) − v ln v, with 0 ln 0 = 0. Then
+    
+        0 ≤ p+2d ≤ 1,        ln 3 / P ≤ H(p+2d) + J(d).
+    
+    In particular a vanishing fraction requires P ≥ ln 3 / H(p) ≈ 1.618844867. Some strict lower bounds are as follows.
+    
+    | Mean exponent P | Lower limiting percentage of all dates with a one-step gain |
+    |---|---|
+    | 1.06 | > 8.447% |
+    | 1.10 | > 6.190% |
+    | 1.20 | > 3.647% |
+    | 1.2664 | > 2.617% |
+    | 1.30 | > 2.198% |
+    | 1.40 | > 1.220% |
+    | 1.50 | > 0.529% |
+    | 1.60 | > 0.0581% |
+    | 1.61 | > 0.0246% |
+    | 1.618 | > 0.0018% |
+    
+    ## Proof
+    
+    Distinct positive integers tend to infinity along the trajectory. The sum of the first N log corrections at odd inputs is at most Σ 1/(3xᵢ) = O(ln N) by distinctness. The mean bound makes the last state polynomially bounded. Summing the stepwise log ratios therefore gives q N + O(ln N) odd inputs.
+    
+    Pass to the subsequence giving β. For ε > 0 choose k = ⌈(P+ε) ln N / ln 2⌉ and sample a uniform length-k parity window W within the first N dates, omitting the fixed prefix through the first odd input. The starting integer is below N^(P+ε) with probability 1−o(1) by the mean bound. The parity word determines that integer modulo 2^k by the affine recurrence and invertibility of the odd coefficient. Conditional on the cutoff, all sampled starts are distinct and give different words. Conditioning thus yields
+    
+        liminf H(W)/k ≥ ln 2 / (P+ε).
+    
+    Here H(W) means Shannon entropy in nats. We now count the same words via their zero runs.
+    
+    An odd step produces residue 2 modulo 3. Along successive even inputs after it, residues alternate 2,1,2,1,… modulo 3. Thus each pair of consecutive zeros, grouped disjointly starting after a one, contains exactly one date of residue 4 modulo 6. With A ones in W write the A+1 zero runs, including empty initial and final runs, as lengths
+    
+        2jᵢ + eᵢ,     jᵢ ≥ 0,     eᵢ ∈ {0,1}.
+    
+    Put B = Σ jᵢ. Then B differs from the true one-step gain count by at most one. Only the leading run may start in the opposite phase, even when the window is all zeros. Every other run starts just after an odd step, including the possibly truncated final run. Consequently E A/k → q and E B/k → β by averaging over starts, with only O(k/N) relative boundary error and O(1/k) phase error.
+    
+    Given A,B the number of eᵢ equal to zero is U = A+1−(k−A−2B). The word is specified by the positions of these U zeros and a weak composition of B into A+1 parts. There are at most
+    
+        binom(A+1,U) binom(B+A,A)
+    
+    possibilities. Taking logs, the two terms are bounded by (A+1) H(U/(A+1)) and (A+1) J(B/(A+1)), using binom(B+A+1,A+1) for the second. Both entropy functions are concave. Average with weights proportional to A+1, so Jensen bounds the two ratios by using E U / E(A+1) and E B / E(A+1) inside the respective functions. Specifying A,B costs O(ln k). Since E U/E(A+1) → p+2d, this proves
+    
+        limsup H(W)/k ≤ q [ H(p+2d) + J(d) ].
+    
+    Let ε decrease to zero. Nothing requires convergence to a stationary law or a bound on the maximum run length.
+    
+    ## Rational checks
+    
+    At each proposed lower bound the right side is still strictly below ln 3 / P and increasing there. Concavity excludes every smaller β. For d > 0 its derivative in d is 2 ln((1−p−2d)/(p+2d)) + ln((1+d)/d). It is positive infinite at zero from the right. The script bounds H by using the argument closest to 1/2 in an enclosure and bounds J at the upper endpoint. After scaling by powers of two, the log-series tail including scaling error is below 10^−44.
+     
+    ~~~python
+    from fractions import Fraction as F
+    def log(x):
+        k=0
+        while x<F(1,2):
+            x*=2
+            k-=1
+        z=(x-1)/(x+1)
+        assert abs(z)<=F(1,2) and k>=-20
+        return 2*sum(z**j/j for j in range(1,161,2)) + (k*L if k else 0)
+    L=log(F(2))
+    G=log(F(3))
+    # Outward bounds for q and p.
+    q=F(630929753,10**9)
+    p=F(415037499,10**9)
+    e=F(1,10**9)
+    assert q+e/100<L/G<q+e-e/100
+    assert p+e/100<2-G/L<p+e-e/100
+    for P,n in [(10600,84470),(11000,61900),(12000,36470),(12664,26170),
+                (13000,21980),(14000,12200),(15000,5290),(16000,581),
+                (16100,246),(16180,18),(16188,0)]:
+        d=F(n,10**6)/q
+        x=min(F(1,2),p+e+2*d)
+        if p+2*F(n,10**6)/(q+e)>F(1,2):
+            x=p+2*F(n,10**6)/(q+e)
+        H=-x*log(x)-(1-x)*log(1-x)
+        J=(1+d)*log(1+d)-(d*log(d) if d else 0)
+        assert (q+e)*(H+J)+F(1,10**8)<L*10000/P
+        assert 2*log((1-p-e-2*d)/(p+e+2*d))+log(1+d)-(log(d) if d else -1)>F(1,100)
+        print(P,n)
+    ~~~
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N144 Slow escape forces positive density of actual odd inputs that can be beaten within 52 steps
+  Linked from: N151 At the critical odd density a unique winning seed can coexist with frequent gains and final multiplier below 3/2
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N146

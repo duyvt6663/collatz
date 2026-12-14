@@ -1,0 +1,2 @@
+P=1.60 without the automaton: sigma >= 0.0849 at x=0.44295
+P=1.62 without the automaton: sigma >= nothing (H(p) < ln3/P fails)

@@ -1,0 +1,79 @@
+N141 Low visits force winner switches or repeated mergers even with arbitrarily high spikes node · open · revision 981
+  ── item · Duy · owner · 29m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T18:34+00:00
+    Parent step: N140
+    **Counting low visits with switches allowed.** [N140](https://research-crafter.com/p/collatz/map?step=N140) uses a mean growth assumption. Here one can count visits below any height H even in the presence of arbitrary high spikes. The estimates are conditional on escape, with no numerical verification or critical horizon assumption. Proposed for review.
+    
+    ## Statement
+    
+    Use [W99](https://research-crafter.com/p/collatz/docs/W99) classes and winner heights hᵢ. Choose winners on dates 0 to N and let S count steps on which the next chosen winner differs from the image of the current one. Write R for the number of distinct dates through N admitting the following event on any uninterrupted piece of the chosen path. A rival begins tied on that piece, reaches maximum deficit exactly two and first meets the piece on that date, as in [N136](https://research-crafter.com/p/collatz/map?step=N136). Deficits compare to the class minima. Different rivals meeting on one date cost one event.
+    
+    Let F_N(H) count dates i < N with hᵢ ≤ H. Write B(H) = log H × log(2+log H) for H ≥ 2. With absolute constants, uniformly in the choices, N and H,
+    
+    F_N(H) ≪ H^s / (1+log H)^(3/2) + (S+1) B(H),   s ≈ 0.61772442,
+    
+    F_N(H) ≪ H^v / (1+log H)^(3/2) + (S+R+1) B(H),   v ≈ 0.52247827.
+    
+    These bounds also control actual inputs xᵢ ≤ H, by replacing H with C H since hᵢ ≤ H(xᵢ) ≤ C xᵢ in W99. Thus an excess of low visits over the intrinsic term forces many switches in the first test, or switches and merger dates combined in the second. The second test counts these events in the horizon, with no height condition at the event itself.
+    
+    On a continuously winning escape, Σ yᵢ^(−s)(1+log yᵢ)^θ converges for every θ < 1/2. If it has only finitely many deficit-two merger dates, the same holds with v. These follow by taking increasing horizons and summing dyadic shells. A continuously winning tail suffices. Finitely many early terms have no effect.
+    
+    ## Constants
+    
+    Set p = 2−log₂ 3. Put s = (−p log p − (1−p) log(1−p))/log 3. Let Z(t) = 1+t+t²+t³ and choose t so that t Z'(t)/Z(t) = (1−p)/p. The left side increases strictly as the variance of the law proportional to t^j is positive. The solution is between 0.92999934 and 0.92999935. Set
+    
+    v = (p log Z(t) − (1−p) log t)/log 3.
+    
+    We use s,v > 1/2 and 1 < t Z(t) < 4.
+    
+    ## Piece boundaries
+    
+    Partition at switched edges. Within a piece the winners follow T and have actual parity b on every internal step. After an odd input there cannot be two successive even inputs on internal steps, since the second even step then has a competing odd predecessor. There are at most two leading even internal steps by [W101](https://research-crafter.com/p/collatz/docs/W101), which excludes 000 for the minimum-height bits on any escape. Count separately the pieces' final dates and the bounded number of unmatched even steps at their ends. Each other even input is twice the next odd winner. Winners and hᵢ differ by a bounded factor in W99, so it suffices to count the odd inputs of all pieces together.
+    
+    List the odd inputs within each piece. The lengths of complete successive gaps are one or two. For the second estimate split this list further after the fourth and every later two of a run, so that each remaining list avoids 2222. Concretely, cut the edge for each such two and keep its two endpoints on opposite lists. Each cut, except possibly the last per original piece, has another length-two gap later on the original piece. The four consecutive twos ending at this cut give four isolated zeros spaced two steps apart. The next length-two gap supplies the final 01 in the second pattern of N136, using the step at its terminal odd input. That step exists since only internal input dates were used. The constructed rival stays in the same equal-time classes, so the finite deficit computation agrees with the all-time one through the meeting. Distinct cuts use distinct next gaps and give distinct merger dates. There are O(1+S+R) lists, and only O(1+S) in the first test.
+    
+    All these lists use distinct integer states even across pieces. Two different dates on an escaping trajectory have disjoint equal-time merger classes.
+    
+    ## Counting backward
+    
+    Take H = 2ⁿ after rounding up. Remove from the count the first
+    
+    L = n(2+⌈log base 17/16 of n⌉)
+    
+    odd positions on each list. Preserve their histories for use in the argument. This loss is covered by the B(H) term. We now count the remaining endpoints across every list with **one** common allowance, writing w for s or v.
+    
+    A call at scale l = n−r has endpoints y ≤ 2^l and allowance
+    
+    D_r = 2^(wn−r/4) / n^(3/2).
+    
+    Stop when r ≥ 3n/4. The bound 2^l by distinctness is then O(D_r), since 1−w−(3/4)(3/4) < 0. Otherwise read the k = ⌈l/log₂ 3⌉ preceding gaps backwards. Each word fixes y modulo 3^k by composing x ↦ (3x+1)/2^g with modular division. Thus it accounts for at most one endpoint in this call. For j ≤ k write oⱼ for the number of ones among the first j reversed digits. The odd input j gaps earlier is at most
+    
+    y × 2^(pj−oⱼ).
+    
+    This follows by dropping the positive additive terms in forward iteration. Write mⱼ = min(j,k−j). If pj−oⱼ falls below −26−r/16−8 log₂(1+mⱼ), charge y to the earlier endpoint at scale l−dⱼ where
+    
+    dⱼ = 24+⌊r/16⌋+⌈8 log₂(1+mⱼ)⌉.
+    
+    For each given j the earlier positions are distinct. Recurse separately for each j, allowing overcounts. For large n the reduced scales are nonnegative since l>n/4. The total child allowance relative to the parent is at most 2 × 2⁻⁶ Σ_{a≥1} a⁻² < 0.06. Each descent increases r to at least (17/16)r+23. Hence the initial L history budget suffices, since each call consumes at most n gaps.
+    
+    ## Surviving words
+    
+    Use the two-sided walk estimate of [N139](https://research-crafter.com/p/collatz/map?step=N139). With no run constraint, choose independent letters with one probability p and let u = pk−o_k. The reciprocal probability of a word is
+    
+    3^(sk) × ((1−p)/p)^(−u).
+    
+    For the second estimate append one dummy 1. Parse into M blocks of j twos followed by one, with j in {0,1,2,3}. Give j probability t^j/Z(t) independently per block. At the block boundaries the centered walk increments are p(j+1)−1. Its endpoint u = p(k+1)−M fixes M, which lies between (k+1)/4 and k+1. At block boundaries, distances in letters to either end are at most four times the corresponding block distances. The extra dummy changes the final walk value by less than one. Thus the same logarithmic barrier holds in block units with an absolute increase in the constant. The reciprocal probability of a block list is
+    
+    Z(t)^M t^(−(k+1−M)) = 3^(v(k+1)) (t Z(t))^(−u).
+    
+    In both cases use a barrier parameter a = 45+r/16. The possible u are spaced by one and u ≥ −a. For each u the probability cost from N139 is O((1+a)(1+a+max(u,0))/k^(3/2)). The reciprocal tilt is 2^(−λu) for fixed 0 < λ < 2. Summing the geometric tail bounds the count by
+    
+    O((1+r)² 2^(w l + 2r/16) / k^(3/2)) = O(D_r),
+    
+    since w−1/4−2/16 > 0 and k is comparable to n. The geometric decrease of total allowances proves both bounds. This proof uses the log-barrier idea on genuine integer histories and makes no randomness assumption about the orbit.
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N136 Two patterns characterize first mergers at deficit two, with witnesses 5 or 7 above the winner; N139 A finite image bound gives summability at the entropy exponent for every escaping orbit; N140 Slow escape forces frequent winner switches or positive entropy in the deficit-two merger dates; W99 If an orbit escapes, one start maximizes every prefix; W101 Every escape forces infinitely many adjacent ties
+  Linked from: N142 If reciprocal powers diverge, switches or deficit-two mergers must recur at controlled heights
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N141

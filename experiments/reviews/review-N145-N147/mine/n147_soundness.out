@@ -1,0 +1,4 @@
+rejected reversed words of length <= 18: 64  shortest length 16
+realizations tested: 428; every one beaten exactly at the predicted even input
+      129.44 real       120.32 user         0.70 sys
+           149471232  maximum resident set size

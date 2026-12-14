@@ -1,0 +1,84 @@
+N142 If reciprocal powers diverge, switches or deficit-two mergers must recur at controlled heights node · open · revision 981
+  ── item · Duy · owner · 28m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T18:35+00:00
+    Parent step: N141
+    **A global restriction on the heights where winner changes or mergers occur.** Let x be any escaping trajectory. Choose one [W99](https://research-crafter.com/p/collatz/docs/W99) winner yᵢ per date, with arbitrary restarts. Let S contain the dates immediately after switches, and M the distinct [N136](https://research-crafter.com/p/collatz/map?step=N136) deficit-two first merger dates within uninterrupted pieces, as in [N141](https://research-crafter.com/p/collatz/map?step=N141). Count each date once per set. Then
+    
+    Σ xᵢ^(−0.600) = ∞  implies  Σ over S of yᵢ^(−0.475) = ∞  or  Σ over M of yᵢ^(−0.596) = ∞.
+    
+    In fact one can replace xᵢ in the premise by yᵢ. For a continuously winning escape only the merger alternative is available. This strengthens the conclusion that there are infinitely many mergers by controlling how high they can all be. It permits faster growth and remains a conditional result pending review.
+    
+    ## Reduce to odd positions with a full history
+    
+    Prove the contrapositive. Suppose both event sums converge. Their counts S(H), M(H) below height H are O(H^0.475), O(H^0.596) respectively. The chosen winners are distinct even across pieces by disjointness of equal-time classes. Also yᵢ ≤ hᵢ ≤ C xᵢ for an absolute C by W99, so summability on y suffices.
+    
+    Cut at each switch. Within each piece use the odd input dates of internal steps. Consecutive such inputs are separated by one or two steps by the 100 obstruction. Ignoring the last date and any trailing even inputs costs O(1) positions per piece by W101. For this count the **height** at the end matters. Immediately before a switch at step j, hⱼ and h at j+1 differ by factors at most two. The winner values are within a bounded factor of these heights. Thus the omitted positions within three dates of a switch have summable weight of exponent 0.600 by the assumption on S. Every remaining even input equals twice the next odd winner in its piece. An infinite last piece has infinitely many odd inputs by W101.
+    
+    Let F(n) count internal odd winners y ≤ 2ⁿ. Put k = ⌈n/log₂ 3⌉ and p = 2−log₂ 3. If y lacks k preceding odd gaps in its piece, the first odd input of that piece is at most (4/3)^k 2ⁿ by reversing the gaps. There are at most two leading even steps. Hence the starting winner is at most 4(4/3)^k 2ⁿ. At most k inputs per piece need this allowance. Including the initial piece, their count is
+    
+    O(k × (1 + 2^(0.475 × (2/log₂ 3)n))).
+    
+    The exponent is below 0.5998. This handles arbitrarily many switches without applying a constant error per unbounded piece.
+    
+    ## Price the histories that could hide high mergers
+    
+    Read the preceding k gaps backwards. Let oⱼ count the ones in the first j reversed gaps. The earlier odd input is at most y × 2^(pj−oⱼ). For o_k > pk+10, charge y to F(n−10), injectively by shifting back k gaps within its piece. Otherwise each word accounts for at most one y by the residue modulo 3^k and distinctness. We have o_k ≤ pk+10.
+    
+    Consider any reversed prefix of length j with at most one occurrence of 2222, counting overlaps. Put t = 3/2, u = 7/10 and v = 1/[t(1+t+t²+t³)] = 16/195. Give such a prefix weight v^oⱼ. The sum of these weights is O((j+1)t^(−j)). For avoiding words, split into runs of a twos followed by one, a = 0,1,2,3. The weights v t^(a+1) sum to one. The probability that a sequence of independent runs ever hits a given total length is at most one, since lengths strictly increase. A final run of at most three twos costs a bounded factor. A word with one occurrence can be split inside it into two avoiding pieces, with at most j choices of cut.
+    
+    Define constants using natural logs
+    
+    C₀ = (−log t − p log v)/log 3 < 0.576,
+    
+    U = (log(1+u) − p log u)/log 3,  D = log(u/v)/log 3.
+    
+    If j = k, removing the weight gives O(k 3^(C₀ k)) words. If j < k and pj−oⱼ ≥ 0.01k, give the remaining digits weight u per one. Removing both weights costs at most
+    
+    u^(−pk−10) (u/v)^(pj−0.01k).
+    
+    The number for that j is therefore O((j+1) × 3^(C₀ j + U(k−j) − 0.01k D)). Since C₀ < U and U−0.01D < 0.599, the combined exceptions cost O(k² 3^(0.599k)).
+    
+    ## Charge an actual merger inside a piece
+    
+    For all remaining histories choose the longest prefix with at most one occurrence. Its length j is less than k. Every prefix through j has pi−oᵢ < 0.01k, where pi denotes p times i. The next reversed letter completes a second 2222. In forward time the four twos of this second occurrence end earlier than those of the first, even for overlapping occurrences. Hence another length-two gap follows inside the history. The terminal odd input of the next such gap is among the controlled positions from zero to j gaps back. Its following step belongs to the piece, since y itself is an internal odd input.
+    
+    By the second construction of N136 the step after that even occasion ends at an actual deficit-two merger. Its height is at most 2 × 2^(n+0.01k). A fixed merger date is charged by at most k+1 possible y, by their distance in odd positions from the odd input just before the merger. Therefore the remaining count is O(k × 2^(0.596(n+0.01k))). The exponent in n is again below 0.5998.
+    
+    Combining all bounds gives F(n) ≤ F(n−10) + O(n² 2^(0.5998 n)). Iteration and dyadic summation give Σ yᵢ^(−0.600) < ∞, as claimed.
+    
+    ## Reproducible margins
+    
+    The first part also verifies the constants for N141. For all series below the absolute remainder is bounded by 2(2/3)^321 / (1−4/9), far below the margins. All intermediate comparisons use rational arithmetic.
+    
+    ~~~python
+    from fractions import Fraction as F
+    def ln(x):
+        z=(x-1)/(x+1)
+        assert abs(z)<=F(2,3)
+        return 2*sum(z**j/j for j in range(1,321,2))
+    p=2-ln(F(3))/ln(F(2))
+    def Z(t):return sum(t**i for i in range(4))
+    def avg(t):return sum(i*t**i for i in range(4))/Z(t)
+    a,b=F(92999934,10**8),F(92999935,10**8)
+    assert avg(a)<(1-p)/p<avg(b)
+    assert a*Z(a)>1 and b*Z(b)<4
+    lo=(p*ln(Z(a))-(1-p)*ln(b))/ln(F(3))
+    hi=(p*ln(Z(b))-(1-p)*ln(a))/ln(F(3))
+    assert F(5224782,10**7)<lo<hi<F(5224783,10**7)
+    print(float(lo),float(hi))
+    # Pricing with no or one 2222 occurrence.
+    t,u=F(3,2),F(7,10)
+    v=1/(t*Z(t))
+    C=(-ln(t)-p*(ln(16*v)-4*ln(F(2))))/ln(F(3))
+    U=(ln(1+u)-p*ln(u))/ln(F(3))
+    D=(ln(u)-ln(16*v)+4*ln(F(2)))/ln(F(3))
+    print(float(C),float(U),float(U-D/100),float(F(596,1000)*(1+ln(F(2))/ln(F(3))/100)))
+    assert C<F(576,1000)<U and U-D/100<F(599,1000)
+    assert F(596,1000)*(1+ln(F(2))/ln(F(3))/100)<F(5998,10000)
+    assert F(475,1000)*2*ln(F(2))/ln(F(3))<F(5998,10000)
+    ~~~
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N136 Two patterns characterize first mergers at deficit two, with witnesses 5 or 7 above the winner; N141 Low visits force winner switches or repeated mergers even with arbitrarily high spikes; W99 If an orbit escapes, one start maximizes every prefix; W101 Every escape forces infinitely many adjacent ties
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N142

@@ -1,0 +1,12 @@
+W(c) <= t^-2 prod B prod z^(h+3) for all 799 possible emissions of length <=14; max ratio 1.0000
+pair transfer matrix spectral radius rho = 0.999999334
+rational certificate: M v <= 0.999999334 v  (so K < infinity iff this < 1)
+K partial sum to |c|=300 ~ 1709.75 (series converges slowly: rho^n)
+author: A*D* (first 60 B_i) = 0.893316
+emission-in-record lemma: 13904193 (window, subword) pairs ok
+a = 0.536150068 (claim < 0.536151), ln2/ln(z/t) = 0.784848370 (claim > 0.78484)
+exact constants: u17 = 0.965771 (<0.998), sum u_i/ln3 = 24.760103 (<25), min d_i = 0.001009
+25*H(0.0003) = 0.068337 (claim < 0.069); 0.10 + that = 0.168337 (< 0.17)
+backward bound checked
+       67.93 real        59.83 user         0.27 sys
+            19333120  maximum resident set size

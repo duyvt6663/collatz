@@ -1,0 +1,11 @@
+CAP=150 sign=+1: 38563 state sets (no pruning)
+  V(0.800) = 1.798660760
+  V(0.700) = 1.697823879
+  V(0.100) = 1.036340902
+  V(0.080) = 1.018739586
+  V(0.695) = 1.692768218
+  V(1.000) = 1.999436426
+  pruned (author) and unpruned (mine) automata accept the same 262128 reversed words of length <= 17
+  completeness: 6480 gap words from finite continuously winning paths (X<=1500, depth 36) all accepted
+       61.64 real        53.54 user         0.29 sys
+           127336448  maximum resident set size

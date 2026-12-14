@@ -1,0 +1,12 @@
+p = 0.415037499, ln3/H(p) = 1.618845
+P=1.60 true V  : ln3/P - cost = 1.348e-06 (>0), lambda - ln(2/w) = 0.0305 (>0), sigma >= 0.099484 (claim > 0.09948)
+P=1.60 author V: ln3/P - cost = 1.347e-06 (>0), lambda - ln(2/w) = 0.0305 (>0), sigma >= 0.099483 (claim > 0.09948)
+P=1.62 true V  : ln3/P - cost = 2.049e-08 (>0), lambda - ln(2/w) = 0.0594 (>0), sigma >= 0.007248 (claim > 0.00724)
+P=1.62 author V: ln3/P - cost = 2.049e-08 (>0), lambda - ln(2/w) = 0.0594 (>0), sigma >= 0.007248 (claim > 0.00724)
+P=1.70 zero-entropy: ln3/P - cost = 5.971e-07, tZ = 1.4345 (>1), lambda - ln8 = 0.6359, sigma >= 0.233755 (claim > 0.23370)
+  (with t=0.63 the best admissible x on a 5e-5 grid gives sigma >= 0.233755 at x=0.51055)
+h_g <= ln V(0.695) - p ln 0.695 = 0.677374 (claim < 0.67738); P > ln3/that = 1.621870 (claim 1.6218)
+h_C >= 2(ln3/1.7 - G)/r = 0.195641 (claim > 0.19564); N140 had 0.123
+N140 at P=1.6: sigma >= q(ln3/1.6 - H(p)) = 0.005043
+        0.72 real         0.45 user         0.01 sys
+            16285696  maximum resident set size

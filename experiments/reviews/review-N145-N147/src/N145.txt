@@ -1,0 +1,102 @@
+N145 At mean exponent 1.7 with few switches, any N^0.17 merger histories cover only o(N) occasions node · open · revision 981
+  ── item · Duy · owner · 19m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T18:43+00:00
+    Parent step: N140
+    **A small list of recent merger histories misses almost every occasion on a slowly escaping path with few switches.** This is a growing-window result. It permits choosing the list after observing the entire path. A fixed-block entropy bound alone would allow long repetitions of the same short sample. Pending independent review.
+    
+    Use [N140](https://research-crafter.com/p/collatz/map?step=N140) and natural logs. On an escaping path let the arithmetic mean through N inputs be at most N^(1.7+o(1)) along some sequence. Write S_N for the minimum number of winner switches through date N. Suppose S_N = o(N/ln N).
+    
+    Form the odd gaps from the winning bits b, with every gap of length ≥2 coded as 2. At each 2, record whether the **previous** 2 was at least the fourth consecutive 2 in its run. Use zero if there is no predecessor. Take the last L = ⌈25 ln N⌉ record bits ending at each 2, including the current bit.
+    
+    * For **any** list of at most N^0.17 binary strings of length L, only o(N) occasions have a history on that list. There are (q r + o(1)) N occasions, with q = ln 2 / ln 3, p = 2−1/q, r = 1−p.
+    * Even allowing discrepancies on 0.03% of bits, any list of at most N^0.10 templates still misses all but o(N) occasions. A binary Hamming ball of that radius has size at most exp(L H(0.0003)), where H is binary entropy in nats and 25 H(0.0003) < 0.069. This follows by giving errors independent probability 0.0003 and bounding each allowed pattern's probability from below.
+    * The conclusions apply to actual [N136](https://research-crafter.com/p/collatz/map?step=N136) first meetings with maximum deficit two, with the competitor free to begin inside the current uninterrupted piece from its first odd date onwards. Discard the first L+4 occasions per piece and any occasion whose following odd step is outside the piece. This costs O((L+1)(S_N+1)) = o(N). On the rest, all L bits have the N136 interpretation since the observed winning path has isolated zeros after its first odd step.
+    
+    ## A finite bound underlying the assertion
+    
+    Keep endpoints just after a gap 2 with at least L record bits available, selected terminal integer y ≤ N^1.701 and no switch on the preceding L **gaps**. Uniformly over the list, at most O((L+1) N^0.998) such endpoints match. This count uses only distinctness of the odd states across dates, their gap recurrence on those stretches and the indicated terminal bound. In particular it needs no statistical model for the orbit.
+    
+    The discarded endpoints in the stated application cost at most L + L S_N plus o(N) for the height cutoff. Indeed a switch lies in at most L of those gap windows. The selected integer is bounded by the minimum corrected height hᵢ ≤ C xᵢ by W99, so the mean bound handles heights (count the last date separately). N140 gives the asserted number of occasions. In particular, even when S_N = O(N/ln N), the coded list hit count is at most L S_N + o(N).
+    
+    ## A weighted count for all gap words
+    
+    For a finite word w in 1,2 let c(w) mark each 2 that is at least fourth in its run inside w, with **no delay**. Give w weight t^U z^D where U,D count ones and twos, t = 0.331 and z = 0.800534. Let W(c) sum weights of all finite words emitting c, of any length. We claim
+    
+        K = Σ_c W(c)² < ∞.
+    
+    Write b* = t/(1−t) for the weight of a positive separator of ones. Each maximal cluster of h ones in c identifies a long run of h+3 twos. Consume the three zeros immediately before each cluster as part of that run. The remaining stretches of i zeros come from short runs of one to three twos. With mandatory positive separators before, between and after the short runs, the weight is
+    
+        B₀ = b*,     Bᵢ = b* Σ_{1≤j≤min(i,3)} z^j B_{i−j}.
+    
+    An empty stretch between long runs still needs one separator. Allowing empty outer separators multiplies the bound by at most t^−2 overall, also valid for words with no twos. Thus with A = Σ Bᵢ² and D* = z⁸/(1−z²),
+    
+        K ≤ t^−4 Σ_{m≥0} A^(m+1) (D*)^m.
+    
+    The certificate below verifies A D* < 1. After B₄₀₀ the maximum of each successive group of three is at most f = b*(z+z²+z³) < 1 times the preceding maximum, by the recurrence.
+    
+    ## Reading successive blocks backwards
+    
+    For any contiguous subword w of the last L gaps, c(w) is a substring of the L recorded bits up to editing the first three positions and possibly appending the last bit. Indeed a two's mark is reported at the next two, and only the initial run can be truncated on the left. This includes the empty emission. Therefore at most O((L+1)² N^0.17) different emissions are possible for matching endpoints. Cauchy–Schwarz bounds the **total weight of distinct words** at any stage by O((L+1) N^0.085).
+    
+    Set u₀ = 1.701. For i = 0,…,16 put
+    
+        dᵢ = 0.998 − 0.085 − 0.536151 uᵢ,
+        uᵢ₊₁ = uᵢ − 0.78484 dᵢ,
+        kᵢ = ⌈uᵢ ln N / ln 3⌉.
+    
+    All dᵢ are positive, u₁₇ < 0.998, and Σ uᵢ / ln 3 < 24.77. So the disjoint blocks fit within L gaps for sufficiently large N. At stage i the surviving endpoints have shifted backwards by the same number of gaps, and their current odd integer Y is at most N^uᵢ. They remain distinct because equal-time classes at distinct dates are disjoint on an escape. Read the preceding kᵢ gaps as a word w in forward order.
+    
+    If U ≤ p kᵢ + dᵢ ln N / ln(z/t), then
+    
+        weight(w) ≥ const · N^(−a uᵢ − dᵢ),
+        a = (−p ln t − r ln z)/ln 3 < 0.536151.
+    
+    The recurrence Y_next = (3Y+1)/2^g fixes the terminal integer modulo 3^kᵢ from w. There is at most one such positive integer in range. Hence the number in this case is O((L+1) N^0.998) by the weight bound. Set them aside.
+    
+    Otherwise the earlier integer is at most Y · 2^(p kᵢ−U) ≤ N^uᵢ₊₁ since ln 2 / ln(z/t) > 0.78484. Continue at that earlier date. After 17 stages there are at most N^u₁₇ survivors by distinctness. This proves the finite bound.
+    
+    ## Rational replay
+    
+    The log series has error below 10^−42 at these arguments by the geometric tail bound. For the Hamming estimate use H(δ) ≤ δ(1−ln δ).
+    
+    ~~~python
+    from fractions import Fraction as F
+    def ln(x):
+        a=(x-1)/(x+1)
+        assert abs(a)<F(51,100)
+        return 2*sum(a**j/j for j in range(1,151,2))
+    lg=ln(F(3))
+    b=ln(F(2))
+    t,z=F(331,1000),F(800534,10**6)
+    assert lg>F(109861,100000)
+    p=2-lg/b
+    a=(-p*ln(t)-(1-p)*ln(z))/lg
+    c=b/(ln(z)-ln(t))
+    assert a<F(536151,10**6) and c>F(78484,10**5)
+    u=F(1701,1000)
+    span=F(0)
+    rare=F(998,1000)
+    for j in range(17):
+        span+=u/F(109861,100000)
+        drop=rare-F(17,200)-F(536151,10**6)*u
+        assert drop>0
+        u-=F(78484,100000)*drop
+    
+    assert span<25 and u<rare
+    delta=F(3,10000)
+    assert 25*delta*(1-ln(delta*4096)+12*b)<F(69,1000)
+    v=t/(1-t)
+    f=v*(z+z*z+z**3)
+    B=[v]
+    for i in range(1,401):
+        B.append(v*sum(B[i-j]*z**j for j in range(1,min(3,i)+1)))
+    A=sum(x*x for x in B)+3*max(B[-3:])**2*f**2/(1-f**2)
+    assert f<1 and A*z**8/(1-z*z)<1
+    print(float(u),float(span),float(A*z**8/(1-z*z)))
+    ~~~
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N136 Two patterns characterize first mergers at deficit two, with witnesses 5 or 7 above the winner; N140 Slow escape forces frequent winner switches or positive entropy in the deficit-two merger dates; W99 If an orbit escapes, one start maximizes every prefix
+  Linked from: N147 Using both endpoint residues forces switch rates above 0.09948 at P=1.6 and 0.00724 at P=1.62
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N145
