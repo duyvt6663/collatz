@@ -1,0 +1,10 @@
+reduction (+1): y in [3,200000): disagreements 0
+reduction (-1 mirror, y=(x-5)/2, floor): disagreements 0
+gap table and six-gap persistence = allowed run, y in [7,200000): disagreements 0
+tree facts for u < 200000: failures 0
+third start: 38 allowed steps True ; eight shifted prefixes have digits in 0..8: True
+repeated-word divisibility on the 42-step seed: violations 0
+mirror fixed points: G(0)=0 G(1)=1 ; runs 200 200
+mirror pair (7,1) after 1000 steps: (7, 1) gap 6
++1 side: y=0 is x=-5 (cycle -5,-7,-10 of 3x+1 on negatives); F(0)=0, run 200
+longest run y<10^6: +1 (9, 925639) ; mirror (y>=8, growing) (9, 925640)

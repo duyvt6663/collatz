@@ -1,0 +1,11 @@
+sign 1
+Stirling identity: 1.505643887946 vs 1.505643887946 ; rho=0.157693, mean pairs per group under geometric(mean c)=0.157693
+per-j exponent beta*(1+c)H2(1/(1+c)) = 0.949956 = H2(log3 2) = 0.949956
+W40 closed form S_k 2^q C(q+r,r) at r = rho q: per-j exponent 1.0504 (>1: vacuous against the 2^j band)
+6 31 20 8 E,P,m (4, 1, 2) F_b 224 F_b/b>=28 lists 57 histories 57 endpoints 57 max mult 1 bound 1+s2^(cb)/3 = 155 pairs {1: 23, 2: 29, 3: 5}
+6 44 28 8 E,P,m (4, 1, 2) F_b 224 F_b/b>=28 lists 57 histories 3249 endpoints 3249 max mult 1 bound 1+s2^(cb)/3 = 223 pairs {2: 1501, 3: 1401, 4: 347}
+29 44 28 8 E,P,m (4, 1, 2) F_b 224 F_b/b>=28 lists 57 histories 3249 endpoints 3249 max mult 1 bound 1+s2^(cb)/3 = 223 pairs {2: 1460, 3: 1441, 4: 348}
+29 50 32 10 E,P,m (5, 2, 1) F_b 550 F_b/b>=55 lists 119 histories 14161 endpoints 13645 max mult 2 bound 1+s2^(cb)/3 = 578 pairs {4: 6298, 5: 6318, 6: 1545}
+real 4.48
+user 4.23
+sys 0.03

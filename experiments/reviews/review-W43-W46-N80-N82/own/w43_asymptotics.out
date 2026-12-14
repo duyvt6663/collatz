@@ -1,0 +1,13 @@
+n 10 words 273 ratio to 2^(Hn)/n^1.5 = 11.9265
+n 20 words 126743 ratio to 2^(Hn)/n^1.5 = 21.6355
+n 29 words 30848882 ratio to 2^(Hn)/n^1.5 = 24.5385
+n 50 words 18699531404969 ratio to 2^(Hn)/n^1.5 = 33.2683
+n 100 words ~2^90.34 ratio to 2^(Hn)/n^1.5 = 39.5596
+n 200 words ~2^184.07 ratio to 2^(Hn)/n^1.5 = 46.8373
+n 400 words ~2^372.72 ratio to 2^(Hn)/n^1.5 = 52.1661
+n 800 words ~2^751.30 ratio to 2^(Hn)/n^1.5 = 55.6576
+n 1200 words ~2^1130.38 ratio to 2^(Hn)/n^1.5 = 54.7375
+coarse-bound hypotheses failing: 0  worst margin log2(C(n,p)/n) - (Hk-26h-15) + 1.5log2 k = 30.148 at k=110 h=1
+real 6.09
+user 6.01
+sys 0.01
