@@ -1,0 +1,45 @@
+### author/bounds.py
+Result(depth=83, forward=65, backward=19, right=5671, left=1403, charge=4346, count=1948071, narrow=43683, separated=974036, delay=9904, spacing=2060988)
+Result(depth=484, forward=401, backward=84, right=128924, left=40228, charge=102913, count=82266, narrow=1844, separated=41133, delay=282080, spacing=2011198)
+Result(depth=1053, forward=485, backward=569, right=474449, left=533825, charge=612486, count=13822, narrow=309, separated=6911, delay=3737828, spacing=1379026)
+Result(depth=24726, forward=23673, backward=1054, right=382756637, left=24144348, charge=246931184, count=33, narrow=0, separated=17, delay=169035162, spacing=0)
+### author/crosscheck.py
+both signs passed through 83
+both signs passed through 484
+both signs passed through 1053
+both signs passed through 24726
+### author/test_bounds.py
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.781s
+
+OK
+### w89/w89_check.py (W89 rational check, verbatim)
+w89_check.py: all assertions passed
+### check_constants.py
+z = 2149862941.1102  4z = 8599451764.4409
+g = 11033906238.3354
+log(U/B) = 6.918374
+W(81,0) max (float, grid+breakpoints) = 49.82641801511515
+K=83: p/q=41/65 a/b=12/19 d+=1.146290e-02 d-=1.355103e-02 R=5671 L=1403 C=4346 count=1948071 narrow=43683 D=9904 gap(m=1)=2061068.8 gap(k>0)=1.1034e+10 min gap(2<=m<=2e5)=2.3013e+10
+K=484: p/q=253/401 a/b=53/84 d+=3.110372e-03 d-=2.088132e-03 R=128924 L=40228 C=102913 count=82266 narrow=1844 D=282080 gap(m=1)=2011278.7 gap(k>0)=1.1034e+10 min gap(2<=m<=2e5)=2.3013e+10
+K=1053: p/q=306/485 a/b=359/569 d+=1.022239e-03 d-=1.065893e-03 R=474449 L=533825 C=612486 count=13822 narrow=309 D=3737828 gap(m=1)=1379107.2 gap(k>0)=1.1033e+10 min gap(2<=m<=2e5)=2.3012e+10
+K=24726: p/q=14936/23673 a/b=665/1054 d+=6.184870e-05 d-=4.365411e-05 R=382756637 L=24144348 C=246931184 count=33 narrow=0 D=169035162 gap(m=1)=-28859285.1 gap(k>0)=1.1003e+10 min gap(2<=m<=2e5)=2.2982e+10
+bracket m=1 minus 220/3 = 2062880.558642142
+bracket f      = 23012726722.4156
+z < theta*A/3 : True
+13822*1054 = 14568388
+### check_budget.py
+(a) Collatz segments with x_n >= x_0 and 3^a < 2^n: 593; budget violations: 0
+(b) mirror segments with x_n >= x_0 and 3^a < 2^n: 0
+(c) worst block sum over 3000 random blocks and all levels: 35.4285 (bound 49.8265)
+(d) minima at depth 10 in [1e6, 1e6+30000): 724; residue violations: 0
+### chain_test.py 1 20 150 (Collatz)
+sign=+1 K=20 p/q=5/8 a/b=12/19 Rk=153.5 Lk=1402.1
+{'capped': 0, 'moves': 273165, 'zero_shift': 21669, 'pos': 165756, 'neg': 85740, 'chains': 300, 'chain_steps': 3164, 'max_chain': 39, 'viol1': 0, 'viol2': 0, 'viol3': 0, 'viol4': 0, 'viol5': 0, 'viol6': 0, 'min_state': 70580031, 'max_ratio': 0.9999999999988526}
+(43 s)
+### chain_test.py -1 20 150 (3n-1 mirror)
+sign=-1 K=20 p/q=5/8 a/b=12/19 Rk=153.5 Lk=1402.1
+{'capped': 0, 'moves': 322048, 'zero_shift': 26363, 'pos': 175233, 'neg': 120452, 'chains': 300, 'chain_steps': 2548, 'max_chain': 40, 'viol1': 0, 'viol2': 0, 'viol3': 0, 'viol4': 0, 'viol5': 0, 'viol6': 0, 'min_state': 7952913, 'max_ratio': 1.000000000005549}
+(38 s)
+### heuristic (not a proof): Chernoff rate of the shortcut random walk I = 0.0346882; ln(2^81) - I*K = 53.27, 39.36, 19.62, -801.6 for K = 83, 484, 1053, 24726 (expected count of integers below 2^81 with stopping time > K about 1.4e23, 1.2e17, 3.3e8, 0)
