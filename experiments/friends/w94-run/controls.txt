@@ -1,0 +1,7 @@
+sign 1 tested 1966080 in band 255 filtered 66 literal no-smaller 37 latest 86 states and drops agree
+rejections among band survivors by step [(6, 28), (9, 43), (11, 34), (14, 21), (17, 24), (19, 20), (22, 9), (25, 10)]
+sign -1 tested 1966080 in band 250 filtered 62 literal no-smaller 37 latest 70 states and drops agree
+rejections among band survivors by step [(6, 28), (9, 43), (11, 38), (14, 16), (17, 28), (19, 21), (22, 7), (25, 7)]
+minus minimum 1 period 1
+minus minimum 5 period 3
+minus minimum 17 period 11

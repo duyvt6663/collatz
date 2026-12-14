@@ -1,0 +1,2 @@
+./scratch/independent
+exit 0 wall 78.705780s child RSS high water 2129920

@@ -1,0 +1,2 @@
+./scratch/instrumented
+exit 0 wall 58.462526s child RSS high water 1998848

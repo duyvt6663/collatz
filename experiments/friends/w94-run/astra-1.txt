@@ -1,0 +1,2 @@
+factor, child, ratio and size checks passed
+792 classes agree at depth 24

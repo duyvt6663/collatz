@@ -1,0 +1,3 @@
+R L C 474449 533825 612486 lower bounds 13822 309 cap 206809102
+R L C 128924 40228 102913 lower bounds 82266 1844 cap 449436688
+real marked 202821412 or more untouched blocks 2285424502 or more

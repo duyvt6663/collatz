@@ -1,0 +1,10 @@
+python3 common.py
+exit 0 wall 0.098213s child RSS high water 17121280
+python3 shallow.py
+exit 0 wall 1.808736s child RSS high water 101793792
+c++ -O3 -std=c++17 -pthread interval.cpp -o interval
+exit 0 wall 0.572797s child RSS high water 107937792
+python3 test_interval.py
+exit 0 wall 0.873369s child RSS high water 107937792
+./interval > full.log && cat full.log
+exit 0 wall 56.343357s child RSS high water 107937792
