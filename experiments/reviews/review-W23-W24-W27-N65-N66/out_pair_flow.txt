@@ -1,0 +1,21 @@
+41 161987869092677 2322.129032971769 2323
+44 317232159405840 27386.544281182698 27387
+       56.99 real        34.88 user         0.57 sys
+            94011392  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                9076  page reclaims
+                  47  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+               90670  involuntary context switches
+        243466026676  instructions retired
+         69519644149  cycles elapsed
+            88310264  peak memory footprint
+exit=0

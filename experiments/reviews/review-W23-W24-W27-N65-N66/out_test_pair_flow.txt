@@ -1,0 +1,28 @@
+test_combined_histograms_reproduce_the_untrimmed_counts (test_pair_flow.PairFlowTests.test_combined_histograms_reproduce_the_untrimmed_counts) ... ok
+test_tilt_by_pair_and_exact_period_brackets (test_pair_flow.PairFlowTests.test_tilt_by_pair_and_exact_period_brackets) ... 41 161987869092677 2322.129032971769 2323
+44 317232159405840 27386.544281182698 27387
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 67.515s
+
+OK
+       67.68 real        39.04 user         0.65 sys
+           104546304  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                9791  page reclaims
+                  48  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   3  voluntary context switches
+              102864  involuntary context switches
+        274193434765  instructions retired
+         77600148781  cycles elapsed
+            97829368  peak memory footprint
+exit=0

@@ -1,0 +1,17 @@
+n=41: 42 cells, 83 destination pieces; budget audit 4482 checks, min slack shared 0, unshared 0
+  separate: J=160573904254362  R*mean < 2325.662834  mean < 0.615192
+  shared: J=161149695658246  R*mean < 2324.223808  mean < 0.614811
+  smallest integer level proved by the shared count: 2325 (claimed 2325); brackets at 2325: True
+  W27 as written (J'-n d): J'=161987869099237 input=161987869092677 R*mean < 2322.129033
+  my rederived bound (J'+d): J'=161987869099237 input=161987869099397 R*mean < 2322.129033
+  W27 level 2323: holds; 14.7s
+n=44: 45 cells, 89 destination pieces; budget audit 5073 checks, min slack shared 0, unshared 0
+  separate: J=315234682497125  R*mean < 27415.070565  mean < 0.619601
+  shared: J=316182846936499  R*mean < 27401.529679  mean < 0.619295
+  smallest integer level proved by the shared count: 27402 (claimed 27402); brackets at 27402: True
+  W27 as written (J'-n d): J'=317232159410064 input=317232159405840 R*mean < 27386.544281
+  my rederived bound (J'+d): J'=317232159410064 input=317232159410160 R*mean < 27386.544281
+  W27 level 27387: holds; 17.8s
+       32.68 real        30.53 user         0.19 sys
+           114409472  maximum resident set size
+           107970944  peak memory footprint

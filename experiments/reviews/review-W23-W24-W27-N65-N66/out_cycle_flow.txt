@@ -1,0 +1,27 @@
+Below twice the reference 59932960598 0.7519936292326586
+114208327604 72057431991 3781 4370290748713 0.10181972089570243 0.6195277995819257 2342.053626201825 2343
+114208327604 72057431991 2343 3166001837835 0.1050043442854376 0.6163431761920914 2330.0145235767586 2331
+Cutoff 2331 implies shortcut period >= 217976794617
+Below twice the reference 59332961198 0.759805101350815
+217976794617 137528045312 44247 6895383550123 0.09922975533657194 0.6221177651401418 27526.433585889543 27527
+217976794617 137528045312 27527 5892994361352 0.10052389890222985 0.6208236215744319 27469.172470859186 27470
+Cutoff 27470 implies shortcut period >= 1411629234715
+       20.09 real        11.25 user         0.22 sys
+            18546688  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                1845  page reclaims
+                  47  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+               33709  involuntary context switches
+        103582532667  instructions retired
+         23393139555  cycles elapsed
+            10027464  peak memory footprint
+exit=0

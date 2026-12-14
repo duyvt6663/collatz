@@ -1,0 +1,10 @@
+test_all_six_million_windows_reach_below_the_bound (test_octave.Tests.test_all_six_million_windows_reach_below_the_bound) ... ok
+test_midpoint_counts_equal_forward_counts (test_octave.Tests.test_midpoint_counts_equal_forward_counts) ... ok
+test_small_intervals_against_exhaustion (test_octave.Tests.test_small_intervals_against_exhaustion) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 58.234s
+
+OK
+       60.15 real        33.22 user         0.31 sys
+exit=0

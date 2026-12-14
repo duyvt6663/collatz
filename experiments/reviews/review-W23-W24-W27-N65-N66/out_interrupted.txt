@@ -1,0 +1,21 @@
+3781 38 (2592044, 197, 801, [0, 64141, 82095, 65065, 75672, 70994, 67763, 79683, 61847, 79964, 68136, 71576, 77135, 62985, 82861, 66091, 74302, 71909, 66545, 80490, 62926, 78515, 69095, 70291, 77991, 61846, 83625, 67105, 72946, 72807, 65341, 81290, 63997, 77095, 70048, 69033, 78839, 0])
+44247 41 (2710620, 246, 936, [0, 66032, 70333, 71921, 62491, 77150, 63293, 73989, 69483, 65741, 74984, 60410, 77840, 66915, 69164, 72698, 61444, 77847, 64217, 72754, 70302, 64641, 75713, 61383, 76539, 67784, 68007, 73472, 60422, 78534, 65134, 71536, 71123, 63559, 76438, 62342, 75255, 68636, 66864, 74230, 0])
+       26.89 real        15.54 user         0.27 sys
+            15908864  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                1658  page reclaims
+                  46  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+               44220  involuntary context switches
+        188467955186  instructions retired
+         32161569401  cycles elapsed
+             7520664  peak memory footprint
+exit=0

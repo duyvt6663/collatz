@@ -1,0 +1,28 @@
+test_at_most_one_high_in_any_subwindow_is_removed (test_overlap.OverlapTests.test_at_most_one_high_in_any_subwindow_is_removed) ... ok
+test_backward_and_forward_match_every_cost_and_phase (test_overlap.OverlapTests.test_backward_and_forward_match_every_cost_and_phase) ... ok
+test_costs_stay_within_each_destination_budget (test_overlap.OverlapTests.test_costs_stay_within_each_destination_budget) ... ok
+test_exact_cutoffs_with_and_without_trimming (test_overlap.OverlapTests.test_exact_cutoffs_with_and_without_trimming) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 113.424s
+
+OK
+      113.62 real        67.46 user         0.98 sys
+            64749568  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                4868  page reclaims
+                  48  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+              158333  involuntary context switches
+        620454252765  instructions retired
+        132713666470  cycles elapsed
+            56328672  peak memory footprint
+exit=0

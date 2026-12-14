@@ -1,0 +1,38 @@
+sign +1 B=4096 C=4096 n=16: brute 0, forward 0, centred 0, equal True (0.1s)
+sign +1 B=3000 C=9000 n=14: brute 0, forward 0, centred 0, equal True (0.2s)
+sign +1 B=65536 C=131072 n=14: brute 3, forward 3, centred 3, equal True (1.7s)
+sign +1 B=1000000 C=1004000 n=18: brute 0, forward 0, centred 0, equal True (3.6s)
+sign +1 B=524288 C=786432 n=16: brute 1, forward 1, centred 1, equal True (1.6s)
+sign +1 B=524288 C=1048576 n=20: brute 0, forward 0, centred 0, equal True (3.0s)
+sign +1 B=1048576 C=2097152 n=8: brute 11058, forward 11058, centred 11058, equal True (1.8s)
+sign +1 B=1048576 C=2097152 n=10: brute 1980, forward 1980, centred 1980, equal True (2.8s)
+sign +1 B=1000000 C=1000000 n=9: brute 315, forward 315, centred 315, equal True (0.8s)
+sign +1 B=777777 C=2333331 n=11: brute 1193, forward 1193, centred 1193, equal True (4.1s)
+sign -1 B=4096 C=4096 n=16: brute 0, forward 0, centred 0, equal True (0.1s)
+sign -1 B=3000 C=9000 n=14: brute 0, forward 0, centred 0, equal True (0.1s)
+sign -1 B=65536 C=131072 n=14: brute 5, forward 5, centred 5, equal True (0.2s)
+sign -1 B=1000000 C=1004000 n=18: brute 0, forward 0, centred 0, equal True (1.6s)
+sign -1 B=524288 C=786432 n=16: brute 6, forward 6, centred 6, equal True (1.6s)
+sign -1 B=524288 C=1048576 n=20: brute 0, forward 0, centred 0, equal True (3.3s)
+sign -1 B=1048576 C=2097152 n=8: brute 11056, forward 11056, centred 11056, equal True (2.7s)
+sign -1 B=1048576 C=2097152 n=10: brute 1982, forward 1982, centred 1982, equal True (3.9s)
+sign -1 B=1000000 C=1000000 n=9: brute 312, forward 312, centred 312, equal True (0.7s)
+sign -1 B=777777 C=2333331 n=11: brute 1187, forward 1187, centred 1187, equal True (5.9s)
+       41.14 real        20.54 user         0.67 sys
+          1771110400  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              141963  page reclaims
+                  39  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 307  voluntary context switches
+               34918  involuntary context switches
+        235275152490  instructions retired
+         42221645320  cycles elapsed
+          1764984440  peak memory footprint

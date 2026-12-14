@@ -1,0 +1,8 @@
+sign +1: cap3781 2592044 endpoints, max 197 odd steps; cap44247 2710620 endpoints, max 246 odd steps; peak value < 2^95
+sign -1: cap3781 2592073 endpoints, max 172 odd steps; cap44247 2710610 endpoints, max 192 odd steps; peak value < 2^93
+sign +1 cap 3781 k=38: 801 progressions, 2592044 starts
+sign +1 cap 44247 k=41: 936 progressions, 2710620 starts
+        1.93 real         1.59 user         0.05 sys
+sign -1 cap 3781 k=38: 801 progressions, 2592073 starts
+sign -1 cap 44247 k=41: 936 progressions, 2710610 starts
+        1.84 real         1.50 user         0.05 sys

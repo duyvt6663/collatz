@@ -1,0 +1,23 @@
+41 False [160573904254362, 160573932664904] [2325.6628336326708, 2325.6627626286477]
+41 True [161149695658246, 161149724097266] [2324.223807718836, 2324.22373664364]
+44 False [315234682497125, 315234705545090] [27415.070565265192, 27415.07023611355]
+44 True [316182846936499, 316182870003347] [27401.52967874155, 27401.52934932024]
+       89.06 real        52.63 user         0.76 sys
+            30441472  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                2710  page reclaims
+                  47  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   3  voluntary context switches
+              123949  involuntary context switches
+        485829528245  instructions retired
+        103634416258  cycles elapsed
+            22266336  peak memory footprint
+exit=0
