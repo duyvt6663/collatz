@@ -1,0 +1,44 @@
+k=29 survivors 1642808
+distinct y 1642808
+s=17 patterns_seen 131072 of 131072  absent 0  max_mult 31 singles 8
+s=18 patterns_seen 261717 of 262144  absent 427  max_mult 21 singles 2837
+s=29 patterns_seen 1641297 of 536870912  absent 535229615  max_mult 2 singles 1639786
+prefix s=14 matches 106
+prefix s=20 matches 3
+prefix s=24 matches 2
+prefix s=29 matches 1 (x=479707247)
+prefix s=32 matches 1 (x=479707247)
+prefix s=35 matches 1 (x=479707247)
+T^64(479707247)=504060955606655 bits=49
+allodd k=2 survivors 1 hits 0
+allodd k=3 survivors 1 hits 0
+allodd k=4 survivors 1 hits 0
+allodd k=5 survivors 1 hits 0
+allodd k=6 survivors 3 hits 0
+allodd k=7 survivors 5 hits 0
+allodd k=8 survivors 7 hits 0
+allodd k=9 survivors 12 hits 0
+allodd k=10 survivors 17 hits 0
+allodd k=11 survivors 28 hits 0
+allodd k=12 survivors 57 hits 0
+allodd k=13 survivors 97 hits 0
+allodd k=14 survivors 181 hits 0
+allodd k=15 survivors 327 hits 0
+allodd k=16 survivors 558 hits 0
+allodd k=17 survivors 1079 hits 0
+allodd k=18 survivors 1950 hits 0
+allodd k=19 survivors 3305 hits 0
+allodd k=20 survivors 6570 hits 0
+allodd k=21 survivors 11812 hits 0
+allodd k=22 survivors 21518 hits 0
+allodd k=23 survivors 41209 hits 0
+allodd k=24 survivors 72503 hits 0
+allodd k=25 survivors 138960 hits 0
+allodd k=26 survivors 259277 hits 0
+allodd k=27 survivors 451767 hits 0
+allodd k=28 survivors 894947 hits 0
+allodd k=29 survivors 1642808 hits 0
+allodd k=30 survivors 2971954 hits 0
+allodd k=31 survivors 5804272 hits 0
+allodd k=32 survivors 10475251 hits 0
+allodd k=33 survivors 19853862 hits 0

@@ -1,0 +1,14 @@
+family checked for even k in [8,400]
+valuations j<=24 and full periods s<=18 checked
+s=0: all 1 words realized, largest k=8 (< 2s+8+2^(s+1)=10)
+s=1: all 2 words realized, largest k=12 (< 2s+8+2^(s+1)=14)
+s=2: all 4 words realized, largest k=18 (< 2s+8+2^(s+1)=20)
+s=3: all 8 words realized, largest k=28 (< 2s+8+2^(s+1)=30)
+s=4: all 16 words realized, largest k=46 (< 2s+8+2^(s+1)=48)
+s=5: all 32 words realized, largest k=80 (< 2s+8+2^(s+1)=82)
+s=6: all 64 words realized, largest k=146 (< 2s+8+2^(s+1)=148)
+s=7: all 128 words realized, largest k=276 (< 2s+8+2^(s+1)=278)
+s=8: all 256 words realized, largest k=534 (< 2s+8+2^(s+1)=536)
+s=9: all 512 words realized, largest k=1048 (< 2s+8+2^(s+1)=1050)
+s=10: all 1024 words realized, largest k=2074 (< 2s+8+2^(s+1)=2076)
+replayed 2047 constructed paths through step k+s
