@@ -54,12 +54,17 @@ stretches for the loop to close.
 - **Lean 4 with Mathlib.** The proofs use only Lean's three standard axioms. The finite counts (87 tables
   of numbers) are evaluated by Lean's own kernel. The full build takes about 5 minutes and about 5 GB of
   memory.
-- A **separate Python program** recomputes all 87 tables and gets the same numbers.
-- The previous version of this work (levels 2,177 and 26,142) was checked by an **independent referee**,
-  who rewrote the count from scratch. The latest levels (2,159 and 25,529) have **not yet** had that
-  independent recount.
-- The margins are thin. For example, in one earlier case the count could have been only 0.056% worse
-  before the result failed.
+- A **separate Python program**, written by the same collaborator as the Lean proof, recomputes all 87
+  tables and gets the same numbers.
+- Both versions of this work were checked by **independent referees** who rewrote the count from scratch
+  with their own programs. For the previous levels (2,177 and 26,142) the referee recounted all 84
+  tables; for the latest levels (2,159 and 25,529) a second referee recounted all 87 tables and matched
+  every number to the last digit.
+- The margins are thin but exact. The method works down to 2,158.8309 (first result) and 25,528.2263
+  (second result), so the counted shortfall could grow by only 0.377% and 0.159% before the results fail.
+  One unit lower (2,158 and 25,528) the method fails.
+- The two newest merge rules (dividing by 16 and by 64) are needed: without them the method would need
+  2,161.41 and 25,556.23, above both levels.
 
 ## Who did this
 

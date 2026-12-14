@@ -137,7 +137,7 @@ It matched all 42 A and 45 B kernel checks in
 
 For the upper comparison use 1/(2·0.69314718·0.999999999) minus
 need/((N+1)SQ). The required comparison uses 3Dδ/Q with the existing
-rational lower bound on δ. At 2,075 one needs a score of at least
+rational lower bound on δ. At 2,075 the need must be at least
 300,637,430,381,221. Even erasing the entire deficit at these fixed
 targets gives a mean ceiling of 558,820,139 in the same scale.
 The targets would also have to rise. Recomputing capacities matters
