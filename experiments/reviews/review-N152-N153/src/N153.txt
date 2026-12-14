@@ -1,0 +1,50 @@
+N153 Near the mean growth bound, one-step gains must reach many restarts at prescribed first-loss times node · open · revision 981
+  ── item · Duy · owner · 1m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T19:01+00:00
+    Parent step: N150
+    **A path close to the mean scale in [N152](https://research-crafter.com/p/collatz/map?step=N152) must actually realize the complete propagation of [N150](https://research-crafter.com/p/collatz/map?step=N150) from many later starting dates.** Both exact gain sizes are forced. At these starts all proper prefixes win the equal-time comparison. The first loss can be required to occur at a growing prescribed distance. This concerns restarts, leaving open the case of the one original seed in W99. Pending independent review.
+    
+    Take N consecutive distinct positive shortcut states with arithmetic mean M_N. Allow the seed to vary with N. Use q = ln 2 / ln 3, r = 1−q, h = −q ln q − r ln r and β = h/ln 2. Suppose along a sequence of growing horizons
+    
+        ln M_N ≤ (ln N)/β + O((ln N)^(1/3)).
+    
+    For every fixed 0 < c < 2/(3 ln(1/q)) ≈ 1.4475, simultaneously for each integer 0 ≤ j ≤ c ln ln N, there are at least
+    
+    * (1−o(1)) N q^(27+j) r^14 restarts giving exact gain two,
+    * (1−o(1)) N q^(26+j) r^15 restarts giving exact gain one.
+    
+    For each indicated restart the first failure of equal-time prefix optimality is at step **39+j**. The last decision admits a one-step gain and the improvement reaches all the way back to the restart. The maximum gain counts extra odd steps at the same time to that endpoint. Each individual nonempty actual prefix has multiplier above one. If the weaker mean hypothesis ln M_N ≤ (ln N)/β + o(ln N) holds, the same conclusions hold for every fixed j.
+    
+    ## Quantitative word frequencies at the entropy power
+    
+    Set L = ln N. More generally suppose ln M_N ≤ L/β + E with 0 ≤ E = o(L). Let k = ⌈(L/β + E + 3 ln L)/ln 2⌉. Sample a uniformly placed k-bit parity window W in the N states. The fraction starting at or above 2^k is O(L^−3) by the mean bound. Conditional on starting below that cutoff, all words are distinct by invertibility modulo 2^k. Consequently H(W) ≥ L−o(1) in nats by conditioning.
+    
+    The whole segment has qN+O(L) odd decisions. Indeed all heights including the next output are polynomial by the mean bound, and total log correction is O(L) by distinctness and the harmonic sum. The expected odd count in W is therefore qk+O(k(L+k)/N), with the second error accounting for the two boundaries. Write Q_d for d independent Bernoulli(q) letters. Cross entropy against Q_k is hk+o(1). The relative entropy satisfies
+    
+        D(law(W) || Q_k) ≤ hk−L+o(1) = O(E+ln L).
+    
+    Let P_d be the empirical law of all d-letter windows in the segment. Partition W into disjoint d-blocks at each of the d offsets, discarding boundary scraps. For each partition the sum of block relative entropies against Q_d is bounded by the full relative entropy, by entropy subadditivity against a product reference. Summing over offsets counts each of the k−d+1 internal starts once. Convexity bounds relative entropy of their mixture by the average. The mixture is within O(k/N) in total variation of P_d, since at each internal offset only O(k) boundary starts are missing.
+    
+    For any word with reference probability p, group it versus its complement. The resulting binary relative entropy for its mixture probability u is at most O(d(E+ln L)/L) for d ≤ k/2. It is at least
+    
+        u ln(u/p) − u + p
+    
+    by the logarithm inequality on the complement. Thus uniformly whenever p is asymptotically larger than d(E+ln L)/L, one has u/p → 1 and the same for the empirical frequency. This estimates rare words in relative error. No randomness of Collatz steps enters.
+    
+    ## Two bits select the exact gain
+    
+    Let U be the 37-bit word of N150 with 25 ones and 12 zeros. Use the two longer words
+    
+        11 U 1^j 00      and      10 U 1^j 00.
+    
+    Start the comparison at the beginning of U. In the first case the preceding two odd decisions give (9x+5)/4 ≡ 8 modulo 9. In the second case the preceding odd and even give (3x+1)/4 ≡ 1 modulo 3. N150 proves the asserted first loss and exact maximum in each case. Each occurrence gives a different restart for its specified j.
+    
+    With E = O(L^(1/3)) the reference probabilities are bounded below by a fixed constant times L^(−c ln(1/q)), and d = O(ln L). The chosen range makes both probabilities asymptotically larger than d(E+ln L)/L. Their exact Bernoulli probabilities give the two counts. For fixed j under the weaker hypothesis they are positive constants.
+    
+    The local-to-restart conclusion is compatible with a protected initial seed. In fact the statistical conclusion of [N151](https://research-crafter.com/p/collatz/map?step=N151) forces these same patterns in its finite examples for this range of j, without giving them the absolute mean bound above.
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N150 A first one-step gain can reach the seed arbitrarily late and beat every earlier prefix test; N151 At the critical odd density a unique winning seed can coexist with frequent gains and final multiplier below 3/2; N152 Distinct consecutive states force a stretched exponential factor above the entropy power in their arithmetic mean; W99 If an orbit escapes, one start maximizes every prefix
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  Standing: proposed
+  https://research-crafter.com/p/collatz/map?step=N153

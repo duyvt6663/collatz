@@ -1,0 +1,118 @@
+=== author/n152_constant.py
+2.464375148916252 2.4643751489388688
+real 0.05
+user 0.04
+sys 0.00
+=== author/n150_replay.py
+all seed classes and first-loss checks passed
+maximum gain checks passed
+real 0.53
+user 0.52
+sys 0.00
+=== mine/constants.py
+pi      = 3.1415926535897932384626433832
+q       = 0.63092975357145743709  r = 0.36907024642854256290
+h (nats)= 0.65845899532792785003  beta = h/ln2 = 0.94995552718833063481
+V       = 0.28104699650060756176
+C^3     = 14.9665073049017968894
+C       = 2.46437514892609361885
+2/(3 ln(1/q)) = 1.44751082082994528432
+max u(1-u)^2 on grid: (0.148148148137037, 0.33333)  4/27 = 0.14814814814814814
+4C^3/27 - pi^2 V/(2 h beta) = -1e-59
+beta*4C^3/27 - pi^2 V/(2h) = 0.0
+N153 base probs (j=0): gain-two word q^27 r^14 = 3.4595e-12, gain-one word q^26 r^15 = 2.0237e-12
+  N needed for one expected occurrence at j=0: 2.891e+11 and 4.941e+11
+  c=1.00: p ~ L^-0.4606 vs error scale L^-2/3 ln L; margin exponent 0.2061
+  c=1.40: p ~ L^-0.6448 vs error scale L^-2/3 ln L; margin exponent 0.0219
+  c=1.44: p ~ L^-0.6632 vs error scale L^-2/3 ln L; margin exponent 0.0035
+  N=1e12: lnlnN=3.32 -> j<= 4.8 ; N152 extra factor exp(C w)= e^7.45 (w=3.023), vs (lnN)^3 = e^9.96
+  N=1e30: lnlnN=4.24 -> j<= 6.1 ; N152 extra factor exp(C w)= e^10.11 (w=4.103), vs (lnN)^3 = e^12.71
+  N=1e100: lnlnN=5.44 -> j<= 7.9 ; N152 extra factor exp(C w)= e^15.10 (w=6.129), vs (lnN)^3 = e^16.32
+  N=1e1000: lnlnN=7.74 -> j<= 11.2 ; N152 extra factor exp(C w)= e^32.54 (w=13.205), vs (lnN)^3 = e^23.23
+real 0.04
+user 0.03
+sys 0.00
+=== mine/survival.py
+mean increment 1.1102230246251565e-16  variance 0.2810469965006076  V 0.2810469965006076
+(a) one-step sine inequality
+  W=   10  sup ratio=0.994906128800  1-pi^2V/(2(W+2sqrtW)^2)=0.994795656202  excess*W^2.5=3.493e-02  min f*sqrtW=1.808  (1-sup)*W^2/(pi^2V/2)=0.3673
+  W=   30  sup ratio=0.999185130986  1-pi^2V/(2(W+2sqrtW)^2)=0.999173112403  excess*W^2.5=5.925e-02  min f*sqrtW=2.234  (1-sup)*W^2/(pi^2V/2)=0.5288
+  W=  100  sup ratio=0.999904529578  1-pi^2V/(2(W+2sqrtW)^2)=0.999903686713  excess*W^2.5=8.429e-02  min f*sqrtW=2.588  (1-sup)*W^2/(pi^2V/2)=0.6884
+  W=  300  sup ratio=0.999987680450  1-pi^2V/(2(W+2sqrtW)^2)=0.999987615161  excess*W^2.5=1.018e-01  min f*sqrtW=2.804  (1-sup)*W^2/(pi^2V/2)=0.7994
+  W= 1000  sup ratio=0.999998776807  1-pi^2V/(2(W+2sqrtW)^2)=0.999998773178  excess*W^2.5=1.148e-01  min f*sqrtW=2.950  (1-sup)*W^2/(pi^2V/2)=0.8820
+  W= 3000  sup ratio=0.999999856812  1-pi^2V/(2(W+2sqrtW)^2)=0.999999856565  excess*W^2.5=1.220e-01  min f*sqrtW=3.029  (1-sup)*W^2/(pi^2V/2)=0.9292
+(b) exact survival DP in [0,W], start at 0 and at W/3
+  W= 10 x0=  0.00 k=   865  observed rate*W^2/(pi^2V/2)=0.9181  rate*(W+2ln2)^2/(pi^2V/2)=1.1903  max P/(sqrtW*lam^k)=0.201
+  W= 10 x0=  3.33 k=   865  observed rate*W^2/(pi^2V/2)=0.9176  rate*(W+2ln2)^2/(pi^2V/2)=1.1896  max P/(sqrtW*lam^k)=0.324
+  W= 20 x0=  0.00 k=  3460  observed rate*W^2/(pi^2V/2)=0.9565  rate*(W+2ln2)^2/(pi^2V/2)=1.0937  max P/(sqrtW*lam^k)=0.141
+  W= 20 x0=  6.67 k=  3460  observed rate*W^2/(pi^2V/2)=0.9559  rate*(W+2ln2)^2/(pi^2V/2)=1.0931  max P/(sqrtW*lam^k)=0.231
+  W= 40 x0=  0.00 k= 13843  observed rate*W^2/(pi^2V/2)=0.9774  rate*(W+2ln2)^2/(pi^2V/2)=1.0463  max P/(sqrtW*lam^k)=0.100
+  W= 40 x0= 13.33 k= 13843  observed rate*W^2/(pi^2V/2)=0.9773  rate*(W+2ln2)^2/(pi^2V/2)=1.0462  max P/(sqrtW*lam^k)=0.164
+  W= 80 x0=  0.00 k= 55374  observed rate*W^2/(pi^2V/2)=0.9886  rate*(W+2ln2)^2/(pi^2V/2)=1.0232  max P/(sqrtW*lam^k)=0.071
+  W= 80 x0= 26.67 k= 55374  observed rate*W^2/(pi^2V/2)=0.9885  rate*(W+2ln2)^2/(pi^2V/2)=1.0231  max P/(sqrtW*lam^k)=0.117
+real 4.00
+user 3.95
+sys 0.02
+=== mine/n152_steps.py
+1. 2^k T^k x = 3^A x + s C(w), max C(w) = 3^k-2^k (k<=14), both signs: ok
+2. max over k<400 of #{words with >= qk-2 ones}/e^{hk} = 1.110  (claimed O(1); bound (q/r)^2 = 2.922)
+3. Y/9+(3/2)^k <= Y/2 for all Y in (2^(k-1),2^k] holds for every k >= 6
+   random check of T^k x <= Y/2 when A < qk-2 (k>=6, x<=Y<=2^k): ok
+4. word log-probability identity: ok;  ln(q/r)/ln3 = 0.4881 > 0 (so S_k >= -t-1 gives -hk - O(t))
+5. log growth = S_j + corrections, corrections >= 0 for 3n+1 and <= 0 for 3n-1, |corr| <= sum 1/(3x)+..: ok
+6. N=1e1000: w=13.2 steps=14  log-loss 325.2  vs  beta w^(4/5) = 7.5  -> not yet (asymptotic only)
+6. N=1e1000000: w=132.1 steps=37  log-loss 1626.1  vs  beta w^(4/5) = 47.2  -> not yet (asymptotic only)
+6. N=1e1000000000: w=1320.5 steps=105  log-loss 6790.5  vs  beta w^(4/5) = 298.1  -> not yet (asymptotic only)
+6. N=1e1000000000000: w=13205.0 steps=311  log-loss 26557.9  vs  beta w^(4/5) = 1880.6  -> not yet (asymptotic only)
+6'. the low-cutoff step of the stopping rule (as written, D=2.4) first has room to spare at w ~ 1.28e+10, i.e. ln N ~ 2.1e+30
+real 0.58
+user 0.57
+sys 0.00
+=== mine/n153_checks.py
+(a) selector residues and word after the restart, both selectors, j = 0..40, 40 random lifts each
+    ok: '11' forces x = 8 mod 9 (gain two), '10' forces x = 1 mod 3 (gain one)
+(b) own search: first prefix where an equal-time rival has more odd steps, and its maximal gain
+    j=0 selector 10: (first loss step, gain) = [(39, 1)] ; expected (39, 1)
+    j=0 selector 11: (first loss step, gain) = [(39, 2)] ; expected (39, 2)
+    j=1 selector 10: (first loss step, gain) = [(40, 1)] ; expected (40, 1)
+    j=1 selector 11: (first loss step, gain) = [(40, 2)] ; expected (40, 2)
+    j=2 selector 10: (first loss step, gain) = [(41, 1)] ; expected (41, 1)
+    j=2 selector 11: (first loss step, gain) = [(41, 2)] ; expected (41, 2)
+    j=3 selector 10: (first loss step, gain) = [(42, 1)] ; expected (42, 1)
+    j=3 selector 11: (first loss step, gain) = [(42, 2)] ; expected (42, 2)
+    j=4 selector 10: (first loss step, gain) = [(43, 1)] ; expected (43, 1)
+    j=4 selector 11: (first loss step, gain) = [(43, 2)] ; expected (43, 2)
+    j=5 selector 10: (first loss step, gain) = [(44, 1)] ; expected (44, 1)
+    j=5 selector 11: (first loss step, gain) = [(44, 2)] ; expected (44, 2)
+    j=6 selector 10: (first loss step, gain) = [(45, 1)] ; expected (45, 1)
+    j=6 selector 11: (first loss step, gain) = [(45, 2)] ; expected (45, 2)
+    j=7 selector 10: (first loss step, gain) = [(46, 1)] ; expected (46, 1)
+    j=7 selector 11: (first loss step, gain) = [(46, 2)] ; expected (46, 2)
+    j=8 selector 10: (first loss step, gain) = [(47, 1)] ; expected (47, 1)
+    j=8 selector 11: (first loss step, gain) = [(47, 2)] ; expected (47, 2)
+    j=20 selector 10: (first loss step, gain) = [(59, 1)] ; expected (59, 1)
+    j=20 selector 11: (first loss step, gain) = [(59, 2)] ; expected (59, 2)
+    j=27 selector 10: (first loss step, gain) = [(66, 1)] ; expected (66, 1)
+    j=27 selector 11: (first loss step, gain) = [(66, 2)] ; expected (66, 2)
+    j=28 selector 10: (first loss step, gain) = [(67, 1)] ; expected (67, 1)
+    j=28 selector 11: (first loss step, gain) = [(67, 2)] ; expected (67, 2)
+    j=29 selector 10: (first loss step, gain) = [(68, 1)] ; expected (68, 1)
+    j=29 selector 11: (first loss step, gain) = [(68, 2)] ; expected (68, 2)
+    j=30 selector 10: (first loss step, gain) = [(69, 1)] ; expected (69, 1)
+    j=30 selector 11: (first loss step, gain) = [(69, 2)] ; expected (69, 2)
+    j=32 selector 10: (first loss step, gain) = [(71, 1)] ; expected (71, 1)
+    j=32 selector 11: (first loss step, gain) = [(71, 2)] ; expected (71, 2)
+(c) relative-entropy chain on random laws: d*D(P||Q_k) >= sum_p D(P_p||Q_d) >= (k-d+1) D(mix||Q_d)
+    300 random laws ok; worst ratio (k-d+1)D(mix)/(d D(full)) = 0.999 <= 1
+(d) binary relative entropy >= u ln(u/p) - u + p, and the u/p -> 1 consequence
+    phi(u/p) <= 0.100 forces u/p in [0.588, 1.479]
+    phi(u/p) <= 0.010 forces u/p in [0.862, 1.144]
+    phi(u/p) <= 0.001 forces u/p in [0.956, 1.045]
+(e) sign test: N150's gluing identity and the selectors under 3n-1
+    c=6: 3n+1 identity value = 2^38? True ; 3n-1 analogue 3^25 c - C(U) + 3C(V) = 2^38? False
+    c=4: 3n+1 identity value = 2^38? True ; 3n-1 analogue 3^25 c - C(U) + 3C(V) = 2^38? False
+    c=5: 3n+1 identity value = 2^38? True ; 3n-1 analogue 3^25 c - C(U) + 3C(V) = 2^38? False
+    3n-1: after '11' x mod 9 in [1] ; after '10' x mod 3 in [2] (3n+1 gives {8} and {1})
+real 2.83
+user 2.80
+sys 0.03

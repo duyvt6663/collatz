@@ -1,0 +1,114 @@
+N151 At the critical odd density a unique winning seed can coexist with frequent gains and final multiplier below 3/2 node · open · revision 981
+  ── item · Duy · owner · 5m ago · truncated (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T18:57+00:00
+    Parent step: N146
+    **Frequent local gains can fail to reach the original seed even at the critical odd density and with nearly unchanged final height.** We can impose the block statistics of independent critical parities, including a growing window of logarithmic length. This tests propagation beyond [N146](https://research-crafter.com/p/collatz/map?step=N146) and [N148](https://research-crafter.com/p/collatz/map?step=N148). The positive family in [N150](https://research-crafter.com/p/collatz/map?step=N150) shows that complete propagation is also possible. Pending independent review.
+    
+    ## Statements
+    
+    Use the shortcut map and let P = 3^a / 2^s be the multiplier of a path with a odds in s steps. Put α = log₂ 3, q = 1/α, r = 1−q, H = −q ln q − r ln r. All unmarked logs are natural.
+    
+    For all sufficiently large n there are positive integer paths of length N = n+O(ln n) with the following properties.
+    
+    1. Every nonempty prefix has multiplier above one. Its seed uniquely maximizes the multiplier among all positive starts reaching that prefix endpoint in at most that prefix length. The full multiplier is strictly between 1 and 3/2.
+    2. Uniformly over binary parity words w of lengths 1 through ⌊(ln N)/2⌋, their occurrence counts are (1+o(1)) N q^(ones in w) r^(zeros in w). The same relative estimate holds for w = 1^j 00 through j = ⌊2 ln N⌋.
+    3. The proportion of inputs equal to 4 modulo 6 tends to r²/(1+r), about 9.95%. For j = ⌊2 ln N⌋ there are N^(1+2 ln q+o(1)) distinct such dates where a one-step gain extends back through j previous decisions, including j−1 odds. Here 1+2 ln q > 0. It still cannot beat the seed.
+    
+    There is a second version. For **any prescribed finite K ≥ 0**, even depending arbitrarily on n, allow competitors to each prefix of length i up to i+K steps. One can retain prefix maximization, strict prefix growth and the two statistical conclusions, allowing ties and replacing the full multiplier ceiling by N^O(1). The constants are independent of K.
+    
+    The paths have distinct states. A repetition would insert a cycle of multiplier below one, giving a strictly better shorter prefix. Seeds can be taken arbitrarily large, and the final to initial integer ratio arbitrarily close to the full multiplier by scaling within the endpoint class. The proof does not give a single infinite trajectory, bound the absolute mean of the states by a polynomial, or control all rival lengths at one positive endpoint.
+    
+    ## Inverse words and a weighted choice of endpoint
+    
+    Read paths backwards. An even inverse doubles. An odd inverse maps Y to (2Y−1)/3 when Y ≡ 2 modulo 3. A reverse word with a odds is legal on exactly one endpoint residue modulo 3^a. Indeed, each further odd fixes one more ternary digit by the affine inverse with numerator slope a power of two. Inverse steps preserve positivity. A gap ends at an inverse odd step and includes all preceding doublings back to the previous odd step. Strip any terminal doublings when minimizing length. Call length l at count a fast if l ≤ αa, for a ≥ 1.
+    
+    First, a fixed positive fraction of residues modulo 3^D have no fast word with at most D odds, uniformly for large D. Here is a proof. First condition on residue 1 modulo 3^b for a large **fixed** b. Through b odds, inverse paths are legal exactly as at the positive endpoint 1. No path to 1 is fast since the additive correction is positive. For b-odd gap words at 1 of length l, put M=l−αb. There are at most 2^M words of this length since each gives a different positive seed below 2^M. The minimum M tends to infinity as b grows. Otherwise a bounded seed would reach 1 at arbitrarily large times with odd density approaching q, impossible because after first reaching 1 it alternates 1 and 2.
+    
+    For each such word the remaining ternary digits at its new state are uniform. The conditional probability of a fast extension by t more odds is at most
+    
+        3^(−t) binom(⌊αt−M⌋,t) ≤ [3^(α−1)/2]^t 3^(−M).
+    
+    The binomial counts positions of the t odd moves before the deadline, zero if insufficient. Use Bernoulli weights 2/3 for odds and 1/3 for evens. The bracket is less than one since α < 8/5. Sum over t ≥ 1 then l. The resulting geometric tail in (2/3)^M tends to zero. Choose b with conditional failure probability below 1/2. This proves the fraction claim.
+    
+    For an endpoint residue R modulo 3^D put
+    
+        W(R) = Σ r^(l−αD)
+    
+    over all legal D-odd gap words, l their length. Averaging over R gives exactly
+    
+        E W = [r^(1−α)/(3q)]^D = exp(−α(ln 2−H)D).
+    
+    Indeed each positive gap contributes Σ_{g≥1} r^g = r/q before normalization. Fix c = α(ln 2−H)/2 > 0. The fraction claim and Markov's inequality allow a choice R with no fast word through D and W(R) ≤ exp(−cD). Take D = ⌈C ln n⌉, C a sufficiently large absolute constant. Select one legal D-gap word B of length ≤ 4D. From a nonmultiple of three the shortest gap is 1 or 2. If the result u is divisible by three, increasing that gap by two gives 4u+1. This permits the next gap. Our R can be chosen nonzero modulo three by using the fraction proved inside the class of 1.
+    
+    ## Extending almost to the critical slope
+    
+    After B prescribe a reverse binary word of length n with m=⌊qn⌋ odds such that every prefix of length t with b' odds satisfies t ≥ αb'. There are at least a constant times exp(Hn)/n² choices. Rotate any word of this count just after a minimum of its partial excesses t−αb'. At most n rotations give the same result. The binomial estimate follows from the largest probability term for parameter m/n. Each extension selects an endpoint class modulo 3^A, A=D+m.
+    
+    We show that at least half these words give endpoints at which **every** path with D+b' odds, 1 ≤ b' ≤ m, has length greater than
+    
+        α(D+b') + εD,
+    
+    where ε > 0 is fixed small enough that ε ln(1/r) < c/2. This is the main overlap estimate.
+    
+    Fix an offending rival. Its first D gaps have length l, M = l−αD, and its further b' gaps take s ≤ αb'−M+εD steps. In the prescribed extension the first b' odds finish at some t ≥ αb'. The rival fixes the original endpoint modulo 3^(D+b'). Therefore, after the fixed actual B, the starting value of the reverse extension is fixed modulo 3^b'.
+    
+    How many candidate t-step prefixes can use that same residue? If the b' odd positions are t₁,…,t_{b'} in reverse order, the new inverse value at t is
+    
+        2^t / 3^b' · [Y − Σ_{i=1}^{b'} 3^(i−1) / 2^tᵢ].
+    
+    For fixed Y in the residue and fixed t,b', these are distinct integers. Otherwise a single forward trajectory would have two parity words of the same length. Each summand is at most 1/3 since tᵢ ≥ αi. The number of choices is at most 1 + n 2^(t−αb'). The bound applies even though only b' remaining ternary digits are fixed.
+    
+    For each fixed first D-gap rival word and b',s,t, count the further rival choices by binom(s,b') and the candidate completions by binom(n−t,m−b'). Their product is at most
+    
+        q^(−m) r^(−n+m) r^(t−s) = O(exp(Hn)) r^(t−s),
+    
+    by giving each word its Bernoulli probability. Multiply by the preceding multiplicity bound. Since 2r < 1 and t−s ≥ t−αb'+M−εD, the result is at most
+    
+        O(n exp(Hn)) r^(M−εD).
+    
+    Sum over the first D-gap rival words using W(R), then over O(n³) choices of b',s,t. The excluded count is O(n⁴ exp(Hn−cD/2)), negligible for sufficiently large C.
+    
+    Finally, each endpoint class modulo 3^A receives only O(n) candidate words. Use the same multiplicity estimate at t=n including any terminal doublings, since n−αm < α. Thus at least exp(Hn)/n^O(1) different endpoint classes survive.
+    
+    ## Turning each survivor into a winner
+    
+    Let L be the minimum length to perform A inverse odd moves. We have
+    
+        εD < M* = L−αA ≤ n+4D−αA = O(ln n).
+    
+    Choose a shortest word. Extend it by the smallest k with (α−1)k > M*, using k consecutive odd inverse moves. Select the next k ternary digits to do so. The resulting forward path has length N=L+k and multiplier in (1,3/2). Every shorter or equal length rival with at most A odds has multiplier at most one by construction. With A+j odds, j ≥ 1, it takes at least L+j steps. Its multiplier is at most 2^(−M*) (3/2)^j with j ≤ k.
+    
+    Equality at the maximum requires a shortest A-odd route followed by k consecutive inverse odd moves. If two such shortest routes end their A moves at u,v then both u and v are −1 modulo 3^k by the odd inverse formula. Moreover
+    
+        |u−v| ≤ (A/3) 2^M*,
+    
+    by the same inverse sum formula since all partial lengths through A odds exceed the fast thresholds. This is less than 3^k for sufficiently large C, since 2^M* < (3/2)^k and k > εD/(α−1). So u=v. The forward map is deterministic, and the final inverse odds are forced, proving uniqueness.
+    
+    Appending the unchanged suffix transfers the maximum and uniqueness to every prefix. Deleting any nonempty forward prefix would give a better or equal shorter competitor if that prefix had multiplier ≤ 1. This proves strict prefix growth.
+    
+    ## Any prescribed finite allowance
+    
+    Select one extension by k odd moves per surviving class. For a uniform endpoint modulo 3^F, with F sufficiently large to resolve the selected words, the union of these classes has probability at least
+    
+        exp(−(ln 2−H)n) / n^O(1).
+    
+    Indeed there are at least exp(Hn)/n^O(1) disjoint classes and A+k = qn+O(ln n). For the first version we retain the constructed paths. For the second we will maximize over every inverse word through F steps.
+    
+    Write λ = ln 2−H > 0 and θ = r/(3q) < 1. For s steps and a odds the probability of **some** such word is at most
+    
+        binom(s,a) 3^(−a) ≤ exp(−λs) θ^(a−qs).
+    
+    This is the Bernoulli bound again. Summing over s > n+C₁ ln n and a ≥ qs costs O(exp(−λn) n^(−λC₁)), negligible for sufficiently large C₁. Take F = ⌈n+C₁ ln n⌉+K, increasing C₁ in advance to cover all selected lengths. In the surviving classes no word of multiplier above one through F steps can be longer than n+C₁ ln n, and none can be shorter than L since it must take more than A odds. Applying the same estimate in this range to a−qs > C₂ ln n with C₂ sufficiently large costs another negligible fraction. Thus every maximizing word has polynomial multiplier and length n+O(ln n). Choose any one. It has at least K steps of spare allowance. Appending its suffix to a rival prefix would give a rival of total length at most F. The maximization and strict growth conclusions follow as before. All probability arguments are finite, and one may take any sufficiently large positive representative of a successful endpoint residue.
+    
+    ## Statistics, including gains that extend logarithmically far
+    
+    For either version the selected winners have s = n+O(ln n) and a−qs = O(ln n). For any set of exceptional words of that length and count, the last probability bound improves by a factor equal to their total probability under independent Bernoulli(q) letters. Indeed every such word has probability q^a r^(s−a) and requires one residue modulo 3^a. Thus any exceptions of smaller probability than every inverse power of n can be excluded simultaneously from both kinds of winners at a negligible cost. One can choose the same endpoint for both conclusions, possibly with two different winning paths.
+    
+    For a specified length-d block partition its possible starts by residue modulo d. Within each group the indicators are independent. For all the requested blocks, even the rarest expected count **per group** grows at least as a positive power of n. This uses 1+(ln r)/2 > 0 and 1+2 ln q > 0. For a binomial variable of mean μ the chance of relative error above 1/ln n is at most 2 exp(−μ/(3 ln² n)), by the exponential moment bound. Union over polynomially many blocks, groups, lengths and counts. This proves the claimed uniform relative frequencies. The same argument allows any fixed additive increase to the specified window lengths.
+    
+    After an odd step the residue is 2 modulo 3. It alternates 2,1 on successive even inputs. Therefore a 4 modulo 6 input occurs at the end of 1 followed by 2h zeros for some h ≥ 1. Fixed-length frequencies give Σ_{h≥1} q r^(2h) = r²/(
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N146 Slow escape forces one-step gains at actual even inputs up to mean exponent 1.61884; N148 Every prefix can win while at least 50 of 59 dates lose locally on arbitrarily long finite paths; N150 A first one-step gain can reach the seed arbitrarily late and beat every earlier prefix test; W122 How a start can win every prefix while losing locally on 50 of 59 dates
+  Linked from: N152 Distinct consecutive states force a stretched exponential factor above the entropy power in their arithmetic mean; N153 Near the mean growth bound, one-step gains must reach many restarts at prescribed first-loss times
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  Standing: proposed
+  https://research-crafter.com/p/collatz/map?step=N151
