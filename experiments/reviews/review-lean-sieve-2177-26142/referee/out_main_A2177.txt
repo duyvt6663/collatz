@@ -1,0 +1,11 @@
+row A level 2177: cells 42, lean mismatches 0, cells where Lean's target is not score-optimal 0
+  credit 118912522154812 deficit 8708926523262 need 110203595481982 score(Cover total) 114815271278974
+  best possible total score with optimal targets 114815271278974 (Lean-target score 114815271278974)
+  test need+2*41*top+(Q+41)*tip <= score: True
+  spacing Q < 3 B d: True   (needs level > 2165.7639 units)
+  gap: lhs 378157403088768.000000 rhs 378278512829145.711078 holds True
+  mean upper x1e9 575636245.727  required x1e9 575867266.488
+  extra deficit tolerated 174724422162.1 = 2.0063% of the deficit, 0.15855% of need
+  level coefficient at this need 2176.126653 units
+  Farey upper-side gap ratio (must exceed 1) 1.102533
+  Cover chain: 42 lemmas, mismatches 0, cover0 114815271278974 (mine 114815271278974)

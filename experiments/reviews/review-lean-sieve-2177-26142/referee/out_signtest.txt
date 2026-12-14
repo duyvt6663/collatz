@@ -1,0 +1,15 @@
+identity failures / cases: {'plus_transport': '0/600011', 'plus_merge': '0/299748', 'plus_mark_to_quarter': '0/299748', 'mirror_transport_ceil': '0/599989', 'mirror_merge_ceil': '0/299865'}
+plus floor-transport applied to 3n-1: failures 599988 of 599989
+mirror cycle min 1: odd [1], (K, shortcut L) = (1, 1), L ln2 - K ln3 = -0.4055
+mirror cycle min 5: odd [5, 7], (K, shortcut L) = (2, 3), L ln2 - K ln3 = -0.1178
+mirror cycle min 17: odd [17, 25, 37, 41, 55, 61, 91], (K, shortcut L) = (7, 11), L ln2 - K ln3 = -0.0657
+  x=5 exponent 1  a=1: would pass a mark if (x+1)/2 = 3 reached 1; its orbit ends in cycle min 1
+  x=7 exponent 2
+  x=17 exponent 1  a=1: would pass a mark if (x+1)/2 = 9 reached 1; its orbit ends in cycle min 5
+  x=25 exponent 1  a=1: would pass a mark if (x+1)/2 = 13 reached 1; its orbit ends in cycle min 5
+  x=37 exponent 1  a=1: would pass a mark if (x+1)/2 = 19 reached 1; its orbit ends in cycle min 5
+  x=41 exponent 1  a=1: would pass a mark if (x+1)/2 = 21 reached 1; its orbit ends in cycle min 17
+  x=55 exponent 2
+  x=61 exponent 1  a=1: would pass a mark if (x+1)/2 = 31 reached 1; its orbit ends in cycle min 17
+  x=91 exponent 4  a>=3: merges with (x+1)/4 = 23, whose orbit ends in the cycle with min 17
+smallest n>1 not reaching 1 under 3n-1: 5
