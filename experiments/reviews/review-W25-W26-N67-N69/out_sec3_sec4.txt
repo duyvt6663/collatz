@@ -1,0 +1,20 @@
+beta=0.630930 t=1.709511 H2(beta)=0.949956
+20 |P_k|= 13682  exact word count=263950 (2^18.01)  Chernoff=2^19.98  ports~2^k/12=2^16.42
+21 |P_k|= 27210  exact word count=695860 (2^19.41)  Chernoff=2^20.93  ports~2^k/12=2^17.42
+22 |P_k|= 49061  exact word count=1097790 (2^20.07)  Chernoff=2^21.88  ports~2^k/12=2^18.42
+23 |P_k|= 89328  exact word count=1698160 (2^20.70)  Chernoff=2^22.83  ports~2^k/12=2^19.42
+24 |P_k|= 172415  exact word count=4540386 (2^22.11)  Chernoff=2^23.78  ports~2^k/12=2^20.42
+25 |P_k|= 306691  exact word count=7119516 (2^22.76)  Chernoff=2^24.73  ports~2^k/12=2^21.42
+26 |P_k|= 586482  exact word count=10970272 (2^23.39)  Chernoff=2^25.67  ports~2^k/12=2^22.42
+27 |P_k|= 1102575  exact word count=29666704 (2^24.82)  Chernoff=2^26.62  ports~2^k/12=2^23.42
+28 |P_k|= 1936556  exact word count=46295513 (2^25.46)  Chernoff=2^27.57  ports~2^k/12=2^24.42
+40 |P_k|= -  exact word count=147437500478 (2^37.10)  Chernoff=2^38.97  ports~2^k/12=2^36.42
+60 |P_k|= -  exact word count=53300126708010214 (2^55.56)  Chernoff=2^57.97  ports~2^k/12=2^56.42
+80 |P_k|= -  exact word count=19942814136230219313388 (2^74.08)  Chernoff=2^76.97  ports~2^k/12=2^76.42
+90 |P_k|= -  exact word count=16279942182846217316681600 (2^83.75)  Chernoff=2^86.47  ports~2^k/12=2^86.42
+100 |P_k|= -  exact word count=13296853437029050104437052080 (2^93.43)  Chernoff=2^95.97  ports~2^k/12=2^96.42
+120 |P_k|= -  exact word count=5214955624940155704706592838944030 (2^112.01)  Chernoff=2^114.97  ports~2^k/12=2^116.42
+150 |P_k|= -  exact word count=1716633734245468777407409351731778633873552 (2^140.30)  Chernoff=2^143.47  ports~2^k/12=2^146.42
+first k where the Chernoff bound beats the trivial port count 2^k/12: 92 ; exact binomial count: 42
+fit |P_k| growth 20->28: 2^(0.893 k)
+2^k-1, k=12..300: successive +1 label edges along the rising prefix >= floor(k/12) for all k; min chain/k=0.188 at k=16 (chain 3)

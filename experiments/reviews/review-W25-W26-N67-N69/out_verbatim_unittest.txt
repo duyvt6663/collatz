@@ -1,0 +1,14 @@
+test_all_odd_prefixes_produce_large_but_genuine_finite_rises (test_crossings.Tests.test_all_odd_prefixes_produce_large_but_genuine_finite_rises) ... ok
+test_crossing_labels_and_steps_independently (test_crossings.Tests.test_crossing_labels_and_steps_independently) ... ok
+test_direct_shortcut_trajectories_reproduce_each_distinct_record (test_crossings.Tests.test_direct_shortcut_trajectories_reproduce_each_distinct_record) ... ok
+test_example_and_the_smallest_nontrivial_minus_loop (test_crossings.Tests.test_example_and_the_smallest_nontrivial_minus_loop) ... ok
+test_no_constant_bound_on_successive_upward_edges (test_crossings.Tests.test_no_constant_bound_on_successive_upward_edges) ... ok
+test_proposed_size_bound_through_23_bits (test_crossings.Tests.test_proposed_size_bound_through_23_bits) ... ok
+test_sparse_graph_replays_exactly (test_crossings.Tests.test_sparse_graph_replays_exactly) ... ok
+test_the_exact_frontier_product_includes_dips (test_crossings.Tests.test_the_exact_frontier_product_includes_dips) ... ok
+test_the_minus_cycle_can_hide_within_one_level (test_crossings.Tests.test_the_minus_cycle_can_hide_within_one_level) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 71.878s
+
+OK

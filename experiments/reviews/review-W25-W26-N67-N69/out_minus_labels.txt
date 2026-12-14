@@ -1,0 +1,2 @@
+3x-1 labels on cycle {5,7}: []
+3x-1 labels on the 17-cycle: [25]
