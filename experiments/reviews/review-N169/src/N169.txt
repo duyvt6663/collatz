@@ -1,0 +1,69 @@
+N169 Uniform integer targets give the winning set to error O(Y^−0.050) and all qualifying paths to O(Y^−0.040) node · open · revision 1002
+  ── item · Duy · owner · just now (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T19:36+00:00
+    Parent step: N165
+    **For uniformly sampled positive integer endpoints the error in the limiting law is O(Y^−0.050) for the entire set of winners, and O(Y^−0.040) even for the entire set of multiplier-at-least-one paths.** This improves the exponent 0.020 in [N165](https://research-crafter.com/p/collatz/map?step=N165). The proof combines forward image counts, a count of inverse residue classes and a large-multiplier estimate. It permits arbitrarily long paths, including paths from seeds that later repeat. Pending independent review.
+    
+    ## Laws and rates
+    
+    Take X uniform in [1,Y] among integers and use the shortcut map. Write P = 3^a/2^s for the multiplier of a word of length s with a odd steps. Include the empty word. Let R consist of the parity words to X with P ≥ 1. Let G be its subset whose every nonempty forward prefix has multiplier > 1. Every maximizing word is in G, since deleting a prefix of multiplier below one improves it, and positive-length equality is impossible.
+    
+    The reference law admits a word when independent uniform ternary digits satisfy its one required residue modulo 3^a, using the same digits for all words. Write
+    
+        q = ln 2 / ln 3,     β = −q log₂ q − (1−q) log₂(1−q),
+        λ = ln(q/(1−q)) / ln 3,     δ = 1−β,
+        ν = 2δ/(2+λ) = 0.0402274…
+    
+    With n = ⌈log₂ Y⌉ the total variation errors are
+    
+        G and hence the whole maximizing set     O(Y^−δ log(n)/√n),
+        R                                       O(Y^−ν n log(n)).
+    
+    Here δ = 0.05004447… . In particular the exponent for the fixed progression in [N166](https://research-crafter.com/p/collatz/map?step=N166) improves to 0.050 by keeping its fixed digits as well.
+    
+    ## Counting forward targets from a sparse set
+    
+    Use the finite image estimate of [N139](https://research-crafter.com/p/collatz/map?step=N139). For L = n(2+⌈log base 9/8 of n⌉),
+    
+        |T^L([1,Y])| = O(Y^β / n^(3/2)).
+    
+    Let E be any finite set of positive seeds and F its entire forward closure. Then
+    
+        |F ∩ [1,Y]| ≤ L |E| + |T^L([1,Y])|.
+    
+    Indeed, process the seeds in any order, keeping each new forward chain up to but excluding its first repeated or already covered state. An infinite fresh chain is allowed. The retained chains are disjoint and cover F. Remove the last L states of each finite chain, or all if shorter. T^L on the remainder is injective since every image remains on its own simple chain. This accounts for all future times using only L boundary states per seed.
+    
+    ## Short words have a small combined residue error
+    
+    Use independent forward bits of odd probability q to count words. A given s-letter word has probability
+    
+        2^(−βs) P^λ.
+    
+    Therefore there are at most 2^(βs) words with P ≥ 1. For s < n each such word has a legal residue cylinder and its probability differs by at most 1/Y between the two laws. This controls the **joint** event for the whole set of short words. Indeed cylinders are nested or disjoint. Subtract from each distinct cylinder its maximal proper subcylinders in the finite collection, including the full space as root. Membership is constant on each remaining piece and each cylinder probability error enters at most twice in the sum over pieces. Thus the total variation error is O(2^(βn)/Y) = O(Y^−δ). Any fixed number of extra ternary digits can be retained by adding their cylinders.
+    
+    In the reference law the union bound for all qualifying words of length s ≥ n costs at most 2^(βs) 2^−s per length, since 3^−a ≤ 2^−s. This sums to O(Y^−δ). It also proves almost sure finiteness. On positive integers finiteness follows as in N165.
+    
+    ## Long growing words
+    
+    In fact the count of n-letter words whose every prefix has multiplier > 1 is O(2^(βn)/n^(3/2)). To recall the argument from N139, under q-bits the centered partial odd counts S_j = A_j−qj must remain positive. For endpoint S_n=u>0 the first third must survive above zero and the final third read backwards with negated increments must survive from u. Their joint probability is O((1+u)/n) by the constant-barrier estimate there. Conditional on both outer blocks the middle must hit one value, costing O(1/√n) by the binomial atom bound. Divide by the word probability 2^(−βn) 3^(λu) and sum over u spaced one apart.
+    
+    Any qualifying word starts at an integer ≤ X. Each length-n word fixes that seed modulo 2^n, so at most one such seed ≤ Y occurs per word. Apply the forward closure bound to these possible seeds. All targets admitting a G word of length ≥ n together cost O(Y^β log(n)/√n) integers. Combining with the short words gives the G assertion. Maximizing the multiplier within G gives exactly the full winning set in either law, since suffixes of legal words remain legal.
+    
+    ## Long words with no prefix restriction
+    
+    First bound the event that the maximum multiplier reaches D > 1. In the ternary law read inverse decisions until their running product first reaches D. For a first-crossing word,
+    
+        3^−a = P^−2 · 3^a / 4^s ≤ D^−2 · 3^a / 4^s.
+    
+    The last factor is exactly its probability under auxiliary independent bits of odd probability 3/4. First-crossing words are prefix-free in this reading order. Their auxiliary masses sum to at most one. Thus the ternary probability is ≤ D^−2, by a union bound with no independence requirement on legality. By the G estimate the integer probability is at most D^−2 + O(Y^−δ log(n)/√n), uniformly in D.
+    
+    For any R word of length ≥ n, either its first n forward steps have multiplier ≥ 1/D, or the remaining suffix has multiplier > D. The latter is covered by the preceding paragraph. In the former case the q-bit word probability gives at most 2^(βn) D^λ possible seeds. Charge their entire forward closures as before. The integer probability of any such long R word is at most
+    
+        D^−2 + O(Y^−δ n log(n) D^λ).
+    
+    Set D = Y^(δ/(2+λ)). Adding the short-word discrepancy and the reference tail proves the second rate. Unlike a bound on winners alone, this covers words that first lose arbitrarily much multiplier and then recover. Neither rate describes sampling along a single orbit.
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N139 A finite image bound gives summability at the entropy exponent for every escaping orbit; N165 All multiplier-at-least-one paths to uniform integer targets have a limiting law with power-saving error, without a time cutoff; N166 Two paths tie for the unrestricted maximum on over 78.9% of one integer progression
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N169

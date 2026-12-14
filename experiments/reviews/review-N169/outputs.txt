@@ -1,0 +1,164 @@
+== author/n165_constants.py (N165, verbatim)
+0.02281510778564129 0.02276122004176983
+
+== author/n166_replay.py (N166, verbatim)
+0.02281510778564129 0.02276122004176983
+101157272571 1101101101011101010110110110110101
+101157272575 1111111111011011101101011000100100
+[(39, 2), (40, 4), (41, 7), (42, 10), (43, 17), (44, 35), (45, 67), (46, 124), (47, 209), (48, 336), (49, 586), (50, 1017), (51, 1752), (52, 3076), (53, 5197), (54, 8716), (55, 14520), (56, 23997), (57, 39218), (58, 63805), (59, 102639)]
+0.7022521524792531 0.208118348674567 0.0016707147767873194 0.000515124177523832 0.7896958123711219
+
+== mine/constants.py
+q     = 0.63092975357145743709952711434276085429958564013191
+beta  = 0.94995552718833063481390057953871769319511943966308
+delta = 0.05004447281166936518609942046128230680488056033692  (N169: 0.05004447...)
+lambda= 0.48807713209387167661202669812713871035149528136030
+nu    = 0.040227428777140705695412400897584166463327169448956  (N169: 0.0402274...)
+word-probability identity: max rel err 6.133729546151207e-16
+3^-a = P^-2 (3/4)^a (1/4)^(s-a): exact for s<30
+ theta=1.00  coin mass 1.000000
+ theta=1.50  coin mass 0.965926
+ theta=2.00  coin mass 1.000000
+ theta=2.01  coin mass 1.001320
+ theta=2.50  coin mass 1.095335
+ theta=3.00  coin mass 1.250000
+check balance: -2*e == -delta + lam*e for e=delta/(2+lam): -0.04022742877714071 -0.04022742877714071
+lambda_base2 = 0.77358395182831292807789799982128355516718407754999  lambda_base3*log2(3) = 0.77358395182831292807789799982128355516718407754999
+ n=60 L=2220  L/(n ln n)=9.04
+ n=200 L=9400  L/(n ln n)=8.87
+ n=1000 L=61000  L/(n ln n)=8.83
+ n=1000000 L=120000000  L/(n ln n)=8.69
+ log2Y=60: ln(Y^-nu n ln n)=3.8 vs ln(Y^-0.040)=-1.7
+ log2Y=1000: ln(Y^-nu n ln n)=-19.0 vs ln(Y^-0.040)=-27.7
+ log2Y=10000: ln(Y^-nu n ln n)=-267.4 vs ln(Y^-0.040)=-277.3
+ log2Y=100000: ln(Y^-nu n ln n)=-2774.4 vs ln(Y^-0.040)=-2772.6
+ log2Y=1000000: ln(Y^-nu n ln n)=-27867.1 vs ln(Y^-0.040)=-27725.9
+== mine/word_counts.py and first_crossing.py
+(1) max over s<=3000 of log2(#P>=1 words) - beta s = -0.8499  (must be <= 0)
+    s=100: log2 count - beta s = -3.231 ; times s^(1/2): ratio 1.065
+    s=1000: log2 count - beta s = -4.059 ; times s^(1/2): ratio 1.897
+    s=3000: log2 count - beta s = -4.950 ; times s^(1/2): ratio 1.772
+(2) n=   50  count / (2^(beta n) n^-1.5) = 6.6436
+(2) n=  100  count / (2^(beta n) n^-1.5) = 7.6613
+(2) n=  200  count / (2^(beta n) n^-1.5) = 8.9188
+(2) n=  400  count / (2^(beta n) n^-1.5) = 9.8402
+(2) n=  800  count / (2^(beta n) n^-1.5) = 10.4458
+(2) n= 1600  count / (2^(beta n) n^-1.5) = 10.7572
+(2) n= 3200  count / (2^(beta n) n^-1.5) = 11.0462
+(2) n= 6000  count / (2^(beta n) n^-1.5) = 10.9830
+(3) n=2000 D=3^1: log2 count 1896.08 <= log2 bound 1900.68 : True
+(3) n=2000 D=3^5: log2 count 1899.16 <= log2 bound 1903.78 : True
+(3) n=2000 D=3^20: log2 count 1910.25 <= log2 bound 1915.38 : True
+(3) n=2000 D=3^50: log2 count 1930.39 <= log2 bound 1938.59 : True
+python3 word_counts.py  4.50s user 0.02s system 99% cpu 4.514 total
+D=3^(1/2)=1.732  E_fc=2.045418e-01  D^-2=3.333333e-01  E_fc*D^2=0.61363  pruned<=5.1e-20
+D=3^(2/2)=3.000  E_fc=8.018092e-02  D^-2=1.111111e-01  E_fc*D^2=0.72163  pruned<=5.1e-20
+D=3^(3/2)=5.196  E_fc=2.469241e-02  D^-2=3.703704e-02  E_fc*D^2=0.66670  pruned<=5.0e-20
+D=3^(4/2)=9.000  E_fc=8.510094e-03  D^-2=1.234568e-02  E_fc*D^2=0.68932  pruned<=4.9e-20
+D=3^(6/2)=27.000  E_fc=9.835561e-04  D^-2=1.371742e-03  E_fc*D^2=0.71701  pruned<=4.8e-20
+D=3^(8/2)=81.000  E_fc=1.094869e-04  D^-2=1.524158e-04  E_fc*D^2=0.71834  pruned<=4.7e-20
+D=3^(12/2)=729.000  E_fc=1.322424e-06  D^-2=1.881676e-06  E_fc*D^2=0.70279  pruned<=4.3e-20
+D=3^(16/2)=6561.000  E_fc=1.628966e-08  D^-2=2.323057e-08  E_fc*D^2=0.70122  pruned<=3.9e-20
+python3 first_crossing.py  0.10s user 0.01s system 85% cpu 0.119 total
+== mine/cylinder_tv (n=8..16)
+n= 8 Y=2^8  TV_R=0.02554  bound (1+#R cyl)/Y=0.26953 (#=68)   TV_G=0.02014  bound (1+#G cyl)/Y=0.12891 (#=32)   Y^-delta=0.7577
+        0.48 real         0.00 user         0.00 sys
+n=10 Y=2^10  TV_R=0.02765  bound (1+#R cyl)/Y=0.23047 (#=235)   TV_G=0.01548  bound (1+#G cyl)/Y=0.08789 (#=89)   Y^-delta=0.7069
+        0.00 real         0.00 user         0.00 sys
+n=12 Y=2^12  TV_R=0.01959  bound (1+#R cyl)/Y=0.23779 (#=973)   TV_G=0.01174  bound (1+#G cyl)/Y=0.06885 (#=281)   Y^-delta=0.6595
+        0.06 real         0.06 user         0.00 sys
+n=14 Y=2^14  TV_R=0.01445  bound (1+#R cyl)/Y=0.17462 (#=2860)   TV_G=0.00856  bound (1+#G cyl)/Y=0.05341 (#=874)   Y^-delta=0.6153
+        1.01 real         1.00 user         0.00 sys
+n=16 Y=2^16  TV_R=0.01155  bound (1+#R cyl)/Y=0.17209 (#=11277)   TV_G=0.00652  bound (1+#G cyl)/Y=0.04431 (#=2903)   Y^-delta=0.5741
+       16.02 real        15.91 user         0.05 sys
+== mine/forward_sim (n=20, 24)
+n=20 Y=2^20  max orbit value 45119577824  seeds larger than their target: 0 (must be 0)
+  X with an R word of length>=n: 61595 (frac 0.0587);  with a G word of length>=n: 29994 (frac 0.02860)
+  |E_G| (seeds<=Y whose first n letters keep all prefixes >1) = 27328 ; 2^(beta n)/n^1.5 = 5858.1 ; ratio 4.66
+  |E_D| D=3^(0/2): 137980 <= 2^(beta n) D^lambda = 523965 : ok
+  |E_D| D=3^(1/2): 137980 <= 2^(beta n) D^lambda = 685075 : ok
+  |E_D| D=3^(2/2): 263950 <= 2^(beta n) D^lambda = 895724 : ok
+  |E_D| D=3^(4/2): 431910 <= 2^(beta n) D^lambda = 1531250 : ok
+  |E_D| D=3^(8/2): 784592 <= 2^(beta n) D^lambda = 4474969 : ok
+  |E_D| D=3^(16/2): 1041918 <= 2^(beta n) D^lambda = 38218880 : ok
+  |E_D| D=3^(32/2): 1047932 <= 2^(beta n) D^lambda = 2787749478 : ok
+  |E_D| D=3^(64/2): 1047932 <= 2^(beta n) D^lambda = 14832191425481 : ok
+  max #R words at one X: 4473
+  Pr_int(maxP >= 3^(1/2)) = 0.174868   D^-2 = 0.333333
+  Pr_int(maxP >= 3^(2/2)) = 0.067857   D^-2 = 0.111111
+  Pr_int(maxP >= 3^(3/2)) = 0.019717   D^-2 = 0.037037
+  Pr_int(maxP >= 3^(4/2)) = 0.006680   D^-2 = 0.012346
+  Pr_int(maxP >= 3^(6/2)) = 0.000763   D^-2 = 0.001372
+  Pr_int(maxP >= 3^(8/2)) = 0.000073   D^-2 = 0.000152
+  Pr_int(maxP >= 3^(12/2)) = 0.000000   D^-2 = 0.000002
+  Pr_int(maxP >= 3^(16/2)) = 0.000000   D^-2 = 0.000000
+  s : integer mean #R words of length s  vs  reference expectation
+     0 : 1.000000  1.000000
+     3 : 0.370371  0.370370
+     6 : 0.211247  0.211248
+     9 : 0.133106  0.133110
+    12 : 0.087811  0.087810
+    15 : 0.059481  0.059487
+    18 : 0.041007  0.041006
+    21 : 0.028605  0.028616
+    24 : 0.020169  0.020153
+    27 : 0.014245  0.014293
+    30 : 0.057365  0.057196
+    40 : 0.010721  0.010990
+    50 : 0.011415  0.011862
+    60 : 0.012035  0.012859
+  mean |R(X)|: integer 4.38971  reference 4.46440
+        0.67 real         0.25 user         0.00 sys
+            11010048  maximum resident set size
+            10600760  peak memory footprint
+n=24 Y=2^24  max orbit value 30171305459816  seeds larger than their target: 0 (must be 0)
+  X with an R word of length>=n: 752762 (frac 0.0449);  with a G word of length>=n: 337287 (frac 0.02010)
+  |E_G| (seeds<=Y whose first n letters keep all prefixes >1) = 286581 ; 2^(beta n)/n^1.5 = 62064.9 ; ratio 4.62
+  |E_D| D=3^(0/2): 1271626 <= 2^(beta n) D^lambda = 7297307 : ok
+  |E_D| D=3^(1/2): 2579130 <= 2^(beta n) D^lambda = 9541103 : ok
+  |E_D| D=3^(2/2): 2579130 <= 2^(beta n) D^lambda = 12474828 : ok
+  |E_D| D=3^(4/2): 4540386 <= 2^(beta n) D^lambda = 21325860 : ok
+  |E_D| D=3^(8/2): 9740680 <= 2^(beta n) D^lambda = 62323307 : ok
+  |E_D| D=3^(16/2): 16240432 <= 2^(beta n) D^lambda = 532277841 : ok
+  |E_D| D=3^(32/2): 16775193 <= 2^(beta n) D^lambda = 38825242427 : ok
+  |E_D| D=3^(64/2): 16775193 <= 2^(beta n) D^lambda = 206569289047284 : ok
+  max #R words at one X: 9049
+  Pr_int(maxP >= 3^(1/2)) = 0.174940   D^-2 = 0.333333
+  Pr_int(maxP >= 3^(2/2)) = 0.067846   D^-2 = 0.111111
+  Pr_int(maxP >= 3^(3/2)) = 0.019632   D^-2 = 0.037037
+  Pr_int(maxP >= 3^(4/2)) = 0.006548   D^-2 = 0.012346
+  Pr_int(maxP >= 3^(6/2)) = 0.000736   D^-2 = 0.001372
+  Pr_int(maxP >= 3^(8/2)) = 0.000074   D^-2 = 0.000152
+  Pr_int(maxP >= 3^(12/2)) = 0.000000   D^-2 = 0.000002
+  Pr_int(maxP >= 3^(16/2)) = 0.000000   D^-2 = 0.000000
+  s : integer mean #R words of length s  vs  reference expectation
+     0 : 1.000000  1.000000
+     3 : 0.370370  0.370370
+     6 : 0.211248  0.211248
+     9 : 0.133110  0.133110
+    12 : 0.087811  0.087810
+    15 : 0.059488  0.059487
+    18 : 0.041007  0.041006
+    21 : 0.028614  0.028616
+    24 : 0.020136  0.020153
+    27 : 0.014222  0.014293
+    30 : 0.057042  0.057196
+    40 : 0.010716  0.010990
+    50 : 0.011441  0.011862
+    60 : 0.012523  0.012859
+  mean |R(X)|: integer 4.42696  reference 4.46440
+        4.13 real         4.11 user         0.01 sys
+           152567808  maximum resident set size
+           152224152  peak memory footprint
+== mine/closure_and_mirror.py
+sign +1  E_G         |E|= 2114 |F∩[1,Y]|= 13156  min_L (L|E|+|T^L[1,Y]|) = 38521 at L=7 ; min slack over L<=400: 25365 (must be >=0)
+sign +1  random 50   |E|=   50 |F∩[1,Y]|=  1123  min_L (L|E|+|T^L[1,Y]|) = 4698 at L=67 ; min slack over L<=400: 3575 (must be >=0)
+sign +1  random 2000 |E|= 2000 |F∩[1,Y]|= 16504  min_L (L|E|+|T^L[1,Y]|) = 37723 at L=7 ; min slack over L<=400: 21219 (must be >=0)
+   |T^L([1,2^16])| for L=0,50,100,200,400: [65536, 2627, 392, 7, 2]
+sign -1  E_G         |E|= 2114 |F∩[1,Y]|= 13279  min_L (L|E|+|T^L[1,Y]|) = 38519 at L=7 ; min slack over L<=400: 25240 (must be >=0)
+sign -1  random 50   |E|=   50 |F∩[1,Y]|=  1453  min_L (L|E|+|T^L[1,Y]|) = 4770 at L=68 ; min slack over L<=400: 3317 (must be >=0)
+sign -1  random 2000 |E|= 2000 |F∩[1,Y]|= 16258  min_L (L|E|+|T^L[1,Y]|) = 37721 at L=7 ; min slack over L<=400: 21463 (must be >=0)
+   |T^L([1,2^16])| for L=0,50,100,200,400: [65536, 2769, 474, 19, 15]
+3n-1: cycle 5->7->10->5 multiplier 1.125 > 1, so R(5) is infinite (P=(9/8)^k)
+3n-1, seeds < 2^14: 28 (seed,target) pairs with P>=1, target off the cycles and seed > target; first: [(65, 64, 19, 12), (87, 86, 19, 12), (165, 163, 19, 12), (173, 172, 19, 12), (174, 172, 19, 12)]
+        0.83 real         0.82 user         0.00 sys

@@ -1,0 +1,16 @@
+from fractions import Fraction as F
+def log(x):
+    z=(x-1)/(x+1)
+    assert abs(z)<=F(1,2)
+    return 2*sum(z**i/i for i in range(1,161,2))
+a,b=log(F(2)),log(F(3))
+p=F(63,100)
+d=F(16178,10000)
+assert a/b>p+F(1,10000)
+assert b/a<F(1585,1000)-F(1,10**6)
+assert b+log(F(618,1000))+(d-1)*log(F(382,1000))>F(228,10000)
+assert d*a-b>F(2276,100000)
+assert a+p*log(p)+(1-p)*log(1-p)>F(34,1000)
+assert b+log(p)+F(585,1000)*log(1-p)>F(54,1000)
+assert F(227,10000)*F(979,1000)/b>F(201,10000)
+print(float(b+log(F(618,1000))+(d-1)*log(F(382,1000))),float(d*a-b))

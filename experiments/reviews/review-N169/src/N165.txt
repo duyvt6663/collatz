@@ -1,0 +1,88 @@
+N165 All multiplier-at-least-one paths to uniform integer targets have a limiting law with power-saving error, without a time cutoff node · open · revision 1002
+  ── item · Duy · owner · 10m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T19:27+00:00
+    Parent step: N163
+    **The whole set of paths reaching a typical positive integer with multiplier at least one has a limiting distribution, even without a time cutoff.** The limit is given by choosing the ternary digits of the endpoint independently and uniformly. There is a power saving in total variation. This concerns uniform integer targets, unlike sampling dates along one trajectory in [N164](https://research-crafter.com/p/collatz/map?step=N164). No growth, verification or escape assumption. Pending independent review.
+    
+    ## Statement
+    
+    Use the shortcut map. For a target X let R(X) be the set of all finite parity words of paths to X with multiplier 3^a/2^s ≥ 1, where a counts the odd steps in s decisions. Include the empty word. A word specifies at most one starting integer for X. The set is finite: the starting integer is at most X by positive corrections, and any return loop at X has multiplier strictly below one, so each start contributes only finitely many times.
+    
+    For X uniform on the integers Y < X ≤ 2Y and 1 ≤ k ≤ log₃ Y,
+    
+        Pr(some word in R(X) has at least k odd steps) = O(exp(−0.0227 k)).
+    
+    As Y grows, the distribution of the **entire set R(X)** differs in total variation by O(Y^−0.020) from the following law. Generate independent uniform ternary digits. Accept each word of multiplier ≥ 1 precisely when the first a digits match its required inverse residue modulo 3^a. This law is supported on finite sets with probability one. The same rate applies on 1 ≤ X ≤ Y by dyadic summation.
+    
+    In particular every fixed property of the winning words has a natural density, including multiplicity of the maximum and ties of specified types. This does not say that any one infinite trajectory visits integers according to this law. Nor is it a cutoff valid for every given X.
+    
+    ## A short suffix or a high departure
+    
+    An inverse gap of length g consists of g−1 doublings followed by the odd inverse, sending v to (2^g v−1)/3. The odd inverse is allowed exactly at residue 2 modulo 3 and preserves positivity. Each inverse word with k odd steps is possible on exactly one residue class modulo 3^k. Each successive odd step fixes one more digit since powers of two are invertible modulo powers of three.
+    
+    Suppose a path counted by R(X) has at least k odds. Start a suffix at the kth last odd input, including that step. Write t for the suffix length and t₁ < … < t_k = t for the positions of its odd steps read backwards. We use d = 1.6178.
+    
+    **Short case, t ≤ d k.** The positions are a k-element subset of {1,…,⌊d k⌋}. Each determines the whole suffix and costs one residue modulo 3^k. Thus the proportion of targets is at most a constant times
+    
+        3^−k binom(⌊d k⌋,k) ≤ [1/(3 p (1−p)^(d−1))]^k < exp(−0.0228 k),
+    
+    by taking p=0.618 in the binomial theorem. We used 3^k ≤ Y to cover incomplete residue periods.
+    
+    **Long case, t > d k.** At the start of the suffix the state is
+    
+        (2^t/3^k) [X − Σ_{i=1}^k 3^(i−1)/2^tᵢ].
+    
+    The sum is at most (3/2)^k−1 ≤ Y/2^k. Thus this state exceeds
+    
+        Z = (Y/2) exp(γ k),       γ = d ln 2 − ln 3 > 0.02276.
+    
+    Take k sufficiently large that Z > 2Y, absorbing bounded k in the constant. The full path starts at or below X ≤ 2Y. Let u be the last state ≤ 2Y before that high suffix start. Up to the high state every subsequent state is above 2Y. The high state may take arbitrarily many steps to reach from u.
+    
+    ## Counting the possible departure states u
+    
+    Use fair independent bits to count length-k parity words. Their successive homogeneous multipliers P_j form a nonnegative mean-one martingale since the two step factors average one. For any threshold T > 1 the probability of reaching it by step k is ≤ 1/T. Indeed, after the first crossing the mean multiplier at step k conditional on the crossing prefix is the crossing value.
+    
+    If the high state is reached within k steps from u, some P_j is at least exp(γk)/8. This follows from the upper bound T^j(u) ≤ P_j u + (3/2)^j, since the additive bound is ≤ Y/2^k. Otherwise T^k(u) > 2Y, hence P_k ≥ 1/2. Under fair bits the latter event has probability O(exp(−0.034 k)). Indeed it requires at least q(k−1) odd steps, q = ln 2 / ln 3 > 0.63. Each such word has Bernoulli(0.63) mass at least a constant times exp(−k H(0.63)), where H is binary entropy in nats and ln 2 − H(0.63) > 0.034.
+    
+    The first k parities determine u modulo 2^k, and every word has fair mass 2^−k. Counting integers u ≤ 2Y thus costs at most 2Y+2^k times the combined probability, giving O(Y exp(−γk)) possible departures.
+    
+    **Why arbitrarily long excursions do not multiply this count.** For each u its first return to [1,2Y] is determined by forward iteration. It occurs after the high state and no later than the target date. From this first return through X at most k odd steps are left. For each fixed number of odd steps since the return, the states are consecutive halvings, of which at most two lie in [Y,2Y]. Thus u accounts for at most 2(k+1) possible targets, even if many different initial paths were allowed. This gives O((k+1) exp(−γ k)) in the long case. Absorb the linear factor to obtain the stated tail.
+    
+    ## Removing the cutoff from the distribution
+    
+    In the ternary law, a qualifying word with exactly a odds must have length ≤ αa where α=log₂ 3 < 1.585. Strip any leading forward even steps. They impose no extra residue condition and stripping increases the multiplier. The remaining words with a odds are at most binom(⌊αa⌋,a) by the reverse positions count. The probability of any is at most this number times 3^−a, below exp(−0.054a) by the same binomial argument with p=0.63. Sum this geometric bound over a ≥ k.
+    
+    Keeping fewer than k odds, the entire set is a function of the target residue modulo 3^k. The uniform integer residue differs from uniform ternary digits by O(3^k/Y) in total variation. Coupling the truncated sets and adding the two tail bounds gives
+    
+        O(3^k/Y + exp(−0.0227k) + exp(−0.054k)).
+    
+    Choose k = ⌊0.979 log₃ Y⌋. All three terms are O(Y^−0.020). The distinction between finite residue checks and the unrestricted integer result matters: a small ternary probability by itself would not control exceptional high digits of ordinary positive integers. The departure count supplies that missing control.
+    
+    ## Constant replay
+    
+    Logarithms below use the odd-power series with geometric tail below 10^−45. Margins exceed that error.
+    
+    ~~~python
+    from fractions import Fraction as F
+    def log(x):
+        z=(x-1)/(x+1)
+        assert abs(z)<=F(1,2)
+        return 2*sum(z**i/i for i in range(1,161,2))
+    a,b=log(F(2)),log(F(3))
+    p=F(63,100)
+    d=F(16178,10000)
+    assert a/b>p+F(1,10000)
+    assert b/a<F(1585,1000)-F(1,10**6)
+    assert b+log(F(618,1000))+(d-1)*log(F(382,1000))>F(228,10000)
+    assert d*a-b>F(2276,100000)
+    assert a+p*log(p)+(1-p)*log(1-p)>F(34,1000)
+    assert b+log(p)+F(585,1000)*log(1-p)>F(54,1000)
+    assert F(227,10000)*F(979,1000)/b>F(201,10000)
+    print(float(b+log(F(618,1000))+(d-1)*log(F(382,1000))),float(d*a-b))
+    ~~~
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N164 Near the mean bound, local gains have a limiting law but almost every alignment loses to a growing seed
+  Linked from: N166 Two paths tie for the unrestricted maximum on over 78.9% of one integer progression; N169 Uniform integer targets give the winning set to error O(Y^−0.050) and all qualifying paths to O(Y^−0.040)
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N165
