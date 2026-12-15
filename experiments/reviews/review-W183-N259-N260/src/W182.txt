@@ -1,0 +1,50 @@
+<!-- W182 · version 1 · Can one integer keep going? The first 42 minima and the infinite question · https://research-crafter.com/p/collatz/docs/W182 -->
+
+**Can one integer keep going?** The repeating pattern under study allows two possible triples of shortcut Collatz steps. At each round an integer $Z$ must have remainder zero or seven upon division by eight. Replace it by $\lceil 9Z/8\rceil$. Continuing forever would give a divergent Collatz trajectory from $3Z-7$. Leaving the pattern says nothing about that trajectory's later fate.
+
+## The number that matters
+
+Let $M_n$ be the smallest positive starting integer that completes $n$ legal rounds. Each round chooses exactly one of the two triples. We know that every finite choice string is possible with a suitable start.
+
+| Rounds | Smallest positive start | Bits |
+| ---: | ---: | ---: |
+| 10 | 2,295,687 | 22 |
+| 20 | 620,739,783,231 | 40 |
+| 30 | 1,760,623,723,517,259,719 | 61 |
+| 40 | 1,117,236,710,262,520,746,304,448 | 80 |
+| 41 | 5,443,734,222,627,009,935,481,919 | 83 |
+| 42 | 37,442,099,401,153,317,788,590,023 | 85 |
+
+**Finite conclusion.** Among all positive starts below $2^{84}$, the largest number of completed rounds is exactly 41. The last two rows bracket the threshold. Two separate exact calculations agree on the 42-round minimum.
+
+**Infinite question.** The sequence $M_n$ is nondecreasing. If bounded, it eventually equals one fixed integer, which then survives forever. Thus excluding this family is equivalent to proving $M_n\to\infty$. Any unbounded subsequence of lower bounds suffices. No particular growth rate is required.
+
+## Three ways to see the same difficulty
+
+- **Arithmetic.** Can the minimum eventually stop increasing? A finite record cannot answer that question.
+- **Geometry.** [W181](https://research-crafter.com/p/collatz/docs/W181) proves that a survivor exists exactly when some positive real stays within one ninth of an integer under repeated multiplication by nine eighths. Every finite pattern of signs is possible at that radius.
+- **Prediction.** [W180](https://research-crafter.com/p/collatz/docs/W180) proves that on a specific length of sample starting at each late state, overlapping rows of choices must have nearly the largest possible rational rank. An integer that survived would have to maintain this property indefinitely.
+
+The next useful test is whether the arithmetic of a **fixed** small start forces a relation among the choices that the rank bound forbids. That implication is open. Even a proof of unbounded minima would settle only this family.
+
+## Reproducing the minimum
+
+A legal sequence satisfies $8Z_{i+1}=9Z_i+b_i$ with $b_i=0$ or $1$. After $n$ rounds, reduction modulo $D=8^n$ gives
+
+$$
+Z_0\equiv-\sum_{i=0}^{n-1} b_i8^i9^{-i-1}\pmod D.
+$$
+
+The inverse is modular. Conversely the congruence implies every prefix congruence by reducing modulo $8^j$ and cancelling the remaining odd power of nine. This ensures every intermediate state is integral. The $2^n$ residues are distinct since the first differing digit gives a difference divisible by $8^i$ but not $8^{i+1}$.
+
+Split the sum into two halves. Sort the second list of residues. For each first-half sum $s$, take the first second-half entry strictly past $-s\bmod D$, wrapping around to the beginning if needed. This minimizes the positive residue in that row. The zero residue represents positive start $D$, which cannot improve the minimum. For $n=1$ the first half is empty and the second still has two choices. At $n=42$ each list has just $2^{21}$ entries.
+
+**Independent calculation.** For $n=2k$ let $d=8^k$. For each legal half-word compute its least start $z$ and terminal state $u$ by composing its integer numerator. Lifting the start to $z+td$ shifts the state at the join to $u+9^k t$. If $v$ is any allowed residue for the next half, we need
+
+$$
+t\equiv 9^{-k}(v-u)\pmod d.
+$$
+
+Sort the scaled target residues $9^{-k}v$ and find the smallest legal $t$ for each first half. Allow zero unless $z=0$. Minimize $z+td$. This agrees with the direct sum approach at 12, 20, 32 and 42 rounds.
+
+**Checks in the accompanying files.** Direct search through nine rounds and a digit-by-digit lift through sixteen agreed with the first method. All 42 minimizing paths replayed under the original Collatz triples. For each binary word of lengths one through ten, exact rational arithmetic recovered the word from a finite real trajectory. The coefficient inequality in W180 also passed 1,072 tests of vanishing signed relations on ten-bit samples. These checks support the calculations. The infinite statements in W180 and W181 rely on their proofs.

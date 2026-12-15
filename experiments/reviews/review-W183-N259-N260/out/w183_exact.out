@@ -1,0 +1,14 @@
+M_10 2295687 W182 says 2295687 True
+M_16 891711488
+mod3 outputs == 2 for all Y = 6 (011) / 1 (101) mod 8 over 150 residues each: True
+forward/band stats {'paths': 930, 'dates': 68610, 'table': 68610, 'band': 68610, 'minlo': 1.0, 'maxhi': 3.0, 'lowdef': 11292, 'lowdef_gt_113': 11292, 'deficit_identity': 10362, 'solver_identity': 10362, 'Sk_le_floor': 10362}
+partial sums equal (38/3)(1-(8/9)^M); limit 1/2+38/12 = 11/3
+W183 (7+3*(1/9))/2 = 11/3
+8^h | Z+1 <=> h ones: checked 38880 (i,h) pairs
+forced ones from 8^h | Z+1: all Z=7 mod 8 below 8^5 ok
+min over no-00 words of truncated e (tail>=0) equals alternating 1010..: True 0.46587162227408585 -> 9/17 = 0.5294117647058824
+Bellman fixed point: inf e at a one under no-00 = 9/17 for n=1..16: True
+(7+3*9/17)/2 = 73/17
+W57-type survivors (200 random no-00 words, n=30, infimum tails): smallest needed shift at a one: 4.294117647058823 >= 73/17 = 4.294117647058823 True
+mirror stats {'paths': 250, 'lower_exact': 0, 'upper_excess_min': 10.671918512133349, 'upper_excess_max': 13.513369050615406, 'low_margin_min': 3.865753633224696}
+mirror Z_m=1 (Y=10): [10, 5, 7, 10, 5, 7, 10] [0, 1, 1, 0, 1, 1] = cycle {5,7,10}; 3n+1 analogue Z=0, Y=-7: [-7, -10, -5, -7, -10, -5, -7]

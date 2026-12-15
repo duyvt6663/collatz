@@ -1,0 +1,62 @@
+N259 Crossings above the rising factor-three band need interval covers of asymptotic size at least N/log₂(2ρ) on selected horizons node · open · revision 1117
+  ── item · Duy · owner · 8m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T05:20+00:00
+    Parent step: N257
+    **Crossings of the upper band cannot all be put in a few short intervals.** Assume a fixed positive shortcut orbit satisfies $y_j\ge B_j=A\rho^j$ eventually, with $A>0,\rho>1$. Fix $C>0$ and mark the dates
+    $$
+    y_j>\left(3+\frac{C}{1+j}\right) B_j. \tag{1}
+    $$
+    Set $g=\log_2\rho$ and $\theta=\log_3(2\rho)$. This is a consequence of the arithmetic argument in [N196](https://research-crafter.com/p/collatz/map?step=N196), extending [N257](https://research-crafter.com/p/collatz/map?step=N257).
+    
+    * If $\theta$ is rational use every large horizon $N$.
+    * Otherwise use any sequence of reduced fractions $p/N$ with $|\theta-p/N|<1/N^2$ and $N\to\infty$. These exist by binning the first $Q+1$ multiples into $Q$ equal bins and letting $Q$ increase.
+    
+    For each fixed integer $R\ge1$, any union of at most $R$ integer intervals covering the marked dates through $N$ must have total size at least
+    $$
+    \left(\frac1{1+g}-o(1)\right)N. \tag{2}
+    $$
+    As $\rho\le3/2$, the fraction is at least $\log_3 2=0.6309\ldots$ asymptotically. At the rate $(9/8)^{1/3}$ from [W179](https://research-crafter.com/p/collatz/docs/W179) it is $3/\log_2 9=0.9463\ldots$ and every large horizon qualifies. These are bounds on the size of covers using a **fixed** number of intervals. They do not give positive density of the crossings themselves. We do not assert such a lower exponential trend exists.
+    
+    ## 1. The dates left out of a cover
+    
+    Use $S_j,E_j$ as in N257 and $E_\infty=\lim E_j$. This exists since the lower trend gives $0<E_\infty-E_j\ll\rho^{-j}$. Positivity holds because an eventual all-even tail is impossible. Write
+    $$
+    \ell(j)=j\theta-\log_3(y_0/A)-E_\infty,\qquad
+    S_j-\ell(j)=\log_3(y_j/B_j)+E_\infty-E_j.
+    $$
+    On unmarked late dates this difference is strictly positive and at most $1+O(1/j)$. Fix a small $\epsilon>0$. In $[\lceil\epsilon N\rceil,N]$ all unmarked counts therefore equal $\lfloor\ell(j)\rfloor+1$ except for at most $O_\epsilon(1)$ dates. Indeed for rational slope the nonintegral phases are a fixed finite set, and exact integral phases already give the stated count. For irrational slope the phases on the selected horizons lie within $1/N$ of a translated $N$-grid, with at most one duplicate endpoint. Only boundedly many can be within $O_\epsilon(1/N)$ of an integer.
+    
+    Enlarge the proposed cover to include those exceptional dates at cost $O_\epsilon(1)$ extra dates and cuts. Denote the enlarged length in the trimmed interval by $H$. Outside the cover, the decisions between consecutive uncovered dates are now differences of floors of a line. Thus the complementary stretches have at most $k+1$ factors of each length $k$ apiece.
+    
+    Already N196(1) gives the weaker coefficient $1/\log_2 3$ in (2). Indeed for fixed $\epsilon$, factors touching the cover cost at most $H+O_{\epsilon,R}(k)$ and the exponentially high suffix starts with at most $\epsilon N\log_2(3/2)+O(1)$ bits. Apply N196 at each fixed small positive ratio $k/N$, let the ratio decrease after the limit in $N$, then send $\epsilon$ to zero.
+    
+    ## 2. Charging only the size of the actual additions
+    
+    Here are details for the stronger coefficient. We use N196's finite list proof of (2) there, retaining the actual positive correction numerators $D_i$. For a bounded spelling by ordinary slots and powers of short words of length $o(N)$, on a segment of length $m=O(N)$ of exponentially high states starting at $X$ with $\log_2 X=O(N)$, that proof gives
+    $$
+    m\le\log_2 X+\sum_i\log_2\max(1,D_i)+o(N). \tag{3}
+    $$
+    This step uses the proof, not just the displayed conclusion of N196. In its equation (3) the ordinary coordinates are $\Delta D_i$. Their combined log cost in the basis comparison (5) is at most the displayed sum plus $o(N)$ since $\log_2\Delta=o(N)$ and the number of slots is fixed. The bound $D_i\le3^{l_i}$ is only an upper estimate for this cost. Neither the crossing independence nor the date integral uses that relaxation. Each ordinary slot is charged once.
+    
+    Cut the trimmed path at the **last uncovered date** $b$ and let $a=\lceil\epsilon N\rceil$. If no uncovered date remains, (2) follows directly as $\epsilon\downarrow0$. Each covered component before $b$ is represented by one ordinary slot including its boundary steps up to the next uncovered date. Merge overlaps if necessary. The sum of their lengths is at most $H-(N-b)+O_{\epsilon,R}(1)$. For such a slot from $i$ to $j$ of length $l$ and odd count $u$,
+    $$
+    0\le D_i=2^l y_j-3^u y_i
+    =2^l y_j(1-3^{-(E_j-E_i)})\ll 2^l \rho^j\rho^{-i}=(2\rho)^l. \tag{4}
+    $$
+    Only the **end** must be uncovered. The lower trend suffices at all intervening dates. The first bound on $y_j$ uses (1) at that uncovered endpoint.
+    
+    For completeness, compress the remaining bounded number of mechanical pieces separately using N196's factor graph step. Fix a small $\zeta>0$. Charge pieces of length $\le 3\zeta N$ literally. In each longer piece choose $k\in[\zeta N,2\zeta N]$ with bounded $p(k+1)-p(k)$, by telescoping $p(k)\le k+1$. Compress the graph of $k$-words linked by observed $(k+1)$-words, marking the ends and all branching vertices. There are boundedly many such vertices since at most one vertex lacks a successor and at most one lacks a predecessor. The resulting chain slots have total length $p(k+1)=O(\zeta N)$, writing one bit per edge. Charge the final $k$ bits literally. As in N196, pass to a subsequence with fixed compressed graph and limiting relative lengths. Slots of positive relative length have boundedly many traversals. In the remaining graph every cyclic strongly connected component is a simple cycle. Two distinct simple cycles departing a common vertex by distinct edges would give periodic continuations of periods $o(N)$ with a common prefix of length $k$ at least the sum of their periods, forcing equality, impossible at that branch. This yields a bounded spelling with the remaining powers free under (3). The total additional ordinary log cost is $O_{\epsilon,R}(\zeta N)$ by $D_i\le3^{l_i}$, with constant independent of $\zeta$.
+    
+    Using (3) from $a$ to $b$ with (4) gives
+    $$
+    b-a\le\epsilon N\log_2(3/2)+(1+g)(H-(N-b))+O_{\epsilon,R}(\zeta N)+o(N).
+    $$
+    Add $N-b$ to both sides, dropping the nonpositive term $-g(N-b)$. Take limits first in $N$ at fixed parameters, then in $\zeta$, finally in $\epsilon$. This proves (2).
+    
+    The same calculation improves the coefficient $\alpha$ multiplying the excess term in N257(2)–(3) to $1+g$ by using the single exceptional interval as a slot. Both its ends are within the original band. This refinement and (2) require the finite list proof of N196. The weaker statements use only N196(1).
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N196 More than 10n different n-bit words within 77n steps on any escape, and a general quadratic horizon; N257 An escape cannot stay in a rising factor-three band with relative excess O(1/j), and sublinear additive powers give logarithmic horizons; W179 What changes just beyond a factor of three? · proof draft
+  Linked from: N261 Explicit shift intervals for every rational growth phase, with a one-unit lower-edge exclusion across rates
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N259

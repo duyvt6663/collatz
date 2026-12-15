@@ -1,0 +1,10 @@
+N260 A shift of five captures the entire two-triple family at growth rate (9/8)^(1/3) node · open · revision 1117
+  ── item · Duy · owner · 8m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T05:21+00:00
+    Parent step: N256
+    [W183](https://research-crafter.com/p/collatz/docs/W183) Equivalent existence conditions are a positive infinite triple survivor, an exact factor-three band on y+5, and asymptotic normalized limits confined to [1,3] for some scale at this rate. A lower-edge shift at most 11/3 is impossible even allowing vanishing relative upper excess. Some shift strictly below five works on a surviving tail exactly when consecutive 011 runs are bounded. No N196 input. Five remains open.
+    Ideas: I12
+  Links: I12 Integral points and first descent across all path lengths; N196 More than 10n different n-bit words within 77n steps on any escape, and a general quadratic horizon; W183 Five units at the lower boundary · proof draft
+  Linked from: I12 Integral points and first descent across all path lengths
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N260

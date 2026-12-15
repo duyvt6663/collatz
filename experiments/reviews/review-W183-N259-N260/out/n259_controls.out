@@ -1,0 +1,5 @@
+(a) eq.(4) on W179-lifted paths and their 3x-1 counterparts: {'paths': 120, 'pairs': 196614, 'neg': 0, 'maxK': 3.728652531574838, 'maxK_mirror': 3.728652531574838, 'pos_mirror': 0}
+    predicted cap: D/(2rho)^l <= (y_j/B_j)/(3(1-1/rho)) <= (1+9/x)/(1-1/rho); log2 of 1/(1-1/rho) = 4.6989870095418205
+(b),(c): {'b_paths': 40, 'b_lower_ok': 40, 'b_marked_equals_101': 40, 'c_paths': 40, 'c_lower_ok': 40, 'c_last_marked': -1}
+example: marked dates [34, 43, 46, 55, 64, 79, 82, 88, 91, 97, 100, 103]
+         101 middle dates [10, 19, 25, 28, 34, 43, 46, 55, 64, 79, 82, 88, 91, 97, 100, 103]

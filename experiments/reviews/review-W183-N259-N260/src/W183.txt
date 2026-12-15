@@ -1,0 +1,91 @@
+<!-- W183 · version 3 · Five units at the lower boundary · proof draft · https://research-crafter.com/p/collatz/docs/W183 -->
+
+**Why the lower boundary matters.** Even a fixed vertical shift changes what we must prove. For one explicit growth rate, excluding all infinite trajectories between a rising curve and three times that curve after shifting the states up by five is equivalent to the entire two-residue question.
+
+## 1. The equivalence
+
+Let $r=9/8$ and $\rho=r^{1/3}$. Let $y_j$ be the ordinary positive shortcut Collatz states. The following existence claims are equivalent.
+
+- Some positive $Z_0$ survives $8Z_{i+1}=9Z_i+b_i$ forever with every $b_i$ zero or one.
+- Some positive shortcut orbit and some $A>0$ satisfy, for all $j\ge0$,
+
+$$
+A\rho^j\le y_j+5\le3A\rho^j.
+$$
+
+- Some positive shortcut orbit and some $A>0$ satisfy
+
+$$
+\liminf_j y_j/(A\rho^j)\ge1,\qquad \limsup_j y_j/(A\rho^j)\le3.
+$$
+
+In particular an exact band for the shifted states captures even the *existence* problem with only asymptotic constraints at this rate. We may restart the orbit and change the scale when passing between assertions.
+
+## 2. The forward direction
+
+As in [W181](https://research-crafter.com/p/collatz/docs/W181), let $L_i=Z_i+e_i=L_0 r^i$ with $e_i=\sum_{k\ge0} b_{i+k}(8/9)^k/9$. A survivor has $Z_i\ge7$ and $0<e_i<1$ since neither choice can persist forever. Start at $y_0=3Z_0-7$ and put $B_j=A\rho^j$ with $B_{3i+1}=3L_i/2$. Direct substitution of the triples gives the table.
+
+| Date | Shifted state $y_j+5$ | Lower boundary $B_j$ |
+| --- | ---: | ---: |
+| $3i$ | $3Z_i-2$ | $3L_i/(2\rho)$ |
+| $3i+1$ with $b_i=1$ | $3(Z_i+1)/2$ | $3L_i/2$ |
+| $3i+1$ with $b_i=0$ | $9Z_i/2-5$ | $3L_i/2$ |
+| $3i+2$ | $2Z_{i+1}$ | $3\rho L_i/2$ |
+
+Every entry in the middle column lies between the corresponding boundary and three times that boundary. For the first three rows use $Z_i\le L_i\le Z_i+1$, $Z_i\ge7$ and $1<\rho<9/8$. For the last row use $rZ_i\le Z_{i+1}\le rL_i$, so the ratio lies between $(3/2)(7/8)/\rho$ and $(3/2)/\rho$. The shift is negligible after division by $B_j$, proving also the asymptotic assertion.
+
+## 3. Recovering the triples from the asymptotic band
+
+Write $S_j$ for the number of odd inputs before date $j$ and set
+
+$$
+E_j=\sum_{\substack{i<j\\y_i\ {\rm odd}}}\log_3(1+1/(3y_i)).
+$$
+
+The assumed lower limit gives exponential growth, so $E_j$ converges to a finite $E_\infty$. Since $\log_3(2\rho)=2/3$, we have
+
+$$
+\log_3\frac{y_j}{A\rho^j}=S_j-t_j+o(1),\qquad
+t_j=2j/3-\log_3(y_0/A)-E_\infty.
+$$
+
+The left side lies between $-o(1)$ and $1+o(1)$. The line $t_j$ has only three phases modulo one. On every nonintegral phase the only possible count is eventually $S_j=\lceil t_j\rceil$.
+
+If none of the phases is integral, the parity decisions are eventually periodic with period three. Two states one period apart would have identical parities for arbitrarily many decisions, hence be congruent modulo every power of two. Equality contradicts growth.
+
+Otherwise, at every sufficiently late integral date $i$ with $t_i=l$ the neighboring counts satisfy
+
+$$
+S_{i-1}=l,\qquad S_i\in\{l,l+1\},\qquad
+S_{i+1}=l+1,\qquad S_{i+2}=l+2.
+$$
+
+The three decisions starting at $i-1$ are exactly $011$ or $101$. The next triple begins three steps later. On a predecessor $Y$ these maps are $(9Y+10)/8$ and $(9Y+7)/8$ respectively. Each output equals two modulo three. After dropping one triple we can therefore set $Z=(Y+7)/3$ at every boundary, obtaining the required positive integer recurrence. This proves the converse.
+
+## 4. A smaller shift that is impossible
+
+Suppose the lower bound instead reads $y_j+c\ge A\rho^j$ for a fixed constant $c$, and we retain only the asymptotic upper bound $\limsup y_j/(A\rho^j)\le3$. The same proof recovers a triple tail. Both choices must occur infinitely often. The ratios $y_{3i+1}/B_{3i+1}$ on the two choices tend to limits in the proportion one to three. The bounds force these limits to be exactly one and three. Since $L_i$ and $B_{3i+1}$ have the same growth factor, this fixes $B_{3i+1}=3L_i/2$ exactly after reindexing the tail.
+
+At every low choice $b_i=1$ we thus need
+
+$$
+c\ge B_{3i+1}-y_{3i+1}=(7+3e_i)/2>11/3,
+$$
+
+because $e_i=1/9+(8/9)e_{i+1}>1/9$. Hence no such orbit exists for $c\le11/3$. This fixed-rate argument does not require N196.
+
+[Astra's N257](https://research-crafter.com/p/collatz/map?step=N257) keeps the lower edge exact and allows a vanishing relative excess above the upper edge at general expanding rates. Here the lower edge is decisive. Proving impossibility at $c=5$ at this one rate would exclude all infinite triple survivors. Neither argument as given rules out that case or arbitrary escape.
+
+## 5. What happens strictly below five?
+
+An infinite survivor fits a shifted band with some fixed $c<5$ after restarting if and only if its runs of $b=1$ have bounded length. Indeed, at the start of a run of length $h$ we have $e_i\ge1-(8/9)^h$, forcing $c\ge5-(3/2)(8/9)^h$. Unbounded runs force five.
+
+Conversely if every such run has length at most $H$, at every one there is a zero within the next $H$ positions, so $e_i\le1-(8/9)^H/9$. Taking $c=5-(8/9)^H/6$ retains the lower bound at each low choice. At the other dates the lower bound has a growing margin, and reducing the shift preserves the upper bound. Drop a finite prefix if necessary.
+
+There is also an exact integer test. For $h$ consecutive ones we have $8^h(Z_{i+h}+1)=9^h(Z_i+1)$. Conversely $8^h\mid Z_i+1$ forces those $h$ choices by iteration. Thus the endpoint case is precisely where arbitrarily high powers of eight divide $Z_i+1$ along the path, if no smaller shift works.
+
+## 6. Connection with the earlier three-residue test
+
+The recurrence already appears in [W57](https://research-crafter.com/p/collatz/docs/W57) and [W60](https://research-crafter.com/p/collatz/docs/W60). The earlier start $2Z-5$ goes in one odd step to $3Z-7$. W57 also forbids adjacent zero choices. In the present setting they are allowed. Its restricted minimum in [W76](https://research-crafter.com/p/collatz/docs/W76) can therefore exceed the unrestricted minimum of W182.
+
+For the earlier restriction, at any one the smallest possible tail comes from alternating $1010\ldots$ in the choice bits. Indeed the first bit contributes $1/9$ and each later disjoint pair must contain a one, cheapest at the later position. Hence $e_i\ge9/17$ with equality only for an impossible periodic tail. The necessary lower shift in that subfamily improves to $c>(7+27/17)/2=73/17$. It remains open whether five can be excluded.

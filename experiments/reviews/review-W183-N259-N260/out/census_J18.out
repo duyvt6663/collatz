@@ -1,0 +1,4 @@
+J=18, starts in [2^10,2^22)
+3n+1, band on y+5: {'starts': 4193280, 'feasible': 4048, 'triple_ok': 4048, 'bad': [], 'examples': [(7275, '110101101101101110'), (7698, '010111010111010110')], 'distinct_words': 253}
+3n-1, lower edge on y, upper on y-15: {'starts': 4193280, 'feasible': 4044, 'triple_ok': 4044, 'bad': [], 'examples': [(5465, '111011011011010110'), (7287, '101110110110110101')], 'distinct_words': 253}
+3n+1, no shift (band on y itself): {'starts': 4193280, 'feasible': 304, 'triple_ok': 304, 'bad': [], 'examples': [(47094, '011011011010110110'), (97081, '101101011011011011')], 'distinct_words': 19}
