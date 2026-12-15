@@ -1,0 +1,5 @@
+sign +1: pos=1024 neg=0 zero=0 config_violations=0 W-chord_disagreements=0 distinct_seeds=256
+   x*(log3 excess) range: [0.1506, 0.5789]  (W179 band allowance 27/x corresponds to x*log3(1+9/x) ~ 8.192)
+sign -1: pos=0 neg=1024 zero=0 config_violations=0 W-chord_disagreements=0 distinct_seeds=256
+   x*(log3 excess) range: [-0.5789, -0.1506]  (W179 band allowance 27/x corresponds to x*log3(1+9/x) ~ 8.192)
+seed agreement with lifting method, both signs: True

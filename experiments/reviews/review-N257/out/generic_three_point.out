@@ -1,0 +1,2 @@
+sign +1: {'lower_edge=False, y_t>3B_t=False': 16175, 'lower_edge=False, y_t>3B_t=True': 8208, 'lower_edge=True, y_t>3B_t=False': 877, 'lower_edge=True, y_t>3B_t=True': 3601}
+sign -1: {'lower_edge=False, y_t>3B_t=False': 6826, 'lower_edge=False, y_t>3B_t=True': 15578, 'lower_edge=True, y_t>3B_t=False': 4185, 'lower_edge=True, y_t>3B_t=True': 2734}

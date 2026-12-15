@@ -1,0 +1,10 @@
+sign +1:
+   t-s   1-2: y_t>3B_t      0   y_t<=3B_t      0
+   t-s   3-5: y_t>3B_t    802   y_t<=3B_t      0
+   t-s   6-9: y_t>3B_t    172   y_t<=3B_t      0
+   t-s  >=10: y_t>3B_t     30   y_t<=3B_t      0
+sign -1:
+   t-s   1-2: y_t>3B_t      0   y_t<=3B_t      0
+   t-s   3-5: y_t>3B_t      0   y_t<=3B_t    709
+   t-s   6-9: y_t>3B_t      0   y_t<=3B_t    101
+   t-s  >=10: y_t>3B_t      0   y_t<=3B_t      5

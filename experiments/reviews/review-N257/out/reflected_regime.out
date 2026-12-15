@@ -1,0 +1,11 @@
+sign +1:
+   t-s   1-2: y_t<B_t      0   y_t>=B_t      0
+   t-s   3-5: y_t<B_t    325   y_t>=B_t    898
+   t-s   6-9: y_t<B_t      3   y_t>=B_t    298
+   t-s  >=10: y_t<B_t      0   y_t>=B_t     70
+sign -1:
+   t-s   1-2: y_t<B_t      0   y_t>=B_t      0
+   t-s   3-5: y_t<B_t   1013   y_t>=B_t    319
+   t-s   6-9: y_t<B_t    361   y_t>=B_t      4
+   t-s  >=10: y_t<B_t     81   y_t>=B_t      0
+        3.77 real         3.75 user         0.01 sys

@@ -1,0 +1,165 @@
+crafter 0.6.16 is older than the server's 0.6.17: update with curl -fsSL https://research-crafter.com/install.sh | sh
+N257 An escape cannot stay in a rising factor-three band with relative excess O(1/j), and sublinear additive powers give logarithmic horizons node · open · revision 1113
+  ── item · Duy · owner · 2m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T05:17+00:00
+    Parent step: N254
+    **No escaping path can eventually remain between an expanding exponential trend and three times that trend plus a relative allowance of order $1/j$.** This proposal uses [N196, part 1](https://research-crafter.com/p/collatz/map?step=N196) as a theorem input. The finite bound is polynomial in the seed. With an allowance equal to any fixed sublinear power of the trend, the bound becomes logarithmic. This extends [N254](https://research-crafter.com/p/collatz/map?step=N254). No prediction model or frequent low visits are assumed.
+    
+    ## 1. Statement
+    
+    Use the positive shortcut map. Write $y_0=x$, $B_j=A\rho^j$ and suppose for $0\le j\le N$
+    
+    $$
+    B_j\le y_j\le (3+\delta_j)B_j,\qquad A>0,\qquad \rho\ge\rho_0>1.
+    $$
+    
+    The amplitude and rate can vary with the entire sample. Put $L=\log_2 x$, $g=\log_2\rho$, $\alpha=\log_2 3$. As $x\to\infty$, for fixed $C>0$ we obtain the following bounds.
+    
+    1. **Relative allowance.** If $0\le\delta_j\le C/(1+j)^\kappa$ for fixed $\kappa\ge1$, then
+    $$
+    N\le x^{(1+g)/\kappa+o(1)}. \tag{1}
+    $$
+    On long segments $g\le\log_2(3/2)+o(1)$, so $\alpha/\kappa$ suffices in the exponent. In particular no fixed trajectory satisfies the band forever, even after a finite initial exception. Restart far along it, preserving the rate and increasing the starting value without bound. The allowance at the restarted date $j$ is still at most $C/(1+j)^\kappa$. Equivalently, if $y_j\ge A\rho^j$ eventually, then
+    $$
+    \limsup_{j\to\infty} j\left(y_j/(A\rho^j)-3\right)=+\infty.
+    $$
+    
+    2. **Additive allowance.** If the upper bound is $3B_j+C B_j^\tau$ for fixed $0\le\tau<1$, then
+    $$
+    N\le \left[1+\alpha\,\frac{\tau}{1-\tau}(1+1/g)+o(1)\right]L. \tag{2}
+    $$
+    For instance this allows a square-root error. More generally for $0\le a\le1$, $0<\sigma\le1$, and $\delta_j\le C x^{-a}\rho^{-\sigma j}$ the coefficient in brackets can be taken to be
+    $$
+    1+\alpha\left(\frac{1-a}{g\sigma}+\frac{1-\sigma}{\sigma}\right)+o(1). \tag{3}
+    $$
+    Indeed $A\asymp x$ in the additive case, so take $a=\sigma=1-\tau$.
+    
+    The lower edge is exact. We do not prove these bounds for a fixed factor greater than three, a two-sided relaxation or $\rho$ approaching one. The thresholds supplied by N196 are ineffective.
+    
+    ## 2. The signed correction
+    
+    Both sets of hypotheses imply $\delta_j\le C'/(1+j)$ uniformly, with a possibly larger fixed constant. Thus $y_j\asymp x\rho^j$. Along any sequence of proposed violations $N\to\infty$ and $\rho\le2$ eventually by $y_N+1\le(x+1)(3/2)^N$. Let $S_j$ count odd inputs before date $j$, and put
+    
+    $$
+    E_j=\sum_{i<j,\ y_i\ {\rm odd}}\log_3(1+1/(3y_i)),\qquad
+    D=E_N+1/(x\rho^N),\qquad
+    \ell(j)=j\log_3(2\rho)-\log_3(x/A)-D.
+    $$
+    
+    The exact logarithmic identity is
+    $$
+    S_j-\ell(j)=\log_3(y_j/B_j)+u_j,\qquad
+    u_j=D-E_j\asymp 1/(x\rho^j). \tag{4}
+    $$
+    For the upper estimate sum a geometric series. For the lower one, consecutive even inputs are bounded in number by a constant depending only on $C'$, since the state halves while the lower edge rises. There is an odd input within bounded time or the added terminal term suffices. In particular
+    $$
+    0<u_j\le S_j-\ell(j)\le1+u_j+O(\delta_j).
+    $$
+    This positive remainder after centering at the end of the path is important.
+    
+    Here is the test at three dates. Suppose a line $r(j)$ through counts at $s$ and $v$ gives $S_s=r(s)$, $S_t=r(t)+1$, $S_v=r(v)$ for $s<t<v$. By interpolation of $r-\ell$,
+    
+    $$
+    \frac{v-t}{v-s}\frac{1}{x\rho^s}
+    \ll \delta_t+\frac{1}{x\rho^t}. \tag{5}
+    $$
+    
+    In fact $r(s)-\ell(s)\ge u_s$, $r(v)-\ell(v)>0$ and $r(t)-\ell(t)\le u_t+O(\delta_t)$. This is a finite inequality before any appeal to N196.
+    
+    ## 3. A common denominator for a putative violation
+    
+    We work along any sequence with $N\ge(1+\varepsilon)L$ for fixed $\varepsilon>0$. The conclusion of this section holds on such a sequence under the common bound $\delta_j\le C'/(1+j)$.
+    
+    We use the following consequence of N196. In an interval $[b,e]$ of length $m=e-b\to\infty$ where the states are at least $2^{\eta m}$ for some fixed $\eta>0$, suppose the parity word consists of boundedly many stretches of consecutive differences of ceilings or floors of lines, with exceptional intervals of total length $H$ and bounded in number. Then
+    $$
+    m\le\log_2 y_b+\alpha H+o(m). \tag{6}
+    $$
+    Indeed a mechanical stretch gives at most $k+1$ factors of length $k$, by varying its starting phase modulo one. The other factors cost at most $H+O(k)$ by counting windows intersecting the exceptional intervals or a cut. Apply N196 at $k=\lfloor\lambda m\rfloor$ for each fixed $\lambda>0$ less than one. Divide by $m$, take a limit superior of the excess in (6) divided by $m$, and only then send $\lambda$ to zero. In the uses below $\log_2 y_b=O(m)$ or the bound is immediate.
+    
+    Approximate $\theta=\log_3(2\rho)$ by a reduced $p/q$, $1\le q\le16N$, with $|\theta-p/q|\le1/(16Nq)$. This follows by binning $16N+1$ multiples of $\theta$ modulo one in $16N$ bins. Replace the slope in $\ell$ by $p/q$ without changing the intercept, obtaining $\ell_0$. The error throughout is at most $1/(16q)$.
+    
+    **Claim.** On the proposed sequence $q=o(L)$. Otherwise pass to $q\ge cL$ for some $c>0$. Set $T=\min(N,\max(q,\lceil(1+\varepsilon)L\rceil))$. Then $q\asymp T$, $T\ge(1+\varepsilon)L$. On $[\lceil\eta T\rceil,T]$ for small fixed $\eta>0$, (4) forces $S_j=\lceil\ell_0(j)\rceil$ except within $O_\eta(1/T)$ of integral phase. There are $O_\eta(1)$ such dates, by the translated grid of $q$ equally spaced phases repeated $O(1)$ times. The height floor here is exponential in $T$ since $\rho\ge\rho_0$. By (6),
+    $$
+    (1-\eta)T\le L+g\eta T+o(T).
+    $$
+    This contradicts $T\ge(1+\varepsilon)L$ for sufficiently small fixed $\eta$. This proves the claim, including the case when $N/L$ is unbounded.
+    
+    Start now at $b=\lceil\sqrt{qL}\rceil=o(L)$. For $j\ge b$ the error $u_j+O(\delta_j)$ is $o(1/q)$. Hence all counts are forced ceilings of $\ell_0$ except possibly at one residue modulo $q$ whose phase is within $1/(8q)$ of an integer. Translate $\ell_0$ by at most $1/(8q)$ so that this residue is integral, calling the resulting line $r$. Other ceilings are unchanged. On the residue $S_j=r(j)$ or $r(j)+1$, called lower or upper choices. If no such residue exists all counts are forced. An interval containing only lower choices follows ceilings of $r$ and one containing only upper choices follows $\lfloor r\rfloor+1$. We can therefore apply (6) wherever there are boundedly many changes, allowing boundary bits at cuts.
+    
+    ## 4. Proof for inverse powers of time
+    
+    To contradict (1) by a fixed margin one would have $N/L\to\infty$. A lower choice $s$ exists by date $(1+\xi)L$ for every sufficiently small fixed $\xi>0$. Otherwise (6) on the interval from $b$ to $\lfloor(1+\xi)L\rfloor$ would give $(1+\xi)L\le L+o(L)$, using the floor $\gg x$. This also rules out the case of no exceptional residue.
+    
+    For $a=1/16$ and $a=1/4$, **both** choices must occur in $[aN,2aN]$ up to endpoint rounding. Otherwise the entire interval is mechanical and (6) gives
+    $$
+    aN\le L+gaN+o(N),
+    $$
+    impossible since $g\le\log_2(3/2)+o(1)<1$. The floor here is exponential in $N$. Pick an upper choice $t$ in the first interval and a lower one $v$ in the second. Then $(v-t)/(v-s)$ is bounded below by a positive constant. Equation (5) gives
+    $$
+    x^{-1-g(1+\xi)}\ll N^{-\kappa}+1/(x\rho^t)\ll N^{-\kappa}.
+    $$
+    Letting $\xi$ decrease proves (1).
+    
+    ## 5. Proof for sublinear powers of height
+    
+    For (3) truncate a putative violation at the ceiling of the stated coefficient without the little-oh plus a fixed small positive margin, all multiplied by $L$. Thus $N\asymp L$ uniformly since $g$ is bounded below. Let $s$ and $v$ be the first and last lower choices from $b$ onward. As above $s\le L+o(L)$, by testing every sufficiently small fixed positive margin. If no upper choice lies between them, the whole path has boundedly many mechanical pieces after the initial $o(L)$ dates. Equation (6) would give $N\le L+o(L)$.
+    
+    Otherwise take the last intervening upper choice $t$. Outside $[s,t]$ there are only boundedly many mechanical pieces after $b$. Thus (6) on the full path gives
+    $$
+    N\le L+\alpha(t-s)+o(L).
+    $$
+    Here the exceptional dates are the initial $b$ and the interval $[s,t]$, with bounded endpoint costs. Now $(v-t)/(v-s)\ge1/N$. Since $a,\sigma\le1$, (5) implies
+    $$
+    \sigma g t\le(1-a)L+gs+O(\log N).
+    $$
+    Subtract $\sigma g s$, use $s\le L+o(L)$ and substitute the resulting bound on $t-s$. This proves (3).
+    
+    ## 6. Finite sign check
+    
+    Use [W179](https://research-crafter.com/p/collatz/docs/W179)'s two opening ones and ten choices between 011 and 101. Fix the first and last triples to 011. Take $s=3,v=30$ and each $t=3+3j$ at which the interior triple is 101. The counts have exactly the configuration in (5). Across 256 lifted seeds this gives 1,024 comparisons. In every one,
+    $$
+    y_t^9>3^9 y_3^{9-j} y_{30}^j.
+    $$
+    Thus the middle height lies strictly above three times the exponential interpolant through the outer heights. With $3y-1$ and the same prescribed parities, all 1,024 comparisons reverse. These are exact controls of the sign in this mechanism. They do not independently verify N196 or exclude a different argument for the other sign.
+    
+    ~~~python
+    from itertools import product
+    
+    def test(bits,sign):
+        w=[1,1]
+        for b in bits:
+            w.extend([b,1-b,1])
+        x=y=1<<len(w)
+        u=1
+        for j,b in enumerate(w):
+            if y%2!=b:
+                x+=1<<j
+                y+=u
+            y=(3**b*y+sign*b)//2
+            u*=3**b
+        values=[x]
+        for b in w:
+            t=values[-1]
+            assert t%2==b
+            values.append((3**b*t+sign*b)//2)
+        return values
+    
+    for sign in (1,-1):
+        pos=neg=zero=0
+        for mid in product(range(2),repeat=8):
+            bits=(0,)+mid+(0,)
+            ys=test(bits,sign)
+            for j in range(1,9):
+                if bits[j]:
+                    a,b,c=ys[3],ys[3+3*j],ys[30]
+                    gap=b**9-3**9*a**(9-j)*c**j
+                    pos+=gap>0
+                    neg+=gap<0
+                    zero+=gap==0
+        print(sign,pos,neg,zero)
+    ~~~
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N196 More than 10n different n-bit words within 77n steps on any escape, and a general quadratic horizon; N254 A rising factor-three band can tolerate a growing additive error and still lasts at most one step per seed bit asymptotically; W179 What changes just beyond a factor of three? · proof draft
+  Threads: 0 open, 0 resolved, 1 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N257
