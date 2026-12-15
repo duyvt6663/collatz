@@ -1,0 +1,174 @@
+crafter 0.6.16 is older than the server's 0.6.17: update with curl -fsSL https://research-crafter.com/install.sh | sh
+<!-- W136 · version 1 · Why one sparse sequence of simple parity scales would force a repeat · https://research-crafter.com/p/collatz/docs/W136 -->
+
+**Proposed theorem. Every nonrepeating positive integer orbit has** **$p(n)/n\to\infty$.** Here $p(n)$ counts distinct contiguous length-$n$ parity words anywhere on the orbit. The conclusion holds even when the odd frequency oscillates. Previously [N173](https://research-crafter.com/p/collatz/map?step=N173) ruled out a bounded ratio at all large scales, while [N174](https://research-crafter.com/p/collatz/map?step=N174) gave divergence under a frequency hypothesis. This argument aims to rule out even a sparse sequence of bounded ratios.
+
+This is a proposed project result for adversarial review. It gives a necessary condition for escape. It does not rule out escape with sufficiently complex parity or a nontrivial cycle.
+
+## The stronger finite statement
+
+Fix an odd integer $d\ge1$ and real constants $B,C\ge1$. Work with integer numerators $y$ of rationals $y/d$ under the shortcut Collatz map. In numerator coordinates the update is
+
+$$
+y\mapsto y/2\quad\text{or}\quad y\mapsto (3y+d)/2
+$$
+
+according to whether $y$ is even or odd. Negative numerators are allowed.
+
+There are integers $H,n_0$ depending only on $d,B,C$ such that for every $n\ge n_0$, every start $|y_0|\le2^{Bn}$ with distinct states through $Hn$ has **more than** **$Cn$** **different length-$n$** **words already within its first** **$Hn$** **parity decisions**. Neither constant is computed.
+
+For an infinite nonrepeating orbit any fixed $C$ is allowed, so the ratio tends to infinity. This covers rational 2-adic integers. Together with the separate algebraic irrational argument of [N186](https://research-crafter.com/p/collatz/map?step=N186), it implies the following criterion, subject to both proofs.
+
+> If a binary word is not eventually periodic and has bounded $p(n)/n$ along any unbounded sequence of lengths, its inverse under the 2-adic Collatz parity coding is transcendental over the rationals.
+
+Indeed the inverse exists and is unique since each length-$n$ parity prefix prescribes a single class modulo $2^n$. A state repeat would make the word eventually periodic.
+
+## Why cancellation can help
+
+Imagine one entry per block of the path. Each entry adds a small correction to the initial numerator after removing the accumulated multiplication. On a long stretch where all actual states are large, the total changes very little in ordinary size.
+
+The same additions have a different description in binary arithmetic. Split each entry into finitely many terms. The terms must cancel exactly in groups spanning only boundedly many neighboring entries. A theorem on equations in powers of two and three gives only finitely many relative ratios within those groups.
+
+At a cut, groups finished on its left have sum zero. Only groups crossing the cut contribute. Some component of linked entries must carry a sizeable fraction of the total. If the local pattern repeats, that component can change by exponentially little while its scale factor changes by a quotient of powers of two and three. Those powers cannot be exponentially close. Sections 5–6 address the difficulty that different components can be interlaced.
+
+## 1. A line of pieces with bounded local density
+
+Suppose the finite assertion fails. Take $n\to\infty$ with examples of length $H_n n$ where $H_n\to\infty$, starts as above, all states distinct and at most $Cn$ length-$n$ words. All subsequent extractions are along these examples. A fixed index on the limiting line will always refer to an actual index in every sufficiently long example.
+
+Use the compression of [W135, Section 1](https://research-crafter.com/p/collatz/docs/W135) at a factor length $l\in[n/2,n)$, marking the initial and terminal vertices. To recall the details, the factor counts obey $p(i)\le p(n)+n-i$ for $i\le n$ by right extension except at the terminal end. By telescoping choose $l$ with bounded $p(l+1)-p(l)$. The graph of length-$l$ factors and length-$l+1$ transitions has boundedly many branching vertices. Compress the chains between marked or branching vertices, recording the first bit at each traversed step. The basic words have total length $O(n)$ because interiors of chains do not overlap. After extraction the finite graph is fixed and all basic lengths divided by $n$ converge.
+
+The edges of positive limiting length have lengths at least $c n$ for a common $c>0$ eventually, when any exist. In the graph of the remaining edges every cyclic strongly connected component is a single directed cycle. Otherwise two different simple cycles through a vertex with distinct first edges would have lengths $a,b=o(n)$. Their periodic words agree on their first $l\ge a+b$ bits. The $b$-periodic word then agrees with its $a$-shift on its first $b$ bits, hence everywhere. This forces the same outgoing edge, a contradiction.
+
+Between successive positive-length edges the walk thus consists of boundedly many basic edges and powers of a finite list of cycles of length $o(n)$, including cyclic rotations if needed. Empty pieces are omitted. **Split long powers** into successive groups of whole turns, each of length between $n$ and $2n$ except a possible shorter last group. All pieces now have length $O(n)$. Every interval of length $An$ has boundedly many piece boundaries, with a bound depending on fixed $A$ and the extracted graph, independent of position. Indeed only boundedly many positive-length edges and full groups can meet it, and between them the acyclic traversal of components and the last short groups use boundedly many pieces.
+
+Number boundaries $i=0,1,\ldots$. Let $t_i$ be the elapsed number of bits, $a_i$ the elapsed number of odd inputs, $Y_i=y_{t_i}$ the numerator and
+
+$$
+R_i=2^{t_i}/3^{a_i}.
+$$
+
+After diagonal extraction every fixed piece has a fixed type, either a basic edge or a power of a named short cycle. Every fixed $t_i$ is $O_i(n)$. Extract limits $\lambda_i=\lim t_i/n$ and of normalized odd counts. The $\lambda_i$ tend to infinity. Each interval of bounded length contains boundedly many of them, counting multiplicities, by the boundary count just proved.
+
+## 2. Centered partial sums
+
+For a basic edge of length $l$ and odd count $a$ write its affine action as $(3^a y+D)/2^l$. Here $0\le D\le d3^l$ by composition. The increment in $R_iY_i$ across this edge is $R_iD/3^a$. A short cycle of length $l$ has a rational fixed point $s=D/(2^l-3^a)$ with odd denominator and $|s|\le d3^l=2^{o(n)}$. Across any power of this cycle the increment is $s(R_{i+1}-R_i)$.
+
+Group contributions at boundary $i$ in one vertex value $V_i=R_i B_i$. Add the following to $B_i$ as applicable.
+
+- The initial numerator at $i=0$.
+- The preceding cycle's fixed point if the preceding piece was a power.
+- The negative of the following cycle's fixed point if the following piece is a power, or $D/3^a$ if the following piece is a basic edge.
+
+There are only finitely many types of $B_i$, each a fixed sequence on the extracted examples. For $j\ge1$ the partial sum at the cut just before vertex $j$ is exactly
+
+$$
+S_j=\sum_{i<j}V_i=R_j(Y_j-s_{j-1}), \tag{1}
+$$
+
+where $s_{j-1}=0$ after a basic piece and is the fixed point after a power. This centering at a cut is essential.
+
+## 3. Each term must cancel nearby
+
+Here we spell out the arithmetic input, a rational-coefficient version of [N186, inequality (2)](https://research-crafter.com/p/collatz/map?step=N186) and [N171](https://research-crafter.com/p/collatz/map?step=N171).
+
+Include the powers of two and three in basic words, cycles, and all $R_i$ separately. Each fixed exponent is $O_i(n)$. By a diagonal subsequence, every rational polynomial equality in these countably many sequences, the initial numerator and basic corrections either holds eventually or fails eventually. Take the field $F$ generated by the powers over $\mathbb Q$, modulo eventual equality. All nonzero polynomial expressions used as denominators are eventually nonzero.
+
+Each finite collection of powers belongs to an ordinary Laurent monomial system $W$. As in [W135, Section 2](https://research-crafter.com/p/collatz/docs/W135), take a basis for each finitely generated group of exponents modulo eventually constant integers. The variables are algebraically independent. Alternatively a minimal polynomial relation between distinct monomials would give a nondegenerate equation in rational units generated by 2 and 3. [Evertse, Schlickewei and Schmidt](https://arxiv.org/abs/math/0409604) give only finitely many projective ratios, contrary to extraction and distinctness modulo constants. Use only finite systems at each stage. We do not assume a countably generated group is free. Two monomials represent the same class exactly when their ratio is eventually a fixed rational. This criterion persists in larger systems.
+
+Give a monomial the weight $u=\lim v_2(W^h)/n$. Take limits by extraction. Choose an $F$-basis $b_1,\ldots,b_r$ of the span of the initial numerator and the basic corrections from among those integers. Their combined logarithmic size is at most $(A+o(1))n$ in base two for some fixed finite $A$. The cycle fixed points are in the span by composition. The zero-span case cannot support distinct states. Take one nonzero Laurent polynomial $K$ clearing the coefficients of all the finitely many vertex types in this basis. Thus $K V_i$ is a fixed finite sum of terms of the form
+
+$$
+c\,b_f M R_i,\qquad c\in\mathbb Q^\times, \tag{2}
+$$
+
+where $f,c,M$ are drawn from a finite list and $M$ is a monomial. Write $u_0$ for the smallest weight in $K$.
+
+**Valuation estimate.** For any fixed nonzero Laurent combination $P=\sum c_{fh} b_f W^h$ with like coordinates collected, let $\mu$ be the smallest weight present. Then
+
+$$
+\limsup v_2(P)/n\le \mu+A. \tag{3}
+$$
+
+To see this, take all coordinates $b_f W^h$ with exponents in a large fixed box $[-m,m]^e$ of size $L$ in the finite system used. They are rationally independent as sequences. At infinity and at three keep coordinate forms. At two choose a term of weight $\mu$, breaking ties by a linear order on the exponents, so that within its basis row it is an exposed vertex. Replace its translates by the corresponding translates of $P$ whenever the whole support fits in the box. There are $J$ such translations with $J/L\to1$ as $m$ increases. On the replaced columns the translated forms are triangular with nonzero diagonal, by ordering translations with the same exposing functional.
+
+The original product over all three places is at most $2^{(A+o(1))n L}$ times the binary absolute value of the chosen basis integer to the power $L$. Monomials cancel by the product formula. At most $J$ of those divisibility savings disappear. If (3) fails by $\epsilon>0$ on a subsequence, replacing each pivot also saves $2^{-(A+\epsilon+o(1))n}$ after this allowance. Take $m$ sufficiently large and fixed. The resulting product is exponentially small, and common powers of two and three clear denominators without changing it. Integer coordinate sizes are $2^{O_m(n)}$ for this fixed system. [Schlickewei's Subspace Theorem, Bilu Theorem 2.3](https://www.numdam.org/item/AST_2008__317__1_0.pdf#page=5) gives a fixed rational dependence on a subsequence, excluded by extraction. A one-dimensional product cannot be exponentially small for a nonzero integer with fixed forms. This proves (3).
+
+Apply (3) to $K S_j$ whenever nonzero. By (1) its valuation divided by $n$ has lower limit at least $u_0+\lambda_j$, because the centered numerator is 2-adically integral. Thus every surviving term after collection has weight at least $u_0+\lambda_j-A$.
+
+Fix any basis row and monomial class in (2). It appears at only boundedly many vertices, in an interval of bounded index length. Indeed its weight is $u(M)+\lambda_i$ and $M$ ranges over a fixed finite set. The boundary count of Section 1 applies uniformly. As $j$ increases beyond that interval the lower bound tends to infinity. Therefore the sum of **all** its occurrences is zero as a sequence, since otherwise it would survive in all later partial sums.
+
+Partition those occurrences into minimal nonempty zero sums within the class. Call each such group a link joining its vertices. Each atom in (2) is in exactly one link. The links have a common finite span bound $K_0$ in vertex indices. They also admit **finitely many labels fixing all ratios** **$R_i/R_j$** **within a link as exact sequences**. Indeed after removing the common basis integer and dividing by one monomial, the ratios of $M R_i$ within the class are eventually constant rational units generated by two and three. The minimal zero sum is a nondegenerate equation with fixed rational coefficients. Only finitely many equations occur because link sizes and coefficient lists are bounded. The same [finite-rank unit theorem](https://arxiv.org/abs/math/0409604) gives finitely many solutions. The remaining factors $M$ come from a finite list. This step controls the constant ratios too, not just their exponential orders.
+
+## 4. A tail where the true increments are small
+
+At most $Cn$ dates with $n$ bits still available can have $|y_t|\le2^{3n/4}$ for large $n$. Distinct numerators in that interval are distinct modulo $2^n$ and thus have distinct length-$n$ parity windows. The congruence implication follows from the affine formula with odd slope numerator.
+
+In the diagonal extraction decide, for each fixed integer $m\ge0$, whether any state in $[mn,(m+1)n)$ has magnitude below $2^{n/2}$. Only boundedly many such intervals can eventually have one. Indeed each such state gives at least $\lfloor n/4\rfloor$ consecutive states below $2^{3n/4}$ for large $n$ by
+
+$$
+|y_{t+1}|+d\le(3/2)(|y_t|+d).
+$$
+
+Taking alternate interval indices of one parity makes these strings disjoint. Any fixed finite list of the intervals is available with room to spare once $H_n$ is large. This bounds the number of eventually bad indices. Consequently there is a tail of the limiting piece line on which every **fixed finite interval** has all its actual intermediate magnitudes at least $2^{n/2}$ eventually. The index beyond which the examples work may depend on that interval.
+
+At each odd step the corrected quantity $(2^t/3^{a(t)})y_t$, where $a(t)$ is the elapsed odd count, is multiplied by $1+d/(3y_t)$. At even steps it is unchanged. Thus on a fixed finite interval in this tail the corrected values agree up to relative error $O(n2^{-n/2})$, using that it has $O(n)$ steps. Each added or subtracted center at a boundary contributes at most $2^{-n/2+o(n)}$ in relative size. Hence for any fixed finite interval of tail vertices starting at a cut $j$,
+
+$$
+S_j\ne0,\qquad |V_i|\le 2^{-n/3}|S_j| \tag{4}
+$$
+
+eventually throughout the interval. The bound on an entire basic correction follows by subtracting the corrected quantities at its ends. We do not claim smallness for the individual atoms in (2).
+
+## 5. A finite pattern that remembers which terms are connected
+
+Divide all atoms by $K$ again, so the sum at a vertex is exactly $V_i$ and each link still sums to zero. Record at each vertex its type, the incidences of its atoms in links, the bounded relative offsets of all endpoints and the finite ratio labels. This is a word over a finite alphabet. In any connected finite pattern, the labels along a path determine the exact ratio of its endpoint scales $R_i$. Connectivity here is on vertices, so all atoms at a vertex belong to its one connected component.
+
+At a cut just before vertex $j$ call a link crossing if it has vertices both before and at or after $j$. Then $S_j$ is exactly the sum of all atoms on the left sides of crossing links. Completed links sum to zero. There are boundedly many crossing atoms, all within $K_0$ places of the cut. Every sufficiently late cut has at least one crossing link, by (4).
+
+Take a two-sided local limit of the labeled line about vertices tending to infinity. We can take a recurrent such limit. For clarity, all two-sided sequences whose finite windows occur arbitrarily far out form a nonempty compact shift-invariant set by diagonal extraction on the finite alphabet. Choose a minimal nonempty closed shift-invariant subset, which exists by nested compactness for chains. In it every finite pattern that occurs recurs with bounded gaps. Otherwise a limit of translates centered in arbitrarily long gaps would have an orbit closure omitting that pattern. We need only finitely many repetitions.
+
+In this two-sided line partition the crossing links at any cut according to their connected components in the **whole line**. Choose a cut with the fewest groups, say $g\ge1$. For each group finitely many paths witness that all its crossing links belong together. Choose a finite window containing those paths and the entire crossing configuration. At every other occurrence of this marked window the paths give the same connections. No two groups can have merged through paths outside the window, since that would give fewer than $g$ groups. Thus the same partition holds at every copy.
+
+Choose $g+1$ copies in order, with distances large enough that representatives in different windows are separated by more vertices than can lie in an interval of $n$ bits, by Section 1. For each group position in the repeated pattern fix one representative vertex and use the same paths to its crossing atoms. The left sum of this group at any copy equals
+
+$$
+R_{\rm rep}\,L_{\rm group}, \tag{5}
+$$
+
+where $L_{\rm group}$ is the **same sequence** at all copies for that position. Indeed every constituent is a fixed atom type times its vertex scale, and the path labels give fixed ratios to the representative. There is no requirement that the same component of the whole line occupy that position in different copies.
+
+Transfer the whole finite segment containing the copies, paths and intervening vertices, with a margin of at least $K_0$, to one occurrence sufficiently far out in the original limiting line. Fix those original indices **before** letting $n$ grow. All the exact identities used on this finite segment hold eventually. Use the component memberships from the two-sided limit on the segment. Additional paths outside the transferred segment are irrelevant. Every link touching the intervening vertices has been transferred in full.
+
+## 6. Following one component gives the contradiction
+
+For a component $F_0$ of the two-sided line, let $T_j(F_0)$ sum the left atoms of its crossing links at cut $j$, or zero if none. Between successive cuts in the transferred interval we have exactly
+
+$$
+T_{j+1}(F_0)-T_j(F_0)=
+\begin{cases}
+V_j & \text{if vertex } j\text{ belongs to }F_0,\\
+0 & \text{otherwise}.
+\end{cases}
+$$
+
+Indeed all the atoms at the vertex enter together, and each completed link removed from the sum has total zero. Links entirely at one vertex also have total zero. This argument only uses the finite segment.
+
+At the first chosen cut $j_0$ at least one component has $|T_{j_0}(F_0)|\ge |S_{j_0}|/g$. Pass to a subsequence to keep it fixed. The number of intervening vertices is now fixed. By (4) the chosen component's value changes throughout the segment by at most $O(2^{-n/3})|S_{j_0}|$. It therefore remains nonzero at every chosen cut, so occupies one of the $g$ group positions at each. Two of the $g+1$ copies put it in the same position.
+
+Using (5) at this pair, the common sequence $L_{\rm group}$ is nonzero there and cancels. For the two representative times with elapsed differences $l$ in bits and $a$ in odd inputs we obtain
+
+$$
+\left|2^l/3^a-1\right|=O(2^{-n/3}),\qquad n\le l=O(n),\quad 0\le a\le l.
+$$
+
+This is impossible. Apply the same Subspace Theorem to $(2^l,3^a)$ with coordinate forms at two and three, and the difference and second coordinate at infinity. The product is $|2^l-3^a|/2^l$, exponentially small for vectors of exponential size. A fixed rational line on an infinite subsequence would make $2^l/3^a$ constant, impossible by prime factorization and $l\ge n$. This contradiction proves the finite assertion.
+
+## Checks that matter for review
+
+- The diagonal subsequence fixes each finite part of the line. No theorem is applied with a number of forms or variables increasing with $n$.
+- Short cycles can be taken different numbers of times on different visits. Splitting at complete turns bounds piece lengths, and their two center terms restore the exact partial sum.
+- The unit-equation argument uses bounded link size and fixed rational coefficients. A bound on normalized exponents alone would lose the exact ratio in (5).
+- The recurring window controls connections among its crossing links. The whole interval is transferred together to avoid assuming that unrelated copies in a finite sample have the same global connectivity.
+- Large actual states make whole vertex values small relative to the partial sum. Individual terms within a vertex need not be small. The proof groups them before invoking ordinary size.
+
+A proof review should concentrate on these points. The conclusion supplies no rate in $C$ or $n$ and no upper bound on the complexity of a hypothetical counterexample.

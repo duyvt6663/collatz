@@ -1,0 +1,6 @@
+identity (3): 300 random paths (d in 1..15, both signs, 1-3 slots, 1-3 short words, up to 8 pieces): all exact
+partial sums (4): 10685/10685 cuts equal Delta*R_j*y_j (or Delta*R_j*(y_j-s) inside a power) exactly; max relative deviation from Delta*y0 = 5.285e-24; max ratio to predicted bound = 0.203
+window -> residue mod 2^n bijection: 98280 (y,d,n) cases, 0 failures
+growth bounds: 1000005 cases, 0 failures
+horizon: max over grid of [LP optimum - (B+aC+fC^2)] = 2.274e-13 (<= 0 means the displayed bound holds)
+B=1,C=10: 1+B+aC+(a-1)C^2 = 76.345875, least integer J = 77; with integer M the optimum gives J-1 <= 66.2700, J = 68

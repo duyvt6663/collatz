@@ -1,0 +1,205 @@
+crafter 0.6.16 is older than the server's 0.6.17: update with curl -fsSL https://research-crafter.com/install.sh | sh
+<!-- W140 · version 1 · An effective cycle period bound with a logarithmic saving · https://research-crafter.com/p/collatz/docs/W140 -->
+
+**Proposed effective bound for positive Collatz cycles.** Let $P$ be the least period for the shortcut map and $m$ the number of local minima. Then
+
+$$
+\boxed{\ \log P \ll \frac{m}{\log(m+1)}\ }.
+$$
+
+Equivalently a family of growing positive cycles must have $m\gg\log P\,\log\log P$. More explicitly, for every integer $r\ge1$ with $D=2r+2$,
+
+$$
+\log P\le 6m/r+2^{60D}. \tag{1}
+$$
+
+All logs are natural unless marked otherwise. This improves the rate in [W139](https://research-crafter.com/p/collatz/docs/W139). The constants are too large to improve small-cycle searches. The argument does not exclude cycles with sufficiently many minima.
+
+## The main idea
+
+A block with very few odd runs can extend far beyond its starting bit length only at exceptional scales. The aim is to count separated exceptional scales. We make three changes to the previous estimate.
+
+1. Compare two entire bases of linear forms. The positive sum of the earlier runs gives a rank inequality at every time cut between halfway and the end. Adding those inequalities saves half the segment length in the logarithm of an arithmetic product, independently of the number of runs.
+2. Round the two ordered lists of endpoint dates and odd counts once. There are only exponentially many choices in the number of runs. The same rounded data work throughout the rank recursion.
+3. Use [Evertse and Ferretti, Theorem 3.3, pp. 524–525](https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf#page=12). Their interval theorem leaves one exceptional subspace plus controlled height ranges. This gives just two recursive calls at each rank.
+
+The argument below includes the reduction to cycles. The published inputs are the cited interval theorem and the estimate for a cycle minimum cited in Section 7. Prior work and the distinction from an explicit small-period exclusion are discussed in [W138](https://research-crafter.com/p/collatz/docs/W138). Independent scrutiny is welcome. No literature priority is claimed.
+
+## 1. The finite list problem
+
+Use $T(x)=x/2$ if even and $T(x)=(3x+1)/2$ if odd. Fix an integer $r\ge1$. Define
+
+$$
+D=2r+2,\quad G=D^{20},\quad M=1024D,\quad \epsilon=1/16.
+$$
+
+An exceptional length $L\ge G$ has a witness $1\le x\le 2^{L/2}$ with at most $r$ runs of odd inputs during its first $L$ steps. We shall prove that a list of such lengths increasing by factors at least $G$ has at most $2^{54D}$ entries. It suffices to consider finite lists, choosing one witness per entry.
+
+For a sample write $A_j$ for its number of odd inputs before date $j$ and $R_j=2^j/3^{A_j}$. Order the maximal odd runs as $[s_i,e_i)$ and pad with dummy pairs $(0,0)$ at the beginning if needed. Then
+
+$$
+S=x+\sum_{i=1}^r(R_{s_i}-R_{e_i})=R_L T^L(x). \tag{2}
+$$
+
+Indeed the change in $R_j T^j(x)$ on each odd step is $R_j-R_{j+1}$ and on each even step is zero. Each actual complete run contributes a positive difference. The numerator of $S$ in lowest terms is divisible by $2^L$ and is nonzero.
+
+The sample row is $(1,R_{s_1},R_{e_1},\ldots,R_{s_r},R_{e_r},x)$ in $\mathbb Q^D$. Treat $S$ as an additional linear form given by (2). Denote downward rounding to mesh $1/M$ by $[\,\cdot\,]$. For each endpoint store
+
+$$
+t_j=[j/L],\qquad a_j=[A_j/L],
+$$
+
+and store $b=[(\log_2 x)/L]$. These are the profile of the row. Each endpoint list is nondecreasing and has at most $D$ entries. Its possible values number at most $\binom{M+D}{D}\le (1025e)^D<2^{12D}$. The extra scalar has at most $M+1\le2^{4D}$ possibilities. Thus there are at most $2^{28D}$ profiles.
+
+## 2. Split a single profile at the last rank increase
+
+Consider any nonempty sublist of a single profile, of rational rank $d$. Mark the rows where the prefix rank increases. The part strictly before the last marked row has rank at most $d-1$. Count the marked row itself once. For the remaining tail let $L_0$ be that last marked length and $V$ the span of the $d$ marks. Every tail row has $L\ge G L_0$ and belongs to $V$.
+
+On $V$ the original coordinate forms together with $S$ span the dual space. Assign each form a cost $c$ and a weight $w$.
+
+| Form | $c$ | $w$ |
+| --- | ---: | ---: |
+| 1, the first coordinate | 0 | 0 |
+| endpoint $R_j$ | $t_j$ | $t_j$ |
+| $x$ | $1/2$ | 0 |
+| $S$ | 1 | 1 |
+
+Choose a basis $\mathcal L$ by processing in increasing cost, keeping each form if independent of those retained. Put 1 first and $S$ last among ties, so 1 is included and $S$ omitted. Choose a basis $\mathcal U$ by the same rule in decreasing weight. All these choices use just the profile and the marked span. For an endpoint label, $j$ denotes its date in a given sample. Its rounded data are fixed throughout the sublist.
+
+**Rank gain.** The bases satisfy
+
+$$
+\sum_{\mathcal U} w-\sum_{\mathcal L}c\ge 1/2. \tag{3}
+$$
+
+For $0<t<1$ away from the finitely many assigned values, let $E_t$ be the span of the forms of cost below $t$, and $F_t$ the span of the forms of weight above $t$. Their union of generators spans the dual. Indeed it contains 1, all endpoints and $S$, so (2) also supplies $x$. For $1/2<t<1$ there is a nonzero common form. Take $x$ plus the signed endpoint terms of rounded date below $t$. This equals $S$ minus the remaining signed terms. Evaluation on any marked row is strictly positive, since the early terms form an initial segment and include positive completed runs and possibly one unmatched positive start. Dummy pairs cancel. Thus
+
+$$
+\dim E_t+\dim F_t-d\ge {\bf1}_{t>1/2}.
+$$
+
+By greedy selection the number of low-basis elements below the cut is $\dim E_t$ and the number of high-basis elements above it is $\dim F_t$. Integration over $(0,1)$ gives (3).
+
+## 3. Heights and a binary basis
+
+Use the values of $\mathcal L$ as the projected coordinates $z$. Projection is an isomorphism on $V$. Let $H(z)$ be projective height, the maximum absolute coordinate after clearing to a primitive integer vector. For a rational linear form the inhomogeneous height is the projective height of its coefficient list with 1 appended.
+
+Clear each marked row by its own $3^{L_{\rm row}}$. Its entries are bounded by $6^{L_0}$. Expressing any original coordinate or $S$ in the projected coordinates by Cramer's rule gives a common denominator and numerators bounded by
+
+$$
+H_*=2^{5D L_0},
+$$
+
+since the determinants are bounded by $d!\,2^{3dL_0}$ and forming $S$ costs at most a factor $D$. In the tail,
+
+$$
+\tfrac12 L\le\log_2 H(z)\le 3L. \tag{4}
+$$
+
+Indeed $z$ contains 1, and the reduced numerator of $S$ is at most $dH_* H(z)$ by evaluation on a primitive integer representative. Use the lower bound $2^L$ for this numerator and $L\ge D^{20}L_0$. Clearing the current row by $3^L$ gives the upper bound. There is no nonempty tail at rank one, when the height would be one.
+
+At infinity and three use the coordinate forms of $z$. At two, start with the forms in $\mathcal U$ in decreasing weight order. Eliminate previous pivot columns from each successive row, then choose a remaining coefficient of largest binary absolute value and divide by it. This gives forms $F_i$ with binary integral coefficients and determinant $\pm1$ by ordering the pivot columns. In particular their local absolute values at $z$ are at most $\|z\|_2=1$.
+
+For clarity, each new row $i$ is a combination of the first $i$ old rows taking values $0,\ldots,0,1$ on the first $i$ pivot columns. The associated minor is invertible. Cramer's rule after the common clearing above bounds both the combination coefficients and the new row coefficients in rational height by
+
+$$
+H_{**}=2^{8D^2L_0}.
+$$
+
+Indeed the minor determinants have size at most $i!H_*^i$, with the common denominator factor in solving for the combination absorbed in the same bound. The new entries are ratios of minors with common denominator. In particular $\log_2 H_{**}\le L/M$. All original high forms of weight $w$ have binary valuation at least $wL$ by (2), integrality of $x$ and the endpoint formula. Thus for the new row in position $i$,
+
+$$
+v_2(F_i(z))\ge (w_i-1/M)L, \tag{5}
+$$
+
+where $w_i$ is the weight of the corresponding old row. Earlier rows have at least that weight. A zero value satisfies the same estimate.
+
+## 4. One system of exponents for the whole tail
+
+For each low coordinate define rounded ordinary and ternary logarithms $u_i,v_i$, normalized by $L$. Write $\alpha=\log_2 3$.
+
+| Low coordinate | $u_i$ | $v_i$ |
+| --- | ---: | ---: |
+| 1 | 0 | 0 |
+| $R_j$ | $t_j-\alpha a_j$ | $\alpha a_j$ |
+| $x$ if selected | $b$ | 0 |
+
+For $x$ the ternary entry is an upper bound, sufficient since the constant column 1 is present. Write $U=\max_i u_i$, $V_3=\max_i v_i$ and $W=U+V_3$. The actual maximum logarithms at infinity and three divided by $L$ differ from these maxima by at most $3/M$ and $2/M$, respectively. Outside the three places the maximum norm is one, and at two it is one. Hence
+
+$$
+|\log_2 H(z)/L-W|\le 5/M,\qquad W\le 3+5/M.
+$$
+
+The ratio of a local form value to the local maximum norm is at most $H(z)^{-\beta}$ for the following nonnegative exponents, the same for every row in this tail. Here $[q]_+=\max(0,q)$.
+
+$$
+\beta_{i,\infty}=\frac{[U-u_i-6/M]_+}{W+5/M},\qquad
+\beta_{i,3}=\frac{[V_3-v_i-4/M]_+}{W+5/M},\qquad
+\beta_{i,2}=\frac{[w_i-1/M]_+}{W+5/M}.
+$$
+
+The first two estimates use the coordinate errors and the third uses (5). Since $u_i+v_i\le c_i$ on the low basis, (3) gives
+
+$$
+\sum_{i,v}\beta_{i,v}\ \ge\ \frac{dW+1/2-11d/M}{W+5/M}
+\ \ge\ d+1/16.
+$$
+
+The last step uses $d/M\le1/1024$ and the upper bound on $W$. Reduce the nonnegative exponents once to sum exactly $d+1/16$. Negating them gives the exponents in (3.4)–(3.7) of Evertse and Ferretti. The normalized inequalities are unchanged in the required direction. Every determinant has absolute value one at its place, and all data are rational.
+
+## 5. An interval theorem and two lower-rank lists
+
+Apply [Theorem 3.3 of Evertse and Ferretti](https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf#page=12) to this one system in dimension $d\ge2$ with $\epsilon=1/16$, at most $2d$ distinct forms, field degree one and form heights at most $H_{**}$. For the small-height threshold in the theorem it suffices to exceed $\max(H_{**}^{4D^2},D^{16D})$, true by (4), $L\ge D^{20}L_0$ and $L_0\ge G$.
+
+Except for a single proper rational subspace, the projected vectors have heights belonging to at most
+
+$$
+\left\lceil 10^8\, 2^{2D}D^{14}16^2\log(96D)\right\rceil\le 2^{22D}
+$$
+
+intervals of the form $[H_i,H_i^{\omega})$ with $\omega\le48D\log(6D)$. For the stated count use $D^{14}\le 2^{7D}$ and $\log(96D)\le2^D$ for $D\ge4$. Successive log heights increase by a factor at least $G/6>\omega$ by (4). Thus each interval accounts for at most one row. The inverse images of the rows on the proper subspace lie in a subspace of $V$ of rank at most $d-1$.
+
+The part before the last rank increase also has rank at most $d-1$. Each sublist still has the same profile, so a bound for its size is given by
+
+$$
+A(0)=0,\qquad A(d)=2A(d-1)+1+2^{22D}.
+$$
+
+This gives at most $2^{24D}$ rows per profile. Over the $2^{28D}$ profiles this proves the promised bound $2^{54D}$ with room to spare. Crucially, the profiles are counted once. Neither the subspace equations nor the height intervals have to be computed. Each recursive call recovers its own coordinate estimates from earlier rows.
+
+## 6. Covering exceptional lengths
+
+Starting at the least exceptional length $U$, remove all exceptional lengths in $[U,GU)$ and repeat on the remaining set. The successive starting points increase by at least the factor $G$, so at most $2^{54D}$ such intervals are needed. Include also $[1,G)$ for short samples. The following application uses only the count.
+
+## 7. Closing the cycle estimate
+
+On a nontrivial positive cycle take the minimum as the initial state. Each local minimum starts an odd run. Partition the period into $q=\lceil m/r\rceil$ batches of at most $r$ consecutive odd runs together with their following even runs. By [Simons and de Weger, Corollary 13](https://www.impan.pl/shop/publication/transaction/download/product/82263?download.pdf=#page=11), the initial bit height $h_0=\log_2(x_{\min}+1)$ is at most $100\log(P+1)$. Their bound is $x_{\min}<m\exp(13.3(0.46057+\log K))$ with $K$ the number of odd steps and $m,K\le P$.
+
+If a batch of length $L$ has initial and final bit heights $h,h'$, then $h'\le h+L$ and $L\le2^{r+2}h$. Indeed an odd run of length $a$ requires $2^a\mid x+1$ at its start. It increases height to at most twice the starting height. The following even run lasts at most that new height. Summing the geometric bounds for the successive run pairs proves the assertion.
+
+Track the record height at batch boundaries. A batch with $L\le2h$ increases the record by a factor at most three. Every other batch has length in one of the intervals $[U,GU)$ above and satisfies
+
+$$
+h\ge U/2^{r+2},\qquad h'<2GU.
+$$
+
+All its positive record increments, in logarithmic coordinates, are disjoint from earlier positive record increments. Each interval therefore contributes at most $\log(2^{r+3}G)$ in total. If $h_*$ is the maximum boundary height then
+
+$$
+\log h_*\le\log h_0+q\log3+(2^{54D}+1)\log(2^{r+3}G).
+$$
+
+As $P\le q\,2^{r+2}h_*$ and $\log(P+1)\le\sqrt P$,
+
+$$
+\tfrac12\log P\le\log q+(r+2)\log2+\log100+q\log3
++(2^{54D}+1)\log(2^{r+3}G).
+$$
+
+Use $\log q\le q\le m/r+1$ and $2(1+\log3)<6$. The remaining terms after doubling are bounded by $2^{60D}$ for $D\ge4$, using $\log(2^{r+3}G)\le D^3$. This proves (1), also immediate on the trivial cycle.
+
+Finally take $r=\lfloor(\log_2 m)/240\rfloor$ for large $m$. The additive term is at most $2^{120}\sqrt m$. This proves the stated rate. Inverting it gives the lower bound on $m$ since $m$ must already be at least a constant times $\log P$.
+
+## What needs checking
+
+The argument depends on selecting the low and high bases once per marked span, retaining the valuation bounds after binary elimination, and using one system of exponents for the whole remaining list. The interval count is applied only after these choices. The result is asymptotic in strength. Neither the proof nor its very large constants establish the absence of nontrivial cycles.

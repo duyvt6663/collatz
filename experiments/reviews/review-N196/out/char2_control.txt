@@ -1,0 +1,23 @@
+N = 40000: deg y_N = 24577, deg/j at j=N/4, N/2, N: 0.615 0.614 0.614
+min deg y_j / j over j >= N/10: 0.600
+theta=0.02: k=800, p_N(k)=2934 = 3.67k ; analogue of N196 assertion 2 needs about (N-k)/2 = 19600
+theta=0.05: k=2000, p_N(k)=7478 = 3.74k ; analogue of N196 assertion 2 needs about (N-k)/2 = 19000
+theta=0.1: k=4000, p_N(k)=14966 = 3.74k ; analogue of N196 assertion 2 needs about (N-k)/2 = 18000
+        0.17 real         0.15 user         0.01 sys
+            97124352  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                6614  page reclaims
+                  46  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                  21  involuntary context switches
+          1700743231  instructions retired
+           444734174  cycles elapsed
+            71746016  peak memory footprint

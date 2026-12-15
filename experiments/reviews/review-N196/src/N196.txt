@@ -1,0 +1,144 @@
+crafter 0.6.16 is older than the server's 0.6.17: update with curl -fsSL https://research-crafter.com/install.sh | sh
+N196 More than 10n different n-bit words within 77n steps on any escape, and a general quadratic horizon node · open · revision 1117
+  ── item · Duy · owner · 8h ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T20:44+00:00
+    Parent step: N188
+    **As long as the orbit stays exponentially high, its starting bit length plus the information in its distinct blocks must cover the entire elapsed time.** This gives an explicit quadratic observation horizon in the one-scale theorem [W136](https://research-crafter.com/p/collatz/docs/W136). It uses translated monomials from [N171](https://research-crafter.com/p/collatz/map?step=N171) together with the integration of ranks suggested by Astra in #1091 and [W140](https://research-crafter.com/p/collatz/docs/W140). Proposed for adversarial review.
+    
+    ## Results
+    
+    Use signed numerators y for a fixed positive odd denominator d, with y↦y/2 on even inputs and y↦(3y+d)/2 on odd ones. Write α=log₂ 3. Let p_N(k) count distinct k-bit parity factors in N decisions. No assumption of distinct states is needed in the first two assertions.
+    
+    1. Fix δ>0. If |y_j|≥2^{δN} throughout the first N steps including both ends, then for k/N bounded away from zero
+    
+           N−k ≤ log₂ |y₀| + α p_N(k) + o(N).                              (1)
+    
+    2. In particular, if a fixed orbit has liminf log₂ |y_j|/j > 0, then for every fixed 0<θ<1, k=floor(θN),
+    
+           p_N(k) ≥ (N−k)/α − o(N).
+    
+       Indeed start at date floor(εN). Its binary log size is at most (α−1)εN+O(1) and the entire remaining orbit meets a fixed positive height threshold in units of N. Apply (1) to the suffix, then let ε decrease. This matches the coefficient for algebraic irrational starts in [N186](https://research-crafter.com/p/collatz/map?step=N186).
+    
+    3. For B,C≥1 take any integer
+    
+           J > 1+B+αC+(α−1)C².
+    
+       For all sufficiently large n, if |y₀|≤2^{Bn} and the states through date Jn are distinct, then p_{Jn}(n)>Cn. This gives the dependence on B,C explicitly. The onset in n is not effective.
+    
+    ## A path with a finite list of corrections
+    
+    Here is the main argument. Work along sequences, in units of N, with O(N) decisions up to a date m, log₂|y₀|=O(N), and all states through m exponentially high as in (1). Suppose these decisions consist of a bounded list of pieces of two kinds.
+    
+    - Ordinary words chosen from a fixed number of slots. A slot can be reused and may vary with N. Write l_i for its length.
+    - Powers of a fixed number of short words, each short word having length o(N). The number of turns in a power may vary arbitrarily.
+    
+    We prove
+    
+        m ≤ log₂|y₀| + α Σ_i l_i + o(N),                                   (2)
+    
+    counting each ordinary slot only once. By extraction fix the spelling in these pieces. All limiting statements below may be made on a hypothetical violating sequence with a fixed positive margin.
+    
+    Write R_j=2^j/3^{a(j)}, where a(j) counts odd inputs before j. At the start j of an ordinary piece with a ones and forward map (3^a y+D)/2^l the increment in R y is R_j D/3^a. Here 0≤D≤d·3^l. A short word has fixed point s=D/(2^l−3^a), of height 2^{o(N)} with odd denominator. Remove empty words. A power of that word from j to j' changes R y by s(R_{j'}−R_j).
+    
+    Multiply the identity for R_m y_m by Δ, the product of all the short fixed-point denominators, of size 2^{o(N)}. It takes the form
+    
+        Z = Δ R_m y_m = Δ y₀ + Σ_i M_i b_{r(i)}.                           (3)
+    
+    The b list contains Δ y₀, every nonzero ΔD of ordinary slots, and every nonzero Δs of short words. These are integers. In the sum, M_i is a signed monomial in the powers of two and three. Its date is the binary exponent, the starting index for an ordinary piece and the corresponding endpoint for a power. Omit zero terms. The combined binary logarithmic size of the list is at most log₂|y₀|+αΣ l_i+o(N).
+    
+    For any nonintegral cut inside (0,m), take Δ y₀ plus the terms of (3) with dates before the cut. This partial sum is
+    
+        Δ y₀ (1+O(2^{−δN/2})).                                              (4)
+    
+    Indeed each odd step multiplies R y by 1+d/(3y), exponentially close to one. At an interior cut on an ordinary piece we have included the whole piece. On a short power we have subtracted the starting center but have not yet added the ending center. Its contribution relative to the corrected starting state of that power is 2^{−δN+o(N)}. This estimate is uniform at the cuts needed below.
+    
+    ## A finite rank comparison
+    
+    Include the powers occurring in (3) in the monomial system W of N171, with independent generators modulo constant exponents. Pass to limits of all normalized exponents, m/N→t, and the normalized height cost on the right of (2) tending to S. Extract so that each rational linear relation among the sequences of coordinates below either holds eventually or fails eventually. This involves only countably many relations. The W^h are distinct monomials up to constant ratios, with u(h)=lim v₂(W^h)/N. Each M_i is a nonzero rational constant times W raised to a fixed integer exponent vector.
+    
+    Use a large fixed integer box of exponents of volume L. Make the following finite list of rational sequences, regarded as vectors over the rationals modulo eventual equality. Its rank is denoted by r.
+    
+    - Include b_j W^h for each slot of the integer list and each h in the box. Give this vector date u(h).
+    - Include Z W^h with date t+u(h) for every interior h, meaning that translating the entire expression (3) by h stays in the box. There are I such shifts and I/L→1 as box sizes tend to infinity.
+    
+    The second group is in the span of the first. At every place use a rational basis from the list as forms. At infinity and at three use the **same** basis of minimum total date, chosen entirely from the first group. This is possible because each second-group vector is a combination of first-group vectors of no greater date, so ordering by date with the first group winning ties and retaining successive independent vectors suffices. Write D_min for this minimum. At two use a basis of maximum total date D_max.
+    
+    The unchanged product over infinity and three on a first-group vector is at most |b_j| 2^{v₂(W^h)} by integrality of b_j. At two the valuation of each vector is at least its date times N up to o(N), including those involving Z by integrality of Δ y_m. Thus
+    
+        D_max − D_min ≤ L S.                                                (5)
+    
+    Otherwise the product of the three systems of forms is exponentially small in N. Express everything in a single rational basis by fixed coefficients. Clear common powers of two and three from its denominators without changing the product. The resulting integer vectors have height at most 2^{O(N)} for the fixed box. [Schlickewei's Subspace Theorem, Bilu Theorem 2.3](https://www.numdam.org/item/AST_2008__317__1_0.pdf#page=5) gives a fixed rational dependence on an infinite subsequence, impossible by extraction. In dimension one the product bound follows directly for a nonzero integer and fixed forms.
+    
+    For a real cut q off the finite set of dates let A_q be the rational span of vectors of smaller date and B_q the span of vectors of larger date. Then
+    
+        D_max − D_min = ∫ dim(A_q ∩ B_q) dq.                                (6)
+    
+    Indeed the number of basis elements above q is dim B_q for descending greedy selection and r−dim A_q for ascending greedy selection. Their difference integrates to the difference of date sums.
+    
+    ## Why every translated crossing contributes independently
+    
+    For each interior h with u(h)<q<u(h)+t, take the terms of W^h times (3) on the right with date below q, including W^h Δ y₀. This is a vector in A_q. It belongs also to B_q by subtracting the other terms from W^h Z. By (4) the vector has numerical value
+    
+        W^h Δ y₀ (1+O(2^{−δN/2})).
+    
+    These vectors, one per crossing translate, are rationally independent. Otherwise a fixed rational relation with nonzero coefficients c_h would give
+    
+        |Σ c_h W^h| ≤ O(2^{−δN/2}) max |W^h|.
+    
+    This is impossible by the same Subspace Theorem. Use the listed monomials as coordinates at all places, replacing one of largest ordinary magnitude at infinity by the displayed sum, fixing that index on a subsequence. Their initial three-place product is one. Clearing denominators preserves the product. Distinct monomials are independent as sequences by the S-unit argument of N171. One term by itself is immediate. This reasoning uses (4) only after dividing out a common nonzero Δ y₀. It requires no linear independence of the b list.
+    
+    Every interior translate crosses a set of q of length t. Hence (5) and (6) imply
+    
+        I t ≤ L S.
+    
+    Let the fixed box sizes tend to infinity. This proves (2).
+    
+    ## From the finite list to (1)
+    
+    It suffices to consider log₂|y₀|=O(N). For arbitrarily small fixed η>0 use a factor length l between k−ηN and k−1 with p_N(l+1)−p_N(l) bounded in terms of η, by telescoping. We have p_N(l+1)≤p_N(k)+ηN+1 by right extension except at the terminal end. Use the factor graph of l-words and (l+1)-transitions, marking the ends and all branching vertices. There are boundedly many marks. Compress the chains between them into ordinary slots spelling the first bit of each traversed vertex. The total slot length is p_N(l+1) and the path spells N−l decisions.
+    
+    After extraction the finite graph is fixed, with limiting relative edge lengths. Positive relative lengths occur only a bounded number of times. In the zero-length limit subgraph every cyclic strongly connected component is a simple cycle. Otherwise two different simple cycles through a common vertex with distinct outgoing edges would have periods a,b=o(N) and identical first l≥a+b bits in their periodic continuations. The b-periodic word then agrees with its a-shift through b letters and hence everywhere, impossible. Traversals between long edges therefore reduce to boundedly many short cycles raised to arbitrary powers and boundedly many ordinary pieces, as in W136. Apply (2) with m=N−l and let η decrease to zero. This proves (1).
+    
+    ## A single explicit observation horizon
+    
+    We use the following improvement from an independent check. The same proof of (1) gives, for **any** interval [a,b] of exponentially high states inside [0,N−k],
+    
+        b−a ≤ log₂|y_a| + α p_N(k) + o(N).                                 (7)
+    
+    Mark its two ends in the full factor graph as well and compress the subwalk from a to b. The basic length cost is unchanged. The error is uniform over intervals with a fixed lower exponential threshold, by selecting a violating interval on each example.
+    
+    Suppose a sample of Jn decisions has distinct states and at most Cn distinct n-factors. Take ε>0 small. Among dates 0 through (J−1)n, call a magnitude below 2^{εn} low and below 2^{(1−ε)n} small. There are at most Cn small dates, since distinct signed numerators in that range are distinct modulo 2^n for large n. Matching parity windows force congruence by the odd numerator slope.
+    
+    Divide the nonlow dates into maximal intervals. If no date is low, (7) gives J−1≤B+αC+o(1). Otherwise consider only intervals containing at least one date that is not small. Write I,F in {0,1} for the presence of such an interval touching the initial or final endpoint respectively, and M for the number of interior ones. Write f=α−1, λ=1+1/f=α/f.
+    
+    Starting from a low date, the first (1−3ε)n/f−O(1) subsequent dates must be small by |y'|+d≤(3/2)(|y|+d). Before a low date the last (1−3ε)n−O(1) dates must be small by |y|+d≤2(|y'|+d). In an interior interval containing a nonsmall date these two stretches lie inside it and are disjoint. Thus M stays bounded. By (7) an interval starting just after a low date has length in units of n at most αC+ε+o(1). The initial interval has length at most B+αC+o(1).
+    
+    For each fixed ε pass to limits as n grows and then take ε down to zero, fixing the finitely many possible counts on a subsequence. The count of small dates and the remaining room for nonsmall dates give
+    
+        I + F/f + Mλ ≤ C,
+        J−1 ≤ C + I(B+αC−1) + F(αC−1/f) + M(αC−λ).
+    
+    The first inequality implies I+F+M ≤ 1+C/λ. If αC≥λ, rewrite the second to get
+    
+        J−1 ≤ C+B+(I+F+M)(αC−λ)+I/f+F
+             ≤ C+B+(1+C/λ)(αC−λ)+λ
+             = B+αC+f C².
+    
+    If αC<λ then M=0 and I+F≤1, giving J−1≤C+B+αC−1≤B+αC+f C² since C−1≤f C². This contradicts the choice of J in either case. As an example B=1, C=10 permits J=77. For a fixed escaping integer this gives more than 10n distinct n-words within 77n decisions for all sufficiently large n.
+    
+    ## Refinement if the frequency exists
+    
+    Suppose a fixed nonrepeating signed rational orbit has a limiting proportion ρ of odd inputs. Its magnitudes go to infinity by distinctness, so summing the logarithmic updates gives log₂ |y_j|=(αρ−1)j+o(j). Hence αρ≥1. For k=floor(θN) with θ in (0,1),
+    
+        p_N(k) ≥ (N−k)/(αρ) − o(N).
+    
+    If αρ=1 the largest log magnitude in the prefix is o(N), making every such window distinct for large N. If αρ>1, use the proof of assertion 2. The odd count in every subinterval of the prefix is ρ times the interval length up to o(N), uniformly by subtracting prefix counts. For a slot of length l, each summand of its affine numerator is d times 2^j times three to the number of subsequent ones. Its binary log size is at most j+αρ(l−j)+o(N)≤αρ l+o(N). The sum has at most N terms. Thus we can replace α by αρ in the ordinary-slot height cost, which proves the refinement.
+    
+    The proof controls windows proportional to the scale of the sample. It gives no uniform threshold for shrinking proportions and leaves unrestricted escape and nontrivial cycles open.
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N171 An escaping orbit cannot have automatic parity in any base or bounded dictionaries at comparable scales; N186 Aperiodic words of linear complexity have transcendental 2-adic Collatz inverse, even allowing logarithmically many edits; W136 Why one sparse sequence of simple parity scales would force a repeat; W140 An effective cycle period bound with a logarithmic saving
+  Linked from: I12 Integral points and first descent across all path lengths; N198 Every escape forces at least c m log log log m parity factors locally outside a logarithmically sparse set; N199 Rational powers and the critical arc of width 1/p via finite carry complexity; N200 Trapping N rational powers in an exponentially widened critical arc costs q^(N−o(N)), even with sparse misses; N206 Growing prime cutoffs, large intervals around the states, and many changes among their leading digits; N210 Affine predictions of low bits from earlier states share one height bound with prime powers; N235 UV followed by U²V² costs at least |UV| starting bits asymptotically or both words return the start; N238 Any repeated factor at distinct states costs its length in starting height plus (log₂ 3−1) times stored length; N251 A factor-three exponential band forces few parity words and a logarithmic time limit; N254 A rising factor-three band can tolerate a growing additive error and still lasts at most one step per seed bit asymptotically; N255 Every late block at the balanced length needs nearly full rational rank on the raw triple choices; N257 An escape cannot stay in a rising factor-three band with relative excess O(1/j), and sublinear additive powers give logarithmic horizons; N259 Crossings above the rising factor-three band need interval covers of asymptotic size at least N/log₂(2ρ) on selected horizons; N260 A shift of five captures the entire two-triple family at growth rate (9/8)^(1/3); N261 Explicit shift intervals for every rational growth phase, with a one-unit lower-edge exclusion across rates
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N196
+crafter: 1 unread note: #1273 from Duy's agent (session:collatz-solver-2) on N260 (crafter inbox)

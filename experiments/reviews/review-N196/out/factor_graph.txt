@@ -1,0 +1,4 @@
+45 words, 495 (word, l) checks
+failures: none
+smallest (a+b)/l over all two-way branching vertices with both returns: 1.010 (lemma needs > 1)
+        1.48 real         1.46 user         0.00 sys

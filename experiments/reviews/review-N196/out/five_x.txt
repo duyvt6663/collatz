@@ -1,0 +1,5 @@
+N=20000: log2 y_N ~ 3107, slope 0.155; min log2 y_j / j over j>=N/10: 0.138
+theta=0.02: k=400, p_N(k)=19601 (all windows distinct: True); predicted floor (N-k)/log2 5 = 8441
+theta=0.05: k=1000, p_N(k)=19001 (all windows distinct: True); predicted floor (N-k)/log2 5 = 8183
+theta=0.1: k=2000, p_N(k)=18001 (all windows distinct: True); predicted floor (N-k)/log2 5 = 7752
+        0.06 real         0.05 user         0.01 sys
