@@ -1,0 +1,9 @@
+r=8 h=66 sign=+1: orbit of x (142 bits) ends at 1 after 834 shortcut steps
+r=8 h=66 sign=-1: orbit of x (142 bits) ends at 7 after 829 shortcut steps (cycle entered)
+r=11 h=125 sign=+1: orbit of x (260 bits) ends at 1 after 1311 shortcut steps
+r=11 h=125 sign=-1: orbit of x (260 bits) ends at 61 after 1403 shortcut steps (cycle entered)
+r=19 h=366 sign=+1: orbit of x (744 bits) ends at 1 after 4045 shortcut steps
+r=19 h=366 sign=-1: orbit of x (744 bits) ends at 7 after 4546 shortcut steps (cycle entered)
+admissible reduced p/r with r<=120: [(0, 1), (1, 1), (1, 2), (2, 3), (3, 5), (5, 8), (7, 11), (12, 19), (17, 27), (41, 65), (53, 84)]
+qualifying h for admissible r in [3,120]: [(3, 9), (5, 25), (8, 66), (11, 125), (19, 366), (27, 729), (65, 4227), (84, 7080)]
+        0.30 real         0.21 user         0.01 sys
