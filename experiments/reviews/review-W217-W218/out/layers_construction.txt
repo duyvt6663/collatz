@@ -1,0 +1,20 @@
+rho=0.5 C=1.5 C'=1.75  Delta*b = 0.66 bits
+b=20 Y=1223338 r=10 m=10 n=35 j=25 floor(Cb)=30; 149 constructed starts, 75 distinct destinations
+first-arrival status of z=T^n(x): {'genuine (s=n)': 33, 'competitor k>0': 42, 'returned to <= Y': 74, 'competitor k>=m': 15}  steps saved k: {2: 18, 3: 5, 5: 2, 8: 2, 19: 2, 24: 2, 27: 2, 30: 5, 32: 4}
+competitors: max |u - 3^D 2^(m-k) d| = 4 (b=20); first p parities of u equal those of h in 27 of 27 cases with k<m
+destinations whose first arrival is at or before floor(Cb): 19; distinct new values in L_floor(Cb) obtained: 55 (layer size 1908)
+rho=0.5 C=1 C'=1.1  Delta*b = 3.70 bits
+b=22 Y=4893354 r=11 m=11 n=24 j=13 floor(Cb)=22; 299 constructed starts, 259 distinct destinations
+first-arrival status of z=T^n(x): {'genuine (s=n)': 126, 'competitor k>0': 133, 'returned to <= Y': 40, 'competitor k>=m': 13}  steps saved k: {2: 99, 3: 11, 5: 8, 8: 2, 16: 4, 19: 5, 21: 2, 22: 2}
+competitors: max |u - 3^D 2^(m-k) d| = 1 (b=22); first p parities of u equal those of h in 120 of 120 cases with k<m
+destinations whose first arrival is at or before floor(Cb): 133; distinct new values in L_floor(Cb) obtained: 126 (layer size 14718)
+rho=0.4 C=1.5 C'=1.7  Delta*b = 2.70 bits
+b=22 Y=4893354 r=8 m=14 n=37 j=23 floor(Cb)=33; 37 constructed starts, 34 distinct destinations
+first-arrival status of z=T^n(x): {'genuine (s=n)': 16, 'competitor k>0': 18, 'returned to <= Y': 3, 'competitor k>=m': 3}  steps saved k: {2: 13, 5: 2, 35: 3}
+competitors: max |u - 3^D 2^(m-k) d| = 2 (b=22); first p parities of u equal those of h in 15 of 15 cases with k<m
+destinations whose first arrival is at or before floor(Cb): 5; distinct new values in L_floor(Cb) obtained: 29 (layer size 6263)
+rho=0.5 C=1 C'=1.1  Delta*b = 4.03 bits
+b=24 Y=19573418 r=12 m=12 n=26 j=14 floor(Cb)=24; 597 constructed starts, 542 distinct destinations
+first-arrival status of z=T^n(x): {'genuine (s=n)': 253, 'competitor k>0': 289, 'competitor k>=m': 33, 'returned to <= Y': 55}  steps saved k: {2: 197, 3: 27, 5: 22, 8: 10, 16: 3, 19: 4, 21: 7, 22: 1, 24: 18}
+competitors: max |u - 3^D 2^(m-k) d| = 2 (b=24); first p parities of u equal those of h in 256 of 256 cases with k<m
+destinations whose first arrival is at or before floor(Cb): 289; distinct new values in L_floor(Cb) obtained: 253 (layer size 50081)

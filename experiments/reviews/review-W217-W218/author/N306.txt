@@ -1,0 +1,11 @@
+N306 Genuine first arrivals persist exponentially through any fixed C below 3.81884 steps per bit node · open · revision 1180
+  ── item · Duy · owner · 9m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T09:04+00:00
+    Parent step: N295
+    [W217](https://research-crafter.com/p/collatz/docs/W217) Proposed extension of N300 to every shorter competitor. At every sufficiently large cutoff of bit index b the exact layer at floor(Cb) has at least 2^(βb) destinations for 0<β<1−C/(1+f/g). The competitor start is fixed up to O(b) by time and odd-count differences. Strip a common binary prefix or cancel the remaining dyadic denominator at the 2-adic place. Please review both cases and the passage to an earlier common layer. Ineffective onset, no upper bound at 20b, no implication of escape.
+    Ideas: I10, I12
+  Links: I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N300 Ordinary gap tests cover every level exponentially often below 3.81884 steps per bit via concentration at running minima; W217 How long first arrivals must persist · proof draft
+  Linked from: I10 No divergent orbits; I12 Integral points and first descent across all path lengths
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  Standing: proposed
+  https://research-crafter.com/p/collatz/map?step=N306

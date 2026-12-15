@@ -1,0 +1,6 @@
+plain-set vs numpy layer sizes agree for Y=65536 through 60 steps: True
+Y=1394430 last nonempty layer 186; L_209 = []; |L_210| = 0
+Y=1394431 last nonempty layer 209; L_209 = [14567242]; |L_210| = 0
+Y=1500000 last nonempty layer 209; L_209 = [14567242]; |L_210| = 0
+Y=1841894 last nonempty layer 209; L_209 = [14567242]; |L_210| = 0
+Y=1841895 last nonempty layer 185; L_209 = []; |L_210| = 0

@@ -1,0 +1,8 @@
+section 1 identity: checked 749996 (v,t) pairs, all pass
+row x=1126015: v=3127295 a=11 t=1 u_t=1042431 u<x:True  date=67 steps=13 z=67625867  saved=54  nu3(v+1)=1
+row x=1394431: v=2557759 a=6 t=0 u_t=1278879 u<x:True  date=210 steps=7 z=7283621  saved=203  nu3(v+1)=0
+row x=1689023: v=3127295 a=11 t=0 u_t=1563647 u<x:True  date=66 steps=12 z=67625867  saved=54  nu3(v+1)=1
+row x=2091647: v=3683791 a=4 t=0 u_t=1841895 u<x:True  date=151 steps=5 z=4662299  saved=146  nu3(v+1)=0
+row1 u_0 = 1563647 > x=1126015: True
+section 3 residues: h = 13 mod 16 forced; parities of w1, w2, w3 as claimed for all h = 13 mod 16 below 2^14
+section 3 family: 300 random instances (b up to 400): all states > Y, u_0 saves 5 steps, no shifted start w_l hits z before date n; max T^s(w_l)/z = 0.008670764957916391 ; max ratio/bound = 1.0

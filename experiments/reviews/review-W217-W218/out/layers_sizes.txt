@@ -1,0 +1,7 @@
+3x+1 b=14 Y=19114  last nonempty layer 69 (= 4.93 b)  C=1:133 C=2:35 C=3:12 C=3.8:6 C=5:0 C=7:0 C=9:0
+3x+1 b=16 Y=76458  last nonempty layer 114 (= 7.12 b)  C=1:405 C=2:99 C=3:34 C=3.8:18 C=5:6 C=7:1 C=9:0
+3x+1 b=18 Y=305834  last nonempty layer 149 (= 8.28 b)  C=1:1384 C=2:311 C=3:106 C=3.8:46 C=5:12 C=7:1 C=9:0
+3x+1 b=20 Y=1223338  last nonempty layer 182 (= 9.10 b)  C=1:4398 C=2:923 C=3:263 C=3.8:109 C=5:40 C=7:6 C=9:13x-1 b=14 Y=19114  last nonempty layer 111 (= 7.93 b)  C=1:125 C=2:38 C=3:10 C=3.8:3 C=5:2 C=7:2 C=9:0
+3x-1 b=16 Y=76458  last nonempty layer 123 (= 7.69 b)  C=1:402 C=2:106 C=3:42 C=3.8:23 C=5:14 C=7:4 C=9:0
+3x-1 b=18 Y=305834  last nonempty layer 123 (= 6.83 b)  C=1:1354 C=2:313 C=3:107 C=3.8:51 C=5:13 C=7:0 C=9:0
+3x-1 b=20 Y=1223338  last nonempty layer 181 (= 9.05 b)  C=1:4443 C=2:965 C=3:308 C=3.8:144 C=5:35 C=7:6 C=9:1

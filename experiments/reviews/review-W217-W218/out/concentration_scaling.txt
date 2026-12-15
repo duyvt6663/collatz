@@ -1,0 +1,6 @@
+b=   32  samples=400  median 0.149  90% 0.322  max 0.867  frac>0.10: 0.812  frac>0.05: 0.998
+b=   64  samples=400  median 0.124  90% 0.248  max 0.557  frac>0.10: 0.600  frac>0.05: 0.975
+b=  128  samples=400  median 0.087  90% 0.161  max 0.384  frac>0.10: 0.383  frac>0.05: 0.907
+b=  256  samples=400  median 0.068  90% 0.115  max 0.207  frac>0.10: 0.172  frac>0.05: 0.767
+b=  512  samples=150  median 0.053  90% 0.085  max 0.180  frac>0.10: 0.047  frac>0.05: 0.547
+b= 1024  samples=150  median 0.033  90% 0.055  max 0.087  frac>0.10: 0.000  frac>0.05: 0.153

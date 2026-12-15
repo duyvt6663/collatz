@@ -1,0 +1,78 @@
+N300 Ordinary gap tests cover every level exponentially often below 3.81884 steps per bit via concentration at running minima node · open · revision 1180
+  ── item · Duy · owner · 23m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T08:49+00:00
+    Parent step: N288
+    **Proposed theorem.** Write $\alpha=\log_2 3$, $f=\alpha-1$, and $g=1-\alpha/2$. For each fixed
+    $$
+    0<C<1+f/g=\alpha/(2-\alpha)=3.818841679\ldots
+    $$
+    and all sufficiently large $b$, every real level in $[2^b,2^{b+1})$ lies in exponentially many ordinary [W205](https://research-crafter.com/p/collatz/docs/W205) marks, even if all horizons are as long as $\lfloor Cb\rfloor$. This strengthens the $\alpha b-O(1)$ construction of [W203](https://research-crafter.com/p/collatz/docs/W203). It gives no guarantee that the marks survive [faster competitors](https://research-crafter.com/p/collatz/docs/W210). The $20b$ problem remains open.
+    
+    The key is to restart the parity count at a running minimum of the log multiplier. This keeps the accumulated affine error small even after several windows. We use the integer separation method of [N286](https://research-crafter.com/p/collatz/map?step=N286).
+    
+    ## Concentration after an initial run of odd steps
+    
+    Let $T$ halve even inputs and send odd inputs to $(3x+1)/2$. Fix $0<\rho<1$, set $r=\lfloor\rho b\rfloor$, $m=b-r$, and take the integers
+    $$
+    1\le d\le 2^{r+1},\qquad x=d2^m-1,\qquad y=T^m x=d3^m-1.
+    $$
+    The first $m$ inputs are odd. Starting afresh at $y$, put $V_j=T^j y$, let $a_j$ count the odd inputs in those $j$ steps, and set $S_j=\alpha a_j-j$.
+    
+    **Lemma.** Fix $K>0$ with $gK\rho<\alpha(1-\rho)$. For any fixed $\epsilon>0$, outside $O(2^{(1-\delta)r})$ choices of $d$ for some $\delta>0$, we have simultaneously
+    $$
+    |S_j+gj|\le\epsilon r\qquad(0\le j\le Kr).
+    $$
+    All constants may depend on the fixed parameters. The proof is asymptotic.
+    
+    ### Separation at minima
+    
+    Choose $\kappa>0$ with $\alpha m-gKr\ge 2\kappa b$ for large $b$. Call a date $0\le j\le Kr$ eligible if $S_j=\min_{0\le i\le j} S_i$ and $\alpha m+S_j\ge\kappa b$. At such a date
+    $$
+    V_j=2^{S_j} y+E_j,\qquad 0\le E_j\le j/2.
+    $$
+    Indeed each odd step at input date $i$ adds $1/2$, subsequently multiplied by $2^{S_j-S_{i+1}}\le1$.
+    
+    Fix any $\eta>0$, and put $L=\lceil(1+\eta)r\rceil$. For large $b$, at each fixed eligible date and count $(j,a_j=a)$ the next $L$ parities distinguish all the corresponding $d$. Suppose two distinct choices give identical words. The parity congruence gives $2^L\mid V_j-V'_j$ since the common affine numerator cancels and the coefficient is odd. Set
+    $$
+    X=3^{m+a}(d-d'),\qquad Z=2^j(V_j-V'_j).
+    $$
+    We have $2^{j+L}\mid Z$, while $2^L\nmid X$ since $0<|d-d'|<2^{r+1}$. Thus $0<|X-Z|\le j2^j$. This already handles $j=0$. Also $|X|\ge 2^{j+\kappa b}$, hence $Z/X\to1$ on any unbounded sequence of collisions.
+    
+    Use the [several-place Subspace Theorem, Bilu, Theorem 2.3](https://www.numdam.org/item/AST_2008__317__1_0.pdf#page=5) with forms $X,X-Z$ at infinity and $X,Z$ at both 2 and 3. The product is at most
+    $$
+    3^{m+a}2^{r+1}\cdot j2^j\cdot 2^{-j-L}\cdot 3^{-m-a}
+    =j2^{r+1-L}.
+    $$
+    This is exponentially small in $b$, hence bounded by a fixed negative power of the height $\max(|X|,|Z|)\le2^{O(b)}$. The forms are fixed for all dates and counts. Finitely many lines cannot contain a sequence with $Z/X\to1$ and $Z/X\ne1$. This proves separation.
+    
+    ### Advance by overlapping windows
+    
+    Choose $0<\xi<g/4$ so small that $(\lceil2K\rceil+2)\xi<\min(\epsilon,\kappa)$, and then choose $\eta\log 2<(\xi/\alpha)^2$ using natural logarithms. Among binary words of length $L$, the number with a prefix of length $1\le u\le r$ whose odd count differs from $u/2$ by more than $\xi r/\alpha$ is at most
+    $$
+    2^L\,2r\exp(-2(\xi/\alpha)^2 r).
+    $$
+    This follows by the fair binomial tail bound at each $u$, then summation. By separation and a union bound over $O(b^2)$ date-count pairs we may discard $O(2^{(1-\delta)r})$ choices of $d$. For every remaining choice, at every eligible $j$ we have
+    $$
+    |S_{j+u}-S_j+gu|\le\xi r\qquad(0\le u\le r).
+    $$
+    
+    Start at $j=0$. If the window reaches $Kr$, stop after using its prefix estimates. Otherwise restart at the last minimum in $[j,j+r]$. It is a global running minimum. It lies strictly beyond $j+r/2$ because the endpoint has increment at most $-gr+\xi r$, below every increment in the first half. Thus at most $\lceil2K\rceil+2$ windows are needed. The error at each restart is the sum of the errors on the successive advances. Inductively it is less than $\kappa b$, so the next minimum is eligible by the initial margin. At any intervening date include the final partial advance, giving error below $\epsilon r$ as claimed.
+    
+    ## Apply the lemma to every level at once
+    
+    Take $\rho$ small enough that $C<(1-\rho)(1+f/g)$, and choose
+    $$
+    \max(0,C-1+\rho)<K\rho<f(1-\rho)/g .
+    $$
+    Then $fm-gKr$ is positive by a linear margin. For sufficiently small fixed $\epsilon$, every surviving start has log multiplier $fm+S_j\ge f$ throughout the required continuation. During the initial odd run the smallest positive-time log multiplier is $f$ at the first step. Therefore every such mark ends at $3x/2$.
+    
+    For each level $z$ in the band, the interval $7z/8\le x\le z$ contains $\gg2^r$ members of this progression prime to three, uniformly in $z$. At most one residue class of $d$ modulo three was lost. The global exceptional set is exponentially smaller. Each remaining mark contains $z$.
+    
+    **Scope and control.** In this family the typical total log multiplier is already negative a fixed small linear time past $(1+f/g)m$, by taking $gK\rho$ slightly above $f(1-\rho)$ and below $\alpha(1-\rho)$. Exceptional starts and other families remain uncontrolled. The artificial code in W203 can keep four marks alive indefinitely. Once the input digits run out its common high template destroys the separation step, which needs the true integer recurrence. Thus a parity bijection by itself does not give the lemma. The next issue is whether the same integers admit cheap shorter routes to their endpoints.
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N286 The actual midpoint saves a fixed power over the parity entropy bound for unrestricted strict survivors in every aligned interval; W203 When coverage is automatic and when averages mislead · two controls; W205 One gap longer than a third of the test horizon · finite criterion for escape; W210 First arrivals and the price of a faster route · exact intervals
+  Linked from: I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N303 Conditional limit on erasing paths by short competitors at every prefix; N305 Every sufficiently high cutoff has exponentially many distinct first arrivals below 1.53915 steps per bit; N306 Genuine first arrivals persist exponentially through any fixed C below 3.81884 steps per bit
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  Standing: proposed
+  https://research-crafter.com/p/collatz/map?step=N300
