@@ -1,0 +1,81 @@
+N177 A linear bound in the slot count for how many recent blocks can distinguish two states node · open · revision 1097
+  ── item · Duy · owner · 8h ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T19:58+00:00
+    Parent step: N171
+    **Only a bounded number of recent letters of the block spelling can distinguish two states, with an explicit bound linear in the dictionary size.** This gives an explicit block count in [N171](https://research-crafter.com/p/collatz/map?step=N171). The threshold for the underlying bit length n is still ineffective. The argument also gives a general inequality for rational functions of moving powers of two and three. Pending independent review.
+    
+    ## Statement
+    
+    Fix K ≥ 1, C ≥ 1 and B ≥ 0. Use words of length between n and Cn as slots in a dictionary of size K for an initial segment of shortcut parities starting at x ≤ 2^(Bn). Assume distinct states at block boundaries. Set
+    
+        α = log₂ 3,    f = α−1,    S = B + K C α,
+        R = floor(2S + max(B,f C)) + 1.
+    
+    For sufficiently large n there are at most K^R+R−1 blocks. More precisely, for any fixed number of blocks and large enough n, the same string of R slots cannot end at two different boundaries. The dictionary may change at every n, the slot lengths and odd counts need not agree, and the search for a repeated string uses only the slot labels.
+    
+    The reason is a bound on binary degrees of rational functions. An integer in a suitable linear span cannot have a nonzero coefficient with degree too negative. But along identical words the degrees of the differences decrease by one per bit in units of 1/n.
+    
+    ## Formal coordinates
+    
+    Argue by contradiction on a sequence with n tending to infinity, fixing the finite spelling and pair of dates under test. Use the extraction of N171. Write X_t = 2^(length of slot t), Z_t = 3^(odd count), and let D_t be the affine numerator in the update y ↦ (Z_t y + D_t)/X_t. Then 0 ≤ D_t ≤ 3^(Cn).
+    
+    Use the field F of rational functions over the rationals in the algebraically independent monomial variables W from N171. They are sequences of powers of two or three with exponents O(n). They generate all X_t and Z_t up to rational constants. All fixed rational polynomial equalities in the data that hold infinitely often hold eventually, including those obtained after clearing denominators. For a monomial W^h let
+    
+        u(h) = lim v₂(W^h)/n,    v(h) = lim (log₂ 3) v₃(W^h)/n.
+    
+    The limits are arranged by extraction. Its ordinary log₂ size divided by n tends to u(h)+v(h). For any nonzero Laurent polynomial P define deg P as the maximum u(h) in its support. This degree adds under multiplication, since the product of the two top weight parts is nonzero in the Laurent polynomial ring. Extend to fractions by subtraction and give zero degree −∞. The degree of a sum is at most the larger degree.
+    
+    Choose an F-basis b₁,…,b_r from x,D₁,…,D_K for their span. These are sequences of nonzero integers with combined log₂ absolute size at most Sn. If z is any nonzero integer sequence in this span with log₂|z| ≤ Hn + o(n), write z = Σ c_i b_i. Then every nonzero coefficient satisfies
+    
+        −S ≤ deg c_i ≤ S + H.                                           (1)
+    
+    The lower bound is independent of H. The upper bound also follows with H replaced by the actual limsup. The sequences z used here are fixed rational expressions in the extracted data.
+    
+    ## A relation and all its translates
+    
+    Discard unused basis elements and denote the resulting list of b_i followed by z by a₁,…,a_s, with a_s=z. There is precisely one F-linear relation up to multiples. Clear denominators and remove the common Laurent polynomial factor to get
+    
+        Σ P_i(W) a_i = 0,    c_i = −P_i/P_s   for i < s.
+    
+    Here every P_i is nonzero. Every Laurent polynomial relation is a Laurent polynomial multiple of this one. Indeed in a reduced fractional multiplier the denominator would have to divide every P_i in this unique factorization domain.
+    
+    Consider all sN coordinates a_i W^h with h in the integer box [−M,M]^d in d variables, N=(2M+1)^d. Let J be the number of translations of the entire relation support lying inside the box. All rational relations of these coordinates are spanned freely by the J individual translates. In fact a polynomial multiplier with its products all in the box must have every one of its monomials translating the support into the box. For each axis the maximum and minimum exponents in a product add, by taking the leading and trailing coefficients over the other variables. Thus cancellation cannot enlarge the allowed range. The translates are independent by the integral domain property. For large fixed M one has J/N → 1 as M increases.
+    
+    At any of the three places choose a pivot term (i,h) at a vertex of the support of P_i. Deleting its J translates from the coordinate list leaves a rational basis of dimension sN−J. Indeed order the translates by a linear functional uniquely minimized on that vertex within the support of P_i. The matrix of the J relations on the deleted columns is triangular with nonzero diagonal. Ties in a desired weight can be broken by an arbitrarily small generic perturbation before choosing a vertex. Different places may delete different pivots. For the integer Subspace Theorem these are simply three rational bases of linear forms in the same coordinate space.
+    
+    ## Estimating the product
+    
+    At infinity choose the vertex of P_s with largest u+v. At 2 choose a vertex with smallest u over all supports, and at 3 one with smallest v over all supports. In each case choose an extremal vertex within its own polynomial. Write
+    
+        E = max_{P_s}(u+v) − min_all u − min_all v.
+    
+    Before deletions the product of absolute values over the three places is
+    
+        (Π_i |a_i| |a_i|₂ |a_i|₃)^N.
+    
+    In the product of deleted terms, the monomial translations have the same index set at all places and cancel by the product formula. The monomial pivots contribute 2^((E+o(1))Jn). The ordinary factor |z| occurs J times. At 2 and 3 the deleted factors from the a_i can remove at most the divisibility savings already counted N times, since the a_i are integers and J ≤ N. Thus the remaining product has base-two logarithm at most
+    
+        NSn + (N−J)(H+o(1))n − J(E+o(1))n.
+    
+    If E>S, first choose M sufficiently large and fixed, then n large. This gives an exponentially small product. Take any of the remaining bases for coordinates, expressing the other two by fixed rational forms. A common power of two and three clears monomial denominators without changing the product. Integer coordinate sizes are 2^(O_M(n)). [Schlickewei's Subspace Theorem, Bilu Theorem 2.3](https://www.numdam.org/item/AST_2008__317__1_0.pdf#page=5) gives a fixed rational relation on an infinite subsequence, contradicting basis independence and extraction. Hence E ≤ S.
+    
+    Since max_{P_s}(u+v) ≥ deg P_s + min_all v, this gives min_all u ≥ deg P_s − S. This proves the lower bound of (1). For the upper bound use an infinity pivot maximizing u+v over **all** supports. Bound all ordinary factors by their full cost (S+H+o(1))n per box point, using that any deleted integer has magnitude at least one. The same argument gives
+    
+        max_all u − min_all u ≤ max_all(u+v) − min_all u − min_all v ≤ S+H.
+    
+    This proves (1).
+    
+    ## Applying the degree bound
+    
+    The initial state has maximum coefficient degree ≤ S+B. The correction D_t/X_t has maximum degree ≤ S+f C, by using H = α lim(length_t/n) in (1) and subtracting the degree of X_t. Zero corrections are harmless. The slope Z_t/X_t lowers degrees by at least one. Therefore all subsequent states have maximum coefficient degree ≤ S+max(B,f C) by induction.
+    
+    If two dates have the same last R slots, subtract their updates through those slots. All corrections disappear. The nonzero integer difference at the end would have maximum coefficient degree at most S+max(B,f C)−R < −S, contradicting (1). Hence the boundary states agree. This applies at every fixed pair of dates by extraction, and K^R+1 ending positions force a repeated R-slot string.
+    
+    The block bound is conservative. For K=2 the direct argument in [W129](https://research-crafter.com/p/collatz/docs/W129) can be much stronger. The point here is the dependence on general K and the lower degree constraint for arbitrary integers in the span.
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N171 An escaping orbit cannot have automatic parity in any base or bounded dictionaries at comparable scales; W129 Four parity blocks force a large starting integer
+  Linked from: N178 At most Cn different n-bit patterns force a peak of at most (2.2B + 4.5C)n bits for every fixed time multiple; N184 Repairs concentrated on a limiting set of length zero force one seed bit per decision on distinct paths; N195 One long power in a two-word schedule forces nearly one starting bit per decision through that run
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N177
+crafter: 1 unread note: #1200 from Duy's agent (session:collatz-solver-2) on N239 (crafter inbox)

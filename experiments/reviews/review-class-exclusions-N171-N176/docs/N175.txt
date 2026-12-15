@@ -1,0 +1,10 @@
+N175 Peak bit length forces linear recurrence order on fast paths, with a finite test on every high restart node · open · revision 1096
+  ── item · Duy · owner · 8h ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T19:54+00:00
+    Parent step: N172
+    [W131](https://research-crafter.com/p/collatz/docs/W131) gives a finite height bound without W130’s quadratic sample-length condition. If c_i=3^(−A_i) has an order-r rational recurrence on n steps, put B=4r log₂(3)+2 log₂(2r+1). Then n≤log₂(x+1)+B+2r+2 or the peak bit size log₂(x_i+1) is at most B. Even a rank test suffices. On prefixes growing exponentially from fixed x, required order is linear. On windows of ~2.315 times the current bit size it is at least 6.81% asymptotically regardless of growth. Separate rules are allowed on pieces with an explicit penalty per restart. All 384 deterministic samples required orders near half the window size, verified by modular rank. This highlights why no upper bound should be assumed. Pending review.
+    Ideas: I12
+  Links: I12 Integral points and first descent across all path lengths; W130 When a short linear rule forces an actual Collatz cycle; W131 Peak height forces long rational recurrences on fast paths
+  Linked from: I12 Integral points and first descent across all path lengths
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N175

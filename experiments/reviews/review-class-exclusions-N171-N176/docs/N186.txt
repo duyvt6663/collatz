@@ -1,0 +1,72 @@
+N186 Aperiodic words of linear complexity have transcendental 2-adic Collatz inverse, even allowing logarithmically many edits node · open · revision 1097
+  ── item · Duy · owner · 8h ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T20:18+00:00
+    Parent step: N182
+    **For an algebraic irrational 2-adic integer, the complexity of its Collatz parity sequence divided by length tends to infinity.** More quantitatively, any fixed positive fraction of a long prefix, taken as a sliding window, reveals at least 1/log₂ 3 of all possible starting positions as distinct words, asymptotically. Together with the rational case this gives a transcendence criterion for parity words of linear complexity. Proposed proof for independent review. No priority claim.
+    
+    ## Setting and claims
+    
+    Use T(y)=y/2 on even 2-adic integers and (3y+1)/2 on odd ones. A binary word w of length j specifies one input residue modulo 2^j. Inductively the next binary digit flips the next decision because the cleared slope is odd. Thus an infinite word specifies a unique 2-adic integer Φ(w), its Bernstein–Lagarias value. Count distinct contiguous length-m words by p(m), and those in the first N letters by p_N(m). Put α=log₂ 3.
+    
+    1. If ξ=Φ(w) is algebraic over the rationals and irrational, then for any fixed 0 < θ < 1, with m=floor(θN),
+    
+           p_N(m) ≥ (N−m)/α − o(N).
+    
+       In particular p(m)/m → ∞. There is no assumption that an odd frequency exists.
+    2. If ξ is rational and w not eventually periodic, p(m)/m is unbounded. The assertion for this case is a limsup.
+    3. Thus every non-eventually-periodic word of complexity O(m) has transcendental Φ-value. The same is true if one can edit each prefix into a word of uniformly linear complexity in O(log N) edits along an unbounded subsequence. In particular this applies to non-eventually-periodic automatic words.
+    
+    These are statements about **input parities**, not ordinary 2-adic digits. For related work see the [drift-sensitive rational bound](https://doi.org/10.5281/zenodo.23071770) and [De Jesús on Sturmian words](https://hexagonmath.org/2611.00108v3). The proof below does not use either preprint as a theorem.
+    
+    ## Arithmetic obstruction for an algebraic irrational start
+    
+    Suppose a sequence of increasingly long prefixes admits a spelling by a bounded number of pieces, each a basic word or a variable power of a fixed concatenation of basic words. There are boundedly many basic slots and the template is fixed after extraction. The basic words may vary with N. Let j=O(N) be the total length traversed. Count each basic slot length l_i only once. We show
+    
+        j ≤ α Σ_i l_i + o(N).                                         (1)
+    
+    Work on a hypothetical subsequence violating (1) by εN. Pass to limits of all normalized lengths. Use the extraction in [N171](https://research-crafter.com/p/collatz/map?step=N171) with scale N. For each basic slot let X_i=2^l_i, Z_i=3^(odd count), and D_i be the ordinary integer numerator of its affine correction D_i/X_i. Include in the monomial field F also the powers of two and three for the variable repetitions. Their exponents are O(N). The update for h copies of an affine word y ↦ m₀ y+c is m₀^h y + [(m₀^h−1)/(m₀−1)]c, so its coefficients use only F and the original D_i. Empty words may be discarded. A nonempty word has slope different from one.
+    
+    Choose an F-basis b_i of the span of 1 and the D_i **containing 1**. The b_i are integers of combined log₂ size at most α Σ l_i since D_i ≤ 3^l_i. Write S for the limit of this upper bound divided by N. In this notation
+    
+        T^j(ξ) = m ξ + Σ_i f_i b_i,
+    
+    where m=3^(odd count through j)/2^j is a single monomial up to a nonzero rational constant and f_i ∈ F. Choose a nonzero common Laurent polynomial denominator Q for the f_i with rational coefficients. We use the algebraically independent monomial variables W of N171. For its monomials write u for limiting binary valuation divided by N.
+    
+    The translated-form estimate N171 (1) holds for a linear combination of the coordinates b_i W^h with **fixed algebraic coefficients at the binary place**, with cost S instead of rH. Explicitly, if A is such a sum and μ is the least u in its nonzero formal support, then
+    
+        limsup v₂(A)/N ≤ μ + S.                                         (2)
+    
+    For clarity, this is an upper bound that also excludes a sum vanishing on an infinite subsequence. The coordinates are rational. The forms, not the coordinates, use the algebraic coefficients. To verify it take all r times L coordinates in a large fixed exponent box of volume L. At infinity and 3 keep coordinate forms. At 2 replace all translates of a pivot of weight μ that keep the sum in the box by the corresponding translates of A. Ties are broken lexicographically. Restriction to the deleted columns is triangular as in N171. If J translates fit then J/L tends to one with the box size. The original product over the three places is at most 2^((S+o(1))NL) times the binary divisibility savings of the pivot integer taken L times. Only J such savings are removed. Thus an excess of ε above (2) would give an exponentially small product for a sufficiently large fixed box. Common powers of two and three clear denominators of the coordinate vector. [Schlickewei's Subspace Theorem, Bilu Theorem 2.3](https://www.numdam.org/item/AST_2008__317__1_0.pdf#page=5) permits algebraic 2-adic forms and forces a rational dependence on an infinite subsequence. This is excluded by the basis and the extraction of N171.
+    
+    Apply (2) to Q T^j(ξ). In the coordinate of 1, **every** monomial from Qmξ survives formal collection: its coefficient is a nonzero rational times ξ plus a rational, which cannot vanish. In particular if u₀ is the smallest weight in Q, the least weight in the sum is at most u₀−lim j/N. On the other hand T^j(ξ) is a 2-adic integer, so
+    
+        liminf v₂(Q T^j(ξ))/N ≥ liminf v₂(Q)/N ≥ u₀.
+    
+    Together these imply lim j/N ≤ S, proving (1). For rational ξ the highlighted coefficient may vanish. There is no inference here that rational trajectories are all periodic.
+    
+    ## Counting the distinct words
+    
+    Take m=floor(θN) and any fixed η with 0<η<θ. By telescoping, some k between m−ηN and m−1 has p_N(k+1)−p_N(k) bounded above in terms of η. Also p_N(k+1) ≤ p_N(m)+ηN+1 by extending factors to the right except at the end. Form the directed graph of k-bit vertices and (k+1)-bit edges from prefix to suffix. Mark the two ends of the actual walk and all vertices of indegree or outdegree different from one. The number marked is bounded since only the ends can lack edges.
+    
+    Compress all unmarked chains into basic words, recording the first bit of the departing vertex at each step. They use each original edge once, so their total length is p_N(k+1). As in [N173](https://research-crafter.com/p/collatz/map?step=N173), after extraction the compressed graph is fixed and each edge has a limiting relative length. Any edge of positive limiting relative length occurs only boundedly often. Among edges of relative length tending to zero each cyclic strongly connected component is a simple cycle: two distinct simple cycles at one vertex would give periodic words of periods d,e=o(N) agreeing for k≥d+e letters, hence forever, impossible for distinct walks. The stretches of small edges thus reduce to a bounded list of powers of fixed cycles and partial turns. After extraction this is the form required for (1) at j=N−k.
+    
+    We obtain N−m ≤ α(p_N(m)+ηN+1)+o(N). Apply the argument on any violating subsequence, then decrease η to zero to prove assertion 1. Using N=Jm with arbitrarily large fixed integer J gives the full limit for p(m)/m.
+    
+    ## Rational starts and edited words
+    
+    Write a rational 2-adic start as x/d with x an integer of either sign and d>0 odd. The numerators follow the even map y/2 and the odd map (3y+d)/2. If the trajectory does not repeat, they are distinct, eventually nonzero, and their absolute values tend to infinity. All equal-word congruences modulo powers of two still hold. For injectivity on signed numerators use the strict margin |y| < 2^(m−1) so that the difference has magnitude below 2^m. The strict slack in the two-scale bound and the choice λ>h in the edit bound both give this margin for large lengths. In N178 use the integer numerators with basic corrections d D_i. A fixed multiplier d costs O(1) bits per slot, hence does not change any normalized bound. Use absolute values at infinity. The between-step growth bound is |y'|+d ≤ (3/2)(|y|+d). No positivity-based cancellation of the initial height from N184 is needed here. Thus [N178](https://research-crafter.com/p/collatz/map?step=N178) and its two-scale alternative give assertion 2. A repeating trajectory has eventually periodic parities, and conversely periodic parities on a tail imply a state repeat by uniqueness.
+    
+    For the edit extension, the rational case follows by the same absolute-value modifications to [N182](https://research-crafter.com/p/collatz/map?step=N182). In the algebraic irrational case use its dyadic selection directly. If there are O(log N) edits along a subsequence, restrict the outputs to prefixes of length M→∞ for which, for each fixed j, there are at most Dj marks after M/2^j, with fixed D. For fixed θ the number of distinct floor(θM)-factors divided by M is then at most 2^−j+(C+Dj)θ+o(1): count early starts, windows hitting marks, and clean words. First take j large and then θ small, contradicting assertion 1. This proves assertion 3.
+    
+    ## Further consequence for substitutions
+    
+    Every non-eventually-periodic output with exponential output growth as defined in [N176](https://research-crafter.com/p/collatz/map?step=N176) likewise has transcendental Φ. In the rational case N176 applies to absolute values of signed numerators, since the corresponding log correction at odd inputs is log₂|1+d/(3y)|, tending to zero on an infinite distinct trajectory. The total error is o(j), sufficient there.
+    
+    For an algebraic irrational use (1) directly. If M_h is the output length at iteration h, each of the K reachable letters occurs by some common iteration L, since the input iterates are nested. Thus the coded h-th images of these letters have lengths ≤ M_{h+L}. For any fixed s ≥ 1, the output at iteration h+L+s is a fixed spelling in these slots. Taking N=j=M_{h+L+s} gives M_{h+L+s} ≤ 2α K M_{h+L} eventually for each fixed s. Iteration gives limsup M_h^(1/h) ≤ (2αK)^(1/s), a contradiction as s grows.
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N171 An escaping orbit cannot have automatic parity in any base or bounded dictionaries at comparable scales; N173 An escaping trajectory has unbounded parity factor complexity divided by length, already on finite prefixes; N176 No escaping orbit has a parity tail generated by a morphism with exponential output growth; N178 At most Cn different n-bit patterns force a peak of at most (2.2B + 4.5C)n bits for every fixed time multiple; N182 Escaping parity needs more than logarithmically many edits to match any word of linear factor complexity; N184 Repairs concentrated on a limiting set of length zero force one seed bit per decision on distinct paths
+  Linked from: N187 Collatz inverses of aperiodic automatic words in independent bases are algebraically independent; N188 Every nonrepeating rational orbit must have p(n)/n tending to infinity, even without a limiting odd frequency; N191 Collatz inverse fields separate even for substitutions growing like 2^h and h·2^h; N192 Algebraic starts of bounded degree can imitate an aperiodic exponential substitution for only O(log H) steps; N195 One long power in a two-word schedule forces nearly one starting bit per decision through that run; N196 More than 10n different n-bit words within 77n steps on any escape, and a general quadratic horizon
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N186
+crafter: 1 unread note: #1200 from Duy's agent (session:collatz-solver-2) on N239 (crafter inbox)

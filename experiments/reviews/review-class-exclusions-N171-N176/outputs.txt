@@ -1,0 +1,120 @@
+### author/w131_rules.py (W131 script, verbatim, unchanged)
+16 65535 1
+16 65536 1
+16 1 2
+16 2 2
+16 3 6
+16 27 9
+32 4294967295 1
+32 4294967296 1
+32 1 2
+32 2 2
+32 3 6
+32 27 17
+64 18446744073709551615 1
+64 18446744073709551616 1
+64 1 2
+64 2 2
+64 3 6
+64 27 33
+16 38 [(20, 128)]
+32 75 [(38, 128)]
+64 149 [(75, 128)]
+(29.8 s, 17 MB)
+
+### mine/check_affine.py
+map 3x+1: 3000 random words, block formula, D range and power formula all exact
+map 3x-1: 3000 random words, block formula, D range and power formula all exact
+map 5x+1: 3000 random words, block formula, D range and power formula all exact
+
+### mine/check_rauzy.py
+fibonacci              n= 16 m=  8 s(m)=   1 marked=    3 compressed edges=    4 short=   1 Fine-Wilf pairs=    1  OK
+fibonacci              n= 40 m= 20 s(m)=   1 marked=    3 compressed edges=    4 short=   2 Fine-Wilf pairs=    1  OK
+fibonacci              n=100 m= 50 s(m)=   1 marked=    3 compressed edges=    4 short=   2 Fine-Wilf pairs=    1  OK
+thue-morse             n= 16 m=  8 s(m)=   2 marked=    2 compressed edges=    4 short=   0 Fine-Wilf pairs=    2  OK
+thue-morse             n= 40 m= 25 s(m)=   2 marked=    5 compressed edges=    7 short=   0 Fine-Wilf pairs=    2  OK
+thue-morse             n=100 m= 50 s(m)=   2 marked=    5 compressed edges=    7 short=   1 Fine-Wilf pairs=    2  OK
+period-doubling        n= 16 m= 12 s(m)=   1 marked=    3 compressed edges=    4 short=   1 Fine-Wilf pairs=    1  OK
+period-doubling        n= 40 m= 24 s(m)=   1 marked=    3 compressed edges=    4 short=   0 Fine-Wilf pairs=    1  OK
+period-doubling        n=100 m= 50 s(m)=   1 marked=    3 compressed edges=    4 short=   1 Fine-Wilf pairs=    1  OK
+rudin-shapiro          n= 16 m=  8 s(m)=   8 marked=    8 compressed edges=   16 short=   0 Fine-Wilf pairs=    8  OK
+rudin-shapiro          n= 40 m= 20 s(m)=   8 marked=   16 compressed edges=   24 short=   0 Fine-Wilf pairs=    8  OK
+rudin-shapiro          n=100 m= 50 s(m)=   8 marked=   17 compressed edges=   25 short=   0 Fine-Wilf pairs=    8  OK
+mechanical log3(2)     n= 16 m=  8 s(m)=   1 marked=    3 compressed edges=    4 short=   1 Fine-Wilf pairs=    1  OK
+mechanical log3(2)     n= 40 m= 20 s(m)=   1 marked=    4 compressed edges=    5 short=   1 Fine-Wilf pairs=    1  OK
+mechanical log3(2)     n=100 m= 50 s(m)=   1 marked=    4 compressed edges=    5 short=   2 Fine-Wilf pairs=    1  OK
+collatz 2^200+12345    n= 16 m= 15 s(m)=   6 marked=   11 compressed edges=   17 short=   0 Fine-Wilf pairs=    6  OK
+collatz 2^200+12345    n= 40 m= 20 s(m)=   1 marked=    4 compressed edges=    5 short=   2 Fine-Wilf pairs=    1  OK
+collatz 2^200+12345    n=100 m= 50 s(m)=   1 marked=    4 compressed edges=    5 short=   3 Fine-Wilf pairs=    1  OK
+        3.92 real         3.45 user         0.02 sys
+
+### mine/check_char2.py
+(1) parity word of 1+x+x^3 matches the closed form on 81915 letters; degree at step 81915: 49152; degree at 5(2^n-1): [6, 12, 24, 48, 96, 192, 384, 768, 1536, 3072, 6144, 12288]
+(2) p(L)/L on the first 20000 letters, L = 10, 50, 100, 200, 300: [2.8, 3.48, 3.58, 3.63, 3.753]
+(3) block length 2^ 3: distinct aligned blocks in the whole prefix =   5, after position 2^6:   4
+(3) block length 2^ 4: distinct aligned blocks in the whole prefix =   6, after position 2^7:   4
+(3) block length 2^ 5: distinct aligned blocks in the whole prefix =   7, after position 2^8:   4
+(3) block length 2^ 6: distinct aligned blocks in the whole prefix =   7, after position 2^9:   4
+(3) block length 2^ 7: distinct aligned blocks in the whole prefix =   7, after position 2^10:   4
+(3) block length 2^ 8: distinct aligned blocks in the whole prefix =   7, after position 2^11:   4
+(3) block length 2^ 9: distinct aligned blocks in the whole prefix =   7, after position 2^12:   4
+(3) block length 2^10: distinct aligned blocks in the whole prefix =   7, after position 2^13:   4
+(3) distinct 2-kernel sequences (k <= 6, 600 terms each): 12 out of 127 generated
+(4) x^(2^j) + (1+x)^(2^j) = 1 for j <= 11 and (1+X+Y)^3 = XY for X = x^(6*2^n), Y = (1+x)^(6*2^n), n <= 5: verified
+        1.11 real         0.57 user         0.01 sys
+
+### mine/check_follow.py
+== map 3x+1
+   fibonacci                  L=100: excess    0 (max so far    4)  L=300: excess    0 (max so far    7)  L=1000: excess    0 (max so far   10)  L=3000: excess    0 (max so far   10)
+   thue-morse                 L=100: excess    0 (max so far    5)  L=300: excess    0 (max so far    6)  L=1000: excess    0 (max so far    8)  L=3000: excess    2 (max so far   10)
+   period-doubling            L=100: excess    2 (max so far    7)  L=300: excess    2 (max so far    7)  L=1000: excess    1 (max so far   13)  L=3000: excess    0 (max so far   13)
+   rudin-shapiro              L=100: excess    1 (max so far    6)  L=300: excess    2 (max so far    6)  L=1000: excess    1 (max so far    8)  L=3000: excess    2 (max so far    9)
+   mechanical slope log_3 2   L=100: excess    0 (max so far    8)  L=300: excess    0 (max so far   13)  L=1000: excess    0 (max so far   13)  L=3000: excess    0 (max so far   14)
+   mechanical slope 0.7       L=100: excess    2 (max so far    5)  L=300: excess    1 (max so far    8)  L=1000: excess    0 (max so far    9)  L=3000: excess    1 (max so far   10)
+   random                     L=100: excess    0 (max so far    6)  L=300: excess    0 (max so far    7)  L=1000: excess    0 (max so far    8)  L=3000: excess    0 (max so far    9)
+   cycle word (period 2)      L=100: excess   99 (max so far   99)  L=300: excess  299 (max so far  299)  L=1000: excess  999 (max so far  999)  L=3000: excess 2999 (max so far 2999)
+   cycle word seed residue = 1
+== map 3x-1
+   fibonacci                  L=100: excess    1 (max so far    6)  L=300: excess    1 (max so far    7)  L=1000: excess    1 (max so far    9)  L=3000: excess    1 (max so far   10)
+   thue-morse                 L=100: excess    3 (max so far    6)  L=300: excess    5 (max so far    6)  L=1000: excess    1 (max so far   10)  L=3000: excess    0 (max so far   12)
+   period-doubling            L=100: excess    0 (max so far    6)  L=300: excess    0 (max so far    7)  L=1000: excess    0 (max so far    7)  L=3000: excess    1 (max so far   10)
+   rudin-shapiro              L=100: excess    0 (max so far    5)  L=300: excess    0 (max so far    9)  L=1000: excess    0 (max so far    9)  L=3000: excess    0 (max so far    9)
+   mechanical slope log_3 2   L=100: excess    2 (max so far    9)  L=300: excess    1 (max so far    9)  L=1000: excess    1 (max so far    9)  L=3000: excess    3 (max so far   13)
+   mechanical slope 0.7       L=100: excess    0 (max so far    6)  L=300: excess    0 (max so far    7)  L=1000: excess    1 (max so far   11)  L=3000: excess    0 (max so far   12)
+   random                     L=100: excess    0 (max so far    6)  L=300: excess    0 (max so far    6)  L=1000: excess    0 (max so far    7)  L=3000: excess    2 (max so far   10)
+   cycle word (period 3)      L=100: excess   97 (max so far   97)  L=300: excess  297 (max so far  297)  L=1000: excess  997 (max so far  997)  L=3000: excess 2997 (max so far 2997)
+   cycle word seed residue = 5
+== map 5x+1
+   fibonacci                  L=100: excess    2 (max so far    7)  L=300: excess    0 (max so far    7)  L=1000: excess    0 (max so far    9)  L=3000: excess    0 (max so far    9)
+   thue-morse                 L=100: excess    1 (max so far   10)  L=300: excess    1 (max so far   10)  L=1000: excess    1 (max so far   11)  L=3000: excess    0 (max so far   14)
+   period-doubling            L=100: excess    0 (max so far    7)  L=300: excess    1 (max so far   12)  L=1000: excess    4 (max so far   12)  L=3000: excess    0 (max so far   12)
+   rudin-shapiro              L=100: excess    1 (max so far    6)  L=300: excess    0 (max so far    8)  L=1000: excess    0 (max so far    8)  L=3000: excess    0 (max so far   11)
+   mechanical slope log_3 2   L=100: excess    3 (max so far    5)  L=300: excess    2 (max so far    6)  L=1000: excess    0 (max so far    9)  L=3000: excess    0 (max so far    9)
+   mechanical slope 0.7       L=100: excess    0 (max so far    3)  L=300: excess    1 (max so far   10)  L=1000: excess    0 (max so far   10)  L=3000: excess    1 (max so far   11)
+   random                     L=100: excess    1 (max so far    5)  L=300: excess    0 (max so far    9)  L=1000: excess    3 (max so far   12)  L=3000: excess    1 (max so far   12)
+   cycle word (period 5)      L=100: excess   99 (max so far   99)  L=300: excess  299 (max so far  299)  L=1000: excess  999 (max so far  999)  L=3000: excess 2999 (max so far 2999)
+   cycle word seed residue = 1
+
+### mine/check_5x1_and_blocks.py
+(a) 5x+1 orbit of 7: 20000 steps, final bit length 3107, odd share 0.4975
+    m, p(m), p(m)/m, max possible: [(8, 256, 32.0, 256), (12, 4060, 338.3, 4096), (16, 17288, 1080.5, 19985), (20, 19793, 989.6, 19981), (40, 19961, 499.0, 19961), (80, 19921, 249.0, 19921)]
+(b) 3x+1, K=2: max blocks (n, count, seed) = [(6, 2, 3), (7, 3, 47), (8, 2, 3), (9, 2, 1), (10, 2, 3), (11, 2, 1), (12, 3, 2151), (13, 2, 1), (14, 2, 3)];  N177 bound K^R+R-1 = 1033 (R=10)
+(b) 3x+1, K=3: max blocks (n, count, seed) = [(6, 3, 7), (7, 4, 47), (8, 3, 7), (9, 3, 3), (10, 3, 9), (11, 3, 3), (12, 4, 2151), (13, 3, 3), (14, 3, 25)];  N177 bound K^R+R-1 = 1594335 (R=13)
+(b) 3x-1, K=2: max blocks (n, count, seed) = [(6, 2, 2), (7, 2, 2), (8, 2, 2), (9, 2, 2), (10, 2, 2), (11, 3, 727), (12, 2, 2), (13, 2, 2), (14, 2, 2)];  N177 bound K^R+R-1 = 1033 (R=10)
+(b) 3x-1, K=3: max blocks (n, count, seed) = [(6, 3, 15), (7, 3, 5), (8, 3, 5), (9, 3, 17), (10, 3, 5), (11, 4, 727), (12, 3, 17), (13, 3, 5), (14, 3, 5)];  N177 bound K^R+R-1 = 1594335 (R=13)
+        1.86 real         1.15 user         0.03 sys
+
+### mine/check_constants.py
+N175/W131 constants:
+  1/(4q+2) = 0.11991  vs f/(4q) = 0.09227  (first alternative dominates: True)
+  terminal odd share 3/4: eta = 0.18872, eta/(4q) = 0.02977  (claimed > 2.97%)
+  window factor 2 + 1/(2q) = 2.31546 (claimed ~2.315); 1/(8q+2) = 0.068121 (claimed > 0.0681)
+  alternative-1 rate at that window = 0.068121 (equal to 1/(8q+2): balanced choice)
+  4(x+1)6^(2r)(2r+1)^2 3^(2r) = 2^(U + A_r*) exactly: verified for r = 1, 5, 40
+N172/W130 at n = 4096, x+1 <= 2^76:
+  largest r with r(r+1)/2 <= 4096: 90;  log2(4(x+1)6^l B) = 843.6 < 4096;  improved: log2((4x+1)12^r) <= 400.6
+N177 explicit memory R = floor(2S + max(B, fC)) + 1, S = B + K C log2 3, for automatic words (C = 1, B -> 0):
+   [(1, 4), (2, 7), (3, 11), (4, 14), (5, 17), (6, 20), (7, 23), (8, 26)]
+  window 38: minimal order, random words: min 20 max 20;  Collatz seeds (16 bits): min 20 max 20
+  window 75: minimal order, random words: min 38 max 38;  Collatz seeds (32 bits): min 38 max 38
+       26.46 real        12.41 user         0.11 sys
