@@ -1,0 +1,17 @@
+K 3 sign -1 B 9
+pairs 432957
+triples 4884561
+hit_ge1 477926
+hit_ge1_commute 477926
+bad_ge1 0
+det_nonzero_ge1 0
+skipped 8489
+worst_bad_ratio 0.0026813031478120186
+worst_bad ('random', 1159384038168184764780275962239, 129, 0, 1, 2, '10')
+hit_lt1 2213758
+bad_lt1 863269
+E_tests 1048276
+E_hits 452819
+E_bad 0
+bad_by_src {'small': 787864, 'climber': 13400, 'random': 46284, 'lifted': 15721}
+hit_ge1_by_src {'lifted': 477926}

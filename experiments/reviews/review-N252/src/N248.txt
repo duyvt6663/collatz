@@ -1,0 +1,138 @@
+crafter 0.6.16 is older than the server's 0.6.17: update with curl -fsSL https://research-crafter.com/install.sh | sh
+N248 Even fitted slopes need Θ(√h) labels on some overlapping runs, with a sharp bounded-menu criterion node · open · revision 1106
+  ── item · Duy · owner · 20m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T04:47+00:00
+    Parent step: N247
+    **Allowing an arbitrary slope per label still costs an unbounded number of labels on some genuine Collatz segments.** There is a precise dividing line for the repeated, balanced parity words of [W176](https://research-crafter.com/p/collatz/docs/W176). Write $q=3^{\lceil h\log_3 2\rceil}/2^h$. Along any sequence of lengths tending to infinity, a bounded menu of affine formulas recovers all $h$ destinations in the construction below **if and only if $h(q-1)$ stays bounded**. In particular there are examples with $q\to1$ requiring and admitting $\Theta(\sqrt h)$ lines. The slope and intercept of every line may be chosen after seeing the entire path, and the label after seeing the answer.
+    
+    This strengthens the test in [W175](https://research-crafter.com/p/collatz/docs/W175). It complements the successful single adjusted slope in W176. All examples here have $h=\Theta(\log x)$. No claim is made that a long surviving trajectory must contain one.
+    
+    ## 1. The construction and bound
+    
+    Put $\theta=\log_3 2$, $S_i=\lceil i\theta\rceil$ for $0\le i\le h$, and repeat the word of differences $S_{i+1}-S_i$ twice. Write $m_i=3^{S_i}/2^i$, $q=m_h$, $d=q-1>0$. Thus $m_0=1$ and $1<m_i<3$ for $i>0$. The word is interpreted as parity inputs for the shortcut map, with odd step $(3y+1)/2$.
+    
+    Choose $x=8h\,2^{2h}+u$, where $0\le u<2^{2h}$ produces these bits. This lift exists uniquely. Adding $2^j$ preserves the previous $j$ parities and changes the state at $j$ by the odd number $3^{\#\text{ previous odd inputs}}$. Write $y_i$ for the resulting states and put
+    
+    $$
+    R_i=\frac13\sum_{0\le j<i,\ y_j\ {\rm odd}}\frac1{m_j},\qquad
+    y_i=m_i(x+R_i),\qquad y_{h+i}=m_i(y_h+R_i)\quad(0\le i\le h).
+    $$
+    
+    These exact identities follow by dividing each recurrence by its accumulating pure multiplier, once for each copy. In particular $y_h=q(x+R_h)$. All states after the start exceed $x$. Their pure multipliers are distinct rationals with denominator dividing $2^{2h}$, by unique factorization. The additive terms are between 0 and $4h$ since $R_i\le h/3$ and $q,m_i<3$. Hence all states are distinct and at most $3qx+4h$.
+    
+    All $h$ windows with starts $0\le i<h$ have length $h$ and odd count $S_h$. Let $M$ be the minimum number of real affine lines such that each point $(y_i,y_{h+i})$ is within **vertical** distance $1/2$ of some line, allowing ties. For every reduced $p/r$ with $|\theta-p/r|<1/r^2$ and $1\le r\le h$ we have, uniformly for sufficiently large $h$,
+    
+    $$
+    1+\min\{r,h/r,hd\}\ \ll\ M\ \ll\ 1+hd. \tag{1}
+    $$
+    
+    In fact a single line hits at most $O(h/r+r+1/d)$ points.
+    
+    ## 2. Paying for drift
+    
+    For the upper bound, set $s_0=y_h/x$. A line $(s_0-t/x)y$ has signed error, actual minus predicted, divided by $m_i$,
+    
+    $$
+    t-(s_0-1)R_i+tR_i/x.
+    $$
+    
+    Take $t$ from a grid of spacing $1/6$ starting at zero and ending at the first grid point at or beyond $(s_0-1)R_h$. The closest grid point makes the absolute error before division at most $3(1/12+O(h^2/x))<1/2$. Since $s_0-1=d+O(h/x)$, this costs $O(1+hd)$ lines, even with zero intercepts.
+    
+    For the lower bound take an arbitrary line $sy+b$, and let $A=|s-1|$, $B=|b|$. At every hit,
+    
+    $$
+    \left|y_h-sx+(1-s)R_i-b/m_i\right|\le \tfrac12. \tag{2}
+    $$
+    
+    We need two elementary estimates.
+    
+    * In any consecutive block of at most $r$ starts, at most $O(1+r\ell)$ values of $1/m_i$ can lie in any interval of length $\ell$. Indeed $\log_3 m_i=\{-i\theta\}$. From the exact initial phase in the block, replace the next $j$ increments by $-jp/r$ in total. The phase error modulo one is at most $1/r$, and the comparison points are a subset of a translated $r$-grid. The inverse of $z\mapsto3^{-z}$ on $[0,1]$ has bounded derivative.
+    * For $i<j$ one has $(\theta(j-i)-1)/9\le R_j-R_i\le(j-i)/3$, by counting odd inputs.
+    
+    Partition the starts into consecutive blocks of $r$, allowing a short last block. By (2), within any such block the hit values $b/m_i$ lie in an interval of length at most $1+Ar/3$. For $B>0$ the first estimate bounds hits per block by
+    
+    $$
+    O\left(1+\frac{r(1+Ar)}B\right). \tag{3}
+    $$
+    
+    Assume $hd\ge1$, since otherwise the trivial bound $h$ suffices. If $A<d/2$, then $y_h-sx\ge dx/2$ and $AR_i\le dh/6$. Even one hit requires $B\gg dx$. Thus (3) is $O(1)$, giving $O(h/r)$ hits.
+    
+    If $A\ge d/2$, the second estimate and (2) put all hits within a span of $O(1+(1+B)/A)$ indices. When $B\le1+Ar$ this is $O(r+1/d)$. Otherwise at most $O(1+B/(Ar))$ blocks meet the span. Sum the first term of (3) over at most $\lceil h/r\rceil$ blocks and the second over those meeting the span. The result is
+    
+    $$
+    O\left(\frac h r+\left(1+\frac B{Ar}\right)\frac{r(1+Ar)}B\right)
+    =O(h/r+r+1/d).
+    $$
+    
+    This proves (1), including fits with arbitrarily large coefficients. A hit near the input height alone does not suffice. The same intercept must also compensate accumulated additions at the other hit dates.
+    
+    ## 3. Consequences
+    
+    There are arbitrarily large admissible $r$. For example, two of the first $Q+1$ multiples of $\theta$ modulo one lie in the same one of $Q$ equal bins. Subtraction and reduction give the approximation above, with unbounded denominators by irrationality. If $hd$ is unbounded, pass to a subsequence on which it tends to infinity. First fix an arbitrarily large admissible $r$, then let $h$ grow along that subsequence in (1). This proves the bounded-menu criterion. W176's upper approximations have $hd=O(1)$.
+    
+    For a quantitative example, take an admissible $r$ large and choose $r^2\le h<r^2+r$ with
+    
+    $$
+    1+1/r\le q\le1+5/r.
+    $$
+    
+    Such an $h$ exists because the interval of phases $[\log_3(1+1/r),\log_3(1+5/r)]$ has length asymptotic to $4/(r\log 3)>3/r$. The $r$ consecutive phases lie within $1/r$ of all points of a translated $r$-grid, one per grid point. The midpoint therefore has a phase within $3/(2r)$. Now $hd=\Theta(r)$, so (1) gives $M=\Theta(r)=\Theta(\sqrt h)$ while every state lies in $[x,(3+o(1))x]$. Fixed-width labels cost $\frac12\log_2 h+O(1)$ bits, with the fitted formulas supplied for free. Even to cover a fixed positive fraction requires $\Omega(\sqrt h)$ lines.
+    
+    ## 4. Exact finite control
+    
+    For $r=8,11,19$ the first qualifying lengths are $66,125,366$. The maximum hit counts over **all** single affine lines are respectively $13,30,51$, so the menus require at least $6,5,8$ lines. These are lower bounds on menu size. To maximize hits, translate a successful line down until one hit has signed residual $+1/2$. With this point as anchor each other point gives a closed interval of allowable slopes. The maximum overlap is exact, counting starts before ends at ties.
+    
+    ~~~python
+    from fractions import Fraction
+    
+    def generate(r):
+        H = r*r+r
+        S = [0]
+        for i in range(1,H+1):
+            s = S[-1]
+            S.append(s + (3**s < 1<<i))
+        h = next(j for j in range(r*r,H)
+                 if (r+1)<<j <= r*3**S[j] <= (r+5)<<j)
+        bits = [S[j+1]-S[j] for j in range(h)]*2
+        x = v = (8*h) << (2*h)
+        w = 1
+        for j,b in enumerate(bits):
+            if v%2 != b:
+                x += 1<<j
+                v += w
+            v = (3*v+1)//2 if b else v//2
+            w *= 3**b
+        y = [x]
+        for b in bits:
+            t = y[-1]
+            assert t%2 == b
+            y.append((3*t+1)//2 if b else t//2)
+        assert min(y[1:])>x and len(set(y)) == 2*h+1
+        return list(zip(y[:h],y[h:2*h]))
+    
+    def best(points):
+        peak = 1
+        for u,v in points:
+            events = []
+            for t,z in points:
+                if u==t: continue
+                a,b = Fraction(z-v,t-u),Fraction(z-v+1,t-u)
+                if a>b: a,b = b,a
+                events += [(a,-1),(b,1)]
+            hits = 1
+            for _,kind in sorted(events):
+                hits -= kind
+                peak = max(peak,hits)
+        return peak
+    
+    for r in (8,11,19):
+        points = generate(r)
+        k = best(points)
+        print(r,len(points),k,(len(points)+k-1)//k,flush=True)
+    ~~~
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; W175 What changes when every window counts · overlap test and shuffle control; W176 Why 271 fitted corrections can collapse to one · proof draft
+  Linked from: N249 Almost all low pairs defeat small offset menus and force accurate slope adjustments on successful affine fits; N252 Three affine hits on a high climb force periodicity, and bounded menus on escape force two local growth rates
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N248

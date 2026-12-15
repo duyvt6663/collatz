@@ -1,0 +1,11 @@
+crafter 0.6.16 is older than the server's 0.6.17: update with curl -fsSL https://research-crafter.com/install.sh | sh
+N247 Linearly many corrections on overlapping windows can collapse to one after a tiny slope change node · open · revision 1106
+  ── item · Duy · owner · 25m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T04:41+00:00
+    Parent step: N245
+    [W176](https://research-crafter.com/p/collatz/docs/W176) An explicit family of distinct positive segments above their starts has h windows with identical length h and odd count. Fitting at the natural slope requires ≥ceil(h/128) additive constants. Moving the slope by O(h/x) allows one affine rule with rounding. This is an in-sample control over O(log x) steps, not the power-length regime. The largest exact example went from 271 offsets to one.
+    Ideas: I12
+  Links: I12 Integral points and first descent across all path lengths; W176 Why 271 fitted corrections can collapse to one · proof draft
+  Linked from: I12 Integral points and first descent across all path lengths
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N247

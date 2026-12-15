@@ -1,0 +1,33 @@
+== (1) reality control, shared model, author n = floor(log_B(Y/(6(x+1)))) ==
+3x+1 climber 2^60-1: x bits=60 h=60 log2(Y/x)=35.1 n=10 hit triples 103/120; menu <= ceil(n/2), triples exist; bound (2) gives M >= 1; log n/log a = 5.00
+3x+1 climber 2^100-1: x bits=100 h=100 log2(Y/x)=58.5 n=17 hit triples 584/680; menu <= ceil(n/2), triples exist; bound (2) gives M >= 1; log n/log a = 6.15
+3x+1 climber 2^200-1: x bits=200 h=200 log2(Y/x)=117.0 n=36 hit triples 2917/7140; menu <= ceil(n/2), triples exist; bound (2) gives M >= 1; log n/log a = 7.78
+3x+1 climber 2^400-1: x bits=400 h=400 log2(Y/x)=234.0 n=72 hit triples 12707/59640; menu <= ceil(n/2), triples exist; bound (2) gives M >= 1; log n/log a = 9.29
+3x+1 glide 2788008987 at its peak: x bits=32 h=319 log2(Y/x)=13.8 n=3 hit triples 1/1; menu <= ceil(n/2), triples exist; bound (2) gives M >= 1; log n/log a = 2.39
+3x+1 random 256-bit seed at its peak: x=95097065754048712493019462230827768523616324208853691743435754128633565197369 h=4 Y/x=1.69: n<3, nothing to test
+3x+1 random 256-bit seed at its peak: x=24860351219264002510127502876930881678393989031736188690584879294552619323435 h=2 Y/x=2.25: n<3, nothing to test
+3x+1 random 256-bit seed at its peak: x=63806912798634571738808025034475386892157271856625203989141421814633861828825 h=4 Y/x=1.69: n<3, nothing to test
+3x+1 random 256-bit seed at its peak: x=73021492421532667060410026606111736389590672304807578143368807500707988851239 h=6 Y/x=3.8: n<3, nothing to test
+3x-1 climber 2^60-1: x=1152921504606846975 h=60 Y/x=0.000179: n<3, nothing to test
+3x-1 climber 2^200-1: x=1606938044258990275541962092341162602522202993782792835301375 h=200 Y/x=3.21e-13: n<3, nothing to test
+5x+1 seed 7 (believed divergent): x bits=3 h=300 log2(Y/x)=39.1 n=7 hit triples 2/35; menu <= ceil(n/2), triples exist; bound (2) gives M >= 1; log n/log a = 2.31
+5x+1 seed 7 (believed divergent): x bits=3 h=600 log2(Y/x)=85.1 n=17 hit triples 21/680; menu <= ceil(n/2), triples exist; bound (2) gives M >= 2; log n/log a = 3.36
+5x+1 seed 7 (believed divergent): x bits=3 h=1000 log2(Y/x)=149.5 n=31 hit triples 52/4495; menu <= ceil(n/2), triples exist; bound (2) gives M >= 2; log n/log a = 4.08
+5x+1 seed 7 (believed divergent): x bits=3 h=1500 log2(Y/x)=234.6 n=49 hit triples 79/18424; menu <= ceil(n/2), triples exist; bound (2) gives M >= 2; log n/log a = 4.62
+== (2) inversion of (2) for a fixed seed ==
+x=1 n=1e+01: smallest M allowed 1, log n/log(log2 3) = 5.0
+x=1 n=1e+02: smallest M allowed 3, log n/log(log2 3) = 10.0
+x=1 n=1e+03: smallest M allowed 6, log n/log(log2 3) = 15.0
+x=1 n=1e+06: smallest M allowed 19, log n/log(log2 3) = 30.0
+x=1 n=1e+09: smallest M allowed 33, log n/log(log2 3) = 45.0
+x=1 n=1e+18: smallest M allowed 76, log n/log(log2 3) = 90.0
+x=2^60 n=1e+01: smallest M allowed 1, log n/log(log2 3) = 5.0
+x=2^60 n=1e+02: smallest M allowed 2, log n/log(log2 3) = 10.0
+x=2^60 n=1e+03: smallest M allowed 5, log n/log(log2 3) = 15.0
+x=2^60 n=1e+06: smallest M allowed 18, log n/log(log2 3) = 30.0
+x=2^60 n=1e+09: smallest M allowed 32, log n/log(log2 3) = 45.0
+x=2^60 n=1e+18: smallest M allowed 76, log n/log(log2 3) = 90.0
+== (3) size bound l <= log2(x+1) + f a + alpha p on maximal periodic runs ==
+runs checked 509834; max of l - bound = -1.585 (must be <= 0)
+== (4) section 4 algebra ==
+(A,B,C) cases 3038; F_C(a)=b exactly when AC=CB in all; equalities 150; intercept formula verified

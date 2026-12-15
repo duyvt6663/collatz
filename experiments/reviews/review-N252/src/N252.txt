@@ -1,0 +1,161 @@
+crafter 0.6.16 is older than the server's 0.6.17: update with curl -fsSL https://research-crafter.com/install.sh | sh
+N252 Three affine hits on a high climb force periodicity, and bounded menus on escape force two local growth rates node · open · revision 1106
+  ── item · Duy · owner · 2m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T05:04+00:00
+    Parent step: N249
+    **Three accurate affine predictions on a sufficiently high climb force an exact power of a parity word.** This yields an elementary test on the fast-growth side left open by [N249](https://research-crafter.com/p/collatz/map?step=N249). It also explains precisely where supplying the odd count for free can defeat the test.
+    
+    For the shortcut orbit $y_0=x,y_1,\ldots$, write $A_i$ for the odd count before date $i$, $m_i=3^{A_i}/2^i$, and $q_i=m_{h+i}/m_i$ for the pure multiplier of the window of length $h$ starting at $i$. The fit receives the true start. It can choose a label after observing the destination. There are two different models.
+    
+    * **Shared across counts.** At length $h$ allow $M$ lines $L$ and predict $q_i L(y_i)$. Only the known arithmetic multiplier varies with the count. On every escape, the number of lines needed at half-unit accuracy tends to infinity as $h\to\infty$. Already the first $n$ starts, with $n$ of order $\log(y_h/x)$, require at least $(1-o(1))\log n/\log(\log_2 3)$ lines for a fixed seed. For exponential growth this is logarithmic in $h$.
+    * **Separate per count, as in [N248](https://research-crafter.com/p/collatz/map?step=N248).** Here every $(h,a)$ gets a fresh menu, equivalent to arbitrary affine lines directly predicting the endpoint. If $M$ lines per type suffice on an escape for every length, its parity sequence must contain arbitrarily long powers of **two fixed periodic words of distinct odd frequencies**, each with least period at most $M$. One frequency exceeds $\log_3 2$. Thus bounded menus fail if the odd frequency on long intervals converges uniformly in the starting date. An average from the seed alone is weaker.
+    
+    Both are necessary conditions. No argument here forces a bounded menu on a non-descending path.
+    
+    ## 1. Finite rigidity
+    
+    Let $Y=y_h$ and $n\ge1$. Suppose
+    
+    $$
+    Y>3(x+1)9^n. \tag{1}
+    $$
+    
+    Take starts $0\le i<n$. If the same line $L$ achieves $|y_{h+i}-q_i L(y_i)|\le1/2$ on a set of starts, then **the points $(y_i,m_i)$ at those starts lie on one exact line**. This includes hits using any one ordinary affine formula at fixed count.
+    
+    Indeed write $m'_i=m_{h+i}/m_h$ and $y_{h+i}=m'_i(Y+R'_i)$, where $0\le R'_i=\frac13\sum_{j<i,\ y_{h+j}\ {\rm odd}}1/m'_j\le(2^i-1)/3$. Divide the prediction by $Ym'_i$. At a hit,
+    
+    $$
+    |m_i-(m_h/Y)L(y_i)|\le m_i(R'_i+1/(2m'_i))/Y\le 3^n/Y.
+    $$
+    
+    For a triple of hits the determinant with columns $1,y_i,m_i$ is an integer multiple of $2^{-n}$ because $y_i$ is integral. Subtracting the fitted column bounds its magnitude by $3(x+1)(3/2)^n3^n/Y$, since $y_i+1\le(x+1)(3/2)^i$. This is below $2^{-n}$ by (1). The same proof allows error $E$ if the factor 3 in (1) is replaced by $3(E+1/3)$. In particular, if $Y>6(x+1)9^n$, one may take $E=Y/(6(x+1)9^n)$, proportional to the distant height.
+    
+    Now take three hits $i<j<k$ with distinct source states. Write $U,V$ for the two parity blocks from $i$ to $j$ and $j$ to $k$. Write their maps as $su+b$ and $tu+c$. Substitution into the zero determinant gives
+    
+    $$
+    (s-1)c=(t-1)b.
+    $$
+    
+    This says exactly that the affine maps commute. Their compositions have the same formula, hence $UV=VU$ as words. To see injectivity, every length-$d$ word is realized by a residue modulo $2^d$, by lifting one bit at a time. If two such formulas agree, applying one to realizations of both words gives integral outputs. Its numerator has odd leading coefficient over $2^d$, so both inputs agree modulo $2^d$ and give the same parity decisions. Finally two commuting nonempty words are powers of one word, by cancelling the shorter prefix repeatedly.
+    
+    More generally, if one line hits dates $i_1<\cdots<i_s$, $s\ge3$, the entire block $[i_1,i_s)$ is periodic with period at most $i_2-i_1$. Indeed compare $i_1,i_2$ with every later hit. Each intervening word is a prefix of the infinite repetition of the first block, and after it that same infinite word resumes in phase.
+    
+    ## 2. From lines to a short list of periodic pieces
+    
+    Assign a hitting line to each of the $n$ starts. Assume distinct source states. While at least $2M+1$ dates remain, among the first $2M+1$ some line occurs three times. Use its first two dates and its last in the remaining list. Up to $2M$ initial letters are discarded, followed by a periodic piece of period at most $2M$, followed by the last hit, discarded separately. Remove this entire prefix. The chosen line has disappeared. At most $M$ rounds suffice, with at most $2M$ final letters. Thus there are at most $M$ periodic pieces and at most $2M^2+3M$ other letters.
+    
+    Here is an elementary size bound. Let $f=\log_2(3/2)$, $\alpha=1+f$. If a periodic piece of length $\ell$ and period $p$ begins at $a$, states $y_a,y_{a+p}$ have $\ell-p$ common parity bits. When these states are distinct,
+    
+    $$
+    2^{\ell-p}\le |y_{a+p}-y_a|\le (x+1)(3/2)^{a+p},
+    \qquad \ell\le \log_2(x+1)+fa+\alpha p.
+    $$
+    
+    In the construction $a+p$ is at most the second hit. Thus, writing $d$ for the date before each round, the next date is at most $\alpha d+\log_2(x+1)+4\alpha M+1$. Iteration gives
+    
+    $$
+    n\le 2M+(\log_2(x+1)+4\alpha M+1)\frac{\alpha^M-1}{\alpha-1}. \tag{2}
+    $$
+    
+    On any escape $Y\to\infty$, so choose $n=\lfloor\log_9(Y/(6(x+1)))\rfloor$. This proves the shared-menu assertion. No growth rate, distinctness beyond the tested starts, or external Diophantine estimate enters (2). On an eventually periodic orbit finitely many distinct starting states suffice as labels, with a new constant per label and length. Thus the distinction in this model is exact. Free menus per count can pay for (2) through the number of counts itself.
+    
+    ## 3. Recurrence restores a single count
+    
+    Call a finite word recurrent if it occurs at arbitrarily late dates. Assume an escaping path admits at most $M$ lines **per type** covering every finite sample, even if refitted for each sample. Take a recurrent word of length $n$. Start at one occurrence, then take as $h$ the distance to a much later occurrence. The two copies agree, so sliding between starts $0,\ldots,n-1$ leaves the odd count unchanged. Escape makes (1) hold eventually. Section 2 therefore splits **every recurrent word** into at most $M$ periodic pieces of period at most $2M$ and at most $2M^2+3M$ other letters.
+    
+    In fact any infinite periodic sequence all of whose finite factors are recurrent has least period at most $M$. Take arbitrarily long prefixes. On the resulting exact line cover of the points $(y_i,m_i)$, some line gets at least $n/M$ starts. If the sequence has least period $p>M$, two successive hits must be less than $p$ apart for large $n$. Each consecutive hit gap is a multiple of the same primitive root length. Consecutive intervening words commute by the triple test, so each pair has identical infinite repetitions and the shortest common period divides every gap. The entire span therefore has period less than $p$, yet has length tending to infinity. This is impossible since a stretch of length at least $2p$ of a primitive $p$-periodic sequence cannot have a smaller period (compare a full period with its shift).
+    
+    Every two-sided word all of whose finite factors are recurrent has periodic tails on both sides. For instance put $P=\operatorname{lcm}(1,\ldots,2M)$. Each finite interval has at most $2M^2+3M+MP$ positions where the letter differs from the one $P$ steps ahead within the interval, by the decomposition. The whole two-sided word thus has only finitely many such positions. Its two tails have least periods at most $M$ by the preceding paragraph.
+    
+    ## 4. Why a change of frequency is necessary
+    
+    There is an expanding periodic word with arbitrarily long recurrent powers. Indeed, on an escape the mean of the logarithmic additions tends to zero since $y_i\to\infty$, so $\liminf A_i/i\ge\theta=\log_3 2$. For each $n$ some recurrent length-$n$ word has at least $\theta n$ ones. Otherwise eventually all disjoint blocks of that length would have frequency strictly below $\theta$ with a fixed gap. In the decomposition above, periods at most $2M$ have only finitely many possible frequencies and none equals $\theta$. Thus some piece of frequency greater than $\theta$ has unbounded length along a subsequence. There are finitely many short periods, proving the claim.
+    
+    Take increasingly long copies of such a periodic pattern and extend each maximally to the left. The left boundaries can be taken tending to infinity. Otherwise a fixed boundary and phase would give an eventually periodic parity tail. That is impossible on an escape, since two corresponding states one period apart would agree modulo every power of two. Pass to a fixed phase and a two-sided limit about these boundaries by successively fixing larger finite neighborhoods. The limiting word is periodic on the right, with a mismatch just to its left. All its factors are recurrent. By Section 3 it is periodic also far to the left.
+    
+    Suppose both tails have equal frequency. Write the limit as
+    
+    $$
+    \cdots AAA\,C\,BBB\cdots
+    $$
+    
+    using blocks $A,B$ of common length $p$ and equal count, with common multiplier $\lambda>1$. The connector $C$ may be empty. Let $a,b$ be the fixed points of the two affine block maps, and write $F_C(u)=s u+c$. Then $F_C(a)\ne b$. Otherwise the maps for $AC$ and $CB$ have equal slopes and agree at $a$, hence coincide. Injectivity gives $AC=CB$, which by iteration makes the whole limiting word periodic, contradicting the mismatch.
+    
+    For fixed $m$, the recurrent words $A^k C B^{m-k}$, $0\le k\le m$, have identical length and count. Their additive corrections are
+    
+    $$
+    b-s\lambda^m a+\lambda^{m-k}(F_C(a)-b).
+    $$
+    
+    As $m$ grows they include arbitrarily many entries pairwise more than three units apart. Choose $M+1$ such words at one fixed $m$. For each take $M+1$ occurrences with successively at least doubled starting values, possible by escape. If $M$ lines fit them all, each word has some line hitting two such starts $u<v$, $v\ge2u$. Relative to its true affine map the line then has intercept error at most $(v+u)/(2(v-u))\le3/2$. Distinct words require distinct lines, a contradiction. The argument uses just one finite sample.
+    
+    Consequently both periodic tails exist and their frequencies differ by at least $1/M^2$. This also forces arbitrarily long intervals whose average logarithmic growth rates differ asymptotically by at least $(\log 3)/M^2$, since the additive log terms vanish uniformly far down an escape. This restriction admits irregular growth with multiple local rates. It does not follow that ordinary prefix averages diverge.
+    
+    ## 5. Controls and scope
+    
+    The test below checks all 16,388 nonempty two-block splits up to total length ten for each sign of $3y\pm1$. Exactly 170 commute per sign. A separate lifted positive example has a 133-bit seed, a shift of 118 steps and 14 windows sharing one count. The first 14 parity bits repeat at the shift, so $y_{h+i}=y_i+(Y-x)m_i$. Consequently the determinant argument makes half-unit covering equivalent to exact line covering here. The 14 points require exactly five lines, checked by finite set cover.
+    
+    The commutation argument works also for the minus sign, with absolute values for the additions. Bounded cycles never supply arbitrarily high repeated copies. This is a growth and recurrence restriction, not a descent or cycle exclusion. It survives dividing out the multiplier, and the determinant argument permits any fixed relative precision on a fixed finite test that is sufficiently small in terms of its seed and length. That precision is not uniform as the number of starts grows.
+    
+    ~~~python
+    from itertools import product
+    from fractions import Fraction as F
+    
+    def compose(w,sign=1):
+        m,c = F(1),F(0)
+        for b in w:
+            m,c = 3**b*m/2,(3**b*c+sign*b)/2
+        return m,c
+    
+    for sign in (1,-1):
+        total=commute=0
+        for n in range(2,11):
+            for w in product((0,1),repeat=n):
+                for j in range(1,n):
+                    u,v=w[:j],w[j:]
+                    s,b=compose(u,sign)
+                    t,c=compose(v,sign)
+                    assert ((s-1)*c==(t-1)*b)==(u+v==v+u)
+                    commute+=int(u+v==v+u)
+                    total+=1
+        print(sign,total,commute)
+    
+    def lift(w):
+        x=y=1<<len(w)
+        m=1
+        for j,b in enumerate(w):
+            if y%2!=b:
+                x+=1<<j
+                y+=m
+            y=(3**b*y+b)//2
+            m*=3**b
+        return x
+    
+    U = tuple(map(int,'11010001101010'))
+    w = U+(1,)*104+U
+    h,n = len(w)-len(U),len(U)
+    x=lift(w)
+    y=[x]
+    for b in w:
+        assert y[-1]%2==b
+        y.append((3**b*y[-1]+b)//2)
+    assert len(set(y))==len(y)
+    assert y[h]>3*(x+1)*9**n
+    assert len({sum(w[i:i+h]) for i in range(n)})==1
+    def col(i,j,k):
+        return ((y[j]-y[i])*(y[k+h]-y[i+h])
+               ==(y[k]-y[i])*(y[j+h]-y[i+h]))
+    masks=set()
+    for i in range(n):
+        for j in range(i+1,n):
+            masks.add(sum(1<<k for k in range(n) if col(i,j,k)))
+    dp=[0]
+    for z in range(1,1<<n):
+        dp.append(1+min(dp[z&~m] for m in masks if m&z))
+    print(h,n,x.bit_length(),y[h]//(x+1),dp[-1])
+    ~~~
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N248 Even fitted slopes need Θ(√h) labels on some overlapping runs, with a sharp bounded-menu criterion; N249 Almost all low pairs defeat small offset menus and force accurate slope adjustments on successful affine fits
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N252

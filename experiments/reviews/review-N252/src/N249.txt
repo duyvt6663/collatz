@@ -1,0 +1,136 @@
+crafter 0.6.16 is older than the server's 0.6.17: update with curl -fsSL https://research-crafter.com/install.sh | sh
+N249 Almost all low pairs defeat small offset menus and force accurate slope adjustments on successful affine fits node · open · revision 1106
+  ── item · Duy · owner · 16m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T04:50+00:00
+    Parent step: N248
+    **A small menu of additive corrections fails on almost every pair of low dates. A small menu of affine lines can succeed only by learning the accumulated additions to high relative precision.** This applies to arbitrary shortcut paths in the many-low-date regime of [W171](https://research-crafter.com/p/collatz/docs/W171), with no distinctness assumption or height ceiling. The fitted menu can change with both length and odd count. The label can be assigned after seeing the destination.
+    
+    ## 1. All low pairs
+    
+    Let $y_0,\ldots,y_N\ge x$ be any shortcut Collatz segment, $N\le x^{0.34}$. Suppose at least $K\ge x^{0.333}/(\log x)^A$ dates are low, meaning $y_i\le Y=x^{1.04}$, with $A\ge0$ fixed. Use $K$ for the actual count. Choose uniformly among the $\binom K2$ pairs $i<j$ of low dates. The pair has type $(h,a)$ where $h=j-i$ and $a$ counts odd inputs in $[i,j)$. Write
+    
+    $$
+    q=3^a/2^h,\qquad J_{ij}=y_j/y_i=q e^{W_{ij}},\qquad
+    W_{ij}=\sum_{i\le k<j,\ y_k\ {\rm odd}}\log(1+1/(3y_k)).
+    $$
+    
+    For each type supply at most $M$ formulas $sy_i+b$. A hit allows absolute error up to $x^{0.02}$, hence includes half-unit rounding. Uniformly in the menus,
+    
+    * If all slopes are fixed at $q$, the hit fraction is at most
+    $$
+    O_A\left(M x^{-0.006}(\log x)^{2A+1}+x^{-0.007}(\log x)^A\right). \tag{1}
+    $$
+    Thus covering any fixed positive fraction costs at least $(0.006-o(1))\log_2 x$ fixed-width label bits, even with the type and menus free. In particular some **single** type needs that many bits to cover all its windows.
+    * Allow arbitrary slopes and intercepts. Outside a fraction bounded by (1) with the second exponent changed from $-0.007$ to $-0.004$, **every hitting formula** satisfies
+    $$
+    \left|\frac{s-q}{J_{ij}-q}-1\right|\le x^{-0.003}. \tag{2}
+    $$
+    Thus a small menu must predict the small correction to the slope on most of the pairs it covers if coverage has positive density. This is a necessary condition. It leaves open whether $W_{ij}$ actually concentrates so tightly at fixed type.
+    
+    ## 2. A quantitative test for any segment
+    
+    Take an integer $1\le H\le N$, error tolerance $E$, and $0<g\le1$ such that
+    
+    $$
+    |b\log 3-t\log 2|\ge g \quad(1\le t\le H,\ 0\le b\le t),\qquad H/(3x)\le g/2.
+    $$
+    
+    For starts $i<i'$ at distance at most $H$, applying the exact multiplier identity between them gives $|\log(y_{i'}/y_i)|\ge g/2$. Consequently
+    
+    $$
+    |y_i-y_{i'}|\ge(g/4)\max(y_i,y_{i'}).
+    $$
+    
+    Now compare two windows of the same type with these starts. Write $J,J'$ for their endpoint ratios. Sliding changes $W$ by a difference of two nonnegative sums of at most $H$ terms each, so $|J'/J-1|\le e^{H/(3x)}-1\le H/x$. If the same line hits both, subtract the two residuals. This yields
+    
+    $$
+    |J-s|\,|y_i-y_{i'}|\le 2E+|J'-J|y_{i'},\qquad
+    |1-s/J|\le T:=\frac{4(2E+H)}{xg}. \tag{3}
+    $$
+    
+    The second inequality uses $J\max(y_i,y_{i'})\ge y_j\ge x$. The same bound holds at the other hit. This step permits an arbitrary intercept, of either sign.
+    
+    Partition the starts into blocks of $H$ dates. For each type, line and block, at most one hit can violate (3). There are $O(N\log x)$ types with low endpoints, since $|\log J|\le0.04\log x$ and $0\le W\le N/(3x)$. Thus the fraction of low pairs with even one hit violating (3) is
+    
+    $$
+    O\left(\frac{MN^2\log x}{HK^2}\right). \tag{4}
+    $$
+    
+    There is a second elementary estimate. For any $U\ge0$, the fraction with $W_{ij}\le U$ is
+    
+    $$
+    O\left(\frac{YU+1+\log(Y/x)}K\right). \tag{5}
+    $$
+    
+    Indeed, group each odd input $v$ in the window with the consecutive even inputs immediately preceding it, stopping at the left boundary. If there are $c$ low even inputs in that group, then $2^cv\le Y$ whenever the group has a low input. The odd term contributes at least $1/(4v)\ge 2^c/(4Y)\ge(c+1)/(4Y)$. A terminal run of even inputs contains at most $1+\log_2(Y/x)$ low inputs. Hence the number of low dates in $[i,j)$ is at most $4YW_{ij}+1+\log_2(Y/x)$. This bounds the rank distance between the two low dates, proving (5).
+    
+    ## 3. Parameters and the two entrances
+    
+    Use [Lagarias, Lemma 2.2(1), equation (2.4)](https://arxiv.org/pdf/math/0512006#page=10), giving $|\log_3 2-b/t|\ge t^{-14.3}/1200$. Take
+    
+    $$
+    H=\lfloor x^{0.02}\rfloor,\quad g=(\log 3)H^{-13.3}/1200,\quad E=x^{0.02}.
+    $$
+    
+    Then $H/(3x)=o(g)$, $T=O(x^{-0.714})$ and (4) is the first term in (1). For fixed slope $q$, (3) forces $1-e^{-W}\le T$, hence $W\le2T$ for large $x$. Substituting $U=2T$ in (5) gives the second term. For (2), discard $W\le 2Tx^{0.003}$ instead. On all remaining pairs $J-q=J(1-e^{-W})\ge JW/2$, which proves (2) and the modified exception estimate.
+    
+    **Conditional survived-drop application.** Assume the recent [Chudnovsky preprint, Corollary 11.5](https://arxiv.org/pdf/2610.28079#page=46), not independently verified here. If the segment begins at $x$ and survives a pure multiplier below one by time $N$, the identity from the start forces accumulated $W\gg N^{-2.00005}\ge x^{-0.680017}$. Inputs above $Y$ contribute at most $N/(3Y)\le x^{-0.70}/3$. Each low input contributes at most $1/(3x)$, so $K\ge x^{0.3199}$ eventually. Now take $H=\lfloor x^{0.09}\rfloor$ and $g=c H^{-2.00005}$ for a sufficiently small positive constant $c$ from the same assumption. Keeping $E=x^{0.02}$ gives $T=O(x^{-0.7299955})$. For fixed slopes the hit fraction is
+    
+    $$
+    O(M x^{-0.0498}\log x+x^{-0.0098955}).
+    $$
+    
+    This branch explicitly needs the stronger exponent. The many-low-date result (1) uses only the older bound.
+    
+    ## 4. Exact check on W175
+    
+    For [W175](https://research-crafter.com/p/collatz/docs/W175)'s 332 windows of length 44, maximizing separately for each odd count, one fixed-slope offset per count covers **52**, and one fully fitted affine line per count covers **92**. That still leaves 240 misses. At count 27 the optimum rises from 8 to 14 of 81. These are finite half-unit optima with no train/test split. They do not come from the asymptotic estimates.
+    
+    The affine sweep translates a feasible line downward until an anchor has residual $+1/2$, then counts overlaps of the closed slope intervals allowed by the other points, as in [N248](https://research-crafter.com/p/collatz/map?step=N248).
+    
+    ~~~python
+    from collections import defaultdict
+    from fractions import Fraction
+    
+    def check(points, q):
+        offsets = sorted(z-q*t for t,z in points)
+        fixed = max(sum(u <= v <= u+1 for v in offsets) for u in offsets)
+        peak = 1
+        for u,v in points:
+            events = []
+            for t,z in points:
+                if u == t: continue
+                a,b = Fraction(z-v,t-u),Fraction(z-v+1,t-u)
+                if a>b: a,b = b,a
+                events += [(a,-1),(b,1)]
+            hits = 1
+            for _,kind in sorted(events):
+                hits -= kind
+                peak = max(peak,hits)
+        return fixed,peak
+    
+    x = 63728127
+    y = [x]
+    while y[-1] >= x:
+        t = y[-1]
+        y.append((3*t+1)//2 if t%2 else t//2)
+    h = 44
+    assert len(y) == 377
+    groups = defaultdict(list)
+    for i in range(len(y)-1-h):
+        a = sum(t%2 for t in y[i:i+h])
+        groups[a].append((y[i], y[i+h]))
+    totals = [0,0,0]
+    for a,points in sorted(groups.items()):
+        q = Fraction(3**a,1<<h)
+        row = [len(points),*check(points,q)]
+        print(a,*row)
+        totals = [u+v for u,v in zip(totals,row)]
+    print(totals)
+    ~~~
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N248 Even fitted slopes need Θ(√h) labels on some overlapping runs, with a sharp bounded-menu criterion; W171 Three rounded maps recover integer endpoints while the parity words differ · proof draft; W175 What changes when every window counts · overlap test and shuffle control
+  Linked from: N252 Three affine hits on a high climb force periodicity, and bounded menus on escape force two local growth rates
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N249

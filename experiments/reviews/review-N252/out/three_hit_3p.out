@@ -1,0 +1,15 @@
+K 3 sign 1 B 9
+pairs 31526
+triples 2551314
+hit_ge1 632419
+hit_ge1_commute 632419
+bad_ge1 0
+det_nonzero_ge1 0
+skipped 0
+worst_bad_ratio 0.0
+worst_bad None
+hit_lt1 514261
+bad_lt1 0
+E_tests 1253981
+E_hits 597207
+E_bad 0

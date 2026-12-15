@@ -1,0 +1,17 @@
+K 5 sign 1 B 25
+pairs 154486
+triples 6959012
+hit_ge1 422071
+hit_ge1_commute 422071
+bad_ge1 0
+det_nonzero_ge1 0
+skipped 0
+worst_bad_ratio 0.0004208359375
+worst_bad ('climber', 65535, 70, 0, 1, 2, '10')
+hit_lt1 827244
+bad_lt1 31459
+E_tests 0
+E_hits 0
+E_bad 0
+bad_by_src {'small': 12582, 'climber': 3989, 'random': 13052, 'lifted': 1836}
+hit_ge1_by_src {'small': 36964, 'climber': 18233, 'random': 256799, 'lifted': 110075}

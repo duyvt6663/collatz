@@ -1,0 +1,9 @@
+== (a) normalisation control ==
+3x+1 2^60-1: n=10; single line L(u)=u: worst relative error 8.67e-19; 1/x = 8.67e-19; relative tolerance allowed by the determinant 1/(6(x+1)9^n) = 4.15e-29
+3x+1 2^200-1: n=36; single line L(u)=u: worst relative error 6.22e-61; 1/x = 6.22e-61; relative tolerance allowed by the determinant 1/(6(x+1)9^n) = 4.6e-96
+3x-1 2^100+1: n=17; single line L(u)=u: worst relative error 7.89e-31; 1/x = 7.89e-31; relative tolerance allowed by the determinant 1/(6(x+1)9^n) = 7.88e-48
+5x+1 seed 7: n=31; single line L(u)=u: worst relative error 0.0686; 1/x = 0.143; relative tolerance allowed by the determinant 1/(6(x+1)25^n) = 9.61e-46
+N252 lifted example: n=17; single line L(u)=u: worst relative error 2.21e-39; 1/x = 1.55e-40; relative tolerance allowed by the determinant 1/(6(x+1)9^n) = 1.55e-57
+== (b) destination controls ==
+envelope: triples above threshold 6733, line-hit 339, hit but non-commuting 0
+permute: triples above threshold 6733, line-hit 1, hit but non-commuting 0
