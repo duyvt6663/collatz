@@ -1,0 +1,7 @@
+3n+1 B 6 {'levels': 38, 'trips_max': 17, 'batches': 43, 'minQexcess': 0.5679012345679012, 'mininc': 0.20529743177162582, 'maxforbid': 0, 'cases': {'00': 0, '10': 5, '11': 38}, 'min_ratio_diff_B400': 29.166666666666668, 'fail_d': 0, 'bound': 13.72}
+3n+1 B 8 {'levels': 23, 'trips_max': 14, 'batches': 23, 'minQexcess': 1.2325102880658436, 'mininc': 0.2076642754392088, 'maxforbid': 0, 'cases': {'00': 0, '10': 4, '11': 19}, 'min_ratio_diff_B400': 42.3828125, 'fail_d': 0, 'bound': 13.96}
+3n+1 B 12 {'levels': 1, 'trips_max': 12, 'batches': 1, 'minQexcess': 9.302383136220758, 'mininc': 0.33717628393620286, 'maxforbid': 0, 'cases': {'00': 0, '10': 0, '11': 1}, 'min_ratio_diff_B400': 146.8904435634613, 'fail_d': 0, 'bound': 14.440000000000001}
+3n-1 B 6 {'levels': 56, 'trips_max': 11, 'batches': 56, 'minQexcess': None, 'mininc': 0.18497631910221454, 'maxforbid': 0, 'cases': {'00': 0, '10': 7, '11': 49}, 'min_ratio_diff_B400': 29.166666666666668, 'fail_d': 0, 'bound': 13.72}
+3n-1 B 8 {'levels': 8, 'trips_max': 9, 'batches': 8, 'minQexcess': None, 'mininc': 0.18497631910221454, 'maxforbid': 0, 'cases': {'00': 1, '10': 2, '11': 5}, 'min_ratio_diff_B400': 51.37939453125, 'fail_d': 0, 'bound': 13.96}
+3n-1 B 12 {'levels': 0, 'trips_max': 11, 'batches': 0, 'minQexcess': None, 'mininc': None, 'maxforbid': 0, 'cases': {'00': 0, '10': 0, '11': 0}, 'min_ratio_diff_B400': None, 'fail_d': 0, 'bound': 14.440000000000001}
+python3 -I partner_choice.py  0.85s user 0.02s system 77% cpu 1.119 total

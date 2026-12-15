@@ -1,0 +1,10 @@
+first descent at step 376 value 49521089
+windows 332 counts {23: 5, 24: 8, 25: 33, 26: 75, 27: 81, 28: 52, 29: 36, 30: 20, 31: 10, 32: 6, 33: 1, 34: 3, 35: 2}
+one constant per count: hits 52 misses 280
+one extra bit (2 constants per count, labels chosen after the fact): hits 90 misses 242
+two extra bits (4 constants per count): hits 151 misses 181
+menu sizes needed per count {23: 3, 24: 3, 25: 11, 26: 17, 27: 22, 28: 28, 29: 22, 30: 17, 31: 9, 32: 6, 33: 1, 34: 3, 35: 2} max 28
+count 27 n 81 corrections range 2.256 .. 44.607 best single interval 8
+count 28 n 52 corrections range 3.884 .. 132.091 best single interval 4
+N246-type slide pairs on this path 202 median |E_j-E_i| = 5.052 max 70.200 share > 1/2 unit: 0.99
+python3 -I w175_reconcile.py  0.04s user 0.01s system 63% cpu 0.079 total

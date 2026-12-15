@@ -1,0 +1,3 @@
+v date 5 v 3709 w 4697 d=v2(v) 0 stop 11 r 0 shifts (0, 1) counts (4, 4) E_i*64 179 E_j*64 260 R=(E+1)/G 3
+v date 24 v 3766 w 4769 d=v2(v) 1 stop 10 r 1 shifts (0, 2) counts (4, 4) E_i*64 170 E_j*64 103 R=(E+1)/G 26/9
+single constant max error 157/128 1.2265625 ; per-shift constants max error 157/128 1.2265625

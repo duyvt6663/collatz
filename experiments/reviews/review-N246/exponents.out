@@ -1,0 +1,6 @@
+0.04*log2(3/2) = 0.0233985000288462474671291602135 -> fit error exponent -0.0066014999711537525328708397865
+all exponent identities hold
+B/800 > 1/2 needs x^0.0025 > 400: log10 x > 1040.8
+(3/2) x^-0.0066 < 1/2 needs log10 x > 72.3
+6(2B/100+2)+1 = 0.12B+13 < B/2 needs B > 34.2 -> log10 x > 614
+2^l > L with l >= B/2-2 and L <= x^1.04: needs x^0.0025/2-2 > 1.04 log2 x: log10 x > ~1620

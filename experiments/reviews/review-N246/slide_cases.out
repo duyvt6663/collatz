@@ -1,0 +1,12 @@
+3n+1 windows 29765 cases {'00': 3096, '10': 2695, '11': 23974} case-11 resonances (|E|>=10, |E_j-E_i|<1): 48
+   witness start=6577767082916180021 date=65 l=6  E=10.391  diff=0.0000  r=0  R=1.0000
+   witness start=17384366536025505111 date=20 l=6  E=10.391  diff=0.0000  r=0  R=1.0000
+   witness start=17384366536025505111 date=21 l=6  E=10.391  diff=0.0000  r=0  R=1.0000
+3n-1 windows 42099 cases {'00': 1921, '10': 1432, '11': 38746} case-11 resonances (|E|>=10, |E_j-E_i|<1): 14435
+   witness start=15948569483493647595 date=67 l=6  E=10.391  diff=0.0000  r=0  R=1.0000
+   witness start=15948569483493647595 date=68 l=6  E=10.391  diff=0.0000  r=0  R=1.0000
+   witness start=8626107319979793773 date=52 l=6  E=10.391  diff=0.0000  r=0  R=1.0000
+3n-1 cycle through 17 windows 334 cases {'00': 17, '10': 0, '11': 317}
+3n-1 cycle through 5 windows 348 cases {'00': 0, '10': 59, '11': 289}
+all identities hold
+python3 -I slide_cases.py  3.15s user 0.03s system 94% cpu 3.357 total
