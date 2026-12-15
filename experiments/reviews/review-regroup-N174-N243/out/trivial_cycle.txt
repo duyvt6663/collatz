@@ -1,0 +1,3 @@
+trivial cycle, h=44: best F = 0, x*sum_{j>=h} 1/y_j = 1468.0
+trivial cycle, h=45: best F = 0, x*sum_{j>=h} 1/y_j = 1467.0
+trivial cycle, h=200: best F = 0, x*sum_{j>=h} 1/y_j = 1351.0

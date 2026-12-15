@@ -1,0 +1,4 @@
+first descent step 376 value 49521089 dates 0.. 375
+windows 332 best F 280 hits 52
+count 27 windows 81 best cover (8, (10.202747751125855, 11.11285326371484))
+lhs x*sum_{j>=44} 1/y_j = 16.570

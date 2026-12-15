@@ -1,0 +1,13 @@
+W168 trips [(2, 10, '11110010', 126116, 23647, 259, True), (10, 18, '11111000', 179576, 22447, 211, True), (18, 26, '11110100', 113642, 21308, 227, True)]
+W168 first descent below 11071 at step 27 value 10654
+W168 census: launches with >=1,>=2,>=3,>=4 back-to-back trips: [54, 2, 1, 0]
+W170 min over 128 words of max/min = 81/32  >= 81/32: True  actual ratio lower bound (81/32)/(601/600)^7 = 2.501914644711573
+W172 states 3,5,13,22,24,32: [4945, 3709, 3523, 5021, 3766, 3577]  min over 1..32: 991 at 18
+W172 first descent date 5
+  piece 3 (4945, 3709, 4697, 3523) actual (4945, 3709, 4697, 3523) gap corr*64 = 179
+  piece 22 (5021, 3766, 4769, 3577) actual (5021, 3766, 4769, 3577) gap corr*64 = 170
+W173 rho44 = 0.4734650319030402  44/(1-rho) = 83.56520015950305  rho32 = 0.8518302563671023  32/(1-rho) = 215.96851837229693
+W174 one-step identity checks: 3x+1 9701  3x-1 7088
+real 0.53
+user 0.45
+sys 0.01

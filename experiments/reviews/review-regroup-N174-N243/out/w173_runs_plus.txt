@@ -1,0 +1,27 @@
+== 3x+1 glides (start until first descent) paths 31
+  h=  1 max feasible-run cost    20.597 (run length 446, glide 2788008987)   max x*sum/(F+1)   20.597 ('glide 2788008987', 0)
+  h=  4 max feasible-run cost     5.289 (run length 15, glide 60975)   max x*sum/(F+1)    2.332 ('glide 112511', 7)
+  h=  8 max feasible-run cost     4.947 (run length 14, glide 204015)   max x*sum/(F+1)    0.413 ('glide 112511', 43)
+  h= 16 max feasible-run cost     4.636 (run length 10, glide 112511)   max x*sum/(F+1)    0.222 ('glide 112511', 68)
+  h= 24 max feasible-run cost     4.314 (run length 10, glide 381727)   max x*sum/(F+1)    0.210 ('glide 112511', 67)
+  h= 31 max feasible-run cost     3.965 (run length 11, glide 206847)   max x*sum/(F+1)    0.210 ('glide 112511', 66)
+  h= 32 max feasible-run cost     3.379 (run length 6, glide 206847)   max x*sum/(F+1)    0.214 ('glide 393967', 68)
+  h= 44 max feasible-run cost     3.927 (run length 7, glide 393967)   max x*sum/(F+1)    0.213 ('glide 112511', 57)
+  h= 64 max feasible-run cost     3.709 (run length 9, glide 204015)   max x*sum/(F+1)    0.243 ('glide 393967', 50)
+  h=100 max feasible-run cost     2.969 (run length 6, glide 7057147751)   max x*sum/(F+1)    0.807 ('glide 192751', 7)
+  h=200 max feasible-run cost     2.072 (run length 3, glide 7057147751)   max x*sum/(F+1)    0.257 ('glide 7057147751', 25)
+== 3x+1 random segments, x = segment minimum paths 20
+  h=  1 max feasible-run cost    11.639 (run length 600, seg 1797010299914431210413179829509605039731475627537851106408@17+600)   max x*sum/(F+1)   11.639 ('seg 1797010299914431210413179829509605039731475627537851106408@17+600', 0)
+  h=  4 max feasible-run cost     6.938 (run length 34, seg 1606938044258990275541962092341162602522202993782792835301375@1054+60)   max x*sum/(F+1)    2.036 ('seg 9300748960775039@35+60', 4)
+  h=  8 max feasible-run cost     4.791 (run length 10, seg 1606938044258990275541962092341162602522202993782792835301375@1500+200)   max x*sum/(F+1)    0.702 ('seg 10000000000000000000000000000000000000001@449+60', 9)
+  h= 16 max feasible-run cost     6.673 (run length 17, seg 10000000000000000000000000000000000000001@449+60)   max x*sum/(F+1)    0.536 ('seg 9300748960775039@35+60', 18)
+  h= 24 max feasible-run cost     6.165 (run length 15, seg 9300748960775039@35+60)   max x*sum/(F+1)    0.723 ('seg 9300748960775039@35+60', 13)
+  h= 31 max feasible-run cost     6.215 (run length 18, seg 10000000000000000000000000000000000000001@449+60)   max x*sum/(F+1)    0.780 ('seg 10000000000000000000000000000000000000001@449+60', 8)
+  h= 32 max feasible-run cost     4.251 (run length 7, seg 10000000000000000000000000000000000000001@449+60)   max x*sum/(F+1)    0.780 ('seg 10000000000000000000000000000000000000001@449+60', 8)
+  h= 44 max feasible-run cost     4.975 (run length 13, seg 1606938044258990275541962092341162602522202993782792835301375@1500+200)   max x*sum/(F+1)    1.114 ('seg 10000000000000000000000000000000000000001@449+60', 5)
+  h= 64 max feasible-run cost     4.299 (run length 7, seg 1606938044258990275541962092341162602522202993782792835301375@1500+200)   max x*sum/(F+1)    0.087 ('seg 1606938044258990275541962092341162602522202993782792835301375@1500+200', 57)
+  h=100 max feasible-run cost     4.346 (run length 9, seg 1606938044258990275541962092341162602522202993782792835301375@1500+200)   max x*sum/(F+1)    0.121 ('seg 1606938044258990275541962092341162602522202993782792835301375@1500+200', 41)
+  h=200 max feasible-run cost     4.104 (run length 13, seg 1606938044258990275541962092341162602522202993782792835301375@227+600)   max x*sum/(F+1)    1.000 ('seg 1606938044258990275541962092341162602522202993782792835301375@986+200', 0)
+real 0.61
+user 0.54
+sys 0.02
