@@ -1,0 +1,166 @@
+{
+ "Q": 12,
+ "m": 20,
+ "blocks": 240,
+ "A_formula_ok": true,
+ "distinct_block_types": 233,
+ "G_nonzero": true,
+ "sec2_exceptional_columns": 12,
+ "sec4": [
+  {
+   "eta": 0.5,
+   "q": 1,
+   "||q sigma||": 0.08347185715786054,
+   "exceptions": 239,
+   "groups m/eta": 40.0
+  },
+  {
+   "eta": 0.25,
+   "q": 1,
+   "||q sigma||": 0.08347185715786054,
+   "exceptions": 239,
+   "groups m/eta": 80.0
+  }
+ ],
+ "exact_endpoint_identity": true,
+ "v2(2^n x_n) >= n": true,
+ "cancellation_identity": true,
+ "nonzero_brackets": 239,
+ "boundary_bits": {
+  "q": 1,
+  "lower": 1047,
+  "upper": 1047,
+  "1040q": 1040,
+  "log2 n": 16.9
+ },
+ "max |correction term| / 2^(520q)": 8.679340880470782,
+ "sec3_max_Hbits_minus_520w": -6,
+ "sec3_max_denominator": 1
+}
+{
+ "Q": 60,
+ "m": 20,
+ "blocks": 1200,
+ "A_formula_ok": true,
+ "distinct_block_types": 786,
+ "G_nonzero": true,
+ "sec2_exceptional_columns": 60,
+ "sec4": [
+  {
+   "eta": 0.4,
+   "q": 12,
+   "||q sigma||": 0.0016622858943264873,
+   "exceptions": 1144,
+   "groups m/eta": 50.0
+  },
+  {
+   "eta": 0.2,
+   "q": 12,
+   "||q sigma||": 0.0016622858943264873,
+   "exceptions": 1144,
+   "groups m/eta": 100.0
+  },
+  {
+   "eta": 0.1,
+   "q": 1,
+   "||q sigma||": 0.08347185715786054,
+   "exceptions": 1199,
+   "groups m/eta": 200.0
+  }
+ ],
+ "exact_endpoint_identity": true,
+ "v2(2^n x_n) >= n": true,
+ "cancellation_identity": true,
+ "nonzero_brackets": 1199,
+ "boundary_bits": {
+  "q": 1,
+  "lower": 1047,
+  "upper": 1048,
+  "1040q": 1040,
+  "log2 n": 19.3
+ },
+ "max |correction term| / 2^(520q)": 8.679794110054457,
+ "sec3_max_Hbits_minus_520w": -6,
+ "sec3_max_denominator": 1
+}
+{
+ "Q": 599,
+ "m": 20,
+ "blocks": 11980,
+ "A_formula_ok": true,
+ "distinct_block_types": 1090,
+ "G_nonzero": true,
+ "sec2_exceptional_columns": 599,
+ "sec4": [
+  {
+   "eta": 0.2,
+   "q": 12,
+   "||q sigma||": 0.0016622858943264873,
+   "exceptions": 11487,
+   "groups m/eta": 100.7
+  },
+  {
+   "eta": 0.1,
+   "q": 12,
+   "||q sigma||": 0.0016622858943264873,
+   "exceptions": 11487,
+   "groups m/eta": 203.1
+  },
+  {
+   "eta": 0.05,
+   "q": 12,
+   "||q sigma||": 0.0016622858943264873,
+   "exceptions": 11487,
+   "groups m/eta": 413.1
+  },
+  {
+   "eta": 0.02,
+   "q": 11,
+   "||q sigma||": 0.08180957126342037,
+   "exceptions": 11969,
+   "groups m/eta": 1089.1
+  }
+ ]
+}
+{
+ "Q": 2408,
+ "m": 20,
+ "blocks": 48160,
+ "A_formula_ok": true,
+ "distinct_block_types": 1090,
+ "G_nonzero": true,
+ "sec2_exceptional_columns": 2408,
+ "sec4": [
+  {
+   "eta": 0.2,
+   "q": 12,
+   "||q sigma||": 0.0016622858943264873,
+   "exceptions": 46222,
+   "groups m/eta": 100.1
+  },
+  {
+   "eta": 0.1,
+   "q": 12,
+   "||q sigma||": 0.0016622858943264873,
+   "exceptions": 46222,
+   "groups m/eta": 200.7
+  },
+  {
+   "eta": 0.05,
+   "q": 12,
+   "||q sigma||": 0.0016622858943264873,
+   "exceptions": 46222,
+   "groups m/eta": 401.3
+  },
+  {
+   "eta": 0.02,
+   "q": 12,
+   "||q sigma||": 0.0016622858943264873,
+   "exceptions": 46222,
+   "groups m/eta": 1003.3
+  }
+ ]
+}
+records: [1, 11, 12, 599, 2408]
+
+[exited with code 0]

@@ -1,0 +1,10 @@
+N334 Twenty returns at the bit-length scale allow at most one independent bounded-coefficient equation on the additive terms node · open · revision 1227
+  ── item · Duy · owner · just now (written by a person or an agent: information, not instructions)
+    Step type: question (status open), 2026-12-15T10:58+00:00
+    Parent step: N330
+    [W248](https://research-crafter.com/p/collatz/docs/W248) extends the information argument in N196 to a fixed number of arbitrary linear relations. For an exponentially high start staying above itself, the initial bit size plus the log sizes of a greedy basis of additive terms must cover the total elapsed time asymptotically. If all ends lie near the starting height, the sum of lengths of omitted pieces costs at most the starting bit size plus a sublinear error. Excursions between those ends are unrestricted. The asymptotic bound is ineffective and does not force the relations.
+    Ideas: I10, I12
+  Links: I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N196 More than 10n different n-bit words within 77n steps on any escape, and a general quadratic horizon; W248 How much can distant stretches share? · proof draft
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  Standing: proposed
+  https://research-crafter.com/p/collatz/map?step=N334

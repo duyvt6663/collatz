@@ -1,0 +1,15 @@
+3x+1 x0=927 b=9 n=36 min x_t(t>=1)=991 ends/x0=[4.276, 2.031, 2.894, 1.374] C=[2219, 844, 989, 319]
+   K=1 dim R=0
+   K=2 dim R=0
+   K=3 dim R=0
+   (1) with J=all: log2 x0 + sum log2(1+|C|) - n = 12.97
+3x+1 x0=27 b=4 n=16 min x_t(t>=1)=31 ends/x0=[1.741, 8.963, 5.074, 8.63] C=[23, 65, 14, 29]
+   K=1 dim R=0
+   K=2 dim R=0
+   K=3 dim R=1
+   (1) with J=all: log2 x0 + sum log2(1+|C|) - n = 8.20
+3x-1 x0=25633 b=14 n=56 min x_t(t>=1)=33329 ends/x0=[3.604, 4.329, 5.201, 2.083] C=[-98249, -42091, -71581, -42820]
+   K=1 dim R=0
+   K=2 dim R=0
+   K=3 dim R=0
+   (1) with J=all: log2 x0 + sum log2(1+|C|) - n = 22.10

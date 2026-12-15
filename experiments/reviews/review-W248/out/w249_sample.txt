@@ -1,0 +1,6 @@
+Q=599, 200 random arrays: plain rank (c=0) values [18] ; centered c=1/2 [18] (first 40)
+longest repeated 0/1 string in the 11980-long row-by-row sequence: min 22, median 25, max 33; share with no repeat of length 28: 0.85
+W249 sec 5 guaranteed length ceil(30 ln(20Q)) = 282
+sample 0: plain rank 18, weighted M rank on all 599 columns 20
+sample 1: plain rank 18, weighted M rank on all 599 columns 20
+sample 2: plain rank 18, weighted M rank on all 599 columns 20

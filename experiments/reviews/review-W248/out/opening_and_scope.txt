@@ -1,0 +1,9 @@
+(a) sup 6Y/x0 over Y<=2e5 with x1>Y: 3x+1 8.999977 (W248 uses B=10), 3x-1 8.999932
+    least Y where x0<3 is possible: none matter; for Y>=5 every admissible x0>=3 so 6Y<9x0+3<=10x0
+    Y=2^20: b=20, log2 x0 < b+1 = 21; two omitted stretches cost 2b = 40; margin b-1 = 19 must beat o(n), n=20b=400
+    Y=2^40: b=40, log2 x0 < b+1 = 41; two omitted stretches cost 2b = 80; margin b-1 = 39 must beat o(n), n=20b=800
+    Y=2^60: b=60, log2 x0 < b+1 = 61; two omitted stretches cost 2b = 120; margin b-1 = 59 must beat o(n), n=20b=1200
+(b) N326 regime: log2 x0 - n >= 11.6781 > 0, so W248 (1) holds with J empty and zero error; every later date has x_a > Y, so every sub-interval is vacuous too
+    N326 number of free choices at length n: floor((n-1)/520), e.g. n=2^20 -> 2016; W248 needs a FIXED number m of pieces
+(c) 3x+1, Y=x0<1048576: max steps above Y per bit 14.50 at x0=27; max consecutive b-stretches above Y with every checkpoint <6Y: 4 at x0=927; counts by k: {0: 1032293, 1: 15182, 2: 1023, 3: 65, 4: 8}
+(c) 3x-1, Y=x0<1048576: max steps above Y per bit 11.00 at x0=482817; max consecutive b-stretches above Y with every checkpoint <6Y: 4 at x0=25633; counts by k: {0: 1032293, 1: 15178, 2: 1019, 3: 74, 4: 7}

@@ -1,0 +1,1 @@
+{'paths': 300, 'Crec': 1203, 'Zid': 300, 'Rbound': 300, 'Cbound': 1203, 'Cbound_sharp': 1203, 'subst': 300, 'subst_term': 34, 'relpaths': 50, 'maxratio_Cbound_plus': 1.0, 'maxratio_Cbound_minus': 1.0000000003774192}

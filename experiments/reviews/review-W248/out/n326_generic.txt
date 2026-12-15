@@ -1,0 +1,8 @@
+m=10 K=1 b=20: dim R over 5 words (first = pure rotation) = [0, 0, 0, 0, 0]
+m=10 K=1 b=40: dim R over 5 words (first = pure rotation) = [0, 0, 0, 0, 0]
+   relation example m=10 b=60: equal C pairs [(0, 7)], equal word pairs [(0, 7)], a relation vector (-1, 0, 0, 0, 0, 0, 0, 1, 0, 0), C=[14753898866286125005, 17382445291475737967, 20102633462553891887, 23279928329983924487, 27928240605945491066, 10393240907343159262, 12753357275176236733, 14753898866286125005, 17698694070373118831, 20472401980343964719]
+m=10 K=1 b=60: dim R over 5 words (first = pure rotation) = [1, 0, 0, 1, 0]
+   relation example m=6 b=20: equal C pairs [], equal word pairs [], a relation vector (0, 0, -3, 2, 3, -2), C=[6120143, 8907341, 4187950, 6806213, 3324010, 5510303]
+m=6 K=3 b=20: dim R over 5 words (first = pure rotation) = [1, 0, 0, 1, 1]
+m=6 K=3 b=40: dim R over 5 words (first = pure rotation) = [0, 0, 0, 0, 0]
+m=6 K=3 b=60: dim R over 5 words (first = pure rotation) = [0, 0, 0, 0, 0]

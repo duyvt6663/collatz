@@ -1,0 +1,175 @@
+N326 Repeated visits below 1.02Y and above 5.9Y coexist with first arrivals through 2²⁰ steps node · open · revision 1227
+  ── item · Duy · owner · 31m ago · truncated (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T10:27+00:00
+    Parent step: N320
+    **Proposed construction.** Repeated visits near both ends of the sixfold range can coexist with genuine first arrivals for over a million steps. With arbitrary length they can coexist with exclusion of every rival staying below $65536Y$. The starting cutoff grows with length. This addresses the timing question in [W232](https://research-crafter.com/p/collatz/docs/W232) and complements the delayed loss in [W235](https://research-crafter.com/p/collatz/docs/W235).
+    
+    ## 1. Statement
+    
+    Use $T(x)=x/2$ on even inputs and $(3x+1)/2$ on odd inputs. Write $d_Y$ for the least arrival time from any positive integer at most $Y$. Put $N=2^{20}$. Given **any** positive integer $n$ and integer $Y\ge4096\cdot2^n$, there are at least
+    $$
+    2^{\lfloor(n-1)/520\rfloor}\left\lfloor\frac{Y}{2000\cdot2^n}\right\rfloor
+    $$
+    distinct destinations $x_n$ of paths starting at $x_0\le Y$ with these properties.
+    
+    * Every positive date is in $(Y,6Y)$. Each complete block of 520 input dates starting at $1,521,1041,\ldots$ and ending by $n-1$ visits **both** $(Y,1.02Y)$ and $(5.9Y,6Y)$.
+    * At **every** date $i\le n$, $d_Y(x_i)\ge\min(i,N)$. In particular the path is new throughout if $n\le N$. At $n=N$ this gives 2016 complete blocks and at least $2^{2016}$ distinct new destinations.
+    * At **arbitrary length**, every strictly earlier rival to any $x_i$ must rise above $65536Y$. More precisely, trim the shared final steps back to the arrival where the inputs differ. The rival rises this high within 254 steps of that meeting. In particular this holds relative to the loss date itself at the first loss.
+    
+    The cutoff requirement is important. The length here is below one step per bit. The much longer scale where [W224](https://research-crafter.com/p/collatz/docs/W224) forces both extremes and the team's target of 20 steps per bit remain open. There is no single infinite positive integer path in the claim.
+    
+    ## 2. A choice of when to climb
+    
+    Ignore the additive half for a moment. Use pure heights $b_0=0.8Y$ and $b_i=1.008Y\,h_i$ at positive dates. Use bit 1 at date zero. Start at $h_1=25/21$ and iterate on $[1,3)$, using bit 1 for $h<2$ and bit 0 otherwise. The update is $h\mapsto3^t h/2$ for bit $t$. This is a rotation in logarithmic coordinates.
+    
+    A date with $586/225\le h<590/225$ offers the following replacement of eight input bits:
+    ~~~
+    01101011   becomes   11010101
+    ~~~
+    The numbers of ones agree. The pure heights at offsets 1, 2, 4 and 6 triple. All others are unchanged. The resulting peak at offset two is $(9/4)h$ in normalized units, in $[5.86,5.90)$. No changed state was below 1.01 normalized units. Neither the rotation word nor any replacement has consecutive zeros, and the replacement starts and ends with 1.
+    
+    Every 512 baseline dates have at least two offers and at least four dates with $h<1.01$. Offers are at least eight dates apart. The replay verifies these statements for all initial phases. In the first 512 dates of each complete 520 block choose one of the first two offers. Use no other replacements. This gives independent choices and does not disturb any later block. In fact the exclusion checks allow all subsets of offers.
+    
+    Each chosen parity word selects exactly one residue of $x_0$ modulo $2^n$, since adding $2^i$ preserves the first $i$ bits and flips the next one. Take every such integer start in $[0.8Y,0.8005Y]$. With $b_i$ now denoting the modified pure heights, $x_i/b_i$ starts in $[1,1+1/1600]$ and increases at odd steps by $1/(2b_{i+1})$. Hence it stays below $1.001$ by the cutoff hypothesis. As $1.008\cdot5.86>5.9$, $1.001\cdot1.008\cdot5.90<6$ and $1.001\cdot1.008\cdot1.01<1.02$, the actual visits have the claimed heights.
+    
+    Distinct starts give distinct endpoints at the same date. A last odd step gives residue 2 modulo 3. A last even step must follow an odd step and gives residue 1. These determine the parent uniquely within this class, all the way back to the odd start.
+    
+    ## 3. A common obstruction for the two checks
+    
+    Suppose a shorter rival exists. Remove shared final steps until the incoming parents differ. Trim the rival to its last visit at or below $Y$. Both starts are odd and all positive dates exceed $Y$. The original last input is odd since a final even input would give residue 1 and a unique parent. Hence the rival last input is even.
+    
+    Use the reverse grouping of [W229](https://research-crafter.com/p/collatz/docs/W229). A group of length $k$ undoes $k-1$ halvings and then one odd step, sending $v$ to $(2^k v-1)/3$. After the same number of groups, let elapsed inverse times be $s,s+d$ and states $v,u=2^d v+E$ respectively. Begin at $d=E=0$. With group lengths $k,l$ the update is
+    $$
+    e=d+l-k,\qquad E'=(2^l E+2^e-1)/3 .
+    $$
+    The original starts the scan with $k=1$, then uses 1 or 2. The rival first uses $l\ge2$. As long as differences remain nonnegative the offset is a nonnegative integer and is odd exactly for positive difference. Neither route can finish while $d\ge0$. The original finishing would require its full duration on a shorter rival. The rival finishing first would imply $Y\ge u\ge v>Y$.
+    
+    A first negative difference is therefore compulsory. It requires $d=0,k=2,l=1$. Immediately after this crossing, write the odd states as $v_*,u_*$, their lengths remaining in forward time as $L,L-1$. Then
+    $$
+    c=2u_*-v_*=(4E-1)/3
+    $$
+    is a positive integer congruent to 1 modulo 4. Indeed $E=0$ is impossible by divisibility, $v_*$ begins with 10 and $u_*$ is odd. The crossing starts at a positive original date since the first two inputs of the construction are 11 when present.
+    
+    ## 4. Excluding low rivals for arbitrary time
+    
+    The backward check below tracks every nonnegative difference below 16, with integral offset of the required parity. It tests divisibility at every possible crossing. It uses all original factors of length 240 ending in 1, scanning their suffixes. No crossing occurs. The two most recent lengths are both empty by length 238. This accounts for every continuation since original groups have length at most two. A shorter original suffix is also covered since the baseline rotation extends backwards, with no extra replacements required.
+    
+    Thus some extension reaches $e\ge16$ with $s+k\le238$. For $e=16$ the rival state is at least $2^{16}v'>65536Y$ where $v'$ is the new original state. The original cannot be exhausted, since the rival is shorter. For $e>16$, after $k+16-d$ more inverse rival steps it is still doubling and is already at least $2^{16}(3v'+1)$. Both witnesses are within 254 steps of the meeting.
+    
+    ## 5. Excluding short rivals of unrestricted height
+    
+    For a competitor taking fewer than $N$ steps, $L\le N$. Write $m$ for the common odd count of the crossing suffixes. For the original odd positions $p_t$ indexed from zero with $t=1,\ldots,m$, define $B=\sum_t 2^{p_t}/3^t$. The final value is $3^m(v_*+B)/2^L$. Consequently $c=B-2B'$ for the analogous rival sum $B'$. Each summand is one third of the pure height at the crossing start divided by the pure height at that odd input. The crossing starts with 10, so its normalized height is below 4 because the next pure height is below 6. All normalized heights are at least one. Thus $c<4m/3$. Furthermore $3^m/2^L<6$ implies $m<2(N+3)/3$ by $3>2^{3/2}$. Together these give $c<N$.
+    
+    Use [N316](https://research-crafter.com/p/collatz/map?step=N316) in the forward direction from the crossing. Just after original 10 against rival 1 the aligned rival value is $3^g$ times the original plus $r$, with $g=0,r=(3c+1)/4$. Here $g$ is excess cumulative rival odd count. It stays nonnegative. Indeed every later matched rival odd has at least as much remaining time as the corresponding original odd by the first-crossing choice. The rival therefore performs that odd step no later in aligned time.
+    
+    With next original bit $t$, the rival bit $q$ is $t$ flipped when $r$ is odd. The update is
+    $$
+    g'=g+q-t,\qquad r'=(3^q r+q-t3^{g'})/2.
+    $$
+    The required meeting has $g=r=0$. Negative $r$ cannot recover. At $r=0,g>0$ a common even step changes neither coordinate and a common odd step makes $r$ negative. Thus keep only positive offsets. The replay exhausts all candidate offsets on the prefixes of all length-432 factors. They are gone by length 426 without a meeting. A shorter suffix can be extended arbitrarily on the right by the rotation. Hence a faster rival of duration below $N$ is impossible, as claimed.
+    
+    ## 6. Exact replay
+    
+    The rotation is invertible with inverse $h\mapsto 2h$ reduced into $[1,3)$ by a power of three. Pull back the cuts for the bit, the offer and the low test through each relevant date. The resulting right-continuous cells include every phase. Begin seven dates early to include modifications already underway. The code checks 2077 phase cells for visits, 1033 distinct length-240 factors and 5208 length-432 factors. Separate checks using direct inverse congruences and integer parity lifting reproduced the two search counts of 1,303,266 and 8,618,699 retained extensions. Run Python 3 with assertions enabled.
+    
+    ~~~python
+    from fractions import Fraction as F
+    A,B=F(586,225),F(590,225)
+    def cuts(n,edges):
+        pts={F(1)}
+        for x in edges:
+            for _ in range(n):
+                pts.add(x)
+                x*=2
+                if x>=3:x/=3
+        return sorted(pts)
+    def traces(n,p):
+        for y in cuts(n+7,[F(2),A,B,F(101,100)]):
+            w=''
+            hits=[]
+            lows=[]
+            a,d=y.numerator,y.denominator
+            for i in range(-7,n):
+                if 586*d<=225*a<590*d:hits.append(i)
+                if 100*a<101*d:lows.append(i)
+                if a<2*d:
+                    w+='1'
+                    a*=3
+                else:w+='0'
+                d*=2
+            assert all(b-a>=8 for a,b in zip(hits,hits[1:]))
+            for i in hits:assert w[i+7:i+15]=='01101011'[:n-i]
+            if p:yield hits,lows
+            else:
+                for mask in range(1<<len(hits)):
+                    u=w
+                    for j,i in enumerate(hits):
+                        if mask>>j&1:u=u[:i+7]+'11010101'+u[i+15:]
+                    yield u[7:7+n]
+    def visits():
+        z=list(traces(512,True))
+        for triggers,lows in z:
+            assert all(i not in lows for j in triggers for i in (j+1,j+2,j+4,j+6))
+        minima=[min(sum(i>=0 for i in t[p]) for t in z) for p in (0,1)]
+        assert minima==[2,4]
+        print(len(z),minima)
+    
+    def reverse(n,B):
+        words=set(traces(n,False))
+        pool={'' : [(0,0)]}
+        seen=0
+        print('words',len(words),flush=True)
+        for i in range(1,n+1):
+            out={}
+            for w in {w[-i:] for w in words if w.endswith('1') and w[-i]=='1'}:
+                k=1 if (i==1 or w[1]=='1') else 2
+                states=[]
+                for d,r in pool.get(w[k:],()):
+                    for l in range(2 if i==1 else 1,k+B-d):
+                        e=d+l-k
+                        if e<0:
+                            if (4*r-1)%3==0:return 'hit',w,(4*r-1)//3
+                            continue
+                        p=(r<<l)+(1<<e)-1
+                        if p%3 or (p//3)%2!=int(e>0):continue
+                        states.append((e,p//3))
+                if states:
+                    out[w]=states
+                    seen+=len(states)
+            pool={k:v for k,v in pool.items() if len(k)==i-1}
+            pool.update(out)
+            if not pool:return 'end',i,seen
+        return 'live',len(pool),seen
+    def go(N,C):
+      # paths live along actual prefixes starting 10
+      words=set(traces(N,False))
+      print('words',len(words),flush=True)
+      pool={'10':[(0,(3*c+1)//4) for c in range(1,C+1,4)]}
+      seen=0
+      for i in range(3,N+1):
+        out={}
+        for w in {w[:i] for w in words if w[:i-1] in pool}:
+          t=int(w[-1])
+          states=[]
+          for h,r in pool[w[:-1]]:
+              q=(r%2)^t
+              g=h+q-t
+              if g<0:continue
+              u=((1+2*q)*r+q-t*3**g)//2
+              if u==0 and g==0:return 'hit',w
+              if u>0:states.append((g,u))
+          if states:out[w]=states
+          seen+=len(states)
+        pool=out
+        if not pool:return 'end',i,seen
+      return 'live',len(pool),seen
+    
+    if __name__=='__main__':
+        visits()
+        back=reverse(240,16)
+     
+  Links: I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N316 Below 3.09 times the cutoff, two heights 19 steps apart determine the exact first-arrival time through 2²⁰ steps; W224 Repeated visits near both ends of a sixfold range · proof draft; W229 The 72-fold height threshold for an earlier arrival · proof draft; W232 A high shortcut has a unique first return · proof draft; W235 An unbounded delay before a step-34 arrival · proof draft
+  Linked from: I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N329 Balanced independent climbs defeat fixed-resolution modular separation at growing lengths
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  Standing: proposed
+  https://research-crafter.com/p/collatz/map?step=N326
