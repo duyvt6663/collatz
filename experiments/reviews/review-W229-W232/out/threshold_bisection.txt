@@ -1,0 +1,22 @@
+{
+ "m98": {
+  "lastExhausting": -261,
+  "firstSurviving": -260,
+  "detail": "R 9/8 b -261 sign -1 window 68\ncounts [6, 9, 6, 12, 12, 9, 15, 21, 27, 12, 24, 21, 24, 27, 18, 21, 21, 21, 48, 48, 102, 60, 126, 144, 147, 159, 54, 60, 12, 6, 0] total 1272\nempty at depth 31\nmaxsp 52\nmind 1\nescape 0\ncross_feasible 0\ncrossings_tested 0\nrival_exhaust 0\ne7_survive 0\nd==1 rows (depth, orig slope, E) [(2, '4/3', '-1'), (5, '256/81', '-5')]"
+ },
+ "m102": {
+  "lastExhausting": -99,
+  "firstSurviving": -98,
+  "detail": "R 51/50 b -99 sign -1 window 68\ncounts [6, 9, 6, 12, 12, 9, 15, 15, 21, 12, 24, 21, 24, 27, 18, 21, 21, 21, 48, 48, 102, 60, 126, 144, 51, 57, 12, 6, 0] total 948\nempty at depth 29\nmaxsp 49\nmind 1\nescape 0\ncross_feasible 0\ncrossings_tested 0\nrival_exhaust 0\ne7_survive 0\nd==1 rows (depth, orig slope, E) [(2, '4/3', '-1'), (5, '256/81', '-5')]"
+ },
+ "p98": {
+  "lastExhausting": 187,
+  "firstSurviving": 188,
+  "detail": "R 9/8 b 187 sign 1 window 68\ncounts [6, 9, 6, 12, 12, 9, 15, 21, 27, 12, 24, 21, 24, 27, 18, 21, 21, 21, 48, 48, 102, 60, 126, 144, 147, 159, 54, 60, 12, 6, 0] total 1272\nempty at depth 31\nmaxsp 52\nmind 1\nescape 0\ncross_feasible 0\ncrossings_tested 0\nrival_exhaust 0\ne7_survive 0\nd==1 rows (depth, orig slope, E) [(2, '4/3', '1'), (5, '256/81', '5')]"
+ },
+ "p102": {
+  "lastExhausting": 241,
+  "firstSurviving": 242,
+  "detail": "R 51/50 b 241 sign 1 window 68\ncounts [6, 9, 6, 12, 12, 9, 15, 15, 21, 12, 24, 21, 24, 27, 18, 21, 21, 21, 48, 48, 102, 60, 126, 144, 51, 57, 12, 6, 0] total 948\nempty at depth 29\nmaxsp 49\nmind 1\nescape 0\ncross_feasible 0\ncrossings_tested 0\nrival_exhaust 0\ne7_survive 0\nd==1 rows (depth, orig slope, E) [(2, '4/3', '1'), (5, '256/81', '5')]"
+ }
+}

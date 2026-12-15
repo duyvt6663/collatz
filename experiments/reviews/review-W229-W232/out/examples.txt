@@ -1,0 +1,58 @@
+==== example 36 34
+Y,H,Z : (62019068742, 62865211321, 94297816982)
+H odd : True
+b[-1]==Z : True
+x,u<=Y : (True, True)
+H/Y : 1.0136432648242424
+H<=R*Y : True
+max orig/Y : 4.80541992208555
+orig<=6Y throughout : True
+rival peak - 72Y : 242
+peak date : 11
+skip (j+1-s) : 3
+peak within last 68 : True
+A even, L<=A<2L : (True, True)
+tau : 23
+intervening in (2Y,L) : True
+>4Y before 3H+1 : True
+b[s-1]==3H+1 : True
+first return to <=2Y is Z at tau : True
+d after each paired group (first 40) : [2, 5, 4, 3, 2, 3, 3, 3, 3, 4, 4, 5, 5, 4, 3, 2, 2, 1, 1, 0, 0, -1]
+d at groups completed before A (rival depth < tau) : [2, 5, 4, 3, 2, 3, 3, 3, 3, 4, 4]
+all >=1 : True
+first group with d<0 : 22
+rival inverse depth of A : 23
+exhaustive inverse first date H : (36, 207122)
+exhaustive inverse first date Z : (34, 152865)
+shortlist H not earlier : (True, 218)
+shortlist Z not earlier : (True, 197)
+shortlist Z not earlier than s-1? (sanity: route at s exists) : True
+lifts : [{'t': 1, 'parity_same': True, 'Zt_eq': True, 'peak_minus_72Yt': 242, 'orig_le_6Yt': True, 'starts_le_Yt': (True, True), 'Ht_le_RYt': True, 'Vt_date_same': True, 'shortlist Ht': True, 'shortlist Zt': True, 'exh Ht': 36, 'exh Zt': 34}, {'t': 2, 'parity_same': True, 'Zt_eq': True, 'peak_minus_72Yt': 242, 'orig_le_6Yt': True, 'starts_le_Yt': (True, True), 'Ht_le_RYt': True, 'Vt_date_same': True, 'shortlist Ht': True, 'shortlist Zt': True, 'exh Ht': 36, 'exh Zt': 34}, {'t': 7, 'parity_same': True, 'Zt_eq': True, 'peak_minus_72Yt': 242, 'orig_le_6Yt': True, 'starts_le_Yt': (True, True), 'Ht_le_RYt': True, 'Vt_date_same': True, 'shortlist Ht': True, 'shortlist Zt': True}]
+==== example 117 107
+Y,H,Z : (255015328475012969654130178797382566, 272323497741627619449991553237243983, 408485246612441429174987329855865975)
+H odd : True
+b[-1]==Z : True
+x,u<=Y : (True, True)
+H/Y : 1.06787109375
+H<=R*Y : True
+max orig/Y : 5.987484277543867
+orig<=6Y throughout : True
+rival peak - 72Y : 188
+peak date : 92
+skip (j+1-s) : 11
+peak within last 68 : True
+A even, L<=A<2L : (True, True)
+tau : 15
+intervening in (2Y,L) : True
+>4Y before 3H+1 : True
+b[s-1]==3H+1 : True
+first return to <=2Y is Z at tau : True
+d after each paired group (first 40) : [2, 5, 4, 3, 4, 3, 5, 5, 4, 4, 4, 3, 3, 3, 2, 3, 4, 4, 4, 4, 4, 3, 3, 3, 3, 4, 3, 2, 2, 5, 5, 4, 3, 3, 4, 4, 3, 2, 4, 3]
+d at groups completed before A (rival depth < tau) : [2, 5, 4, 3, 4, 3]
+all >=1 : True
+first group with d<0 : 67
+rival inverse depth of A : 15
+shortlist H not earlier : (True, 2474)
+shortlist Z not earlier : (True, 2072)
+shortlist Z not earlier than s-1? (sanity: route at s exists) : True
+lifts : [{'t': 1, 'parity_same': True, 'Zt_eq': True, 'peak_minus_72Yt': 188, 'orig_le_6Yt': True, 'starts_le_Yt': (True, True), 'Ht_le_RYt': True, 'Vt_date_same': True, 'shortlist Ht': True, 'shortlist Zt': True}, {'t': 2, 'parity_same': True, 'Zt_eq': True, 'peak_minus_72Yt': 188, 'orig_le_6Yt': True, 'starts_le_Yt': (True, True), 'Ht_le_RYt': True, 'Vt_date_same': True, 'shortlist Ht': True, 'shortlist Zt': True}, {'t': 7, 'parity_same': True, 'Zt_eq': True, 'peak_minus_72Yt': 188, 'orig_le_6Yt': True, 'starts_le_Yt': (True, True), 'Ht_le_RYt': True, 'Vt_date_same': True, 'shortlist Ht': True, 'shortlist Zt': True}]

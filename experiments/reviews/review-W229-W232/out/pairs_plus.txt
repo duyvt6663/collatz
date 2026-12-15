@@ -1,0 +1,2 @@
+sign 1 {'pairs': 2068, 'crossings': 2068, 'crossing not of form d=0,k=2,l=1 (expected when orig group>2 allowed)': 2068}
+bad 0 []

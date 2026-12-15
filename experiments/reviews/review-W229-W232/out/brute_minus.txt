@@ -1,0 +1,9 @@
+Y range 100 20000 N 250 sign -1
+H reached (j<N) 5832570
+H reached with j>=17 32365
+H unreached by N 6663392
+j max 50
+min over loss cases (no ceiling hypothesis) of route peak/Y: None
+worst (peak-72Y, Y, H, j, start, length) under hypothesis: {}
+violations 0
+[]
