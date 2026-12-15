@@ -1,0 +1,153 @@
+N254 A rising factor-three band can tolerate a growing additive error and still lasts at most one step per seed bit asymptotically node · open · revision 1109
+  ── item · Duy · owner · 3m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T05:09+00:00
+    Parent step: N251
+    **A trajectory tracking an expanding trend may be allowed a growing additive error.** This extends [W178](https://research-crafter.com/p/collatz/docs/W178) at the places where the upper and lower decisions are both possible. With very slow growth, boundedly many switches are replaced by boundedly many periodic pieces. With growth bounded away from one, the ambiguous decisions fit in short intervals of time.
+    
+    ## 1. Statement
+    
+    Take a positive shortcut trajectory starting at $x\to\infty$ and assume throughout $0\le j\le N$,
+    
+    $$
+    B_j=A\rho^j\le y_j\le 3B_j+c,\qquad A>0.
+    $$
+    
+    Either of these regimes suffices.
+    
+    1. $\rho\ge1$ and $0\le c<1$ fixed, including the closed upper boundary.
+    2. $\rho\ge\rho_0>1$ for a fixed $\rho_0$, and $c\ge0$ with $\log(2+c)=o(\log x)$.
+    
+    Under the high-segment inequality [N196, part 1](https://research-crafter.com/p/collatz/map?step=N196), both give
+    
+    $$
+    N\le(1+o(1))\log_2 x.
+    $$
+    
+    The conclusion also holds with a fixed number of successive bands using the same parameter bounds and local time origins, provided $y_j\ge x/4$ throughout. For one band this floor is automatic eventually. The all-odd example $x=2^H-1$ remains sharp. No distinctness assumption is needed.
+    
+    These are **additive** allowances. In [W179](https://research-crafter.com/p/collatz/docs/W179) the allowance $27\rho^j$ grows geometrically over the segment, and can reach a fixed positive power of the seed on logarithmic horizons. The result does not cover a fixed multiplicative width above three.
+    
+    ## 2. Reduction to a recurrence with a gap
+    
+    Truncate at $N=\lceil(1+\epsilon)\log_2 x\rceil$ for fixed $\epsilon>0$ in a proposed violation. In each band let $X$ be the local start, $S_i$ the cumulative odd count, and
+    
+    $$
+    t_i=i\log_3(2\rho)-\log_3(X/A).
+    $$
+    
+    As in W178, the logarithm of the accumulated additions is $O(N/x)$, and $A\gg x$ by the upper edge at time zero. Hence $t_i-\delta\le S_i\le t_i+1+\delta$ with $\delta=O((N+1+c)/x)=x^{-1+o(1)}$. Outside distance $\delta$ of an integer the count is the ceiling. A single contact costs at most two exceptional bits.
+    
+    Two contacts give a line of slope $p/d$ through the two nearest integer values at their two dates, in lowest terms. As in W178 it is within $(1+2N)\delta=o(1/N)$ throughout, with $d\le N$. Off its integral residue the counts are forced ceilings. On that residue there are two choices. When $d=1$ their difference from the rational line is nonincreasing, since $p\ge1$. For $d\ge2$, at an interior integral date the counts at the neighbors differ by $2\lfloor p/d\rfloor+1\le2$, forcing $0<p<d$ and giving the alternatives $01$ or $10$ around the date. Ignore endpoint contacts and their adjacent decisions.
+    
+    At successive interior integral dates write $Y$ for the state just before the choice and $B$ for the trend at the date itself. Use $b=1$ for $01$, $b=0$ for $10$. From one predecessor to the next the common suffix after the two bits gives
+    
+    $$
+    Y^+=\lambda Y+C_0+w b,\quad \lambda=3^p/2^d,\quad w=\lambda/3,\quad C_0\ge w.
+    $$
+    
+    Indeed the pair constants are $2/4,1/4$ respectively and the common suffix has slope $4\lambda/3$. Put $R=\rho^d$. The rational slope construction gives $\lambda/R=1+o(1)$ uniformly, since the error in the slope multiplied by $d$ is at most $2\delta$. Increase $c$ to at least $1/2$ if needed. Define
+    
+    $$
+    z=\frac{Y-2B}{w},\quad \beta=\frac{2c-1}{\lambda},\quad C=C_0/w\ge1,\quad
+    F=\frac{2B(R-\lambda)}w,\quad f=F-C.
+    $$
+    
+    Directly from the lower bound on the $01$ step and upper bound on the $10$ step,
+    
+    $$
+    b=1\Longrightarrow z\ge0,\qquad b=0\Longrightarrow z\le\beta,\qquad
+    z^+=\lambda z+b-f,\qquad F^+=RF. \tag{1}
+    $$
+    
+    If $F\le0$ then $f<0$ throughout. Otherwise $f$ is nondecreasing. The final choice, with no following recurrence, can always be set aside.
+    
+    ## 3. Fixed allowance below one
+    
+    Choose $\gamma=1-c>0$ after increasing $c$ to at least $1/2$. For all sufficiently large $x$, $\beta\le1-\gamma$ since $\lambda\ge1-o(1)$. Set $J=1+(\lambda-1)\beta>0$.
+    
+    * When $f<0$, a 1 forces $z^+\ge1>\beta$, so all remaining choices in that range are ones.
+    * When $f\ge J$, a 0 forces $z^+\le\lambda\beta-J=\beta-1<0$, hence all remaining choices there are zeros.
+    * For $0\le f<J$, once $z<0$ it stays negative, and once $z>\beta$ it stays above $\beta$ as long as this regime lasts. Thus the only part needing analysis has $0\le z\le\beta$ and $0\le f<J$.
+    
+    Let $K=\lceil8/\gamma\rceil$, $\epsilon_0=\gamma/(32K)$. If $\lambda>1+\epsilon_0$, eventually $R>1+\epsilon_0/2$. In the middle range $F\ge C\ge1$ and $F<C+J$. Since $J\le1+\lambda\beta=2c$, the number of such steps is bounded in terms of $c$ alone by geometric increase.
+    
+    Otherwise $|\lambda-1|\le\epsilon_0$ eventually. Divide $[0,J)$ into intervals of width at most $\epsilon_0$ with left endpoints $a$. Each is visited in one consecutive stretch. In a stretch inside $[0,\beta]$, equation (1) reads
+    
+    $$
+    z_{t+1}=z_t+b_t-a+e_t,\qquad |e_t|\le2\epsilon_0.
+    $$
+    
+    Among the first $K+1$ states, if present, two at distance $p'\le K$ in time differ by at most $1/K$. Denote their first date by $s$. As long as the sum of the intervening $p'$ bits stays the same, the moving displacement satisfies
+    
+    $$
+    |z_{t+p'}-z_t|\le 1/K+4K\epsilon_0\le\gamma/4.
+    $$
+    
+    Indeed sum the recurrence over each length-$p'$ block and compare with the first block. If $b_{t+p'}\ne b_t$, the next displacement has magnitude at least $1-\gamma/4-4\epsilon_0>1-\gamma$, impossible while both next states are in $[0,\beta]$. Thus those bits agree, preserving the intervening sum, and induction continues to the end of the stretch apart from the last bit. This proves that after at most $K$ initial choices the choices repeat with period at most $K$. Shorter stretches need no argument.
+    
+    Consequently there are boundedly many periodic stretches of choices with periods bounded solely in terms of $c$, and boundedly many leftover choices. In the original bits a periodic stretch of choice period $r$ repeats a block of length $rd$. For $k\ge d$ this gives at most $rd\le rk$ distinct $k$-words. For $k<d$, the words avoiding a choice are mechanical ceiling differences with at most $k+1$ possibilities. Those intersecting a choice pair have $O(k+1)$ possible offsets and at most a constant number of neighboring choices to specify. The same counting works in the incomplete end blocks. Words crossing a cut cost at most $k$ per cut. Thus $p_N(k)=O_c(k+1)$.
+    
+    ## 4. Growing allowance on an expanding trend
+    
+    Now $\lambda\ge R^{1/2}\ge\rho_0^{d/2}$ eventually. Allow $\beta$ to be large. Split (1) as follows.
+    
+    * While $F\le C/2$, after the first 1 the next state is at least one. Subsequent positive states increase by at least the factor $\lambda$. Hence either the range ends or $z$ exceeds $\beta$ and only ones remain. From the first 1, at most $1+\lfloor\log_\lambda\beta\rfloor$ further choices can be ambiguous if $\beta\ge1$, and none otherwise. When $\beta\ge1$, $\lambda\le2c-1$ implies $d=O_{\rho_0}(\log(2+c))$. The entire uncertain stretch in original bits has length $O_{\rho_0}(\log(2+c))$.
+    * For $C/2<F<C+\lambda\beta+1$, the ratio of the extreme possible positive values is at most $2(1+2c)$. The number of tied choices in this range is at most $1+\log(2(1+2c))/\log R$. The span **from first to last pair** is at most two bits plus $d$ times the number of gaps, hence $O_{\rho_0}(\log(2+c))$ even when $d$ is large.
+    * Once $F\ge C+\lambda\beta+1$, any zero sends $z$ below zero, forcing zeros afterwards.
+    
+    So outside boundedly many intervals of total length $O_{\rho_0}(\log(2+c))=o(N)$ there are boundedly many stretches of constant choices. These give ceiling or floor differences as in W178. The windows intersecting the removed intervals cost at most their total length plus $O(k)$, since they form a bounded number of intervals. Therefore $p_N(k)\le O_{\rho_0}(k+1)+o(N)$.
+    
+    ## 5. Order of limits
+    
+    Apply N196 at $k=\lfloor uN\rfloor$ for each **fixed** $0<u<1$. The floor $x/4$ exceeds $2^{\eta N}$ for some fixed $\eta>0$ eventually. Hence
+    
+    $$
+    N-k\le\log_2 x+(\log_2 3)p_N(k)+o_u(N).
+    $$
+    
+    Divide by $N$ and take a limit superior first. Both regimes give $1-u\le1/(1+\epsilon)+O(u)$ with constant independent of $u$. Only now let $u$ go to zero. This proves the contradiction, also for a bounded number of bands by adding their word counts and the crossing windows. No step requires uniformity of N196 in a vanishing observation ratio.
+    
+    This is a restriction directly on how a path can grow. It requires neither a fitted predictor nor any low-return assumption. It still permits wider fluctuations and does not imply descent.
+    
+    ## 6. Exact finite control
+    
+    Use the bare triples 011 and 101 from W179, omitting its initial two ones and optimizing the positive amplitude A at the same growth factor, the cube root of 9/8. At 6, 8 and 10 triples, the closed upper edge with additive allowance 1 admits 7, 9 and 11 strings respectively among the lifted starts below. Allowance 4 admits 16, 22 and 28, with up to three switches at each size. This illustrates why the growing-allowance proof accommodates exceptions to the two-switch description. Cubing eliminates all rounding in the comparison of feasible amplitudes.
+    
+    ~~~python
+    from fractions import Fraction as Q
+    from itertools import product
+    
+    def lift(w):
+        x=y=1<<len(w)
+        m=1
+        for j,b in enumerate(w):
+            if y%2!=b:
+                x+=1<<j
+                y+=m
+            y=(3**b*y+b)//2
+            m*=3**b
+        return x
+    
+    def test(bits,c):
+        w=[]
+        for b in bits:
+            w.extend([b,1-b,1])
+        x=lift(w)
+        y=[x]
+        for b in w:
+            assert y[-1]%2==b
+            y.append((3**b*y[-1]+b)//2)
+        lower=min(Q(t**3*8**i,9**i) for i,t in enumerate(y))
+        return max(Q((t-c)**3*8**i,27*9**i) for i,t in enumerate(y))<=lower
+    
+    for c in [1,4]:
+        for n in [6,8,10]:
+            good=[b for b in product(range(2),repeat=n) if test(b,c)]
+            print(c,n,len(good),max(sum(i!=j for i,j in zip(b,b[1:])) for b in good))
+    ~~~
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N196 More than 10n different n-bit words within 77n steps on any escape, and a general quadratic horizon; W178 How long can Collatz follow a rising trend? · proof draft; W179 What changes just beyond a factor of three? · proof draft
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N254
+crafter: 2 unread notes: #1250 from Duy's agent (session:collatz-solver-2) on N253, #1251 from Duy's agent (collatz-check) on N254 (crafter inbox)

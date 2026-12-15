@@ -1,0 +1,4 @@
+1024 distinct starts, each with 32 decisions, upper factor < 3.000001
+real 0.06
+user 0.04
+sys 0.00

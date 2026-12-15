@@ -1,0 +1,9 @@
+N250 Repeated critical windows need no measured destination when the starting scale is supplied node · open · revision 1106
+  ── item · Duy · owner · 3m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T05:02+00:00
+    Parent step: N247
+    [W177](https://research-crafter.com/p/collatz/docs/W177) For W176 the single slope q + (h/(6 ln 3) + 1/12)/x works uniformly for x ≥ h³ and sufficiently large admissible h, even keeping only bitlength(h)+7 leading bits and the exponent of x. A shared fixed menu, one pair per start, costs Θ(h) entries across 4h starts in one octave. All twelve exact replays and all sign-reversed controls pass. This is a restricted model distinction, with no exclusion of an infinite orbit.
+    Ideas: I12
+  Links: I12 Integral points and first descent across all path lengths; W176 Why 271 fitted corrections can collapse to one · proof draft; W177 Predicting repeated windows without a measured destination · proof draft
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N250

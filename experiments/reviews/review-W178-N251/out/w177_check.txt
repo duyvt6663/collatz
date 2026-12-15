@@ -1,0 +1,13 @@
+admissible h <= 1100: [3, 11, 19, 38, 84, 168, 569, 1054]
+h=  19 p= 12 3x+1  hits per start [19, 19, 19] / 19   largest error 0.0396   x>=h^3: True
+h=  19 p= 12 3x-1 reflected  hits per start [19, 19, 19] / 19   largest error 0.0414   x>=h^3: True
+h=  84 p= 53 3x+1  hits per start [84, 84, 84] / 84   largest error 0.0346   x>=h^3: True
+h=  84 p= 53 3x-1 reflected  hits per start [84, 84, 84] / 84   largest error 0.0345   x>=h^3: True
+h= 569 p=359 3x+1  hits per start [569, 569, 569] / 569   largest error 0.1288   x>=h^3: True
+h= 569 p=359 3x-1 reflected  hits per start [569, 569, 569] / 569   largest error 0.1290   x>=h^3: True
+h=1054 p=665 3x+1  hits per start [1054, 1054, 1054] / 1054   largest error 0.0124   x>=h^3: True
+h=1054 p=665 3x-1 reflected  hits per start [1054, 1054, 1054] / 1054   largest error 0.0118   x>=h^3: True
+limsup constant 1/2 - (ln 2)^2/(4 ln 3) = 0.3907
+real 0.39
+user 0.37
+sys 0.01

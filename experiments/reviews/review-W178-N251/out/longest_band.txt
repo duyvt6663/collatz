@@ -1,0 +1,38 @@
+map 3x+1 (shortcut), strict band, c = 1/2
+  h= 2  max N=  3 at x=3   N/log2(x)=1.893
+  h= 3  max N=  5 at x=7   N/log2(x)=1.781
+  h= 4  max N=  7 at x=9   N/log2(x)=2.208
+  h= 5  max N= 10 at x=27   N/log2(x)=2.103
+  h= 6  max N=  9 at x=41   N/log2(x)=1.680
+  h= 7  max N= 15 at x=121   N/log2(x)=2.168
+  h= 8  max N= 14 at x=182   N/log2(x)=1.865
+  h= 9  max N= 14 at x=495   N/log2(x)=1.564
+  h=10  max N= 19 at x=871   N/log2(x)=1.945
+  h=11  max N= 18 at x=1307   N/log2(x)=1.739
+  h=12  max N= 16 at x=2942   N/log2(x)=1.389
+  h=13  max N= 29 at x=6121   N/log2(x)=2.305
+  h=14  max N= 28 at x=9182   N/log2(x)=2.127
+  h=15  max N= 23 at x=23246   N/log2(x)=1.586
+  h=16  max N= 24 at x=56487   N/log2(x)=1.520
+  starts reaching the 400-step cap (cycles): [2] count 1
+map 3x-1 (shortcut), strict band, c = 1/2
+  h= 2  max N=  2 at x=3   N/log2(x)=1.262
+  h= 3  max N=  3 at x=6   N/log2(x)=1.161
+  h= 4  max N=  4 at x=9   N/log2(x)=1.262
+  h= 5  max N= 11 at x=23   N/log2(x)=2.432
+  h= 6  max N= 10 at x=34   N/log2(x)=1.966
+  h= 7  max N= 14 at x=119   N/log2(x)=2.031
+  h= 8  max N= 17 at x=153   N/log2(x)=2.342
+  h= 9  max N= 15 at x=343   N/log2(x)=1.781
+  h=10  max N= 20 at x=921   N/log2(x)=2.031
+  h=11  max N= 21 at x=1842   N/log2(x)=1.936
+  h=12  max N= 19 at x=2762   N/log2(x)=1.662
+  h=13  max N= 21 at x=7287   N/log2(x)=1.637
+  h=14  max N= 23 at x=15889   N/log2(x)=1.648
+  h=15  max N= 24 at x=31778   N/log2(x)=1.605
+  h=16  max N= 25 at x=61593   N/log2(x)=1.571
+  starts reaching the 400-step cap (cycles): [2, 5, 7, 10, 14] count 5
+sharpness x=2^H-1 (3x+1): True [(10, 11), (20, 21), (30, 31), (40, 41)]
+real 0.82
+user 0.81
+sys 0.00

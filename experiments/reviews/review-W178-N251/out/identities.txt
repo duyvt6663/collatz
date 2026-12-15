@@ -1,0 +1,28 @@
+1. period affine maps over one tie period
+  3x+1 p/d=2/3  lam=1.12500  C01-C10 = 1*lam/3   C10/(lam/3) = 2.3333   C01=pair 01 first two maps (3Y+2)/4 C10=(3Y+1)/4
+  3x-1 p/d=2/3  lam=1.12500  C01-C10 = -1*lam/3   C10/(lam/3) = -2.3333   C01=(3Y-2)/4 C10=(3Y-1)/4
+  3x+1 p/d=3/4  lam=1.68750  C01-C10 = 1*lam/3   C10/(lam/3) = 3.2222   C01=pair 01 first two maps (3Y+2)/4 C10=(3Y+1)/4
+  3x-1 p/d=3/4  lam=1.68750  C01-C10 = -1*lam/3   C10/(lam/3) = -3.2222   C01=(3Y-2)/4 C10=(3Y-1)/4
+  3x+1 p/d=4/5  lam=2.53125  C01-C10 = 1*lam/3   C10/(lam/3) = 3.8148   C01=pair 01 first two maps (3Y+2)/4 C10=(3Y+1)/4
+  3x-1 p/d=4/5  lam=2.53125  C01-C10 = -1*lam/3   C10/(lam/3) = -3.8148   C01=(3Y-2)/4 C10=(3Y-1)/4
+  3x+1 p/d=5/7  lam=1.89844  C01-C10 = 1*lam/3   C10/(lam/3) = 5.1975   C01=pair 01 first two maps (3Y+2)/4 C10=(3Y+1)/4
+  3x-1 p/d=5/7  lam=1.89844  C01-C10 = -1*lam/3   C10/(lam/3) = -5.1975   C01=(3Y-2)/4 C10=(3Y-1)/4
+  3x+1 p/d=7/11  lam=1.06787  C01-C10 = 1*lam/3   C10/(lam/3) = 9.3347   C01=pair 01 first two maps (3Y+2)/4 C10=(3Y+1)/4
+  3x-1 p/d=7/11  lam=1.06787  C01-C10 = -1*lam/3   C10/(lam/3) = -9.3347   C01=(3Y-2)/4 C10=(3Y-1)/4
+  3x+1 p/d=8/11  lam=3.20361  C01-C10 = 1*lam/3   C10/(lam/3) = 6.8948   C01=pair 01 first two maps (3Y+2)/4 C10=(3Y+1)/4
+  3x-1 p/d=8/11  lam=3.20361  C01-C10 = -1*lam/3   C10/(lam/3) = -6.8948   C01=(3Y-2)/4 C10=(3Y-1)/4
+  3x+1 p/d=12/19  lam=1.01364  C01-C10 = 1*lam/3   C10/(lam/3) = 16.7106   C01=pair 01 first two maps (3Y+2)/4 C10=(3Y+1)/4
+  3x-1 p/d=12/19  lam=1.01364  C01-C10 = -1*lam/3   C10/(lam/3) = -16.7106   C01=(3Y-2)/4 C10=(3Y-1)/4
+  3x+1 p/d=53/84  lam=1.00209  C01-C10 = 1*lam/3   C10/(lam/3) = 75.8860   C01=pair 01 first two maps (3Y+2)/4 C10=(3Y+1)/4
+  3x-1 p/d=53/84  lam=1.00209  C01-C10 = -1*lam/3   C10/(lam/3) = -75.8860   C01=(3Y-2)/4 C10=(3Y-1)/4
+2. N254 recurrence (1) on feasible real paths (rational rho chosen inside the feasible interval)
+  recurrence steps checked exactly: 13744  side-condition violations: 0
+3. elementary constants
+  max over B in [0,100] of m_max - (6B+10): 0.000 (<=0 needed);  of endsize - (5B+6): 0.000
+  three-run total for B=1000: 186333.1  ->  coefficient 186.000 (W178: 186)
+4. mechanical words
+  max of p(k)-(k+1) over 400 random lines, k<40: 0
+5. x=2^H-1: y_j=(3/2)^j(x+1)-1 and band [x(3/2)^j, 3x(3/2)^j+1/2) through j=H, H<120: True
+real 42.44
+user 42.03
+sys 0.12

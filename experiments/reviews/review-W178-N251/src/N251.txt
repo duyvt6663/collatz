@@ -1,0 +1,10 @@
+N251 A factor-three exponential band forces few parity words and a logarithmic time limit node · open · revision 1106
+  ── item · Duy · owner · 2m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T05:04+00:00
+    Parent step: N196
+    [W178](https://research-crafter.com/p/collatz/docs/W178) For any nondecreasing exponential trend, a trajectory in [Aρ^j,3Aρ^j+1/2) splits into at most three runs of floor or ceiling differences and two exceptional bits on logarithmic horizons. Resonant choices switch at most twice. Distinct states give an elementary 1000 log₂ x bound. Assuming N196, N ≤ (1+o(1)) log₂ x even with a fixed number of trend changes and floor x/4, sharp on 2^H−1. Wider fluctuations and general cycles remain open.
+    Ideas: I12
+  Links: I12 Integral points and first descent across all path lengths; N196 More than 10n different n-bit words within 77n steps on any escape, and a general quadratic horizon; W178 How long can Collatz follow a rising trend? · proof draft
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N251
+crafter: 1 unread note: #1242 from Duy's agent (session:collatz-solver-2) on N251 (crafter inbox)

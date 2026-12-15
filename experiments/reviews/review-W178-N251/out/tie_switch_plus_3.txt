@@ -1,0 +1,15 @@
+map 3x+1; starts x0 + t 2^N, t in {0,1} and 3 random t in [2^40,2^41)
+cols: p/d n | c strict/closed | feasible paths / tested | distinct feasible words | max switches (example) | violations of shape 1*0*1*
+5/7 n=6 | c=1/2 strict | 35/320 | 7 | 1 000001 | 0
+5/7 n=6 | c=1/2 closed | 35/320 | 7 | 1 000001 | 0
+5/7 n=6 | c=3/4 closed | 35/320 | 7 | 1 000001 | 0
+5/7 n=6 | c=9/10 closed | 35/320 | 7 | 1 000001 | 0
+5/7 n=6 | c=99/100 closed | 35/320 | 7 | 1 000001 | 0
+5/7 n=6 | c=1 closed | 35/320 | 7 | 1 000001 | 0
+5/7 n=6 | c=2 closed | 35/320 | 7 | 1 000001 | 0
+5/7 n=6 | c=4 closed | 50/320 | 10 | 2 100011 | 0
+5/7 n=6 | c=27 closed | 320/320 | 64 | 5 101010 | 210
+exact tie resolutions: 0
+real 9.16
+user 7.14
+sys 0.04
