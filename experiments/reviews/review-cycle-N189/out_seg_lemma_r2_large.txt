@@ -1,0 +1,8 @@
+r=2 L=64: worst deficit 16.41 = 0.256 L, L/h = 1.345, runs=((7, 39), (57, 62))
+r=2 L=80: worst deficit 18.80 = 0.235 L, L/h = 1.307, runs=((5, 27), (39, 42))
+r=2 L=96: worst deficit 23.45 = 0.244 L, L/h = 1.323, runs=((3, 33), (68, 95))
+r=2 L=112: worst deficit 23.45 = 0.209 L, L/h = 1.265, runs=((19, 49), (84, 111))
+r=2 L=144: worst deficit 23.45 = 0.163 L, L/h = 1.195, runs=((51, 81), (116, 143))
+r=2 L=176: worst deficit 26.76 = 0.152 L, L/h = 1.179, runs=((2, 63), (81, 172))
+r=2 L=208: worst deficit 26.76 = 0.129 L, L/h = 1.148, runs=((34, 95), (113, 204))
+python3 -I seg_lemma_r2_large.py  97.00s user 0.61s system 77% cpu 2:06.20 total

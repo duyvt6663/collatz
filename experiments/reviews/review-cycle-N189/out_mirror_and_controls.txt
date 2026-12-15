@@ -1,0 +1,26 @@
+== 1. positive cycles (starts < 2*10^5)
+3n+1: min   1  P= 2 K= 1 m=1  log P=0.693  cycle=[1, 2]
+3n-1: min   1  P= 1 K= 1 m=0  log P=0.000  cycle=[1]
+3n-1: min   5  P= 3 K= 2 m=1  log P=1.099  cycle=[5, 7, 10]
+3n-1: min  17  P=11 K= 7 m=2  log P=2.398  cycle=[17, 25, 37, 55, 82, 41, 61, 91, 136, 68, 34]
+== 2. identity x + s*sum_runs(R_s - R_e) = R_L x_L and the early projection
+3n+1           x=    27 L=60: identity holds=True; runs=16; early projection = 29.2849 (must be >0 for the W138 contradiction)
+3n-1           x=     1 L=60: identity holds=True; runs=1; early projection = 0 (must be >0 for the W138 contradiction)
+3n-1           x=  1024 L=60: identity holds=True; runs=1; early projection = 0 (must be >0 for the W138 contradiction)
+3n+1 at x=-1   x=    -1 L=60: identity holds=True; runs=1; early projection = 0 (must be >0 for the W138 contradiction)
+== 3. 3x+d control, d = 2^P - 3^K > 0: a 1-cycle with x_min = 3^K - 2^K
+P=  5 K=  3 d=5  cycle back to x: True  m=1  log2 x_min=4.2  (vs log2 P=2.3)
+P=  8 K=  5 d=13  cycle back to x: True  m=1  log2 x_min=7.7  (vs log2 P=3.0)
+P= 13 K=  8 d=1631  cycle back to x: True  m=1  log2 x_min=12.6  (vs log2 P=3.7)
+P= 16 K= 10 d=6487  cycle back to x: True  m=1  log2 x_min=15.8  (vs log2 P=4.0)
+P= 21 K= 13 d=502829  cycle back to x: True  m=1  log2 x_min=20.6  (vs log2 P=4.4)
+P= 27 K= 17 d=5077565  cycle back to x: True  m=1  log2 x_min=26.9  (vs log2 P=4.8)
+P= 46 K= 29 d=1738366812781  cycle back to x: True  m=1  log2 x_min=46.0  (vs log2 P=5.5)
+P= 65 K= 41 d=420491770248316829  cycle back to x: True  m=1  log2 x_min=65.0  (vs log2 P=6.0)
+== 4. Simons-de Weger Cor. 13: x_min < m*exp(13.3*(0.46057+ln K)); h_min bound in bits
+P=1e+03: h_min < 151.3 bits = 15.19 * log2 P
+P=1e+06: h_min < 293.9 bits = 14.74 * log2 P
+P=1e+12: h_min < 578.9 bits = 14.52 * log2 P
+P=1e+18: h_min < 863.9 bits = 14.45 * log2 P
+P=1e+24: h_min < 1148.9 bits = 14.41 * log2 P
+python3 -I mirror_and_controls.py  0.32s user 0.02s system 92% cpu 0.365 total

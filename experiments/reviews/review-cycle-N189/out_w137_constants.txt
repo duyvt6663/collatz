@@ -1,0 +1,7 @@
+log2(3/2) = 0.5849625007211562 < 3/5: True
+observed h_(i+1)-h_i in [-1.000000, 0.584963] (claimed [-1, 0.584963])
+meeting point j/h = 25/32  height there /h = 7/32
+max weight of a short non-halving block = 40/7 = 5.714285714285714 < 6
+log-ratio bound per block (3/5)*7 = 21/5
+r*C*m + (r-1)(m-1) <= r(C+1)m: ok
+python3 -I w137_constants.py  0.35s user 0.01s system 93% cpu 0.385 total
