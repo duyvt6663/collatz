@@ -1,0 +1,10 @@
+ln(log2 3) = 0.4605607482
+W139 reading A: best r = 14 (gap 0.0320), crossover m* ~ 10^95718.95   [next: r=15: 10^110972.9, r=16: 10^127469.1]
+W139 reading B: best r = 5 (gap 0.0211), crossover m* ~ 10^10881.61   [next: r=6: 10^15727.7, r=7: 10^21580.5]
+W139 reading C: best r = 3 (gap 0.0944), crossover m* ~ 10^4048.27   [next: r=4: 10^7002.2, r=5: 10^10880.2]
+W139 reading D: best r = 2 (gap 0.0732), crossover m* ~ 10^1963.41   [next: r=3: 10^4047.9, r=4: 10^7002.0]
+W140 reading A: best r = 14 (gap 0.0320), crossover m* ~ 10^543.35   [next: r=15: 10^579.2, r=16: 10^615.2]
+W140 reading B: best r = 5 (gap 0.0211), crossover m* ~ 10^198.79   [next: r=6: 10^230.7, r=7: 10^263.0]
+W140 reading C: best r = 3 (gap 0.0944), crossover m* ~ 10^132.73   [next: r=4: 10^165.0, r=5: 10^197.4]
+W140 reading D: best r = 2 (gap 0.0732), crossover m* ~ 10^100.26   [next: r=3: 10^132.4, r=4: 10^164.8]
+at m = 92: SdW gives ln P < 47.74 (P < 10^20.7); W140 (A, r=1) gives ln P <= 6*92 + 2^240 ~ 10^72.2

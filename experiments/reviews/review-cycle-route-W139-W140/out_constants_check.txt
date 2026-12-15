@@ -1,0 +1,8 @@
+checked even D in [4,100] (r = 1..49)
+h0 bound used: h0 <= 20.725 ln P + 9.878  (claim 100 ln(P+1))
+W139 r=1: D=4, G=4^10=1048576, count bound 4^1120 (= 2^2240), additive 4^1152 (= 2^2304)
+W140 r=1: D=4, G=4^20=1099511627776, count bound 2^216, additive 2^240
+ALL CHECKS PASSED []
+real 0.10
+user 0.09
+sys 0.00
