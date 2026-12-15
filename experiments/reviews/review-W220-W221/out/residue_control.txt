@@ -1,0 +1,9 @@
+p=0: 999 values of t, lower bound 37, actual d_Y(H) min 37 max 74, unresolved 431
+p=1: 333 values of t, lower bound 39, actual d_Y(H) min 39 max 77, unresolved 154
+p=2: 111 values of t, lower bound 41, actual d_Y(H) min 42 max 80, unresolved 81
+p=3: 38 values of t, lower bound 42, actual d_Y(H) min 45 max 64, unresolved 33
+p=4: 12 values of t, lower bound 44, actual d_Y(H) min 47 max 53, unresolved 9
+p=5: 4 values of t, lower bound 45, actual d_Y(H) min >85 max -, unresolved 3
+p=6: 1 values of t, lower bound 47, actual d_Y(H) min >87 max -, unresolved 0
+p=7: 1 values of t, lower bound 49, actual d_Y(H) min >89 max -, unresolved 0
+violations of (1): 0

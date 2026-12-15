@@ -1,0 +1,6 @@
+b=14 3x+1: max odd-edge drop 15 at H=574087 (d_H=36); drops>=5: 2; (alpha-1)b=8.2
+b=14 3x-1: max odd-edge drop 34 at H=20435 (d_H=44); drops>=5: 4; (alpha-1)b=8.2
+b=16 3x+1: max odd-edge drop 8 at H=518467 (d_H=25); drops>=5: 2; (alpha-1)b=9.4
+b=16 3x-1: max odd-edge drop 29 at H=109487 (d_H=40); drops>=5: 2; (alpha-1)b=9.4
+b=18 3x+1: max odd-edge drop 45 at H=472255 (d_H=56); drops>=5: 12; (alpha-1)b=10.5
+b=18 3x-1: max odd-edge drop 32 at H=382127 (d_H=45); drops>=5: 14; (alpha-1)b=10.5

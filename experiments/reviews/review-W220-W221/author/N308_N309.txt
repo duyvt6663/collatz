@@ -1,0 +1,199 @@
+N308 Adding one integer to the cutoff advances first arrivals by linearly many steps at exponentially many thresholds node · open · revision 1190
+  ── item · Duy · owner · 16m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T09:15+00:00
+    Parent step: N307
+    **Proposed theorem.** Raising a cutoff by one can advance the first arrival of a high destination by a number of steps proportional to the bit length. At every sufficiently large common cutoff there are exponentially many instances on *both sides* of the threshold. This strengthens the local merger of [W218](https://research-crafter.com/p/collatz/docs/W218) by comparing shortest times. The lower bound below rules out all competing paths before the specified time.
+    
+    Use the positive shortcut map $T$ with odd step $(3x+1)/2$ and even step $x/2$. Let $d_Y(v)$ be the least time to reach $v$ from any positive start at most $Y$, or infinity if unreachable. These are the dates of [W210](https://research-crafter.com/p/collatz/docs/W210). For example, direct expansion gives
+    $$
+    d_{102950}(260597)=19,\qquad d_{102951}(260597)=5.
+    $$
+    Both arrivals are finite. We first prove the arithmetic forcing this change.
+    
+    ## 1. Two residues delay arrivals during an odd climb
+    
+    Write $\alpha=\log_2 3$. Suppose $V$ is positive, $V\equiv a\pmod{3^p}$ with $a=0$ or $1$, $p\ge1$, and $2^l\mid V+1$. Put
+    $$
+    W+1=(3/2)^l(V+1).
+    $$
+    **Any route to $W$ from a positive start strictly below $V$ needs at least $l+\lceil\alpha p\rceil+1$ steps.**
+    
+    Read the proposed path backwards from $W$. Alongside its actual shifted value (state plus one), run the same inverse branches on the rational number $(3/2)^l(a+1)$. The shifted inverse rules are $U\mapsto 2U/3$ for an odd predecessor and $U\mapsto 2U-1$ for an even predecessor. After $i$ steps containing $h$ odd inversions, the difference between the two values is
+    $$
+    M(V-a),\qquad M=2^{i-l}3^{l-h}.
+    $$
+    Until the $l$-th odd inversion, the comparison value is at least $(3/2)^{l-h}(a+1)$ since even inversions cannot decrease a number at least one. The actual shifted value likewise stays at least $V+1$ through this portion.
+    
+    From $h=l$ through $h=l+p$ the difference is integral, because $i\ge l$ and $3^p\mid V-a$. The comparison value is therefore integral throughout that portion. It remains at least $a+1$. For an odd inversion producing an integer, its positive integer input must be a multiple of three, so the output is at least two. Even inversions preserve the bound.
+    
+    The comparison value is also at most $M(a+1)$ since the even inverse subtracts one. Hence $M\ge1$ from $h=l$ through $l+p$, and the actual shifted value is at least $V+1$. To reach a start below $V$ we must pass the date of the $(l+p)$-th odd inversion. At that date $2^{i-l}\ge3^p$ and there is still at least one step to take. This proves the claim, including $l=0$.
+    
+    ## 2. The two branches at the second halving
+    
+    Suppose $Q\equiv0\pmod{3^p}$ and $A=2Q+1$. Take $k\ge4$ odd steps from $A$ to $E$, with $4\mid E$. Define
+    $$
+    H=E/2,\qquad Z=E/4,\qquad F+1=(E+1)/3=(3/2)^{k-1}(Q+1).
+    $$
+    Thus $F=T^{k-1}(Q)$, and $F\equiv2\pmod4$. The two predecessors of $Z$ are $H$ and $F/2$. Both are one modulo three and so have unique predecessors $E$ and $F$, respectively.
+    
+    Consider cutoffs satisfying
+    $$
+    0.95\le (Q+1)/(Y+1)\le1.03.
+    $$
+    Here $Z,H,F/2$ are all above $Y$, by the displayed formulas and $k\ge4$. Therefore
+    $$
+    d_Y(H)=1+d_Y(E),\qquad d_Y(Z)=2+\min(d_Y(E),d_Y(F)).
+    $$
+    
+    - For **every** such cutoff, section 1 with $a=1$ at $A$ gives $d_Y(H)\ge k+\lceil\alpha p\rceil+2$.
+    - If **$Y<Q$**, apply section 1 to $Q$ with $a=0$ as well. This gives $d_Y(Z)\ge k+\lceil\alpha p\rceil+2$.
+    - If **$Y\ge Q$**, the path from $Q$ reaches $Z$ in $k+1$ steps. It is shortest. In fact $F+1>(3/2)^{k-2}(Y+1)$, so reaching $F$ requires at least $k-1$ steps by maximum growth. Hence $d_Y(Z)=k+1$.
+    
+    Thus the same arithmetic controls the loss of time along the edge $H\to Z$ and the effect of adding the single integer $Q$ to the starting set. The first of these phenomena is visible in W218. The other requires excluding *every* earlier approach to the second branch while $Q$ is still out of range.
+    
+    ## 3. Realizing both sides at every large cutoff
+    
+    Let $2^b\le Y<2^{b+1}$, $f=\alpha-1$ and $\mu=\log_{3/2}(4/3)$. Fix $c,\lambda>0$ with
+    $$
+    (2+\mu)c+\lambda<1.
+    $$
+    We construct $p=cb+O(1)$, $k=\lfloor\lambda b\rfloor$ and a common parity word
+    $$
+    1^m(10)^p1^k00,
+    $$
+    with 1 for odd. Take $p_0=\lfloor cb\rfloor$ and choose the least $m$ with $(3/2)^m(3/4)^{p_0}\ge2.1$. If this number exceeds $2.8$ take $p=p_0+1$, otherwise $p=p_0$. Then
+    $$
+    2.1\le R=(3/2)^m(3/4)^p\le2.8,\qquad m=\mu p+O(1).
+    $$
+    For a start $x$ with the prescribed word let $A$ be its state after $m+2p$ steps. Each pair 10 multiplies the distance from 1 by $3/4$. Consequently
+    $$
+    A-1=(3/4)^p((3/2)^m(x+1)-2),\qquad
+    Q+1=R(x+1)/2+1-(3/4)^p .
+    $$
+    Since $A$ is integral, $3^p\mid A-1$, hence $3^p\mid Q$. This is the reason for prescribing the alternating portion.
+    
+    Select the $x$ for which $(Q+1)/(Y+1)$ lies in $[0.95,0.98]$, or separately in $[1.01,1.03]$. Each condition gives an interval of length $\gg2^b$. In both intervals $x<\min(Y,Q)$ and $T(x)>\max(Y,Q)$ for large $b$. Indeed the lower asymptotic ratio of $x+1$ to $Y+1$ is at least $1.9/2.8>2/3$ and the upper is at most $2.06/2.1<1$. Relative to $Q+1$ the ratio is $2/R+o(1)$. The initial odd steps increase, the paired troughs decrease to $A$, and even the last two halvings leave $Z>\max(Y,Q)$. Thus all positive-time states through $Z$ exceed both cutoffs. In particular the displayed route certifies finite arrival even at $Q-1$.
+    
+    Every length-$n$ parity word selects one residue modulo $2^n$ since the two lifts differ after $n$ steps by an odd integer. Here
+    $$
+    n=m+2p+k+2=((2+\mu)c+\lambda)b+O(1).
+    $$
+    Thus each interval supplies $\gg 2^{b-n}$ starts. All their $Q,H,Z$ are respectively distinct by strict increase on a fixed word. Even the number of halvings grows linearly, and the original first run has length $m+1$, outside the [N304](https://research-crafter.com/p/collatz/map?step=N304) budget.
+    
+    For every one of these destinations,
+    $$
+    d_{Q-1}(Z)-d_Q(Z)\ge \lceil\alpha p\rceil+1.
+    $$
+    At the common cutoff $Y$, the first interval gives the same lower bound on $d_Y(H)-d_Y(Z)$. The second gives a long delay for $Z$ itself when the local rival is too high. The guaranteed time difference per bit can approach $\alpha/(2+\mu)=f=0.5849625\ldots$ from below. This is an attainable lower bound on the size of the change, with no optimality claim.
+    
+    **Consequence for layer counts.** In the first interval choose one common value $i=d_Y(H)$ by pigeonholing over at most $n$ dates. At least $\gg2^{b-n}/n$ distinct states new at $i$ then map to old values. Every new value at $i+1$ must come from a state new at $i$. Thus the layer size drops by at least this many at one date. This does not bound the other survivors or imply an empty layer.
+    
+    ## 4. Link to the four finite mergers
+    
+    For each [W211](https://research-crafter.com/p/collatz/docs/W211) row use its own starting integer as cutoff, set $k=s-1$ where $s$ is the published competing length, and take $Q$ equal to the competing start. The formulas for $E,F,Z$ and the lower estimate on $F+1$ above hold directly since $2/3<(Q+1)/(Y+1)\le1$ and $k\ge4$, so the four competing lengths 13, 7, 12 and 5 are shortest at those respective cutoffs. This last conclusion needs only the two-grandparent height test, without the $3^p$ hypothesis. The first and third rows concern the same destination with different cutoffs.
+    
+    The comparison in section 1 relies on the genuine inverse maps and divisibility. It cannot be deduced from a synthetic parity bijection. The construction gives no reason all high paths must encounter an affordable turn.
+    
+    ## Replay
+    
+    The check expands actual first-arrival layers independently, then checks selected parity classes at three cutoffs and the four earlier rows. It also recomputes the arrival on each side of one selected threshold per cutoff.
+    
+    ~~~python
+    def step(x):
+        return (3*x+1)//2 if x%2 else x//2
+    
+    def trace(x,n):
+        values=[x]
+        for _ in range(n):
+            values.append(step(values[-1]))
+        return values
+    
+    def first_dates(Y,n):
+        # The cutoff itself is implicit at time zero.
+        seen={}
+        layer=range(1,Y+1)
+        for i in range(1,n+1):
+            layer={z for u in layer if (z:=step(u))>Y and z not in seen}
+            seen.update(dict.fromkeys(layer,i))
+        return seen
+    
+    def previous():
+        for x,n,u,s in [(1126015,67,1042431,13),(1394431,210,1278879,7),
+                        (1689023,66,1563647,12),(2091647,151,1841895,5)]:
+            z=trace(x,n)[-1]
+            k=s-1
+            assert (4*z+1)%3**k==0
+            A=(4*z+1)//3**k*2**k-1
+            assert (A-1)//2==u and trace(u,s)[-1]==z
+            assert 3*(A+1)>4*(x+1) and A+1<=2*(x+1)
+            print(x,z,A,s)
+    def starts(Y,p,k):
+        m=1
+        while 10*3**(m+p)<21*2**(m+2*p):
+            m+=1
+        if 5*3**(m+p)>14*2**(m+2*p):
+            p+=1
+        word='1'*m+'10'*p+'1'*k+'00'
+        n=len(word)
+        v=0
+        for i,digit in enumerate(word):
+            if trace(v,i)[-1]%2!=int(digit):
+                v+=1<<i
+        for x in range(v,Y+1,1<<n):
+            path=trace(x,n)
+            A=path[-k-3]
+            Q=(A-1)//2
+            if 95*(Y+1)<=100*(Q+1)<=103*(Y+1):
+                yield p,m,k,x,Q,path
+    
+    def jumps(Y):
+        dates=first_dates(Y,32)
+        low=high=0
+        out=[]
+        for p0 in range(1,7):
+            for k0 in range(4,9):
+                for p,m,k,x,Q,path in starts(Y,p0,k0):
+                    E,H,Z=path[-3:]
+                    assert (Q%3**p)==0 and x<min(Q,Y+1)
+                    assert min(path[1:])>max(Y,Q) and len(set(path))==len(path)
+                    assert trace(Q,k+1)[-1]==Z
+                    assert 2**(dates[H]-k-2)>=3**p
+                    if Y>=Q:
+                        low+=1
+                        assert dates[Z]==k+1
+                    else:
+                        high+=1
+                        assert 2**(dates[Z]-k-2)>=3**p
+                    out.append((p,k,x,Q,Z))
+        print(Y,low,high)
+        if out:
+            p,k,x,Q,Z=max(out)
+            before=first_dates(Q-1,32)[Z]
+            after=first_dates(Q,32)[Z]
+            assert 2**(before-k-2)>=3**p and after==k+1
+            print((p,k,x,Q,Z),before,after)
+    
+    if __name__=='__main__':
+        previous()
+        for Y in (65536,100000,262144):
+            jumps(Y)
+    ~~~
+    
+    Ideas: I10, I12
+  Links: I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N304 After an initial odd run of length m, all faster routes reduce to shifted halvings while 3e+7 ≤ m; W210 First arrivals and the price of a faster route · exact intervals; W211 Four short routes remove the last candidates · finite checks and a limitation; W218 A local shortcut behind four mergers · proof draft
+  Linked from: I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N309 First-arrival times can drop linearly on an odd step even when the exhibited path has no double halving
+  Threads: 0 open, 0 resolved, 1 open steer notes
+  Standing: proposed
+  https://research-crafter.com/p/collatz/map?step=N308
+
+N309 First-arrival times can drop linearly on an odd step even when the exhibited path has no double halving node · open · revision 1190
+  ── item · Duy · owner · 5m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T09:26+00:00
+    Parent step: N308
+    [W220](https://research-crafter.com/p/collatz/docs/W220) Extends the comparison in N308 through a nonperiodic prefix. At every sufficiently large Y there are exponentially many distinct H with first arrival of order log Y and first arrival at T(H) exactly 35. An exhibited path to H and then Z stays above Y after its start with no 00. W218 cannot flag any shortest route to H extended by this odd edge. At Y=2^71 the exact example goes from date 53 to 35. W221 replays the finite certificate. No upper bound on all survivors.
+    Ideas: I10, I12
+  Links: I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N308 Adding one integer to the cutoff advances first arrivals by linearly many steps at exponentially many thresholds; W218 A local shortcut behind four mergers · proof draft; W220 An odd step can erase a linear number of steps · proof draft; W221 Replay the odd-step certificate
+  Linked from: I10 No divergent orbits; I12 Integral points and first descent across all path lengths
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  Standing: proposed
+  https://research-crafter.com/p/collatz/map?step=N309

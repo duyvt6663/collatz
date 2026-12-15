@@ -1,0 +1,15 @@
+X0 128776921083 U0 96582690815 H0 176419688953 Z0 264629533430
+word P ok True word Q ok True U0 reaches Z0 True 00 in P False 00 in Q True
+odd counts 24 23 H odd 1
+min prefix multiplier of P 9/8
+lifts t<400 ok True
+Z: nodes 1764 violations of M>=1,r>0 0 max h at a branching node 21
+H: nodes 2022 violations 0 max h at a branching node 22 cuts r<=8 [(36, 1, 1), (37, 3, 2), (38, 5, 4)] all cut r integral True min cut r>8 count 0
+max r/M on Z tree 6.243191128264379 max r/M on H tree 5.999875653572082
+Z unpruned through 34 steps: nodes 124134 min M 1.125 min r 1.75
+H unpruned through s<=52 (stop at h=23): nodes 16449394 min M 1.0 min r 1.0 cuts r<=8 [(36, 1, 1), (37, 3, 2), (38, 5, 4)]
+orbits 1..5 union [1, 2, 3, 4, 5, 8]
+cut 1 reached from [1, 2, 3, 4, 5]
+cut 3 reached from [3]
+cut 5 reached from [3, 5]
+alpha/(2+mu) 0.5849625007211562 alpha-1 0.5849625007211561 1/(2+mu) 0.3690702464285426
