@@ -148,3 +148,5 @@ $$
 forces minimum number $j$ in increasing order, if present, to be at least $2^H$. Charge its reciprocal at the largest such $H$, defaulting to 71. Charging even absent ranks only increases the bound. A contradiction in each range excludes every $m\le M$.
 
 **Sign check.** For $3n-1$ the odd step scales $n-1$, the terminal fixed point is $+1$, and every parity residue negates. The start 1 stays odd forever. The product now has terms $\ln(1-1/(3n))$, so $P/K<\delta$ and the upper neighbor gives no such obstruction. Convergence to 1 below $X$ also fails. [controls.py](controls.py) iterated the mirror literally, finding $(P,K,m)=(1,1,0),(3,2,1),(11,7,2)$ from 1, 5 and 17, respectively. In each case it checked $2^P<3^K$ with integers.
+
+proof.py, compare.py, controls.py and run.sh were recreated on 2026-12-15 after an accidental deletion; their regenerated outputs match the original logs (see *.regen.log)
