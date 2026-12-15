@@ -1,0 +1,14 @@
+n=12 sign=-1 X=small count=5 count_le_4^n=5 maxlife=400 at 1 min=1
+n=12 sign=-1 X=big count=132 count_le_4^n=5 maxlife=400 at 1 min=1
+n=16 sign=-1 X=small count=6 count_le_4^n=6 maxlife=400 at 1 min=1
+n=16 sign=-1 X=big count=121 count_le_4^n=6 maxlife=400 at 1 min=1
+n=20 sign=-1 X=small count=3 count_le_4^n=3 maxlife=400 at 1 min=1
+n=20 sign=-1 X=big count=125 count_le_4^n=3 maxlife=400 at 1 min=1
+n=24 sign=-1 X=small count=1 count_le_4^n=1 maxlife=400 at 1 min=1
+n=24 sign=-1 X=big count=98 count_le_4^n=1 maxlife=400 at 1 min=1
+n=28 sign=-1 X=small count=1 count_le_4^n=1 maxlife=400 at 1 min=1
+n=28 sign=-1 X=big count=137 count_le_4^n=1 maxlife=400 at 1 min=1
+n=32 sign=-1 X=small count=2 count_le_4^n=2 maxlife=400 at 1 min=1
+n=32 sign=-1 X=big count=118 count_le_4^n=2 maxlife=400 at 1 min=1
+n=36 sign=-1 X=small count=2 count_le_4^n=2 maxlife=400 at 1 min=1
+n=36 sign=-1 X=big count=135 count_le_4^n=2 maxlife=400 at 1 min=1

@@ -1,0 +1,13 @@
+H=1 k=0: 4 codes x 138 scales; passing pairs [((0, 1), Fraction(1, 1))]; matches W186 list (within grid): True
+H=1 k=1: 8 codes x 138 scales; passing pairs [((0, 0, 1), Fraction(1, 1)), ((0, 1, 0), Fraction(9, 8)), ((0, 1, 1), Fraction(17, 8))]; matches W186 list (within grid): True
+H=1 k=2: 32 codes x 138 scales; passing pairs [((0, 0, 0, 1, 1), Fraction(1, 1)), ((0, 0, 1, 0, 0), Fraction(9, 8)), ((0, 0, 1, 1, 1), Fraction(17, 8))]; matches W186 list (within grid): True
+H=2 k=0: 4 codes x 138 scales; passing pairs [((0, 1), Fraction(1, 1))]; matches W186 list (within grid): True
+H=2 k=1: 16 codes x 138 scales; passing pairs [((0, 0, 1, 1), Fraction(1, 1)), ((0, 1, 0, 1), Fraction(9, 8))]; matches W186 list (within grid): True
+H=2 k=2: 128 codes x 138 scales; passing pairs [((0, 0, 0, 0, 1, 1, 1), Fraction(1, 1)), ((0, 0, 1, 1, 0, 0, 1), Fraction(9, 8))]; matches W186 list (within grid): True
+shift and adjacent-sum codes verified exactly on 500 random legal words
+alternating n=10: min |W0 - (8/9) Z0| = 0  (W0=Z_(-1) gives at most 1/9)
+alternating n=20: min |W0 - (8/9) Z0| = 0  (W0=Z_(-1) gives at most 1/9)
+alternating n=30: min |W0 - (8/9) Z0| = 0  (W0=Z_(-1) gives at most 1/9)
+alternating n=40: min |W0 - (8/9) Z0| = 0  (W0=Z_(-1) gives at most 1/9)
+alternating 0101... also passes with scale 8/9
+F_+ interval lemma: periodic words with max tail <= F_+(delta) tested: 1077

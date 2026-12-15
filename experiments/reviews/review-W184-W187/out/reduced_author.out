@@ -1,0 +1,6 @@
+counts.verify() passed 0.14 s
+12 131 4 18 True True 0.0 s
+16 120 5 19 True 0.0 s
+20 124 2 23 True True 0.0 s
+24 97 0 27 True 0.0 s
+28 136 0 31 True 0.01 s

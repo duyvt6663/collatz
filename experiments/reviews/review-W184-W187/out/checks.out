@@ -1,0 +1,20 @@
+Cyclic words checked 2046
+No-11 paths checked 987
+        0.70 real         0.67 user         0.00 sys
+            16662528  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                1729  page reclaims
+                  47  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   3  voluntary context switches
+                  53  involuntary context switches
+          9786856777  instructions retired
+          1759937180  cycles elapsed
+             8110512  peak memory footprint

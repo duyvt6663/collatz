@@ -1,0 +1,24 @@
+Checked selections 90880
+tau 0.053605369642813844 R 2.0279307696277202 target 0.01358591962269784
+10 0.01361214766833298
+20 0.013585964190753466
+30 0.013585919685659916
+40 0.013585919622764423
+        0.28 real         0.26 user         0.00 sys
+            14893056  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                1620  page reclaims
+                  46  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                  56  involuntary context switches
+          3673908622  instructions retired
+           713632457  cycles elapsed
+             6455704  peak memory footprint

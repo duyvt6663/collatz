@@ -1,0 +1,25 @@
+700 dyadic character tests passed
+all steering pairs passed modulo 5
+all steering pairs passed modulo 7
+all steering pairs passed modulo 11
+all steering pairs passed modulo 13
+all steering pairs passed modulo 25
+all steering pairs passed modulo 35
+        0.33 real         0.32 user         0.00 sys
+            16416768  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                1712  page reclaims
+                  47  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                  41  involuntary context switches
+          5226155960  instructions retired
+           845128011  cycles elapsed
+             7864752  peak memory footprint

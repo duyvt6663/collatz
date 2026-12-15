@@ -1,0 +1,16 @@
+dyadic scales checked: 148
+  width 2/9 exactly at: [Fraction(-9, 64), Fraction(-1, 8), Fraction(1, 8), Fraction(9, 64)]
+  width 20/81 exactly at: [Fraction(-1, 64), Fraction(1, 64)]
+  smallest width among all other dyadic s: 34/81 0.41975308641975306
+t=1/64 residue formula verified
+forcing word length 3164
+  t = 1/8  min observed width over 35 lifts x 3 tails = 0.20587
+  t = 1/64  min observed width over 35 lifts x 3 tails = 0.2451
+  t = 3/64  min observed width over 35 lifts x 3 tails = 0.69368
+  t = 1/5  min observed width over 35 lifts x 3 tails = 0.9571
+  t = 2/7  min observed width over 35 lifts x 3 tails = 0.99502
+alternating word, t=1/8, interior width: 0.11767  2/17 = 0.11765
+no-11 words, t=1/8, max interior width over 300 random words: 0.14927  bound 26/153 = 0.16993  2/9 = 0.22222
+real 31.20
+user 31.10
+sys 0.08

@@ -1,0 +1,39 @@
+N262 One infinite survivor forces at least logarithmically many small starts at every finite depth node · open · revision 1121
+  ── item · Duy · owner · 2m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T05:30+00:00
+    Parent step: N258
+    [W184](https://research-crafter.com/p/collatz/docs/W184) For every X ≥ z+1, a survivor z forces C_n(X) ≥ 1+floor(log base 9/8 of X/(z+1)) at every n. A liminf of C_n(4^n)/n below log base 9/8 of 4 suffices for exclusion. Two enumerations of all survivors up to 2^91 at depth 42 agree on 125 starts. Their longest path completes 45 rounds. This is a counting target and a finite result for the restricted rule only.
+    Ideas: I12
+  Links: I12 Integral points and first descent across all path lengths; W184 Counting the starts forced by one infinite path · proof and exact checks
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N262
+=====
+N263 A fixed survivor has infinitely many horizons with longest constant run below 1.359 percent node · open · revision 1121
+  ── item · Duy · owner · 1m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T05:32+00:00
+    Parent step: N260
+    [W187](https://research-crafter.com/p/collatz/docs/W187) For each fixed K the longest K constant runs occupy at most (log₉(9/8)+o(1))N places by a direct Subspace Theorem argument. Optimizing over record times gives liminf H_N/N ≤ 0.01358592. Sharp for the abstract packing constraints. Applies to both choices. Does not exclude sparse unbounded runs.
+    Ideas: I12
+  Links: I12 Integral points and first descent across all path lengths; W187 How much of a survivor can long repetitions occupy? · proof draft
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N263
+=====
+N264 No fixed finite menu of rational scalings uniformly reduces the arc below length 2/9 node · open · revision 1121
+  ── item · Duy · owner · 1m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T05:32+00:00
+    Parent step: N256
+    [W185](https://research-crafter.com/p/collatz/docs/W185) One finite sign word forces width arbitrarily close to 2/9 simultaneously for any given finite set of nonzero rational scalings, with a 20/81 lower bound outside time shifts and sign of the optimal scale. Applies to an individual survivor if it contains every word. Does not cover growing menus or scales selected per date.
+    Ideas: I12
+  Links: I12 Integral points and first descent across all path lengths; W185 How far can rational rescaling shrink the 9/8 problem? · proof draft
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N264
+=====
+N265 Fixed local recoding cannot uniformly shrink starts for bounded runs of ones node · open · revision 1121
+  ── item · Duy · owner · just now (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T05:32+00:00
+    Parent step: N260
+    [W186](https://research-crafter.com/p/collatz/docs/W186) Only forward shifts or, with no adjacent ones, sums of two neighboring states work under the stated uniform rational-scale hypothesis with sub-modulus error. W57 instead forbids adjacent zeros and requires lower shift strictly above 223/51. No existence or exclusion result for arbitrary survivors.
+    Ideas: I12
+  Links: I12 Integral points and first descent across all path lengths; W57 The fixed starting integer • Three residues modulo 64; W186 Can a local rule make a smaller start? · proof draft
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N265

@@ -1,0 +1,3 @@
+conjugacy Y=Z+1, bit complement: verified for 0<=Z<200000
+3x+1 shortcut from -7: [-7, -10, -5, -7] (the mirror of the 3x-1 cycle 7,10,5)
+forward states re-found in the depth-42 list: 41
