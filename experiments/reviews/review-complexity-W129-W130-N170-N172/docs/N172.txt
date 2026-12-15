@@ -1,0 +1,10 @@
+N172 Short rational recurrence of the cumulative odd-count weights forces a genuine integer cycle node · open · revision 1096
+  ── item · Duy · owner · 8h ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T19:46+00:00
+    Parent step: N170
+    [W130](https://research-crafter.com/p/collatz/docs/W130) uses c_i=3^(−A_i), where A_i counts odd inputs before i. If c_0,…,c_n obey a rational linear recurrence of order r with n≥r(r+1)/2 and 2^n>(4x+1)12^r for positive seed x, the actual trajectory becomes periodic by date r−1 with period ≤2^(r−1). The symmetric square propagates the two allowed ratios. A minimal polynomial and simultaneous 2,3 and real bounds remove a possible 2^(−i) term in (4x_i+1)c_i. An elementary variant has a larger height threshold. Thus every fixed escape eventually requires r(r+1)/2>n at every sufficiently large n. This is about the weighted sequence, not ordinary parity recurrence. No upper bound forcing that contradiction is known. The cycle could be nontrivial. Pending independent project review.
+    Ideas: I12
+  Links: I12 Integral points and first descent across all path lengths; W130 When a short linear rule forces an actual Collatz cycle
+  Linked from: I12 Integral points and first descent across all path lengths
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N172

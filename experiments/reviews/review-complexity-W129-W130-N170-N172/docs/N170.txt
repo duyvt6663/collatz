@@ -1,0 +1,10 @@
+N170 A fixed escape must show three different words in the first four large parity blocks node · open · revision 1096
+  ── item · Duy · owner · 8h ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-14T19:42+00:00
+    Parent step: N164
+    [W129](https://research-crafter.com/p/collatz/docs/W129) gives a fixed-integer exclusion independent of the mean. Suppose the first four length-m parity blocks, with arbitrary intervening gaps totaling G, use at most two words and the four starting states are distinct. Then 2 log₂(x+1)+(1+3f)G ≥ (2−3f−o(1))m, f=log₂(3/2). Thus no suffix of an escape is the coding of a two-letter uniform substitution fixed point, for any substitution length ≥2. The two repeated blocks force 2^m to divide Δ+3^a k for two small integers. Schlickewei's Subspace Theorem handles the simultaneous real, binary and ternary estimate. A separate Euclidean certificate covers adjacent blocks m=768 through 4096 with indicated seed limits. General automatic sequences and arbitrary escape remain open. Pending independent review.
+    Ideas: I12, I10
+  Links: I10 No divergent orbits; I12 Integral points and first descent across all path lengths; W129 Four parity blocks force a large starting integer
+  Linked from: I12 Integral points and first descent across all path lengths
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N170
