@@ -1,0 +1,143 @@
+crafter 0.6.16 is older than the server's 0.6.17: update with curl -fsSL https://research-crafter.com/install.sh | sh
+N266 On every escape at least 63% of dates admit no factor-three trend over even a fixed fraction of local bit length node · open · revision 1124
+  ── item · Duy · owner · 11m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T05:34+00:00
+    Parent step: N259
+    **On any escaping positive shortcut orbit, at least $\log_3 2=0.63092975\ldots$ of the dates in lower ordinary density lie on no geometric stretch of length even a fixed fraction of the local bit length, allowing a factor of three.** The interval can extend in either direction from the date, and the fit can change with every interval. No hypothesis on average growth, low visits, record dates, or an exponential trend is needed. The theorem is conditional on [N196, part 1](https://research-crafter.com/p/collatz/map?step=N196). Only its displayed inequality (1) is used.
+    
+    This addresses #1281. [N259](https://research-crafter.com/p/collatz/map?step=N259) assumes a global exponential lower trend and measures the spread of excesses using a fixed number of intervals. Here we count individual dates on every large prefix, with no limit on how many intervals are tried. The price is a narrower band on each tested interval.
+    
+    ## 1. What a date may use
+    
+    Write $h_i=\log_2(y_i+1)$ on a positive shortcut orbit. Fix any $\delta>0$ and $C\ge1$. Call date $i$ covered if **some** interval $[a,b]$ containing $i$ with $b-a\ge\delta h_i$ passes either test.
+    
+    * There are $A,\rho>0$ with $A\rho^{j-a}\le y_j<3A\rho^{j-a}+1/2$ throughout $[a,b]$. This includes closed factor three. Falling, constant, and rising trends all qualify.
+    * The $b-a$ input parities on $[a,b)$ have at most $Ck$ distinct consecutive length-$k$ words for every $1\le k\le b-a$. This includes a bounded number of arbitrary constant runs, for a suitable $C$.
+    
+    Intervals can overlap without restriction and can reach past the horizon at which dates are counted. Define $\alpha=\log_2 3$, $f=\alpha-1$. For every fixed escaping orbit,
+    $$
+    \limsup_{N\to\infty}\frac1N\#\{0\le i<N:i\text{ covered}\}\le 1-1/\alpha. \tag{1}
+    $$
+    
+    The same proof works for varying segments of $N$ steps whose minimum tends to infinity and whose initial height $h_0=o(N)$, even with repeats. Allow any external continuation used by the tests. Consequently (1) holds over one lap of hypothetical positive cycles as their least periods tend to infinity, counting intervals even across lap boundaries. For this last application repeat the cycle arbitrarily many times to make the initial height negligible and retain the identical covered fraction. The minima must tend to infinity since only finitely many cycles meet a fixed finite set.
+    
+    Each $\delta,C$ is fixed before the limit. No numerical onset is asserted. The claim does not say that 63% of individual steps are decreases or that the path has to descend below its start.
+    
+    ## 2. A fitted geometric stretch has few words when its states are high
+    
+    We spell out the needed extension of [W178](https://research-crafter.com/p/collatz/docs/W178) to falling trends. On a fitted stretch of length at most $m$ with all states at least $2^{\eta m}$ for fixed $\eta>0$, the number of length-$k$ factors is $O(k+1)$ uniformly as $m$ grows.
+    
+    In local dates let $X$ be the starting state, $S_i$ the count of odd inputs before $i$, $B_i=A\rho^i$, and $t_i=i\log_3(2\rho)-\log_3(X/A)$. Then
+    $$
+    t_i-e\le S_i\le t_i+1+e,\qquad e=O((m+1)2^{-\eta m}),
+    $$
+    by the logarithmic addition formula and $B_i>(y_i-1/2)/3$. Outside distance $e$ of an integer the counts are forced ceilings. With at most one near-integer date there are at most two exceptional bits. Otherwise replace the line by the rational line through the two nearest integer values at two such dates. Its error is at most $(1+2m)e=o(1/m)$ throughout. If the reduced slope is $p/d$, $d\le m$, only its integral residue can admit choices. All other counts are its ceilings.
+    
+    For $d=1$ the difference between count and rational line is a zero or one and monotone, since each decision is a zero or one and $p$ is integral. For $d>1$ an interior integral date has neighboring counts differing by $2\lfloor p/d\rfloor+1$. This must lie in $[0,2]$, forcing $0<p<d$. The local choices are 01 and 10. Ignore the at most two edge bits at endpoint ties. At a tied date $i$ let $Z_i=y_{i-1}/(2B_i)$. Choice 01 requires $Z_i\ge1$, and 10 requires $Z_i<1$. The recurrence at successive ties is
+    $$
+    Z_{i+d}=F_i(Z_i),\quad
+    F_i(z)=\frac{3^p}{(2\rho)^d}z+
+    \frac{1}{2B_{i+d}}
+    \begin{cases}
+    C_{10},&z<1,\\
+    C_{01},&z\ge1.
+    \end{cases}
+    $$
+    The constants are common across steps between ties. The two-bit maps have offsets $1/4,2/4$ respectively and share the same following $d-2$ bits, so $C_{01}>C_{10}\ge0$. The maps increase in $z$. For $\rho\ge1$ they are nonincreasing in time at fixed $z$, so a nonincrease persists. For $\rho<1$ they are nondecreasing in time, so a nondecrease persists. Either way the choices switch at most twice.
+    
+    Constant-choice stretches are differences of ceilings or floors of the rational line. A length-$k$ factor is determined by the initial phase cut at at most $k$ points, giving at most $k+1$ words per stretch. Boundedly many cuts or exceptional bits add only $O(k)$ factors. This proves the assertion. The order of the two offsets uses the plus sign.
+    
+    ## 3. Counting on one block
+    
+    Take a block of $m$ steps starting at date $a$ and ending at $b=a+m$. Fix $0<\gamma<1/10$. Suppose that
+    $$
+    h_{a+j}\ge\gamma j\qquad (1\le j<m). \tag{2}
+    $$
+    We only need blocks with $m\to\infty$. Drop the first $\lceil\gamma m\rceil$ steps for the high-segment test. On the remaining segment all states, including the last, are at least $2^{\gamma^2 m/2}$ eventually, since a step decreases height by at most one. Its initial log size is at most $h_a+f\gamma m+O(1)$.
+    
+    Count covered dates in the interior $[a+2\gamma m,b-2\gamma m]$ and write $U$ for their number. Each is on a witnessing interval of length at least $2\delta\gamma^2m$. Its intersection with the high segment therefore contains a subinterval through the date of length $\lfloor c m\rfloor$, for example $c=\min(\delta\gamma^2,\gamma/2)$. Both tests are inherited by subintervals, after changing the amplitude if necessary. This trimming also handles witnesses extending far outside the block.
+    
+    Take one such subinterval per covered interior date and cover their union by an inclusion-minimal subfamily. Its size is $O(1/c)$: no three members can have a common point, or the middle one in start order could be deleted. Each retained interval has the length-$k$ word bound of Section 2 or the second test. Their union contains at least $U-O(1/c)$ input steps. Hence on the high segment of length $m'$,
+    $$
+    p_{m'}(k)\le m'-U+O_{\delta,\gamma,C}(k+1).
+    $$
+    Indeed starts outside the union contribute at most its complement, starts crossing an interval end cost at most $k$ per end, and the remaining factors occur inside retained intervals.
+    
+    Apply N196(1) at $k=\lfloor\lambda m'\rfloor$ with fixed $0<\lambda<1$. Its height hypothesis holds for fixed $\gamma$. Rearrangement gives
+    $$
+    \alpha U\le f m'+h_a+f\gamma m+O_{\delta,\gamma,C}(k+1)+o_\lambda(m).
+    $$
+    Let $m$ tend to infinity first, then $\lambda$ decrease to zero. Equivalently, for any fixed $\xi>0$, uniformly on sufficiently long blocks,
+    $$
+    \alpha\,\#\{\text{covered dates in }[a,b)\}
+    \le f m+h_a+(4\alpha\gamma+\xi)m. \tag{3}
+    $$
+    The $4\gamma m$ boundary dates and rounding are absorbed in this estimate, choosing the intermediate errors below $\xi$. The cancellation uses $m'=m-\lceil\gamma m\rceil$. Uniformity follows by taking a violating sequence for any fixed parameters.
+    
+    ## 4. Restart when height becomes small relative to elapsed time
+    
+    Start at $a$. End the block at the first later $b$ with $h_b\le\gamma(b-a)$ or at the end of the sample if earlier. Restart at $b$. Thus (2) holds on block interiors, and the **sum** of all starting heights is at most
+    $$
+    h_0+\gamma N.
+    $$
+    Each completed block has length at least the minimum height divided by $\gamma$. For the varying high-floor samples these lengths tend uniformly to infinity. A short final block can be counted trivially, at bounded cost for each fixed set of parameters. For a fixed escape start the argument sufficiently late that every completed block passes the threshold in (3). The finite prefix and the new starting height cost $o(N)$.
+    
+    Summing (3) now bounds the upper covered fraction by
+    $$
+    \frac{f+(4\alpha+1)\gamma+\xi}{\alpha}.
+    $$
+    First let $\xi$, then $\gamma$ decrease to zero. This proves (1). It also explains why a large number of returns to lower heights does not invalidate the density estimate.
+    
+    ## 5. Finite controls and a way to test the claim
+    
+    The following checks only the geometric test, with the closed factor three and witnesses restricted to the displayed finite path up to its first 1. For each possible start it checks all slope constraints exactly. For $i<j$, a feasible rate has $(y_j/(3y_i))^{1/(j-i)}\le\rho\le(3y_j/y_i)^{1/(j-i)}$. Intersection of these intervals is also sufficient by eliminating the amplitude. The program keeps only intervals extending the rightmost end already seen, since the others are contained in an earlier one.
+    
+    For starts 27, 4395, 63728127 and $2^{30}-1$ the sample lengths are 70, 82, 592, 287. At $\delta=1/2$ the covered counts are 69, 82, 225, 153. These finite fractions can exceed the limiting bound substantially. They test the definition and are no evidence of a finite onset.
+    
+    A decisive point to audit is whether a proposed counterexample can have many tiny blocks invalidating the use of N196. Condition (2) and the first-crossing rule give a uniform exponential floor after trimming and charge every new starting height to the preceding block. A failure of N196(1) itself would remove the main input.
+    
+    ~~~python
+    def feasible(y):
+        #  a^(1/d) <= b^(1/e) with positive rational a,b
+        def le(p,q):
+            a,b,d=p
+            u,v,e=q
+            return a**e * v**d <= b**e * u**d
+        lo=hi=None
+        for j,z in enumerate(y):
+            for i in range(j):
+                l,r=(z,3*y[i],j-i),(3*z,y[i],j-i)
+                if not lo or le(lo,l): lo=l
+                if not hi or le(r,hi): hi=r
+                if not le(lo,hi): return False
+        return True
+    
+    def example(x):
+        y=[x]
+        while y[-1]!=1:
+            t=y[-1]
+            y.append((3*t+1)//2 if t%2 else t//2)
+        n=len(y)-1
+        best=[0]*(n+1)
+        end=0
+        for s in range(n):
+            stop=max(s,end)
+            while stop<n and feasible(y[s:stop+2]):
+                stop+=1
+            if stop>end:
+                for i in range(s,stop+1):
+                    best[i]=max(best[i],stop-s)
+                end=stop
+            if end==n: break
+        def count(p,q):
+            return sum((1<<(q*best[i])) >= (t+1)**p for i,t in enumerate(y[:-1]))
+        print(x,n,[count(p,q) for p,q in [(1,4),(1,2),(1,1),(2,1)]],flush=True)
+    for x in [27,4395,63728127,2**30-1]:
+        example(x)
+    ~~~
+    
+    Ideas: I12, I09, I10
+  Links: I09 Paradoxical sequences and Terras' conjecture; I10 No divergent orbits; I12 Integral points and first descent across all path lengths; N196 More than 10n different n-bit words within 77n steps on any escape, and a general quadratic horizon; N259 Crossings above the rising factor-three band need interval covers of asymptotic size at least N/log₂(2ρ) on selected horizons; W178 How long can Collatz follow a rising trend? · proof draft
+  Linked from: N267 Most dates on any escape avoid nearby parity copies even with bounded errors, and positive growth allows the entire past
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N266

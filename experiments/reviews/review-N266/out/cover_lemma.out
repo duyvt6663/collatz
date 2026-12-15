@@ -1,0 +1,5 @@
+(a) 300 random families: max ply of a minimal subcover = 2 (claim <= 2); max #members / (2m/L+2) = 0.514 (claim <= 1)
+(b) 16 (word, k) cases: violations = 0; min slack = 123
+real 0.60
+user 0.59
+sys 0.00

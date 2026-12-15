@@ -1,0 +1,83 @@
+== 3x+1, x = 2^160 - 1 (to 1): n = 1303 steps, h_0 = 160.0, max h = 253.6, band W=3, C=2, gamma=0.05, blocks = 4 (longest 1098)
+   delta=0.25: covered fraction band 0.243, complexity 0.339, either 0.339 (2nd half 0.417); limit bound 1-1/alpha = 0.369; with gamma: 0.601
+      worst block by excess/m: excess/m = 0.745 at a = 1269, m = 33, U = 33, alpha U - (f m + h_a) = 24.6, h_a = 8.4
+      dates with h >= 100: 907, covered fraction among them 0.187
+      block a=0 m=1098 h_a=160.0: U=237, alpha U=375.6 vs f m + h_a=802.3 (excess/m -0.389)
+      block a=1098 m=171 h_a=54.2: U=171, alpha U=271.0 vs f m + h_a=154.2 (excess/m 0.683)
+   delta=0.50: covered fraction band 0.175, complexity 0.223, either 0.223 (2nd half 0.184); limit bound 1-1/alpha = 0.369; with gamma: 0.601
+      worst block by excess/m: excess/m = 0.745 at a = 1269, m = 33, U = 33, alpha U - (f m + h_a) = 24.6, h_a = 8.4
+      dates with h >= 100: 907, covered fraction among them 0.187
+      block a=0 m=1098 h_a=160.0: U=170, alpha U=269.4 vs f m + h_a=802.3 (excess/m -0.485)
+      block a=1098 m=171 h_a=54.2: U=86, alpha U=136.3 vs f m + h_a=154.2 (excess/m -0.105)
+   (0.2s)
+== 3x+1, random 600-bit start (to 1): n = 2644 steps, h_0 = 599.1, max h = 599.9, band W=3, C=2, gamma=0.05, blocks = 4 (longest 2112)
+   delta=0.25: covered fraction band 0.068, complexity 0.118, either 0.118 (2nd half 0.235); limit bound 1-1/alpha = 0.369; with gamma: 0.601
+      worst block by excess/m: excess/m = 0.718 at a = 2557, m = 77, U = 77, alpha U - (f m + h_a) = 55.3, h_a = 21.7
+      dates with h >= 100: 2144, covered fraction among them 0.000
+      block a=0 m=2112 h_a=599.1: U=0, alpha U=0.0 vs f m + h_a=1834.6 (excess/m -0.869)
+      block a=2112 m=445 h_a=105.4: U=224, alpha U=355.0 vs f m + h_a=365.7 (excess/m -0.024)
+   delta=0.50: covered fraction band 0.026, complexity 0.058, either 0.058 (2nd half 0.116); limit bound 1-1/alpha = 0.369; with gamma: 0.601
+      worst block by excess/m: excess/m = 0.718 at a = 2557, m = 77, U = 77, alpha U - (f m + h_a) = 55.3, h_a = 21.7
+      dates with h >= 100: 2144, covered fraction among them 0.000
+      block a=0 m=2112 h_a=599.1: U=0, alpha U=0.0 vs f m + h_a=1834.6 (excess/m -0.869)
+      block a=2112 m=445 h_a=105.4: U=67, alpha U=106.2 vs f m + h_a=365.7 (excess/m -0.583)
+   (0.1s)
+== 3x-1, x = 2^160 + 1 (to a cycle): n = 1534 steps, h_0 = 160.0, max h = 257.6, band W=3, C=2, gamma=0.05, blocks = 3 (longest 1223)
+   delta=0.25: covered fraction band 0.220, complexity 0.347, either 0.347 (2nd half 0.463); limit bound 1-1/alpha = 0.369; with gamma: 0.601
+      worst block by excess/m: excess/m = 0.608 at a = 1223, m = 280, U = 249, alpha U - (f m + h_a) = 170.1, h_a = 60.7
+      dates with h >= 100: 1040, covered fraction among them 0.171
+      block a=0 m=1223 h_a=160.0: U=253, alpha U=401.0 vs f m + h_a=875.4 (excess/m -0.388)
+      block a=1223 m=280 h_a=60.7: U=249, alpha U=394.7 vs f m + h_a=224.5 (excess/m 0.608)
+   delta=0.50: covered fraction band 0.153, complexity 0.190, either 0.190 (2nd half 0.149); limit bound 1-1/alpha = 0.369; with gamma: 0.601
+      worst block by excess/m: excess/m = 0.557 at a = 1503, m = 31, U = 31, alpha U - (f m + h_a) = 17.3, h_a = 13.7
+      dates with h >= 100: 1040, covered fraction among them 0.171
+      block a=0 m=1223 h_a=160.0: U=178, alpha U=282.1 vs f m + h_a=875.4 (excess/m -0.485)
+      block a=1223 m=280 h_a=60.7: U=83, alpha U=131.6 vs f m + h_a=224.5 (excess/m -0.332)
+   (0.2s)
+== 3x-1, random 600-bit start (to a cycle): n = 3125 steps, h_0 = 599.0, max h = 600.2, band W=3, C=2, gamma=0.05, blocks = 3 (longest 2557)
+   delta=0.25: covered fraction band 0.052, complexity 0.083, either 0.083 (2nd half 0.165); limit bound 1-1/alpha = 0.369; with gamma: 0.601
+      worst block by excess/m: excess/m = 0.583 at a = 3066, m = 59, U = 59, alpha U - (f m + h_a) = 34.4, h_a = 24.6
+      dates with h >= 100: 2680, covered fraction among them 0.000
+      block a=0 m=2557 h_a=599.0: U=0, alpha U=0.0 vs f m + h_a=2094.8 (excess/m -0.819)
+      block a=2557 m=509 h_a=127.8: U=199, alpha U=315.4 vs f m + h_a=425.6 (excess/m -0.216)
+   delta=0.50: covered fraction band 0.022, complexity 0.033, either 0.033 (2nd half 0.066); limit bound 1-1/alpha = 0.369; with gamma: 0.601
+      worst block by excess/m: excess/m = 0.583 at a = 3066, m = 59, U = 59, alpha U - (f m + h_a) = 34.4, h_a = 24.6
+      dates with h >= 100: 2680, covered fraction among them 0.000
+      block a=0 m=2557 h_a=599.0: U=0, alpha U=0.0 vs f m + h_a=2094.8 (excess/m -0.819)
+      block a=2557 m=509 h_a=127.8: U=44, alpha U=69.7 vs f m + h_a=425.6 (excess/m -0.699)
+   (0.2s)
+== 3x-1 cycle through 17, 30 laps: n = 330 steps, h_0 = 4.2, max h = 7.1, band W=3, C=2, gamma=0.05, blocks = 4 (longest 88)
+   delta=0.25: covered fraction band 1.000, complexity 1.000, either 1.000 (2nd half 1.000); limit bound 1-1/alpha = 0.369; with gamma: 0.601
+      worst block by excess/m: excess/m = 0.953 at a = 0, m = 88, U = 88, alpha U - (f m + h_a) = 83.8, h_a = 4.2
+   delta=0.50: covered fraction band 1.000, complexity 1.000, either 1.000 (2nd half 1.000); limit bound 1-1/alpha = 0.369; with gamma: 0.601
+      worst block by excess/m: excess/m = 0.953 at a = 0, m = 88, U = 88, alpha U - (f m + h_a) = 83.8, h_a = 4.2
+   (0.0s)
+== 3x+1 trivial cycle 1,2, 100 laps: n = 200 steps, h_0 = 1.0, max h = 1.6, band W=3, C=2, gamma=0.05, blocks = 10 (longest 20)
+   delta=0.25: covered fraction band 1.000, complexity 1.000, either 1.000 (2nd half 1.000); limit bound 1-1/alpha = 0.369; with gamma: 0.601
+      worst block by excess/m: excess/m = 0.950 at a = 0, m = 20, U = 20, alpha U - (f m + h_a) = 19.0, h_a = 1.0
+   delta=0.50: covered fraction band 1.000, complexity 1.000, either 1.000 (2nd half 1.000); limit bound 1-1/alpha = 0.369; with gamma: 0.601
+      worst block by excess/m: excess/m = 0.950 at a = 0, m = 20, U = 20, alpha U - (f m + h_a) = 19.0, h_a = 1.0
+   (0.2s)
+== 5x+1 from 7, 6000 steps: n = 6000 steps, h_0 = 3.0, max h = 905.7, band W=3, C=2, gamma=0.05, blocks = 1 (longest 6000)
+   delta=0.25: covered fraction band 0.012, complexity 0.089, either 0.089 (2nd half 0.000); limit bound 1-1/alpha = 0.569; with gamma: 0.791
+      worst block by excess/m: excess/m = -1.116 at a = 0, m = 6000, U = 534, alpha U - (f m + h_a) = -6694.7, h_a = 3.0
+      dates with h >= 100: 5365, covered fraction among them 0.000
+      block a=0 m=6000 h_a=3.0: U=534, alpha U=1239.9 vs f m + h_a=7934.6 (excess/m -1.116)
+   delta=0.50: covered fraction band 0.005, complexity 0.037, either 0.037 (2nd half 0.000); limit bound 1-1/alpha = 0.569; with gamma: 0.791
+      worst block by excess/m: excess/m = -1.237 at a = 0, m = 6000, U = 222, alpha U - (f m + h_a) = -7419.1, h_a = 3.0
+      dates with h >= 100: 5365, covered fraction among them 0.000
+      block a=0 m=6000 h_a=3.0: U=222, alpha U=515.5 vs f m + h_a=7934.6 (excess/m -1.237)
+   (0.1s)
+== 5x+1 from 7, 6000 steps: n = 6000 steps, h_0 = 3.0, max h = 905.7, band W=5, C=2, gamma=0.05, blocks = 1 (longest 6000)
+   delta=0.25: covered fraction band 0.030, complexity 0.089, either 0.089 (2nd half 0.000); limit bound 1-1/alpha = 0.569; with gamma: 0.791
+      worst block by excess/m: excess/m = -1.116 at a = 0, m = 6000, U = 534, alpha U - (f m + h_a) = -6694.7, h_a = 3.0
+      dates with h >= 100: 5365, covered fraction among them 0.000
+      block a=0 m=6000 h_a=3.0: U=534, alpha U=1239.9 vs f m + h_a=7934.6 (excess/m -1.116)
+   delta=0.50: covered fraction band 0.011, complexity 0.037, either 0.037 (2nd half 0.000); limit bound 1-1/alpha = 0.569; with gamma: 0.791
+      worst block by excess/m: excess/m = -1.237 at a = 0, m = 6000, U = 222, alpha U - (f m + h_a) = -7419.1, h_a = 3.0
+      dates with h >= 100: 5365, covered fraction among them 0.000
+      block a=0 m=6000 h_a=3.0: U=222, alpha U=515.5 vs f m + h_a=7934.6 (excess/m -1.237)
+   (0.2s)
+real 1.05
+user 1.03
+sys 0.00
