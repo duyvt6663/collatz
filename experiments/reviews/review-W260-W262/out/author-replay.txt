@@ -1,0 +1,7 @@
+lag, meeting, runs, sum, max, balanced runs 3 34 9 19 5 [(1, 2)]
+lag, meeting, runs, sum, max, balanced runs 11 107 27 52 7 [(2, 1)]
+{'pairs': 16316, 'dates': 167833, 'runs': 43050, 'no match': 511, 'multiple labels': 12186, 'in 8-band': 1532, 'balanced dates': 37584, 'balanced matches': 15890, 'X lower': 13272, 'U lower': 2618}
+longest balanced example [7, 1, 1664, 1536, 10, [9]]
+real 1.10
+user 1.07
+sys 0.01

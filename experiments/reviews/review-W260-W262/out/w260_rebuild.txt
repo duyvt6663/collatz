@@ -1,0 +1,13 @@
+{'m': 1, 'bits': 47, 'lag': 6, 'meet': 39, 'extra_G': 10, 'maxX_over_y': 10.95970846095642, 'minX_over_y': 1.1851851851851964, 'maxU_over_y': 7.30647230730424, 'longest_match_run': 2, 'third_route': 42, 'selected': 45, 'bfs_first_from_below_y_to_y': 3}
+{'m': 2, 'bits': 50, 'lag': 9, 'meet': 39, 'extra_G': 9, 'maxX_over_y': 10.959708460955937, 'minX_over_y': 1.0534979423868316, 'maxU_over_y': 7.306472307303954, 'longest_match_run': 2, 'third_route': 42, 'selected': 48, 'bfs_first_from_below_y_to_y': 3}
+{'m': 3, 'bits': 65, 'lag': 14, 'meet': 50, 'extra_G': 11, 'maxX_over_y': 11.703555861382085, 'minX_over_y': 1.2485901539399482, 'maxU_over_y': 7.802370574254724, 'longest_match_run': 2, 'third_route': 53, 'selected': 64, 'bfs_first_from_below_y_to_y': 3}
+{'m': 10, 'bits': 120, 'lag': 41, 'meet': 77, 'extra_G': 11, 'maxX_over_y': 11.260800895232617, 'minX_over_y': 1.297682531692252, 'maxU_over_y': 7.507200596821745, 'longest_match_run': 2, 'third_route': 80, 'selected': 118, 'bfs_first_from_below_y_to_y': 3}
+{'m': 100, 'bits': 798, 'lag': 383, 'meet': 413, 'extra_G': 9, 'maxX_over_y': 11.355250966272715, 'minX_over_y': 1.016800980187096, 'maxU_over_y': 7.570167310848476, 'longest_match_run': 2, 'third_route': 416, 'selected': 796}
+{'m': 1000, 'bits': 7676, 'lag': 3821, 'meet': 3854, 'extra_G': 10, 'maxX_over_y': 10.995770169881768, 'minX_over_y': 1.1812982538915056, 'maxU_over_y': 7.330513446587845, 'longest_match_run': 2, 'third_route': 3857, 'selected': 7675}
+{'m': 2000, 'bits': 15310, 'lag': 7639, 'meet': 7669, 'extra_G': 9, 'maxX_over_y': 11.031950535873696, 'minX_over_y': 1.0465991734853402, 'maxU_over_y': 7.354633690582465, 'longest_match_run': 2, 'third_route': 7672, 'selected': 15308}
+all m checked: 303 worst ratios over all m: {'maxX': 11.987739398118265, 'maxU': 7.991826265412176, 'minX': 1.0010227617964118}
+m=1 explicit: x = 65604193790631  y = 83030307766267  d = 6  t = 39  v=(8y-5)/9 = 73804718014459
+m=1000: x has 7676 bits; y has 7676 bits; d,t = 3821 3854 ; d/log2(y) = 0.4978, t/log2(y) = 0.5021
+real 2.18
+user 2.12
+sys 0.03

@@ -1,0 +1,2 @@
+W263 gap-two candidates by branch: {('3y-3', 'forced'): 5550, ('3y+5', 'forced'): 4440, ('3y-3', 'short'): 4440, ('3y+5', 'short'): 5550}
+odd y<21 where the dichotomy fails (backward paths of length<=5): none

@@ -1,0 +1,9 @@
+(47, 63, 6) gap -4; X stays >= y through date d+45; y%3=0; X-check: pass; U-check: ('shortcut into U_s', 8, 6, 'needs >=', 14)
+(1055, 1527, 28) gap -4; X stays >= y through date d+50; y%3=0; X-check: pass; U-check: ('shortcut into U_s', 5, 0, 'needs >=', 33)
+(1583, 2007, 6) gap -4; X stays >= y through date d+71; y%3=0; X-check: ('shortcut into X_k', 72, 7); U-check: ('shortcut into U_s', 5, 0, 'needs >=', 11)
+(19055, 27135, 9) gap -4; X stays >= y through date d+50; y%3=0; X-check: ('shortcut into X_k', 21, 4); U-check: pass
+(13503, 14419, 11) gap 2; X stays >= y through date d+64; y%3=1; X-check: ('shortcut into X_k', 41, 1); U-check: ('shortcut into U_s', 4, 0, 'needs >=', 15)
+(9371, 10011, 11) gap -4; X stays >= y through date d+3; y%3=0; X-check: pass; U-check: pass
+real 4.71
+user 4.66
+sys 0.01

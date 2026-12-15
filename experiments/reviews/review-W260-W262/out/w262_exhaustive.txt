@@ -1,0 +1,23 @@
+sign +1
+  backward, odd 21<=y<=200001: {'alt1 fails': 44441, 'residue 3': 11111, 'alt1': 55550, 'residue 0': 11110, 'residue 6': 11110, 'residue 1': 11110}
+  forward x<=100000: {'pairs': 91296, 'alt1': 89238, 'alt2': 7945, 'alt2 only': 2058, 'alt1 fails and record-like': 301, 'alt1 fails, alt2 with equality': 685, '  ... of which record-like': 109}
+  least max_{j<=5}/y when alt1 fails: 73632410/6903037 = 10.666669  (x=77671, d=49); 32/3=10.666667
+  equality case x,d,y,y%9,record-like,last states: (639, 19, 1945, 1, False, [13841, 20762, 10381, 15572, 7786, 3893, 5840])
+  equality case x,d,y,y%9,record-like,last states: (959, 18, 1945, 1, False, [13841, 20762, 10381, 15572, 7786, 3893, 5840])
+  equality case x,d,y,y%9,record-like,last states: (1215, 11, 1297, 1, True, [9233, 13850, 6925, 10388, 5194, 2597, 3896])
+  equality case x,d,y,y%9,record-like,last states: (1278, 20, 1945, 1, False, [13841, 20762, 10381, 15572, 7786, 3893, 5840])
+  equality case x,d,y,y%9,record-like,last states: (1279, 20, 1945, 1, False, [13841, 20762, 10381, 15572, 7786, 3893, 5840])
+  equality case x,d,y,y%9,record-like,last states: (1439, 17, 1945, 1, True, [13841, 20762, 10381, 15572, 7786, 3893, 5840])
+sign -1
+  backward, odd 21<=y<=200001: {'alt1 fails': 44441, 'residue 3': 11111, 'alt1': 55550, 'residue 0': 11110, 'residue 6': 11110, 'residue 8': 11110}
+  forward x<=100000: {'pairs': 87086, 'alt1': 84577, 'alt2': 9826, 'alt2 only': 2509, 'alt1 fails, alt2 with equality': 911, '  ... of which record-like': 99, 'alt1 fails and record-like': 306}
+  least max_{j<=5}/y when alt1 fails: 12454/1169 = 10.653550  (x=153, d=24); 32/3=10.666667
+  equality case x,d,y,y%9,record-like,last states: (153, 24, 1169, 8, False, [8303, 12454, 6227, 9340, 4670, 2335, 3502])
+  equality case x,d,y,y%9,record-like,last states: (229, 23, 1169, 8, False, [8303, 12454, 6227, 9340, 4670, 2335, 3502])
+  equality case x,d,y,y%9,record-like,last states: (257, 20, 1169, 8, False, [8303, 12454, 6227, 9340, 4670, 2335, 3502])
+  equality case x,d,y,y%9,record-like,last states: (305, 25, 1169, 8, False, [8303, 12454, 6227, 9340, 4670, 2335, 3502])
+  equality case x,d,y,y%9,record-like,last states: (306, 25, 1169, 8, False, [8303, 12454, 6227, 9340, 4670, 2335, 3502])
+  equality case x,d,y,y%9,record-like,last states: (343, 22, 1169, 8, False, [8303, 12454, 6227, 9340, 4670, 2335, 3502])
+real 16.74
+user 16.55
+sys 0.08
