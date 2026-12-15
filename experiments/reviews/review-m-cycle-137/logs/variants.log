@@ -1,0 +1,26 @@
+V1_independent_only: excluded through m = 115 (so m >= 116 )
+V2_minus_cap5_120: excluded through m = 135 (so m >= 136 )
+V3_minus_four_ge198: excluded through m = 132 (so m >= 133 )
+V4_minus_four_ge320: excluded through m = 133 (so m >= 134 )
+V5_minus_big_pairs_triples: excluded through m = 121 (so m >= 122 )
+V6_minus_all_caps: excluded through m = 133 (so m >= 134 )
+V7_indep_plus_author_four_and_cap5_120: excluded through m = 121 (so m >= 122 )
+V8_all_referee_replicated: Rhin ceiling check: G_140*(...) at K=1e32 is 2.48e+31 < 1e32
+excluded through m = 118 (so m >= 119 )
+  M=118  K in [1, 4640282259296926455]  X*Lambda > 358.16  X*Lambda < 118  closed
+  M=118  K in [4640282259296926456, 27444133206411171952]  X*Lambda > 63.6775  X*Lambda < 8.01172  closed
+  M=118  K in [27444133206411171953, 77692117359936589402]  X*Lambda > 23.9054  X*Lambda < 4.01172  closed
+  M=118  K in [77692117359936589403, 205632218873398596255]  X*Lambda > 8.0385  X*Lambda < 2.01172  closed
+  M=118  K in [205632218873398596256, 7941964418702608664580]  X*Lambda > 0.210163  X*Lambda < 0.0117188  closed
+  M=118  K in [7941964418702608664581, 99999999999999999999999999999999]  X*Lambda > 1.98479e-11  X*Lambda < 1.69407e-21  closed
+  M=119  K in [1, 4640282259296926455]  X*Lambda > 358.16  X*Lambda < 119  closed
+  M=119  K in [4640282259296926456, 27444133206411171952]  X*Lambda > 63.6775  X*Lambda < 9.01172  closed
+  M=119  K in [27444133206411171953, 77692117359936589402]  X*Lambda > 23.9054  X*Lambda < 5.01172  closed
+  M=119  K in [77692117359936589403, 205632218873398596255]  X*Lambda > 8.0385  X*Lambda < 3.01172  closed
+  M=119  K in [205632218873398596256, 7941964418702608664580]  X*Lambda > 0.210163  X*Lambda < 1.01172  OPEN
+  M=119  K in [7941964418702608664581, 99999999999999999999999999999999]  X*Lambda > 1.98479e-11  X*Lambda < 1.77636e-15  closed
+  F_74(111) = 6715008705096456463  F_74(128) = 16879883149657852151273
+V9_marshall_lean_grid: excluded through m = 114 (so m >= 115 ) |   F_74(111) = 43048006571821056279  F_74(128) = 108212118951766121018991
+V10_alick_grid: excluded through m = 103 (so m >= 104 ) |   F_74(111) = 6208615333492066875873  F_74(128) = 15606934548123525817746368
+V11_author_pairs_triples: excluded through m = 128 (so m >= 129 ) |   F_74(111) = 80651137560996916  F_74(128) = 202737157568145386303
+V12_author_all_plus_four_caps: excluded through m = 134 (so m >= 135 )
