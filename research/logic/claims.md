@@ -56,13 +56,13 @@ Known results are recorded as claims so the map shows their status. "supported" 
 - **Proof**: literature: RW40
 - **Sources**: 2075 ← research/logic/related_work.md:320 «project page (13 Dec 2026) headlines $n<2075\cdot2^{60}\approx2^{71.02}$, not a » [input]
 
-## C07: No nontrivial cycle has at most 91 local minima (Hercher 2023)
-- **Statement**: `NoMCyclesUpTo 91`, given the verification bound of C06.
+## C07: No nontrivial cycle has at most 111 local minima (computed: at most 136)
+- **Statement**: `NoMCyclesUpTo 111`, given Bařina's verification below $2^{71}$ (within C06); a computed extension gives `NoMCyclesUpTo 136`.
 - **Status**: supported
-- **Conditions**: Refereed (J. Integer Seq. 26, 2023, Article 23.3.5); corrigendum of 2026-06-14 repairs a step in Theorem 21 and keeps the result. Conditional on the verified range. 2026 preprints claim up to 130, unrefereed.
-- **Falsification**: A cycle with $m\le91$ local minima.
+- **Conditions**: Two evidence levels. (1) $m\le111$: a short computer-assisted certificate using only refereed inputs (Bařina 2025's $2^{71}$ verification; Rhin 1987 via Simons and de Weger 2005, Lemma 12), independently refereed in this project (experiments/reviews/review-m-cycle-137.md; certificate experiments/friends/m-cycle-112/). Not peer reviewed outside the project. (2) $m\le136$: same refereed logic, with every finite search input computed by two independent implementations (experiments/friends/m-cycle-112/ and experiments/friends/m-cycle-137-replicate/); computation, not peer reviewed. Hercher (2023, J. Integer Seq. 26, Article 23.3.5, corrigendum 2026-06-14) gives $m\le91$ and is reproduced as a calibration. Ideas from Alick's two-rise and Marshall's three-rise bounds (2026, Lean, unrefereed; 112 duplicates Marshall's claim). Conditional on the verified range.
+- **Falsification**: A cycle with $m\le111$ local minima (or $m\le136$ for the computed level), or a rise maximum above the certificate's tables.
 - **Dependencies**: C06
-- **Provenance**: Simons and de Weger (2005) for $m\le68$; Hercher (2023).
+- **Provenance**: Simons and de Weger (2005) for $m\le68$; Hercher (2023) for $m\le91$; this project (2026-12-15) for 111 and 136.
 - **Proof**: literature: RW37
 - **Sources**: 91 ← research/logic/related_work.md:296 « the proof of Theorem 21 (page 14) and keeps $m\le91$; the PDF text could not be read, so » [input]
 
