@@ -1,0 +1,10 @@
+crafter 0.6.16 is older than the server's 0.6.17: update with curl -fsSL https://research-crafter.com/install.sh | sh
+N255 Every late block at the balanced length needs nearly full rational rank on the raw triple choices node · open · revision 1113
+  ── item · Duy · owner · 4m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T05:15+00:00
+    Parent step: N253
+    [W180](https://research-crafter.com/p/collatz/docs/W180) For a positive integer surviving forever, restart at any late Z and take n=floor(log base 8/3 of Z) triple choices. The overlapping matrix with floor(n/2)+1 columns has rational rank ≥ n/2−O(√(n log n)). All long prefixes from a fixed seed require recurrence order at least (log₉(9/8)−o(1))n. Elementary finite coefficient test via forward divisibility and backward growth. No N196 or claim of impossibility.
+    Ideas: I12
+  Links: I12 Integral points and first descent across all path lengths; N196 More than 10n different n-bit words within 77n steps on any escape, and a general quadratic horizon; W180 What one forever-surviving integer would have to encode · proof draft
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N255

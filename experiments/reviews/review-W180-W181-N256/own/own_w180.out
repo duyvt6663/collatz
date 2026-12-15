@@ -1,0 +1,11 @@
+inequality (1): words n<=12, (word,m) pairs with a small annihilator: 11014, annihilators tested: 3963404, violations: 0
+tightest case: lhs/rhs = 1.0000 at n=12 word=100000000000 m=1 B=1 Z=7635497415
+n  Z=M_n  L=min(log9(8^n/(Z+1)),log9(Z r^n))  floorL  rank H_floorL / cols   m=n//2: rank / cols
+10 2295687 2.798 2 3 3    5 6
+20 620739783231 6.569 6 7 7    10 11
+30 1760623723517259719 9.271 9 10 10    15 16
+40 1117236710262520746304448 12.654 12 13 13    20 21
+41 5443734222627009935481919 12.88 12 13 13    21 21
+42 37442099401153317788590023 12.949 12 13 13    21 22
+M_n vs (8/3)^(n+1): first n where M_n < (8/3)^(n+1) (needed for a late window to exist below M_n): [1, 2, 4]
+log_{8/3}(M_42) = 60.04 rounds would be needed; M_42 survives 42

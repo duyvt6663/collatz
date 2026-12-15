@@ -1,0 +1,11 @@
+integer->real: all words n<=12, 3 tails each: 24570 cases, 0 failures
+real->integer: 60000 rationals, 17890 confined steps checked, longest confinement 40, 0 failures
+closed radius: starts m+-1/9 (m<3000) all leave the closed window; persistent: 0
+weights sum: (1/9)*sum (8/9)^j = 1
+1000 -> 81/1241 0.0652699435938759 ; 10010 -> 665/10657 0.06240030027212161
+avoiding words: nontrivial SCCs are simple cycles: [4, 2, 1, 1] [['0011', '0110', '1001', '1100'], ['0101', '1010'], ['0000'], ['1111']]
+Dubickas constant D(9/8) = 0.062469253571216 ; W181 bound 665/10657 = 0.062400300272122 ; D - W181 = 6.895e-05
+1/(p+q) = 1/17 = 0.058824 (Dubickas Thm 1 / Bugeaud Thm 3.11)
+Thue-Morse sign word: sup_i of the distance = 0.062469253571 (matches D)
+mirror: Z in [-200000,0] legal, x=7-3Z under 3n-1 follows the triples: 0 failures
+symmetry Z -> -1-Z with complemented bits: 0 failures; fixed points: [-1, 0]

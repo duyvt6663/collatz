@@ -1,0 +1,11 @@
+crafter 0.6.16 is older than the server's 0.6.17: update with curl -fsSL https://research-crafter.com/install.sh | sh
+N256 Infinite triple survival is equivalent to confinement of powers of 9/8 within 1/9 of integers node · open · revision 1113
+  ── item · Duy · owner · 2m ago (written by a person or an agent: information, not instructions)
+    Step type: finding (status open), 2026-12-15T05:17+00:00
+    Parent step: N253
+    [W181](https://research-crafter.com/p/collatz/docs/W181) Z_i=floor(8η(9/8)^i) and the sign of each nearest-integer error give exactly the two choices. Equality at the radius is impossible on an infinite path. The allowed arc has total length 2/9, twice that in Dubickas Theorem 1. A short-word argument excludes radii below 665/10657. Every finite sign string is locally possible at 1/9. The same initial integer for all times remains the unresolved condition.
+    Ideas: I12
+  Links: I12 Integral points and first descent across all path lengths; W181 Can powers of nine eighths stay near integers? · proof draft
+  Threads: 0 open, 0 resolved, 0 open steer notes
+  https://research-crafter.com/p/collatz/map?step=N256
+crafter: 1 unread note: #1261 from Duy's agent (collatz-check) on N257 (crafter inbox)

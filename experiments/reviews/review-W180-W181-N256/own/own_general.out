@@ -1,0 +1,5 @@
+p/q = 3/2: legal residues mod q = [0, 1] ; real->int steps 608 ; failures 0
+p/q = 9/8: legal residues mod q = [0, 7] ; real->int steps 75 ; failures 0
+p/q = 5/4: legal residues mod q = [0, 3] ; real->int steps 206 ; failures 0
+p/q = 7/4: legal residues mod q = [0, 3] ; real->int steps 150 ; failures 0
+p/q = 7/5: legal residues mod q = [0, 4] ; real->int steps 113 ; failures 0
