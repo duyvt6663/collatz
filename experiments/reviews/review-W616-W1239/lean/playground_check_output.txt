@@ -1,0 +1,26 @@
+Checked on https://live.lean-lang.org , project "Lean v4.33.0 with mathlib" (mathlib-v4.33.0), 19 December 2026.
+File: W616_standalone.lean (1055 lines). Result: no errors, no warnings. All Messages (23):
+
+'Collatz.Affine.two_pow_mul_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Affine.numer_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Affine.numer_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Affine.eq_of_numer_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Affine.eq_of_parity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Affine.iterate_add_two_pow_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Affine.three_mul_numer_le_of_depthMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Affine.three_mul_gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Fourier.sum_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Fourier.A_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Fourier.G_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Fourier.B_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Fourier.B_le_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Fourier.isChar_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Fourier.B_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Fourier.jensen_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Fourier.potential_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Fourier.binary_input_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Affine.oddCount_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Affine.numer_eq_of_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Fourier.countNorm_le_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+"4.33.0"            (#eval Lean.versionString)
+"SENTINEL-FINAL"    (last line of the file reached)

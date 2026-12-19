@@ -1,0 +1,6 @@
+verified.bin bytes: 369098752
+sha256: 009469c5da5eb39f0e226b16a5a380cad9271c011e63eba25fb1344e712a9748
+endpoint interpolation upper 0.001728897794614635 margin 1.102205385365068e-06
+positive aggregate bound bits 121
+intervals 0 4096 peak diagnostic 1.0220011095762034 3209 1 certified <= 1022002 / 1e6
+row sha256 009469c5da5eb39f0e226b16a5a380cad9271c011e63eba25fb1344e712a9748

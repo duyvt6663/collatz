@@ -1,0 +1,13 @@
+Checked on https://live.lean-lang.org , project "Lean v4.33.0 with mathlib" (mathlib-v4.33.0), 20 December 2026.
+File: `import Mathlib`, then the verbatim text of Collatz/Statements.lean, Collatz/Cycles.lean and Collatz/Parity.lean
+(repository commit 2bc666a, import lines removed), then Collatz/Affine.lean and Collatz/Fourier.lean (import lines
+removed). 1,805 lines. Result: no errors, no warnings. All Messages (26): the three #check / #print lines of
+Parity.lean, the 21 axiom reports below, "4.33.0" and the final sentinel.
+
+Every one of the 21 reports reads: depends on axioms: [propext, Classical.choice, Quot.sound]
+  Collatz.Affine: two_pow_mul_iterate, numer_add, numer_eq_sum, eq_of_numer_modEq, eq_of_parity_eq,
+    iterate_add_two_pow_mul, three_mul_numer_le_of_depthMin, three_mul_gap_le, oddCount_add, numer_eq_of_modEq
+  Collatz.Fourier: sum_concat, A_concat, G_concat, B_concat, B_le_of_certificate, isChar_e, B_growth, jensen_step,
+    potential_ge, binary_input_of_certificate, countNorm_le_B
+
+This is not a `lake build` against the repository's pinned toolchain (Lean v4.33.1 and its pinned Mathlib).
