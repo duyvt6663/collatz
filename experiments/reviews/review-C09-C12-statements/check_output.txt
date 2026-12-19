@@ -1,0 +1,12 @@
+Checked on https://live.lean-lang.org , project "Lean v4.33.0 with mathlib" (mathlib-v4.33.0), 20 December 2026.
+Not a `lake build` against the repository's pinned toolchain.
+
+Dense_standalone.lean (204 lines, sha256 f1f9ce3040ad1bdcc6ef2bb4095384d8e7c9465ee565d48457d177c25fd2aa65):
+no errors, no warnings. Collatz/Dense.lean also checks together with the other three new modules on the
+verbatim Statements, Cycles and Parity text (see experiments/lean-terras/check_output.txt).
+
+Collatz.Dense: conjecture_of_arbitrarilyDense, arbitrarilyDense_of_conjecture, conjecture_iff_arbitrarilyDense,
+each depending only on [propext, Classical.choice, Quot.sound].
+
+The statement audit in ../review-C09-C12-statements.md was made from the text of the ProofAtlas pages on
+20 December 2026. The two packages were not downloaded, built or audited.

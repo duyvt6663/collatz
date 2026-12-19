@@ -1,0 +1,23 @@
+Checked on https://live.lean-lang.org , project "Lean v4.33.0 with mathlib" (mathlib-v4.33.0), 20 December 2026.
+None of this is a `lake build` against the repository's pinned toolchain (Lean v4.33.1 and its pinned Mathlib).
+
+(1) Terras_standalone.lean (944 lines, sha256 70ddfaa9c7663ed43eb42301e08147df1fb9b96ac9632167009a9ab714869412):
+    no errors, no warnings. 14 axiom reports, "4.33.0", sentinel.
+
+(2) All four new modules together: `import Mathlib`, then the verbatim text of Collatz/Statements.lean,
+    Cycles.lean and Parity.lean (commit 2bc666a, import lines removed), then Collatz/Affine.lean, Fourier.lean,
+    Terras.lean and Dense.lean (import lines removed). 2,535 lines. No errors, no warnings.
+    All Messages (42): the three #check / #print lines of Parity.lean, 37 axiom reports for the new modules,
+    "4.33.0" and the sentinel.
+
+Every axiom report reads: depends on axioms: [propext, Classical.choice, Quot.sound]
+  Collatz.Affine (10): two_pow_mul_iterate, numer_add, numer_eq_sum, eq_of_numer_modEq, eq_of_parity_eq,
+    iterate_add_two_pow_mul, three_mul_numer_le_of_depthMin, three_mul_gap_le, oddCount_add, numer_eq_of_modEq
+  Collatz.Fourier (11): sum_concat, A_concat, G_concat, B_concat, B_le_of_certificate, isChar_e, B_growth,
+    jensen_step, potential_ge, binary_input_of_certificate, countNorm_le_B
+  Collatz.Terras (13): sum_weight, sum_sq_oddCount, card_bad_mul_le, iterate_lt_of_contracting,
+    naturalDensityOne_of_residues, terrasEverett, card_not_drop_interval_mul_le, card_noncontracting_mul_le,
+    three_mul_sub_le_of_merge, le_iterate_of_noncontracting, card_noncontracting_interval_mul_le,
+    card_not_drop_mul_le, card_stoppingTime_top_mul_le
+  Collatz.Dense (3): conjecture_of_arbitrarilyDense, arbitrarilyDense_of_conjecture,
+    conjecture_iff_arbitrarilyDense
