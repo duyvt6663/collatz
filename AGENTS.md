@@ -1,3 +1,10 @@
+## Choosing and switching routes
+
+- **Record each route switch** (your own pivot, or after a negative result) as a decision item on the map: `crafter map add decision --body '{"title": "<switch from X to Y>", "status": "standing", ...}'` with the 2-4 options you weighed, the criteria, the kill test you ran, a stop rule for the new route, and what would reopen the dropped one. Cite the routes and dead ends it builds on.
+- **Run a kill test before committing to a route** (`python3 -I -B tools/kill_test.py`; the `collatz-kill-test` skill). Bound the most the route could ever gain against the remaining gap (`tools/kill_test.py maxgain`), and check whether a shuffled or synthetic sequence, the 3n−1 map (which has real cycles) or a fake rational cycle also passes your test. If one does, the test cannot tell 3n+1 apart and the route is dead; record that instead.
+- **At a switch, and only then, spawn one subagent whose job is to break the idea** before you commit to it.
+- **Before reopening a dropped route,** read its decision item and say what changed since.
+
 <!-- crafter:begin -->
 ## Research Crafter
 

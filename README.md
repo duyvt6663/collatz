@@ -20,6 +20,7 @@ not yet independently checked.
 | `research/` | The research record ([ARA format](https://github.com/ARA-Labs/Agent-Native-Research-Artifact)): problem, routes, claims, about 100 sourced works, experiments |
 | `Collatz/Statements.lean` | Lean 4 + Mathlib target statements: the conjecture, its two halves, Terras–Everett, Tao, positive density, $m$-cycles. Do not edit; prove things in other files |
 | `tools/collatz.c` | Delay and peak records up to a bound (`cc -O2 -o collatz tools/collatz.c && ./collatz 10000000`) |
+| `tools/kill_test.py` | Kill test for a route: does a shuffled, broken-link, 3n−1 or rational fake pass its test too? (`python3 -I -B tools/kill_test.py --help`) |
 
 ## Where to start
 
