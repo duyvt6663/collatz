@@ -5,11 +5,20 @@ A positive start **escapes** if the shortcut orbit is unbounded. The test in
 to each destination at time $n$. Among all paths ending there, it keeps the largest
 weight. The sum through $3^n$ has limit zero exactly when no positive start escapes.
 
-The main estimate here bounds how much of that sum can come from the largest
-destinations. **The weight below the cutoff remains an open problem.** These results
-also leave nontrivial cycles open.
+## Lean verification
 
-## What to review
+Start with the [verification guide](Verification.md) and [Lean entry point](../../Collatz/Escape.lean).
+The formal proof establishes convergence, finite total variation and the exact
+equivalence with the project's `NoDivergentOrbits`. It also treats arbitrary moving
+sets of destinations. Cutting the inputs at $X$ costs at most $940X^{-1/50}$
+in total weight, uniformly in time. A separate finite comparison would exclude
+escape through any given bound if the required inequality could be shown.
+
+**The limit has not been proved zero.** The exclusion of nontrivial cycles
+also remains open. The following estimates and constructions are written proofs
+for independent review except where a Lean theorem is identified.
+
+## Bounding the contribution from high destinations
 
 1. [Escape mass, §2](Escape-mass.md#2-a-finite-inequality-for-early-even-inputs)
    gives the finite argument. Choose one start per destination. Each of several
@@ -26,11 +35,12 @@ also leave nontrivial cycles open.
    combines the two arguments. For $L=\log_2 n$ the omitted weight above
    $(3/2)^n 2^{-0.07L^2}$ through $3^n$ decays faster than every fixed inverse
    power of $n$. With N2997 alone one can replace $0.07$ by $0.069$.
-   Both estimates are asymptotic.
+4. [Affine grid](Affine-grid.md) lets the rounding tolerance increase with the
+   date and sums over overlapping windows. This further raises the proposed
+   coefficient above $0.045908$ and permits $0.0727$ in the destination cutoff.
+   These estimates are asymptotic.
 
-Only the finite results below have been formalized. The remaining proofs are
-written arguments for independent review. References to numbered project notes
-identify the inputs used, including those still under review.
+The finite block argument in step 1 has its own formalization.
 
 | Result in [the Lean module](../../Collatz/EscapeBlocks.lean) | Meaning in §2 |
 | --- | --- |
@@ -51,6 +61,12 @@ destination would repeat all subsequent blocks.
   This counts queries only. The cost of evaluating an inverse maximum is separate.
   Proving that the averages in (1) vanish along some subsequence would rule out
   escape and remains open.
+- [Second suffix](Second-suffix.md) reduces the list generation and query
+  exponent to $0.1357$ by allowing some short forward computations.
+  [Terminal alignment](Terminal-alignment.md) uses longer forward computations
+  to recover the full limit with a single row at the final date. See also the
+  formal sufficient conditions in `aligned_limit` and `record_alignment` in
+  [Capture](../../Collatz/Escape/Capture.lean).
 - [Ternary digits](Rotation.md) and its [addendum](Joint.md) relate changes in
   weighted digit sums to the limiting weight, including the row with comparisons
   across dates from [N2795](https://research-crafter.com/p/collatz/map?step=N2795).
@@ -62,17 +78,17 @@ These arguments are independent of the proposed improvement in the even-input bo
 ## Running the checks
 
 From the repository root, use the pinned Lean toolchain and the Mathlib cache
-as described in the [project README](../../README.md#lean). The new module is
-a separate target so the default imports stay unchanged.
+as described in the [project README](../../README.md#lean). The new modules
+build separately so the default imports stay unchanged.
 
 ~~~sh
-lake build Collatz Collatz.EscapeBlocks
-lake env lean -DwarningAsError=true Collatz/EscapeBlocks.lean
-lake env leanchecker Collatz.EscapeBlocks
+sh experiments/escape/verify.sh
 ~~~
 
-The four axiom reports should list only `propext`, `Classical.choice` and
-`Quot.sound`. The last command replays the compiled module in the Lean kernel.
+The script builds both targets, checks the new sources with warnings treated
+as errors, and replays each module with `leanchecker`. The four block reports and
+the 22 reports in the entry point should list only `propext`, `Classical.choice`
+and `Quot.sound`.
 
 Run the arithmetic and finite example checks with Python 3.9 or newer.
 They require only the standard library.
@@ -88,6 +104,11 @@ sh experiments/escape/check.sh
 | [Suffixes](suffix_records.py) | Entropy bound, 3,279 inverse winners and record increments |
 | [Rotation](rotation_checks.py) | 200 truncated blocks and 1,758 blocks from model measures |
 | [Ties](check_ties.py) | 11,250 inverse cells and two tied examples from [N163](https://research-crafter.com/p/collatz/map?step=N163) |
+| [Inverse rows](check_rows.py) | 1,093 forward and inverse comparisons, 35 truncations and the exact constants |
+| [Affine grid](check_affine.py) | Integral and size margins and 244,448 scaled products |
+| [Second suffix](second_suffix.py) | Entropy inequalities, quadratic sign and 4,240 targets |
+| [Alignment](terminal_alignment.py) | 49 windows and 11 one-step bounds |
 
-The constant bounds use rational enclosures. Finite examples test the identities
-and edge cases, leaving the limiting arguments to mathematical review.
+The numerical checks cover finite examples and rational bounds on constants.
+The verification guide distinguishes the Lean theorems from the additional
+arguments awaiting mathematical review.
