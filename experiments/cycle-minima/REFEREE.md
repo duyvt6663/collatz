@@ -71,15 +71,18 @@ reformulations; they should not be the headline.
    reaches 91. Hercher's bound uses the verified range; this proof uses none. Done: one passage in
    `README.md`, citing the project's own statement of the target.
 2. **Reproduction depended on things that are not durable.** The replay step pointed at the review tools of
-   pull request 4, which is unmerged, and at a scratch folder that a reboot clears. Done: `Replay.py` takes
-   the tools folder from `CYCLE_TOOLS`, `referee/tools/README.md` names each tool's source and commit with
-   the build steps, and the source of the replay tool is in `referee/tools/replay433/`.
+   pull request 4, which was unmerged at the time, and at a scratch folder that a reboot clears. Done:
+   `Replay.py` takes the tools folder from `CYCLE_TOOLS`, `referee/tools/README.md` names each tool's source
+   and commit with the build steps, and the source of the replay tool is in `referee/tools/replay433/`.
+   Pull request 4 has since been merged, so the same source is also in
+   `experiments/reviews/review-RW23-predecessor-density/scripts/replay433/`.
 3. **Publish one folder, not three.** Done here.
 4. **State the toolchain caveat as the Mazur reviews do.** The proofs compile at Lean v4.30.0-rc2, the pin
    of the Rhin modules, not the repository's v4.33.1. The replay in the v4.33.1 kernel covers validity.
    Done: the "Toolchain" paragraph in `README.md`.
 5. **Lead with the cycle result.** Done: the title and first paragraph of `README.md`.
-6. **Point finding N3325 here,** since its last open premise is proved. Done on the map.
+6. **Point finding N3325 here,** since its last open premise is proved. Done on the map: finding N3910
+   records this result under N3325, N3325 now points to it, and document W1484 holds this note.
 
 ## Changes made for publication
 

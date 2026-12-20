@@ -29,7 +29,8 @@ folders created below are ignored by git.
    the parser of lean4export at tag `v4.33.0` (commit `15f6055e299ad5b89345e533cc2192f4cc00f659`), replays
    every declaration in an empty environment with the kernel of the Lean version it is built with, and
    lists the axioms each named theorem depends on. It was built with Lean 4.33.1, the repository's
-   version, and prints the kernel version at the start of each run.
+   version, and prints the kernel version at the start of each run. The same two files are in
+   `experiments/reviews/review-RW23-predecessor-density/scripts/replay433/` of this repository.
 
        git clone https://github.com/leanprover/lean4export lean4export-4.33
        (cd lean4export-4.33 && git checkout v4.33.0)
