@@ -1,0 +1,30 @@
+Check of Collatz/Records.lean and Collatz/MeanCriterion.lean together with the four earlier modules,
+20 December 2026.
+Checker: live.lean-lang.org, project "mathlib-v4.33.0" (Lean 4.33.0 with Mathlib). This is not a `lake build`
+against the repository's pinned toolchain (Lean v4.33.1, Mathlib rev 0df444a).
+Input: one file of 4,303 lines: `import Mathlib`, then the verbatim text of the repository's
+Collatz/Statements.lean, Collatz/Cycles.lean and Collatz/Parity.lean (import lines removed), then Affine.lean,
+Fourier.lean, Terras.lean, Dense.lean, Records.lean and MeanCriterion.lean (import lines removed), then a
+sentinel line.
+SHA-256 of that input:       b04d4f33be1cc2b13f1748c50aff3a1bde485fc2911fd23765f13acf5aee9795
+SHA-256 of Records.lean:        958716a4d6bf43638bd6ff35a75c230483876081b88de242873237c2caf06591
+SHA-256 of MeanCriterion.lean:  0df5410501188c8b9878fb363b24f449cd7582dad7f19f8decc746f0187b3260
+
+Result: "All Messages (64)". No message contains "error", "warning" or "sorry".
+64 = 2 outputs of #check in the project's Parity.lean + 61 axiom reports + 1 sentinel ("SENTINEL-ALL6").
+All 61 axiom reports read: depends on axioms: [propext, Classical.choice, Quot.sound]
+(1 project theorem, 10 Affine, 11 Fourier, 13 Terras, 3 Dense, 15 Records, 8 MeanCriterion).
+
+Reported for Records:
+  sum_pow_oddCount, card_abs_dev_mul_exp_le, card_badResidues_mul_exp_le, isRecord_iff,
+  IsRecord.three_mul_value_le, card_recordFiber_le, card_recordFail_mul_exp_le,
+  card_failSomeRecordTest_mul_exp_le, card_failSomeRecordTest_twelve, isRecord_iff_height, IsRecord.value_lt,
+  passesTests_of_notMem, block_step, exists_final_record, typical_height_walk
+Reported for MeanCriterion:
+  window_lower, window_lower_never, signed_lower_of_record, sum_lower, poly_le_exp, signed_lower_of_good,
+  signedSum_lower, conjecture_of_signedMean
+
+Earlier runs the same day, same checker:
+  Records.lean alone on the project text plus Affine and the lemmas of Terras it uses: "All Messages (29)", clean.
+  Records_standalone.lean (1,555 lines, SHA-256 79078e0965d1dfd9c2592e68f8ea71784aaf61a4c3f670ae34f59b1c2863e539):
+    "All Messages (16)", clean.

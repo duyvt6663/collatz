@@ -1,0 +1,9 @@
+Check of Records_standalone.lean, 20 December 2026.
+Checker: live.lean-lang.org, project "mathlib-v4.33.0" (Lean 4.33.0 with Mathlib). Not a `lake build`.
+Input: one self-contained file of 1,555 lines: `import Mathlib`, verbatim copies of the project declarations it
+uses (T, T₁, oddCount and their lemmas), the body of Affine.lean, the three lemmas of Terras.lean it needs
+(parity_add_two_pow, sum_oddCount_succ, sum_weight, card_filter_mod_mem_le), and the body of Records.lean.
+SHA-256: 79078e0965d1dfd9c2592e68f8ea71784aaf61a4c3f670ae34f59b1c2863e539
+
+Result: "All Messages (16)". No message contains "error", "warning" or "sorry".
+15 axiom reports, all: depends on axioms: [propext, Classical.choice, Quot.sound]; then "SENTINEL-RECORDS-5".

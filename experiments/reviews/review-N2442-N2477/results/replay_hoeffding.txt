@@ -1,0 +1,2 @@
+n = 1..18: residue counts equal parity-word counts for every threshold; bound holds for every integer a
+largest count/bound = 0.8244 at n=1 a=1 (count 2, bound 2.4)
