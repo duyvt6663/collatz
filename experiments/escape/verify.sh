@@ -16,14 +16,15 @@ check_module() {
     printf '%s\n' "$report"
     if [ "$module" = Collatz.Escape ]; then
         count=$(printf '%s\n' "$report" | grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]')
-        test "$count" -eq 22
+        test "$count" -eq 48
     fi
     leanchecker "$module"
     printf 'PASS  %s\n' "$module"
 }
 
 check_module Collatz.EscapeBlocks
-for name in Bands Score Fibers Tail Rows Variation Charges Certificate Capture; do
+for name in Bands Score Fibers Tail Rows Variation Charges Certificate Capture \
+    Winners Persistent Lifetime Atoms Turnover Shift Trajectory Offset Components; do
     check_module "Collatz.Escape.$name"
 done
 check_module Collatz.Escape

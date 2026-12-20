@@ -1,6 +1,8 @@
 import Collatz.Escape.Capture
 import Collatz.Escape.Certificate
 import Collatz.Escape.Charges
+import Collatz.Escape.Turnover
+import Collatz.Escape.Components
 
 /-!
 # Escape tests for the shortcut Collatz map
@@ -32,3 +34,29 @@ the conventions for integer iterates and the remaining open problems.
 #print axioms Collatz.Escape.upper_limit
 #print axioms Collatz.Escape.exclude_through
 #print axioms Collatz.Escape.certificates_iff
+#print axioms Collatz.Escape.canon_anti
+#print axioms Collatz.Escape.canon_exists
+#print axioms Collatz.Escape.lifetime_tail
+#print axioms Collatz.Escape.envelope_summable
+#print axioms Collatz.Escape.persistent_exists
+#print axioms Collatz.Escape.atom_pos
+#print axioms Collatz.Escape.class_unique
+#print axioms Collatz.Escape.class_max
+#print axioms Collatz.Escape.class_formula
+#print axioms Collatz.Escape.drift_zero
+#print axioms Collatz.Escape.row_approx
+#print axioms Collatz.Escape.turnover_hasSum
+#print axioms Collatz.Escape.turnover_bound
+#print axioms Collatz.Escape.score_shift_iterate
+#print axioms Collatz.Escape.shift_limit
+#print axioms Collatz.Escape.trajectory_tsum_le
+#print axioms Collatz.Escape.height_gain
+#print axioms Collatz.Escape.forward_mass
+#print axioms Collatz.Escape.offset_mass
+#print axioms Collatz.Escape.escape_lower
+#print axioms Collatz.Escape.exclude_by_offsets
+#print axioms Collatz.Escape.offset_certificates_iff
+#print axioms Collatz.Escape.components_offset
+#print axioms Collatz.Escape.components_lower
+#print axioms Collatz.Escape.selector_offset
+#print axioms Collatz.Escape.selector_lower

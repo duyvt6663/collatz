@@ -44,7 +44,8 @@ private theorem dyad (s : Finset ℕ) (k j : ℕ) (hk : 23*j ≤ k)
       rw [show (4915200:ℝ) = 75*65536 by norm_num, show (8388608:ℝ) = 128*65536 by norm_num, mul_pow, mul_pow]
       ring
 
-private theorem group (s : Finset ℕ) (k j m : ℕ) (hk : 23*j ≤ k)
+/-- Reciprocal weight on consecutive dyadic bands with distinct images at date 23j. -/
+theorem band_group (s : Finset ℕ) (k j m : ℕ) (hk : 23*j ≤ k)
     (lo : ∀ x ∈ s, 2^k ≤ x) (hi : ∀ x ∈ s, x < 2^(k+m))
     (inj : Set.InjOn (T₁^[23*j]) ↑s) :
     ∑ x ∈ s, 1/(x:ℝ) ≤ m * (6 * (75/128:ℝ)^j) := by
@@ -103,7 +104,7 @@ private theorem tail_aux (s : Finset ℕ) (n j m : ℕ)
     -- Otherwise count a group of 38 dyadic bands, then recurse above it.
     rw [← sum_filter_add_sum_filter_not s (fun x => x < 2^(38*(j+1)))]
     refine le_trans (add_le_add
-      (group _ (38*j) j 38 (by omega) (fun x hx => lo x (mem_filter.mp hx).1)
+      (band_group _ (38*j) j 38 (by omega) (fun x hx => lo x (mem_filter.mp hx).1)
         (fun x hx => by simpa only [Nat.mul_succ] using (mem_filter.mp hx).2)
         ((earlier h inj).mono (fun _ hx => (mem_filter.mp hx).1)))
       (ih _ (j+1) (fun _ hx => Nat.le_of_not_lt (mem_filter.mp hx).2)
