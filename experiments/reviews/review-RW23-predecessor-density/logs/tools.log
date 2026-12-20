@@ -1,0 +1,20 @@
+== lean4export @ v4.30.0-rc2 with Lean 4.30.0-rc2
+✔ [4/6] Built Main:c.o (106ms)
+✔ [5/6] Built Export:c.o (1.1s)
+✔ [6/6] Built lean4export:exe (1.1s)
+Build completed successfully (6 jobs).
+-rwxr-xr-x@ 1 user  staff  155470064 Dec 20 12:36 .lake/build/bin/lean4export
+LEAN4EXPORT_EXIT=0
+== nanoda_lib v0.3.2 (cargo build --release)
+   Compiling num-traits v0.2.17
+   Compiling num-bigint v0.4.4
+   Compiling indexmap v2.0.2
+   Compiling num-integer v0.1.46
+   Compiling nanoda_lib v0.3.2 ($WORK/tools/nanoda_lib)
+    Finished `release` profile [optimized] target(s) in 7.93s
+-rw-r--r--@  1 user  staff     1336 Dec 20 12:36 libnanoda_lib.d
+-rw-r--r--@  1 user  staff  3166464 Dec 20 12:36 libnanoda_lib.rlib
+-rwxr-xr-x@  1 user  staff   946512 Dec 20 12:36 nanoda_bin
+-rw-r--r--@  1 user  staff     1496 Dec 20 12:36 nanoda_bin.d
+NANODA_EXIT=0
+TOOLS_DONE

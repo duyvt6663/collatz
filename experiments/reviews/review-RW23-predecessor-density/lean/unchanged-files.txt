@@ -1,0 +1,7 @@
+Statements.lean: identical to repository main 538bf1ca
+Parity.lean: identical to repository main 538bf1ca
+Dense.lean: identical to repository main 538bf1ca
+Affine.lean: identical to repository main 538bf1ca
+Records.lean: identical to repository main 538bf1ca
+MeanCriterion.lean: identical to repository main 538bf1ca
+Fourier.lean: identical to repository main 538bf1ca

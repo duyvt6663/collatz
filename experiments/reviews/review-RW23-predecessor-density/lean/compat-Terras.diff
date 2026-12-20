@@ -1,0 +1,11 @@
+--- a/Collatz/Terras.lean	(repository main 538bf1ca)
++++ b/Collatz/Terras.lean	(as compiled with Lean v4.30.0-rc2)
+@@ -179,7 +179,7 @@
+   have hex : ∃ i : ℕ, 0 < i ∧ T^[i] n < n := ⟨j, by omega, by rw [hjeq]; exact h⟩
+   unfold stoppingTime
+   rw [dif_pos hex]
+-  exact ENat.natCast_lt_top _
++  exact ENat.coe_lt_top _
+ 
+ /-! ## Terras in short intervals -/
+ 

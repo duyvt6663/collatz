@@ -1,0 +1,23 @@
+[c09-roots] EXPORT_EXIT=0 wall=20s lines=9782122 bytes=521839016 sha256=16e7ae79943d8a8ec1d04b3bac60f157c6d4133c45312c57376afcf8aad5caa1
+[c09-roots] NANODA_EXIT=0 wall=31s :: Checked 64876 declarations with no typechecker errors, 1 pretty printer errors: [
+[c09-roots] REPLAY433_EXIT=0 wall=59s
+kernel: Lean 4.33.1
+parsed 64876 constants from the export
+REPLAY_OK: every exported declaration was accepted by the kernel
+ROOT Erdos1135.ND.ndRhinLogTimePaperPackage kind=theorem reachable_constants=64108 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Erdos1135.ND.ndRhinRawCollatzSqrtLogTimeBracket kind=theorem reachable_constants=64113 axioms=[Quot.sound, Classical.choice, propext]
+[c09-bridge] EXPORT_EXIT=0 wall=19s lines=9780745 bytes=521834155 sha256=bde65da87e8a581ff3d43def75c75e159fad0f54c4cb309fa61d7def0dddfb7a
+[c09-bridge] NANODA_EXIT=0 wall=29s :: Checked 64865 declarations with no typechecker errors, 1 pretty printer errors: [
+[c09-bridge] REPLAY433_EXIT=0 wall=55s
+kernel: Lean 4.33.1
+parsed 64865 constants from the export
+REPLAY_OK: every exported declaration was accepted by the kernel
+ROOT CollatzBridgeC09.naturalDensityOne_descent_within_436_log kind=theorem reachable_constants=64115 axioms=[Quot.sound, Classical.choice, propext]
+--- control: the sorry'd conjecture statement from the same environment (both checkers must flag it)
+[c09-sorry-control] EXPORT_EXIT=0 wall=2s lines=82997 bytes=4263588 sha256=f2e16f430ad2023142a743f5408e3c805ff2ec052e8871e4ad397852d302f84e
+[c09-sorry-control] NANODA_EXIT=1 wall=0s :: Error: export file declares unpermitted axiom "sorryAx"
+[c09-sorry-control] REPLAY433_EXIT=0 wall=0s
+kernel: Lean 4.33.1
+parsed 1466 constants from the export
+REPLAY_OK: every exported declaration was accepted by the kernel
+ROOT CollatzConjecture.collatz_conjecture kind=theorem reachable_constants=1398 axioms=[Quot.sound, Classical.choice, sorryAx, propext]

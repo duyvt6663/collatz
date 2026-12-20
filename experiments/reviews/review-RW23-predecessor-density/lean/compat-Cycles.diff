@@ -1,0 +1,10 @@
+--- a/Collatz/Cycles.lean	(repository main 538bf1ca)
++++ b/Collatz/Cycles.lean	(as compiled with Lean v4.30.0-rc2)
+@@ -1,6 +1,6 @@
+ import Collatz.Statements
+ import Mathlib.Algebra.Order.Ring.Star
+-import Mathlib.Algebra.Order.Star.Real
++import Mathlib
+ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+ import Mathlib.Data.Int.Star
+ 

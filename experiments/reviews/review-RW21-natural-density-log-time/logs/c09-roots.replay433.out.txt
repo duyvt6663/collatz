@@ -1,0 +1,5 @@
+kernel: Lean 4.33.1
+parsed 64876 constants from the export
+REPLAY_OK: every exported declaration was accepted by the kernel
+ROOT Erdos1135.ND.ndRhinLogTimePaperPackage kind=theorem reachable_constants=64108 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Erdos1135.ND.ndRhinRawCollatzSqrtLogTimeBracket kind=theorem reachable_constants=64113 axioms=[Quot.sound, Classical.choice, propext]

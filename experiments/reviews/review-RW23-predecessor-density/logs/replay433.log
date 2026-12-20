@@ -1,0 +1,26 @@
+START 2026-12-20T05:43:56Z
+kernel: Lean 4.33.1
+parsed 43866 constants from the export
+REPLAY_OK: every exported declaration was accepted by the kernel
+ROOT CollatzPredecessorDensity.predecessors_positive_lower_density kind=theorem reachable_constants=43220 axioms=[Quot.sound, Classical.choice, propext]
+ROOT CollatzPredecessorDensity.nonconvergence_positive_lower_density_of_counterexample kind=theorem reachable_constants=43240 axioms=[Quot.sound, Classical.choice, propext]
+ROOT CollatzPredecessorDensity.universal_reaches_one_of_arbitrarily_dense_convergence kind=theorem reachable_constants=43245 axioms=[Quot.sound, Classical.choice, propext]
+       39.30 real        34.39 user         1.05 sys
+           502874112  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               58108  page reclaims
+                2222  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  89  voluntary context switches
+               51588  involuntary context switches
+        415748118085  instructions retired
+        139171465936  cycles elapsed
+           485016560  peak memory footprint
+REPLAY433_EXIT=0 wall=39s 2026-12-20T05:44:35Z

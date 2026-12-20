@@ -1,0 +1,23 @@
+START 2026-12-20T05:43:56Z nanoda 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+Checked 43866 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+       25.77 real        18.00 user         0.71 sys
+           356925440  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               49325  page reclaims
+                  49  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                5959  voluntary context switches
+               45365  involuntary context switches
+        199543967778  instructions retired
+         73109329051  cycles elapsed
+           393741104  peak memory footprint
+NANODA_EXIT=0 wall=26s 2026-12-20T05:44:22Z

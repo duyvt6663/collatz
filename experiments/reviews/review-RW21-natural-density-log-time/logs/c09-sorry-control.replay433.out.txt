@@ -1,0 +1,4 @@
+kernel: Lean 4.33.1
+parsed 1466 constants from the export
+REPLAY_OK: every exported declaration was accepted by the kernel
+ROOT CollatzConjecture.collatz_conjecture kind=theorem reachable_constants=1398 axioms=[Quot.sound, Classical.choice, sorryAx, propext]

@@ -1,0 +1,648 @@
+START 2026-12-20T05:34:39Z
+Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)
+Lake version 5.0.0-src+3dc1a08 (Lean version 4.30.0-rc2)
+project oleans before build: 0
+✔ [3563/3951] Built FormalConjectures.Wikipedia.CollatzConjecture (5.7s)
+✔ [3564/3951] Built Erdos1135.Terras.Density.NaturalDensity (5.3s)
+✔ [3565/3951] Built Erdos1135.ND.PositiveDensity.ExplicitPolynomialGeometricTail (5.2s)
+✔ [3566/3951] Built Erdos1135.Tao.Section6.InversePowerTail (5.4s)
+✔ [3567/3951] Built Erdos1135.Tao.Probability.Finite (5.9s)
+✔ [3568/3951] Built Erdos1135.Tao.Fourier.Section7ProductPenalty (7.0s)
+✔ [3569/3951] Built Erdos1135.Tao.Renewal.SeparatedWindowSum (6.0s)
+✔ [3570/3951] Built Erdos1135.Tao.Section5.FiveStepCompression (6.9s)
+⚠ [3571/3951] Built Erdos1135.ND.PositiveDensity.PredecessorCountSupport (1.7s)
+warning: Erdos1135/ND/PositiveDensity/PredecessorCountSupport.lean:24:37: This simp argument is unused:
+  Nat.add_comm
+
+Hint: Omit it from the simp argument list.
+  simp [hs, ht, Nat.add_assoc, Nat.add_c̵o̵m̵m̵,̵ ̵N̵a̵t̵.̵a̵d̵d̵_̵left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos1135/ND/PositiveDensity/PredecessorCountSupport.lean:24:51: This simp argument is unused:
+  Nat.add_left_comm
+
+Hint: Omit it from the simp argument list.
+  simp [hs, ht, Nat.add_assoc, Nat.add_comm,̵ ̵N̵a̵t̵.̵a̵d̵d̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3572/3951] Built Erdos1135.Basic (2.3s)
+⚠ [3573/3951] Built Erdos1135.ND.PositiveDensity.ExplicitRetainedGeometricTail (2.2s)
+warning: Erdos1135/ND/PositiveDensity/ExplicitRetainedGeometricTail.lean:42:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Erdos1135/ND/PositiveDensity/ExplicitRetainedGeometricTail.lean:58:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3574/3951] Built Erdos1135.Tao.Probability.FullL1 (2.4s)
+⚠ [3575/3951] Built Erdos1135.Tao.Probability.CountableMarkov (2.5s)
+warning: Erdos1135/Tao/Probability/CountableMarkov.lean:106:10: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+✔ [3576/3951] Built Erdos1135.Tao.Probability.Geom (2.6s)
+✔ [3577/3951] Built Erdos1135.Tao.Probability.GatedSubmass (2.6s)
+✔ [3578/3951] Built Erdos1135.Tao.Renewal.SeparatedWindowGeometry (2.4s)
+✔ [3579/3951] Built Erdos1135.CollatzStep (2.3s)
+✔ [3580/3951] Built Erdos1135.Tao.Renewal.PMFIntWindowUnion (2.6s)
+✔ [3581/3951] Built Erdos1135.Tao.Probability.Pascal (2.2s)
+✔ [3582/3951] Built Erdos1135.Tao.Fourier.Section7Geometry (10s)
+✔ [3583/3951] Built Erdos1135.Terras.Core.Defs (2.0s)
+✔ [3584/3951] Built Erdos1135.Tao.Probability.GatedSubmassPartition (3.1s)
+✔ [3585/3951] Built Erdos1135.Tao.Renewal.Prop78Case1Scalar (3.4s)
+✔ [3586/3951] Built Erdos1135.Tao.Probability.PascalPrime (2.5s)
+✔ [3587/3951] Built Erdos1135.Tao.Probability.GatedSubmassComplement (1.9s)
+✔ [3588/3951] Built Erdos1135.Tao.Syracuse.Defs (2.0s)
+✔ [3589/3951] Built Erdos1135.Tao.Renewal.Outer754HorizontalFactor (2.4s)
+✔ [3590/3951] Built Erdos1135.Tao.Renewal.SeparatedWindowFlattening (5.9s)
+✔ [3591/3951] Built Erdos1135.Tao.Fourier.Section7WhiteHitSplit (2.3s)
+✔ [3592/3951] Built Erdos1135.Tao.Renewal.HoldPoint (2.4s)
+✔ [3593/3951] Built Erdos1135.Tao.Probability.PascalPrimeList (2.4s)
+✔ [3594/3951] Built Erdos1135.Tao.Syracuse.Basic (2.3s)
+✔ [3595/3951] Built Erdos1135.ND.PositiveDensity.Statement (2.4s)
+✔ [3596/3951] Built Erdos1135.Tao.Renewal.QFinite (3.6s)
+✔ [3597/3951] Built Erdos1135.Tao.Renewal.HoldPMF (3.7s)
+✔ [3598/3951] Built Erdos1135.Tao.Renewal.RenewalPathBasic (3.7s)
+✔ [3599/3951] Built Erdos1135.Tao.Probability.HoldExpWeight (3.8s)
+✔ [3600/3951] Built Erdos1135.Tao.Syracuse.CollatzBridge (3.6s)
+✔ [3601/3951] Built Erdos1135.Tao.Syracuse.Affine (3.7s)
+✔ [3602/3951] Built Erdos1135.ND.PositiveDensity.CommonZReverseGenerator (3.7s)
+✔ [3603/3951] Built Erdos1135.ND.PositiveDensity.A5HistoricalAdjacentCylinderPreviousPhysicalLowerShellNoGo (3.6s)
+✔ [3604/3951] Built Erdos1135.Tao.Renewal.Outer736SourceAlgebra (4.2s)
+✔ [3605/3951] Built Erdos1135.Tao.Renewal.SourceListBridge (4.7s)
+✔ [3606/3951] Built Erdos1135.Tao.Renewal.VerticalFirstPassageBasic (4.7s)
+✔ [3607/3951] Built Erdos1135.Tao.Renewal.QPrefixFactor (4.8s)
+✔ [3608/3951] Built Erdos1135.Tao.Renewal.HoldIID (5.1s)
+✔ [3609/3951] Built Erdos1135.Tao.Renewal.HoldExpectation (5.1s)
+✔ [3610/3951] Built Erdos1135.Tao.Syracuse.OddSource (4.8s)
+✔ [3611/3951] Built Erdos1135.StoppingTime (5.0s)
+✔ [3612/3951] Built Erdos1135.Tao.Probability.Truncation (4.9s)
+✔ [3613/3951] Built Erdos1135.Tao.Syracuse.ParityBridge (4.9s)
+✔ [3614/3951] Built Erdos1135.Tao.Syracuse.AffineEnvelope (4.0s)
+✔ [3615/3951] Built Erdos1135.Tao.Syracuse.OffsetInjectivity (5.1s)
+✔ [3616/3951] Built Erdos1135.Tao.Renewal.QExpectation (4.3s)
+⚠ [3617/3951] Built Erdos1135.Tao.Renewal.Lemma77PotentialCore (4.4s)
+warning: Erdos1135/Tao/Renewal/Lemma77PotentialCore.lean:291:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [3618/3951] Built Erdos1135.Tao.Renewal.HoldFirstPassagePMF (4.4s)
+✔ [3619/3951] Built Erdos1135.Tao.Syracuse.LogTimeCollatzBridge (4.4s)
+✔ [3620/3951] Built Erdos1135.Tao.Syracuse.ValuationDistribution (4.5s)
+✔ [3621/3951] Built Erdos1135.Tao.Renewal.QFiniteApprox (4.7s)
+✔ [3622/3951] Built Erdos1135.Tao.Syracuse.AffineTrajectory (4.4s)
+✔ [3623/3951] Built Erdos1135.Tao.Syracuse.TruncatedValuationPacking (4.5s)
+✔ [3624/3951] Built Erdos1135.Tao.Syracuse.AffineReverse (4.6s)
+✔ [3625/3951] Built Erdos1135.Tao.Syracuse.AffineOdd (4.6s)
+✔ [3626/3951] Built Erdos1135.Tao.Renewal.CanonicalFirstPassageEndpoint (6.2s)
+✔ [3627/3951] Built Erdos1135.Tao.Renewal.HoldListHorizontalMoment (6.3s)
+✔ [3628/3951] Built Erdos1135.Tao.Renewal.Lemma77PascalPotential (6.8s)
+✔ [3629/3951] Built Erdos1135.Tao.Renewal.QActualRecursion (6.7s)
+✔ [3630/3951] Built Erdos1135.Tao.Syracuse.FirstPassageInterval (6.7s)
+✔ [3631/3951] Built Erdos1135.Tao.Renewal.HoldStoppedTail (6.7s)
+✔ [3632/3951] Built Erdos1135.Tao.Probability.Geom2ListProjectivity (6.9s)
+✔ [3633/3951] Built Erdos1135.Tao.Syracuse.AffineResidue (6.9s)
+✔ [3634/3951] Built Erdos1135.Tao.Syracuse.TruncatedValuationTV (7.1s)
+✔ [3635/3951] Built Erdos1135.ND.PositiveDensity.SyracuseWholeHistoryOrdinaryClock (7.2s)
+✔ [3636/3951] Built Erdos1135.Tao.Syracuse.Syrac (7.4s)
+⚠ [3637/3951] Built Erdos1135.Tao.Probability.Geom2CenteredMoment (8.1s)
+warning: Erdos1135/Tao/Probability/Geom2CenteredMoment.lean:160:2: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos1135/Tao/Probability/Geom2CenteredMoment.lean:340:8: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos1135/Tao/Probability/Geom2CenteredMoment.lean:403:8: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [3638/3951] Built Erdos1135.Tao.Renewal.Lemma79EndpointFreshCoordinates (2.9s)
+✔ [3639/3951] Built Erdos1135.Tao.Section6.Corollary63 (8.8s)
+✔ [3640/3951] Built Erdos1135.Tao.Renewal.Prop78Case2Discount (3.3s)
+✔ [3641/3951] Built Erdos1135.Tao.Renewal.QActualLimit (4.1s)
+✔ [3642/3951] Built Erdos1135.Tao.Probability.Geom2ListReverse (4.0s)
+✔ [3643/3951] Built Erdos1135.ND.PositiveDensity.CommonZPathTelescoping (4.2s)
+✔ [3644/3951] Built Erdos1135.Tao.Probability.Geom2TerminalMoment (3.0s)
+✔ [3645/3951] Built Erdos1135.Tao.Renewal.Lemma710KernelWindow (4.3s)
+✔ [3646/3951] Built Erdos1135.Tao.Renewal.QFiniteIteration (4.3s)
+✔ [3647/3951] Built Erdos1135.Tao.Fourier.Basic (3.8s)
+✔ [3648/3951] Built Erdos1135.ND.Probability.Geom2FiniteTwoEventTail (3.3s)
+✔ [3649/3951] Built Erdos1135.Tao.Renewal.Lemma77PascalComposition (4.9s)
+✔ [3650/3951] Built Erdos1135.Tao.Section6.HeadGate (2.7s)
+✔ [3651/3951] Built Erdos1135.Tao.Section6.GlobalTypicalEvent (2.7s)
+✔ [3652/3951] Built Erdos1135.Tao.Section5.EndpointRatio (3.6s)
+✔ [3653/3951] Built Erdos1135.ND.PositiveDensity.CommonZEndpointPrefixFactorization (3.7s)
+✔ [3654/3951] Built Erdos1135.Tao.Fourier.DecayStatement (4.2s)
+✔ [3655/3951] Built Erdos1135.Tao.Fourier.MixingStatement (4.2s)
+ℹ [3656/3951] Built Erdos1135.Tao.Section6.FiniteFourierConvolution (4.3s)
+info: Erdos1135/Tao/Section6/FiniteFourierConvolution.lean:65:12: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [3657/3951] Built Erdos1135.Tao.Section6.FiniteFourierParseval (4.4s)
+info: Erdos1135/Tao/Section6/FiniteFourierParseval.lean:78:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3658/3951] Built Erdos1135.Tao.Renewal.Lemma77PascalFormula (4.2s)
+✔ [3659/3951] Built Erdos1135.Tao.Section6.HeadGateLocalization (4.2s)
+✔ [3660/3951] Built Erdos1135.Tao.Section6.HeadEntropyScalar (4.1s)
+✔ [3661/3951] Built Erdos1135.Tao.Section6.HeadGateIndex (5.6s)
+✔ [3662/3951] Built Erdos1135.Tao.Section6.OptionHeadTailConvolution (2.2s)
+✔ [3663/3951] Built Erdos1135.Tao.Section6.HeadSubmass (2.1s)
+✔ [3664/3951] Built Erdos1135.Tao.Fourier.Section7Character (2.7s)
+✔ [3665/3951] Built Erdos1135.Tao.Renewal.Lemma77PascalGaussian (3.2s)
+✔ [3666/3951] Built Erdos1135.Tao.Fourier.Section7SourcePairing (2.7s)
+✔ [3667/3951] Built Erdos1135.Tao.Section6.Cor63HeadPrefix (2.7s)
+✔ [3668/3951] Built Erdos1135.Tao.Fourier.Section7SourceLaw (2.8s)
+✔ [3669/3951] Built Erdos1135.Tao.Section6.ModulusProjection (2.7s)
+✔ [3670/3951] Built Erdos1135.Tao.Fourier.Section7Cancellation (3.3s)
+✔ [3671/3951] Built Erdos1135.Tao.Section6.FirstCrossingPartition (4.2s)
+✔ [3672/3951] Built Erdos1135.ND.PositiveDensity.SyracuseBoundedRealizer (2.3s)
+✔ [3673/3951] Built Erdos1135.Tao.Section6.ConductorProjectivity (2.4s)
+✔ [3674/3951] Built Erdos1135.Tao.Section5.AffineSourceLaw (2.5s)
+✔ [3675/3951] Built Erdos1135.Tao.Fourier.Section7SourceFThreeQFinite (2.3s)
+✔ [3676/3951] Built Erdos1135.Tao.Fourier.Section7SourcePredicates (2.3s)
+✔ [3677/3951] Built Erdos1135.Tao.Section6.ConductorDFT (2.2s)
+✔ [3678/3951] Built Erdos1135.Tao.Fourier.Section7SourceDomain (2.1s)
+✔ [3679/3951] Built Erdos1135.Tao.Fourier.Section7PairFiber (2.3s)
+✔ [3680/3951] Built Erdos1135.Tao.Fourier.Lemma74ThetaArithmetic (2.9s)
+✔ [3681/3951] Built Erdos1135.Tao.Section6.ConductorIndex (2.2s)
+✔ [3682/3951] Built Erdos1135.Tao.Renewal.SourceActualQ (2.9s)
+✔ [3683/3951] Built Erdos1135.Tao.Renewal.GeometryBridge (2.9s)
+✔ [3684/3951] Built Erdos1135.Tao.Renewal.SourceRegeneration (3.1s)
+✔ [3685/3951] Built Erdos1135.Tao.Renewal.Prop78Case3Event (3.4s)
+⚠ [3686/3951] Built Erdos1135.Tao.Fourier.Section7PairExpansion (3.4s)
+warning: Erdos1135/Tao/Fourier/Section7PairExpansion.lean:306:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Erdos1135/Tao/Fourier/Section7PairExpansion.lean:339:62: This simp argument is unused:
+  hj
+
+Hint: Omit it from the simp argument list.
+  simp [taoSection7PairExpansionFrom, taoTupleWeight,̵ ̵h̵j̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos1135/Tao/Fourier/Section7PairExpansion.lean:434:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3687/3951] Built Erdos1135.Tao.Fourier.Lemma74SoutheastTransport (2.8s)
+✔ [3688/3951] Built Erdos1135.Tao.Section6.ConductorFrequency (2.3s)
+✔ [3689/3951] Built Erdos1135.Tao.Fourier.Lemma74PrimitiveStrip (3.6s)
+✔ [3690/3951] Built Erdos1135.Tao.Renewal.SourceCutoffStabilization (3.2s)
+✔ [3691/3951] Built Erdos1135.Tao.Renewal.SourceActualQIteration (3.3s)
+✔ [3692/3951] Built Erdos1135.Tao.Renewal.QmStatement (3.4s)
+✔ [3693/3951] Built Erdos1135.Tao.Renewal.Prop78Case3CutoffAlignment (3.9s)
+✔ [3694/3951] Built Erdos1135.Tao.Renewal.Outer754SourceWeight (3.9s)
+✔ [3695/3951] Built Erdos1135.Tao.Renewal.Prop78Case3TriangleExit (4.0s)
+✔ [3696/3951] Built Erdos1135.Tao.Renewal.Prop78Case3EStarSupportProducer (4.1s)
+✔ [3697/3951] Built Erdos1135.Tao.Section6.AmbientTailDFT (3.7s)
+⚠ [3698/3951] Built Erdos1135.Tao.Fourier.Section7PairExpectation (4.5s)
+warning: Erdos1135/Tao/Fourier/Section7PairExpectation.lean:211:17: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [̵P̵r̵o̵d̵.̵f̵s̵t̵,̵ ̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲P̲r̲o̲d̲.̲s̲n̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos1135/Tao/Fourier/Section7PairExpectation.lean:211:27: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [Prod.fst,̵ ̵P̵r̵o̵d̵.̵s̵n̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos1135/Tao/Fourier/Section7PairExpectation.lean:335:17: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [̵P̵r̵o̵d̵.̵f̵s̵t̵,̵ ̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲P̲r̲o̲d̲.̲s̲n̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos1135/Tao/Fourier/Section7PairExpectation.lean:335:27: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [Prod.fst,̵ ̵P̵r̵o̵d̵.̵s̵n̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3699/3951] Built Erdos1135.Tao.Section6.FiberAverageDFT (4.4s)
+✔ [3700/3951] Built Erdos1135.Tao.Fourier.Lemma74ClaimStarScalars (4.3s)
+✔ [3701/3951] Built Erdos1135.Tao.Renewal.Prop78Boundary (2.6s)
+✔ [3702/3951] Built Erdos1135.Tao.Renewal.Prop78Threshold (2.6s)
+✔ [3703/3951] Built Erdos1135.Tao.Renewal.Prop78Case1White (3.0s)
+✔ [3704/3951] Built Erdos1135.Tao.Renewal.PathGrowth (2.6s)
+✔ [3705/3951] Built Erdos1135.Tao.Renewal.Prop78Case3BaseKcutFiniteSum (3.2s)
+✔ [3706/3951] Built Erdos1135.Tao.Section6.AmbientTailDecay (3.1s)
+✔ [3707/3951] Built Erdos1135.Tao.Section6.AmbientOffsetAppend (3.5s)
+✔ [3708/3951] Built Erdos1135.Tao.Fourier.Section7SChiActualQ (3.5s)
+✔ [3709/3951] Built Erdos1135.Tao.Renewal.Outer736HoldExpectation (6.1s)
+✔ [3710/3951] Built Erdos1135.Tao.Section6.FiniteFourierCollision (4.2s)
+ℹ [3711/3951] Built Erdos1135.Tao.Fourier.OscillationAlgebra (4.3s)
+info: Erdos1135/Tao/Fourier/OscillationAlgebra.lean:108:12: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3712/3951] Built Erdos1135.Tao.Renewal.Prop78CaseAssembly (3.9s)
+✔ [3713/3951] Built Erdos1135.Tao.Renewal.Lemma79R2Scalar (4.2s)
+✔ [3714/3951] Built Erdos1135.Tao.Renewal.Prop78Case2EndpointSplit (3.6s)
+⚠ [3715/3951] Built Erdos1135.Tao.Renewal.QmHorizontalNormalization (3.7s)
+warning: Erdos1135/Tao/Renewal/QmHorizontalNormalization.lean:97:6: 'change
+  ((m : ℝ) ^ A)⁻¹ * taoSection7Case3Outer754HorizontalScalar A m (Jtot omega) *
+      taoSection7SourceActualQmAtCutoff n A (m - 1) xi epsilon =
+    ((m : ℝ) ^ A)⁻¹ * taoSection7SourceActualQmAtCutoff n A (m - 1) xi epsilon *
+      taoSection7Case3Outer754HorizontalScalar A m (Jtot omega)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [3716/3951] Built Erdos1135.Tao.Renewal.Prop78Case3Stopping (3.1s)
+✔ [3717/3951] Built Erdos1135.Tao.Fourier.Lemma74CanonicalRaw (4.7s)
+✔ [3718/3951] Built Erdos1135.Tao.Renewal.Prop78Case2MomentScalar (4.3s)
+✔ [3719/3951] Built Erdos1135.Tao.Section6.GatedSourceConvolution (2.3s)
+✔ [3720/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalGeom4Moment (2.3s)
+✔ [3721/3951] Built Erdos1135.Tao.Section6.GlobalOscillationBound (2.4s)
+⚠ [3722/3951] Built Erdos1135.Tao.Section6.UniformLift (2.7s)
+warning: Erdos1135/Tao/Section6/UniformLift.lean:17:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [3723/3951] Built Erdos1135.Tao.Renewal.Lemma710PostStoppedKernel (2.4s)
+✔ [3724/3951] Built Erdos1135.ND.Fourier.FixedTotalReferenceRatio (2.3s)
+✔ [3725/3951] Built Erdos1135.Tao.Fourier.Lemma74ClaimStarMetric (2.7s)
+✔ [3726/3951] Built Erdos1135.Tao.Section6.FixedSliceCollision (2.4s)
+✔ [3727/3951] Built Erdos1135.Tao.Renewal.Lemma710EprimeProbability (2.3s)
+✔ [3728/3951] Built Erdos1135.Tao.Section6.AdjacentOneStep (2.5s)
+✔ [3729/3951] Built Erdos1135.ND.PositiveDensity.CommonZFullReverseKernel (2.6s)
+✔ [3730/3951] Built Erdos1135.Tao.Section6.FixedAmbientSlice (2.3s)
+✔ [3731/3951] Built Erdos1135.ND.PositiveDensity.TerminalTotalCancellation (2.5s)
+✔ [3732/3951] Built Erdos1135.Tao.Fourier.Lemma74ClaimStarPropagation (2.8s)
+✔ [3733/3951] Built Erdos1135.Tao.Renewal.Lemma77HorizontalMarginal (2.7s)
+✔ [3734/3951] Built Erdos1135.Tao.Section6.AdjacentTelescope (3.0s)
+✔ [3735/3951] Built Erdos1135.ND.PositiveDensity.CommonZProjectionEnergyBound (3.1s)
+✔ [3736/3951] Built Erdos1135.ND.PositiveDensity.GatedFiberCovariance (3.3s)
+✔ [3737/3951] Built Erdos1135.Tao.Section6.GatePartition (3.5s)
+✔ [3738/3951] Built Erdos1135.ND.PositiveDensity.Geom2OneLawAlignedRenewalReturnRate (3.4s)
+✔ [3739/3951] Built Erdos1135.ND.PositiveDensity.A5CoarseUnitSupport (3.7s)
+✔ [3740/3951] Built Erdos1135.Tao.Renewal.Lemma77FirstPassageEndpoint (2.2s)
+✔ [3741/3951] Built Erdos1135.Tao.Fourier.Lemma74CanonicalClaimStar (3.8s)
+✔ [3742/3951] Built Erdos1135.Tao.Section6.EventAggregation (2.0s)
+✔ [3743/3951] Built Erdos1135.ND.PositiveDensity.BoundedPMFDisintegration (5.8s)
+✔ [3744/3951] Built Erdos1135.Tao.Fourier.Lemma74CanonicalSourceMem (2.2s)
+✔ [3745/3951] Built Erdos1135.Tao.Renewal.Lemma79TailExpectationCore (2.3s)
+✔ [3746/3951] Built Erdos1135.ND.PositiveDensity.CommonZKCapLongTailFiberCentering (2.3s)
+⚠ [3747/3951] Built Erdos1135.Tao.Section6.Geom2IntervalConcentration (3.3s)
+warning: Erdos1135/Tao/Section6/Geom2IntervalConcentration.lean:209:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✔ [3748/3951] Built Erdos1135.Tao.Renewal.Lemma77LocalLimit (6.7s)
+✔ [3749/3951] Built Erdos1135.Tao.Fourier.Lemma74CanonicalCoherence (2.5s)
+✔ [3750/3951] Built Erdos1135.Tao.Renewal.QStoppedApprox (2.6s)
+✔ [3751/3951] Built Erdos1135.Tao.Renewal.Lemma79InclusiveTrace (2.7s)
+⚠ [3752/3951] Built Erdos1135.Tao.Renewal.Lemma79R2EndpointContraction (2.6s)
+warning: Erdos1135/Tao/Renewal/Lemma79R2EndpointContraction.lean:63:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: Erdos1135/Tao/Renewal/Lemma79R2EndpointContraction.lean:69:43: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Erdos1135/Tao/Renewal/Lemma79R2EndpointContraction.lean:63:58: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos1135/Tao/Renewal/Lemma79R2EndpointContraction.lean:63:58: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos1135/Tao/Renewal/Lemma79R2EndpointContraction.lean:69:39: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Erdos1135/Tao/Renewal/Lemma79R2EndpointContraction.lean:153:8: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Erdos1135/Tao/Renewal/Lemma79R2EndpointContraction.lean:153:62: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos1135/Tao/Renewal/Lemma79R2EndpointContraction.lean:153:62: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [3753/3951] Built Erdos1135.Tao.Section6.HighRegimeMixing (2.5s)
+✔ [3754/3951] Built Erdos1135.Tao.Fourier.Lemma74CanonicalFamily (2.7s)
+✔ [3755/3951] Built Erdos1135.Tao.Renewal.Lemma79CutoffLocality (2.5s)
+✔ [3756/3951] Built Erdos1135.Tao.Renewal.Lemma77EndpointAssembly (3.0s)
+✔ [3757/3951] Built Erdos1135.Tao.Renewal.QStoppedEndpoint (2.7s)
+⚠ [3758/3951] Built Erdos1135.Tao.Renewal.PMFExpectationThreeRegion (3.1s)
+warning: Erdos1135/Tao/Renewal/PMFExpectationThreeRegion.lean:90:5: unused variable `hbadCap0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos1135/Tao/Renewal/PMFExpectationThreeRegion.lean:90:29: unused variable `hlowCap0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos1135/Tao/Renewal/PMFExpectationThreeRegion.lean:91:5: unused variable `hgoodCap0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3759/3951] Built Erdos1135.Tao.Section6.HighRegimeAllScale (2.3s)
+✔ [3760/3951] Built Erdos1135.Tao.Renewal.Prop78ActiveCover (2.5s)
+⚠ [3761/3951] Built Erdos1135.Tao.Renewal.Lemma79CutoffStatistic (2.5s)
+warning: Erdos1135/Tao/Renewal/Lemma79CutoffStatistic.lean:129:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [3762/3951] Built Erdos1135.Tao.Renewal.Lemma79FirstEntryCylinder (2.5s)
+✔ [3763/3951] Built Erdos1135.Tao.Renewal.CanonicalFirstPassageTerminal (2.9s)
+✔ [3764/3951] Built Erdos1135.Tao.Renewal.Lemma77TerminalHoldMoment (2.9s)
+✔ [3765/3951] Built Erdos1135.Tao.Section6.Prop114Assembly (2.1s)
+✔ [3766/3951] Built Erdos1135.Tao.Renewal.Lemma79CanonicalTraceProjection (2.4s)
+✔ [3767/3951] Built Erdos1135.Tao.Renewal.Lemma79FirstEntryFiberLaw (2.5s)
+✔ [3768/3951] Built Erdos1135.Tao.Renewal.Lemma79Restart (2.6s)
+✔ [3769/3951] Built Erdos1135.Tao.Renewal.CanonicalFirstPassageHorizontal (2.5s)
+✔ [3770/3951] Built Erdos1135.Tao.Renewal.CanonicalFirstPassageExpMoment (2.6s)
+✔ [3771/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalFirstPassagePointwise (2.9s)
+✔ [3772/3951] Built Erdos1135.Tao.Renewal.Lemma79FirstExit (2.1s)
+✔ [3773/3951] Built Erdos1135.Tao.Renewal.CanonicalFirstPassageTails (2.7s)
+✔ [3774/3951] Built Erdos1135.Tao.Renewal.Lemma79FirstEntryCount (2.2s)
+✔ [3775/3951] Built Erdos1135.Tao.Renewal.Lemma79ClockDeath (2.2s)
+✔ [3776/3951] Built Erdos1135.Tao.Renewal.CanonicalFirstPassageLocalizedMass (2.2s)
+✔ [3777/3951] Built Erdos1135.Tao.Renewal.Lemma79Recurrence (2.1s)
+✔ [3778/3951] Built Erdos1135.Tao.Renewal.CanonicalFirstPassageSignedSparse (3.2s)
+✔ [3779/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalFirstPassageTails (2.0s)
+✔ [3780/3951] Built Erdos1135.Tao.Renewal.Lemma79R2Pointwise (2.1s)
+✔ [3781/3951] Built Erdos1135.Tao.Renewal.CanonicalFirstPassageSignedAverage (2.2s)
+✔ [3782/3951] Built Erdos1135.Tao.Renewal.Prop78Case2Geometry (4.0s)
+✔ [3783/3951] Built Erdos1135.Tao.Renewal.Lemma79R2Aggregation (2.2s)
+✔ [3784/3951] Built Erdos1135.Tao.Renewal.Lemma79R2MasterAtom (2.2s)
+✔ [3785/3951] Built Erdos1135.Tao.Renewal.CanonicalFirstPassageSignedTotal (2.5s)
+✔ [3786/3951] Built Erdos1135.Tao.Renewal.Prop78Case2Pointwise (2.2s)
+✔ [3787/3951] Built Erdos1135.Tao.Renewal.Lemma79CanonicalExitWhite (2.3s)
+✔ [3788/3951] Built Erdos1135.Tao.Renewal.Lemma79R2MasterTransport (2.5s)
+✔ [3789/3951] Built Erdos1135.Tao.Renewal.Lemma79R2PositiveKey (2.5s)
+⚠ [3790/3951] Built Erdos1135.Tao.Renewal.Lemma79PostExitFreshTail (2.5s)
+warning: Erdos1135/Tao/Renewal/Lemma79PostExitFreshTail.lean:183:6: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+✔ [3791/3951] Built Erdos1135.Tao.Renewal.CanonicalFirstPassageSignedCenterSum (2.7s)
+✔ [3792/3951] Built Erdos1135.Tao.Renewal.Prop78Case2Expectation (2.3s)
+✔ [3793/3951] Built Erdos1135.Tao.Renewal.Lemma79R2PositiveKeyBound (2.3s)
+✔ [3794/3951] Built Erdos1135.Tao.Renewal.Lemma79R3MasterAtom (2.3s)
+✔ [3795/3951] Built Erdos1135.Tao.Renewal.Lemma79R3Prefix (2.3s)
+⚠ [3796/3951] Built Erdos1135.Tao.Renewal.CanonicalFirstPassageSigmaCenters (2.3s)
+warning: Erdos1135/Tao/Renewal/CanonicalFirstPassageSigmaCenters.lean:78:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [3797/3951] Built Erdos1135.Tao.Renewal.Lemma79R3Pointwise (1.0s)
+✔ [3798/3951] Built Erdos1135.Tao.Renewal.Lemma79R3AtomBound (2.0s)
+⚠ [3799/3951] Built Erdos1135.Tao.Renewal.Lemma79OneStepBound (2.1s)
+warning: Erdos1135/Tao/Renewal/Lemma79OneStepBound.lean:147:14: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+warning: Erdos1135/Tao/Renewal/Lemma79OneStepBound.lean:243:10: `mul_le_mul_right'` has been deprecated: Use `mul_le_mul_left` instead
+warning: Erdos1135/Tao/Renewal/Lemma79OneStepBound.lean:247:10: `mul_le_mul_right'` has been deprecated: Use `mul_le_mul_left` instead
+warning: Erdos1135/Tao/Renewal/Lemma79OneStepBound.lean:248:13: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+warning: Erdos1135/Tao/Renewal/Lemma79OneStepBound.lean:249:15: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+warning: Erdos1135/Tao/Renewal/Lemma79OneStepBound.lean:259:10: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+⚠ [3800/3951] Built Erdos1135.Tao.Renewal.Lemma79AllRBound (1.8s)
+warning: Erdos1135/Tao/Renewal/Lemma79AllRBound.lean:26:12: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+⚠ [3801/3951] Built Erdos1135.Tao.Renewal.Lemma79NativeMarkov (2.1s)
+warning: Erdos1135/Tao/Renewal/Lemma79NativeMarkov.lean:31:10: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+warning: Erdos1135/Tao/Renewal/Lemma79NativeMarkov.lean:49:10: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+⚠ [3802/3951] Built Erdos1135.Tao.Renewal.Lemma79EndpointFreshLaw (2.1s)
+warning: Erdos1135/Tao/Renewal/Lemma79EndpointFreshLaw.lean:112:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [3803/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshDomain (2.5s)
+⚠ [3804/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshMarginals (2.5s)
+warning: Erdos1135/Tao/Renewal/QEndpointFreshMarginals.lean:38:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [3805/3951] Built Erdos1135.Tao.Renewal.Lemma79Case3EventAdapter (2.5s)
+✔ [3806/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshTower (2.6s)
+⚠ [3807/3951] Built Erdos1135.Tao.Renewal.HoldListHorizontalTail (2.7s)
+warning: Erdos1135/Tao/Renewal/HoldListHorizontalTail.lean:71:8: `mul_le_mul_right'` has been deprecated: Use `mul_le_mul_left` instead
+✔ [3808/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshCount (2.3s)
+✔ [3809/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshSupport (2.3s)
+✔ [3810/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshPairFSlack (2.3s)
+✔ [3811/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshOuterBadJ (2.4s)
+✔ [3812/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshCloseout (2.1s)
+✔ [3813/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshOuterBadJBoundary (2.1s)
+✔ [3814/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalOuterBadJTail (3.6s)
+✔ [3815/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshPriorityPartition (2.5s)
+✔ [3816/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshSurvival (2.1s)
+✔ [3817/3951] Built Erdos1135.Tao.Renewal.Prop78Case3FixedParameters (2.3s)
+✔ [3818/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshMiddleMass (2.3s)
+✔ [3819/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshEStarMass (2.4s)
+✔ [3820/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshEStarFiber (2.0s)
+✔ [3821/3951] Built Erdos1135.Tao.Renewal.Prop78Case3PriorityScalar (2.2s)
+✔ [3822/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshEStarEprime (1.0s)
+⚠ [3823/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshOutsideEprimeNearSigma (2.1s)
+warning: Erdos1135/Tao/Renewal/QEndpointFreshOutsideEprimeNearSigma.lean:52:6: unused variable `c`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3824/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshEprimeFourTail (2.3s)
+✔ [3825/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshOutsideEprimeFiber (2.1s)
+✔ [3826/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshEprimeMarginalMass (2.2s)
+✔ [3827/3951] Built Erdos1135.Tao.Renewal.HoldListVerticalTail (2.8s)
+⚠ [3828/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshOutsideEprimeWindow (1.9s)
+warning: Erdos1135/Tao/Renewal/QEndpointFreshOutsideEprimeWindow.lean:62:48: This simp argument is unused:
+  Set.mem_image
+
+Hint: Omit it from the simp argument list.
+  simp only [lemma79EndpointFreshNearSigmaHorizontalEvent, Set.mem_setOf_eq,
+  ̲  ̲ ̲ ̲ ̲ ̲s̵i̵g̵m̵a̵H̵o̵r̵i̵z̵o̵n̵t̵a̵l̵C̵e̵n̵t̵e̵r̵s̵,̵ ̵S̵e̵t̵.̵m̵e̵m̵_̵i̵m̵a̵g̵e̵]̵s̲i̲g̲m̲a̲H̲o̲r̲i̲z̲o̲n̲t̲a̲l̲C̲e̲n̲t̲e̲r̲s̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3829/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshOutsideEprimeHorizontal (1.8s)
+✔ [3830/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshOutsideEprimeScalar (3.1s)
+✔ [3831/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshOutsideEprimeWidth (2.7s)
+✔ [3832/3951] Built Erdos1135.Tao.Renewal.Prop78Case3EventualScale (2.1s)
+✔ [3833/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshOutsideEprimeSourceWidth (2.1s)
+✔ [3834/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshOutsideEprimeSourceMargin (2.1s)
+✔ [3835/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshEprimeMasterWidth (2.2s)
+⚠ [3836/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshOutsideEprimeBudget (2.5s)
+warning: Erdos1135/Tao/Renewal/QEndpointFreshOutsideEprimeBudget.lean:138:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3837/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalSourceMargin (2.9s)
+✔ [3838/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshEprimeHorizontalTail (3.3s)
+✔ [3839/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshOutsideEprimeNative (1.9s)
+✔ [3840/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshEStarCountable (2.2s)
+✔ [3841/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshOutsideEprimeBoundary (2.2s)
+✔ [3842/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalFreshEprime (3.6s)
+✔ [3843/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalOutsideEprime (2.9s)
+✔ [3844/3951] Built Erdos1135.Tao.Renewal.QEndpointFreshEStarUniform (1.9s)
+ℹ [3845/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalFreshEStar (2.5s)
+info: Erdos1135/ND/PositiveDensity/ExplicitCanonicalFreshEStar.lean:229:12: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [3846/3951] Built Erdos1135.Tao.Renewal.Prop78Pointwise737 (1.0s)
+✔ [3847/3951] Built Erdos1135.ND.PositiveDensity.TargetCounting (2.1s)
+⚠ [3848/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalCase3Parameters (2.0s)
+warning: Erdos1135/ND/PositiveDensity/ExplicitCanonicalCase3Parameters.lean:85:77: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Erdos1135/ND/PositiveDensity/ExplicitCanonicalCase3Parameters.lean:136:81: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Erdos1135/ND/PositiveDensity/ExplicitCanonicalCase3Parameters.lean:162:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3849/3951] Built Erdos1135.ND.PositiveDensity.ReversedPrefixPredictableSibling (2.4s)
+✔ [3850/3951] Built Erdos1135.ND.PositiveDensity.A5SupportedTargetCounting (2.5s)
+✔ [3851/3951] Built Erdos1135.ND.PositiveDensity.SuccessfulRootTernaryResidueCoverage (2.7s)
+✔ [3852/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalCase3Scale (2.6s)
+⚠ [3853/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalCollar (3.1s)
+warning: Erdos1135/ND/PositiveDensity/ExplicitCanonicalCollar.lean:39:79: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3854/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalCase1Threshold (3.2s)
+warning: Erdos1135/ND/PositiveDensity/ExplicitCanonicalCase1Threshold.lean:111:101: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3855/3951] Built Erdos1135.ND.PositiveDensity.CommonZEndpointAdaptiveCanonicalTotal (2.4s)
+✔ [3856/3951] Built Erdos1135.ND.PositiveDensity.CommonZLongRangeCoordinateCapFirstBad (2.4s)
+✔ [3857/3951] Built Erdos1135.ND.PositiveDensity.ExplicitSection6NumericalCutoff (2.6s)
+✔ [3858/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalOuterBadJAbsorption (2.8s)
+⚠ [3859/3951] Built Erdos1135.ND.PositiveDensity.ExplicitOnePeriodSuccessfulRoot (3.4s)
+warning: Erdos1135/ND/PositiveDensity/ExplicitOnePeriodSuccessfulRoot.lean:31:64: This simp argument is unused:
+  Nat.zero_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Nat.add_mul, Nat.one_mul, N̵a̵t̵.̵z̵e̵r̵o̵_̵m̵u̵l̵,̵ ̵Nat.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3860/3951] Built Erdos1135.ND.PositiveDensity.CommonZBalancedChainFirstEntryEnergyNoRate (2.1s)
+✔ [3861/3951] Built Erdos1135.ND.PositiveDensity.ExplicitSection6FixedSlice (2.2s)
+✔ [3862/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalCase3Threshold (2.1s)
+⚠ [3863/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalCase2Moment (5.4s)
+warning: Erdos1135/ND/PositiveDensity/ExplicitCanonicalCase2Moment.lean:114:79: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3864/3951] Built Erdos1135.ND.PositiveDensity.Geom2OneLawGaussianFirstHitRate (2.1s)
+✔ [3865/3951] Built Erdos1135.ND.PositiveDensity.ExplicitSection6Mixing (2.1s)
+✔ [3866/3951] Built Erdos1135.ND.PositiveDensity.Geom2OneLawGaussianBaseAdaptiveFirstHitRate (2.1s)
+✔ [3867/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalCase2Threshold (3.4s)
+✔ [3868/3951] Built Erdos1135.ND.PositiveDensity.A5HistoricalAdjacentCylinderQOneRootDyadicPhysicalCensus (2.3s)
+✔ [3869/3951] Built Erdos1135.ND.PositiveDensity.Geom2MarkedFirstHitUnitSupportEnergyFloor (2.2s)
+✔ [3870/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricBalancedCrossingRate (3.0s)
+✔ [3871/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalMonotonicity (2.3s)
+✔ [3872/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricBalancedCrossingAffineDensity (2.1s)
+✔ [3873/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCanonicalPrimitiveCoefficient (1.0s)
+⚠ [3874/3951] Built Erdos1135.ND.PositiveDensity.ExplicitNumericalPrimitiveDecay (1.9s)
+warning: Erdos1135/ND/PositiveDensity/ExplicitNumericalPrimitiveDecay.lean:48:8: exponent 6409 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+✔ [3875/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricFirstCrossingPhysicalShell (2.4s)
+✔ [3876/3951] Built Erdos1135.ND.PositiveDensity.ExplicitNumericalSyracuseMixing (1.9s)
+✔ [3877/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricFirstCrossingOvershootRate (2.2s)
+✔ [3878/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricBoundedOvershootPhysicalIncidence (1.8s)
+✔ [3879/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideBoundedOvershootRate (2.1s)
+✔ [3880/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricOutwardBaseGrowth (2.1s)
+✔ [3881/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRegenerativeState (1.0s)
+✔ [3882/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideBoundedOvershootPhysicalIncidence (2.1s)
+✔ [3883/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideHistoryInjectivity (2.1s)
+✔ [3884/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricPhysicalScaleIntervalOverlap (2.5s)
+✔ [3885/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideUnitChildRate (2.3s)
+✔ [3886/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideHistoryPhysicalCollision (2.0s)
+✔ [3887/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricPhysicalScaleIntervalAdvance (2.0s)
+✔ [3888/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideIntervalFirstReachingRootTerminal (1.0s)
+✔ [3889/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideIntervalFirstReachingTerminalSourceClock (1.9s)
+✔ [3890/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideKilledLiftHighExitPhysical (1.8s)
+✔ [3891/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideUniformFloorPhysical (2.6s)
+✔ [3892/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideUniformFloorUnitChildState (2.2s)
+✔ [3893/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideUniformFloorUnitChildTerminalPrefixCode (1.9s)
+✔ [3894/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideUniformFloorTerminalHighExitAggregation (2.0s)
+✔ [3895/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideUniformFloorTerminalSourceTariff (1.9s)
+✔ [3896/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideUniformFloorIntervalStoppedFlux (2.0s)
+✔ [3897/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideUniformFloorGeometricIntervalStoppingGeometry (2.3s)
+✔ [3898/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideUniformFloorGeometricIntervalStoppedFlux (1.0s)
+✔ [3899/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideGeometricSynchronizedIntervals (2.3s)
+✔ [3900/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideCommonFloorFullTerminalPhysical (2.2s)
+✔ [3901/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideGeometricFullTerminalCount (2.8s)
+✔ [3902/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootSideGeometricHistogramCapacity (2.2s)
+✔ [3903/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricWholeHistoryOrdinaryClock (2.0s)
+✔ [3904/3951] Built Erdos1135.ND.PositiveDensity.GeneralTargetSeedNonreturn (3.9s)
+✔ [3905/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricReferenceDensityTransport (2.5s)
+✔ [3906/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricReferenceMarkedPhysicalIncidence (2.3s)
+✔ [3907/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootUniformGroupedCapacity (2.4s)
+✔ [3908/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricRootUniformCoreCapacity (2.7s)
+✔ [3909/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricCoreStripRate (2.5s)
+✔ [3910/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricCoreBackwardMean (2.6s)
+✔ [3911/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricTerminalDepthShiftTail (2.4s)
+✔ [3912/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricCoreVariation (2.4s)
+✔ [3913/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricCoreSummedVariation (2.0s)
+✔ [3914/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricCoreOrdinaryElevenClock (2.3s)
+✔ [3915/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricTerminalShiftImageRate (2.5s)
+✔ [3916/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricExplicitCoreProduct (2.7s)
+✔ [3917/3951] Built Erdos1135.ND.PositiveDensity.ExplicitCoreVariation (2.9s)
+✔ [3918/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricExplicitVariationTail (3.1s)
+✔ [3919/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricTerminalDepthShiftMarkedLoss (3.1s)
+✔ [3920/3951] Built Erdos1135.ND.PositiveDensity.ExplicitTerminalVariation (3.0s)
+⚠ [3921/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricTerminalDepthShiftOrdinaryClock (3.8s)
+warning: Erdos1135/ND/PositiveDensity/Geom2ShiftedWideSymmetricTerminalDepthShiftOrdinaryClock.lean:216:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3922/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricTerminalCapOneCompression (3.9s)
+⚠ [3923/3951] Built Erdos1135.ND.PositiveDensity.ExplicitVariationBudgets (2.8s)
+warning: Erdos1135/ND/PositiveDensity/ExplicitVariationBudgets.lean:14:2: exponent 467 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+✔ [3924/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricOrdinaryTen46Clock (2.5s)
+✔ [3925/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricTerminalWeightedCensus (3.9s)
+✔ [3926/3951] Built Erdos1135.ND.PositiveDensity.ExplicitFrozenCoreSeed (2.2s)
+⚠ [3927/3951] Built Erdos1135.ND.PositiveDensity.ExplicitLogarithmicVariationBudgets (2.3s)
+warning: Erdos1135/ND/PositiveDensity/ExplicitLogarithmicVariationBudgets.lean:44:67: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos1135/ND/PositiveDensity/ExplicitLogarithmicVariationBudgets.lean:44:67: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Erdos1135/ND/PositiveDensity/ExplicitLogarithmicVariationBudgets.lean:68:67: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Erdos1135/ND/PositiveDensity/ExplicitLogarithmicVariationBudgets.lean:68:67: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [3928/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricTerminalMaskedCensus (2.2s)
+✔ [3929/3951] Built Erdos1135.ND.PositiveDensity.ExplicitLogarithmicFrozenSeed (1.9s)
+✔ [3930/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricTerminalDepthShiftCensus (2.1s)
+✔ [3931/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricExplicitConductor (2.1s)
+✔ [3932/3951] Built Erdos1135.ND.PositiveDensity.Geom2ShiftedWideSymmetricExplicitCutoffCount (2.4s)
+✔ [3933/3951] Built Erdos1135.ND.PositiveDensity.ExplicitLogarithmicConductorRoom (2.3s)
+✔ [3934/3951] Built Erdos1135.ND.PositiveDensity.ExplicitAccumulatedFloorHeight (2.2s)
+⚠ [3935/3951] Built Erdos1135.ND.PositiveDensity.ExplicitReferenceHeightCensus (2.4s)
+warning: Erdos1135/ND/PositiveDensity/ExplicitReferenceHeightCensus.lean:44:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Erdos1135/ND/PositiveDensity/ExplicitReferenceHeightCensus.lean:44:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3936/3951] Built Erdos1135.ND.PositiveDensity.PredecessorAnalyticSupport (2.5s)
+✔ [3937/3951] Built Erdos1135.ND.PositiveDensity.GeneralTargetResidueCoverage (2.2s)
+⚠ [3938/3951] Built Erdos1135.ND.PositiveDensity.ExplicitSeedToCount (2.2s)
+warning: Erdos1135/ND/PositiveDensity/ExplicitSeedToCount.lean:84:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3939/3951] Built Erdos1135.ND.PositiveDensity.ExplicitPositiveDensityPair (1.9s)
+✔ [3940/3951] Built Erdos1135.ND.PositiveDensity.ExplicitSixthRootSeedToCount (1.0s)
+✔ [3941/3951] Built Erdos1135.ND.PositiveDensity.ExplicitExactSeedConductor (1.0s)
+✔ [3942/3951] Built Erdos1135.ND.PositiveDensity.ExplicitOnePeriodSeedToCount (2.0s)
+✔ [3943/3951] Built Erdos1135.ND.PositiveDensity.ExplicitUnitSupportedCoreSeed (2.0s)
+✔ [3944/3951] Built Erdos1135.ND.PositiveDensity.ExplicitUnitSupportedFrozenSeed (2.3s)
+✔ [3945/3951] Built Erdos1135.ND.PositiveDensity.GeneralTargetFrozenSeed (2.2s)
+⚠ [3946/3951] Built Erdos1135.ND.PositiveDensity.GeneralTargetTerminalCensus (2.3s)
+warning: Erdos1135/ND/PositiveDensity/GeneralTargetTerminalCensus.lean:179:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Erdos1135/ND/PositiveDensity/GeneralTargetTerminalCensus.lean:179:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3947/3951] Built Erdos1135.ND.PositiveDensity.GeneralTargetPredecessorCount (2.4s)
+✔ [3948/3951] Built Erdos1135.ND.PositiveDensity.GeneralTargetPositiveDensity (2.5s)
+⚠ [3949/3951] Built Erdos1135.ND.PositiveDensity.NonconvergenceDensityAmplification (2.3s)
+warning: Erdos1135/ND/PositiveDensity/NonconvergenceDensityAmplification.lean:48:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✔ [3950/3951] Built CollatzPredecessorDensity (2.2s)
+Build completed successfully (3951 jobs).
+LAKE_BUILD_EXIT=0 wall=297s 2026-12-20T05:39:36Z
+project oleans after build: 388
+BUILD_SCRIPT_DONE

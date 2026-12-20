@@ -1,0 +1,9 @@
+lean4export (exporter, v4.30.0-rc2): 12581a6b680d8478175596338eb2d53383a323e3
+lean4export (parser used by the replay tool, v4.33.0): 15f6055e299ad5b89345e533cc2192f4cc00f659
+nanoda_lib (master, crate version 0.4.33): 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+comparator (read for the procedure only, v4.33.0): 3927ad383f208ae977c340a91c48ac9b497d2097
+Lean build toolchain: Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)
+Lean replay kernel: Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib: 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+collatz repository main: 538bf1ca560a32171e9f44db0698296666d3d9eb
+ProductName:		macOS ProductVersion:		27.2.1 BuildVersion:		26B131 

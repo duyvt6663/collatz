@@ -1,0 +1,8 @@
+EXPORT_EXIT=0 wall=11s lines=5780705 bytes=307518199
+23164be19bc9fa83a3a4022214b27a706bbe96d86aa8946be5c81a06c199383f  $WORK/export/CollatzBridgeMean.ndjson
+NANODA_EXIT=0 wall=16s :: Checked 44186 declarations with no typechecker errors, 1 pretty printer errors: [
+REPLAY433_EXIT=0 wall=30s
+kernel: Lean 4.33.1
+parsed 44186 constants from the export
+REPLAY_OK: every exported declaration was accepted by the kernel
+ROOT CollatzBridge.conjecture_of_signedMean kind=theorem reachable_constants=43571 axioms=[Quot.sound, Classical.choice, propext]
