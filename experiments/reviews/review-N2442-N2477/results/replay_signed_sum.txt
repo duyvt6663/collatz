@@ -1,0 +1,7 @@
+ b  signedSum(b, 5b)   mean/b
+10            1480   0.14467
+12            6270   0.12759
+14           23174   0.10104
+16           73058   0.06967
+window lemmas: all starts below 2^13, L <= 300: no violation; 460223 windows avoid 1;
+  smallest slack 2k+m-L = 1 ; smallest slack 7k+4m-4L = 2

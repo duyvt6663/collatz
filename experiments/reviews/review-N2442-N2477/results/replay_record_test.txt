@@ -1,0 +1,12 @@
+b=12 Lmax=30: 44224 (start, record date) pairs with a window
+  u=0.25: starts failing at some record 4069 of 4096; bound (c) 6.039e+10; largest ratio to chain bound (a) 0.2511, to theorem bound (b) 9.16e-03
+  u=0.5: starts failing at some record 3423 of 4096; bound (c) 3.663e+10; largest ratio to chain bound (a) 0.2500, to theorem bound (b) 8.27e-03
+  u=1.0: starts failing at some record 1316 of 4096; bound (c) 1.348e+10; largest ratio to chain bound (a) 0.2500, to theorem bound (b) 5.94e-03
+  u=2.0: starts failing at some record 41 of 4096; bound (c) 1.824e+09; largest ratio to chain bound (a) 0.2500, to theorem bound (b) 3.89e-03
+all assertions passed
+b=14 Lmax=24: 149685 (start, record date) pairs with a window
+  u=0.5: starts failing at some record 12531 of 16384; bound (c) 7.383e+10; largest ratio to chain bound (a) 0.2500, to theorem bound (b) 5.75e-03
+  u=1.0: starts failing at some record 4821 of 16384; bound (c) 2.716e+10; largest ratio to chain bound (a) 0.2500, to theorem bound (b) 4.64e-03
+  u=2.0: starts failing at some record 237 of 16384; bound (c) 3.676e+09; largest ratio to chain bound (a) 0.2500, to theorem bound (b) 1.79e-03
+  u=3.0: starts failing at some record 17 of 16384; bound (c) 4.975e+08; largest ratio to chain bound (a) 0.2500, to theorem bound (b) 8.79e-04
+all assertions passed

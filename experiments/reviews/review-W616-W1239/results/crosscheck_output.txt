@@ -1,0 +1,9 @@
+endpoints compared: 8192
+published bound below independent exact value at 0 endpoints
+gap published-minus-independent: min 1.722e-05  median 1.024e-04  max 1.474e-04
+smallest gap at interval 0 side 0 published 1.0202709678038138 independent 1.02025374857757
+relative gap: min 1.688e-05  median 2.494e-04  max 3.127e-04
+published worst ratio 1.0220011096 at interval 3209 side 1
+independent worst ratio 1.0219837486 at interval 0 side 0
+published ratio at interval 0 side 0: 1.0220009678 ; independent there: 1.0219837486
+independent ratio at interval 3209 side 1: 1.0217082128

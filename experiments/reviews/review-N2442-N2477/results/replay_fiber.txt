@@ -1,0 +1,6 @@
+b=14 dates<=60: record instances 325560, distinct (date,count,value) groups 81722
+largest group size / bound: 1.0 at (i,k,z,size,bound)= (1, 0, 1, 1, 1.0)
+all squeeze inequalities hold; fiber bound holds: True
+b=16 dates<=40: record instances 854919, distinct (date,count,value) groups 305402
+largest group size / bound: 1.0 at (i,k,z,size,bound)= (1, 0, 1, 1, 1.0)
+all squeeze inequalities hold; fiber bound holds: True
