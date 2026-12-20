@@ -1,0 +1,9 @@
+CollatzBridgeC09.naturalDensityOne_descent_within_436_log : ∀ (f : ℕ → ℝ),
+  Filter.Tendsto f Filter.atTop Filter.atTop →
+    Collatz.NaturalDensityOne fun N => 0 < N ∧ ∃ m, ↑m ≤ 436 * Real.log ↑N ∧ ↑(Collatz.T^[m] N) < f N
+def Collatz.NaturalDensityOne : (P : ℕ → Prop) → [DecidablePred P] → Prop :=
+fun P [DecidablePred P] => Filter.Tendsto (fun N => ↑(Finset.filter P (Finset.range N)).card / ↑N) Filter.atTop (nhds 1)
+'CollatzBridgeC09.naturalDensityOne_descent_within_436_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1135.ND.ndRhinLogTimePaperPackage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1135.ND.ndRhinRawCollatzSqrtLogTimeBracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzConjecture.collatz_conjecture' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

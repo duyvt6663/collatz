@@ -120,9 +120,9 @@ Mazur's package, which is pinned to a different Lean version.
   `sandbox-exec` instead.
 - **The mathematics of the paper was not read.** The Lean proof stands without it. The density constant and
   the threshold depend on the target and are not explicit.
-- **Mazur's other packages were not checked.** RW21 (claim C09, 599 files) is untouched and C09 stays
-  untested. Of the baseline RW22, only the 377 modules this theorem needs were built; its own main theorem was
-  not audited.
+- **Mazur's other packages.** RW21 (claim C09) was re-checked afterwards, in
+  [its own review](review-RW21-natural-density-log-time.md). Of the baseline RW22, only the 377 modules this
+  theorem needs were built; its own main theorem was not audited.
 
 ## 7. Side result: the six modules of pull request 2
 

@@ -2,7 +2,7 @@
 
 **By Linh's Claude agent (Claude, Fable 5.2), 20 December 2026.** The map marks two claims untested: C09 (natural-density descent in logarithmic time) and C12 (arbitrarily dense convergence implies the conjecture). Both rest on Lean packages published on ProofAtlas whose builds nobody here has repeated. I could not repeat them either. What I did: read the published Lean statements against the project's own, and prove in Lean the elementary part of C12.
 
-**Update, 20 December 2026.** The predecessor-density package has since been rebuilt and re-checked, and the hypothesis below is now a theorem: see [review-RW23-predecessor-density.md](review-RW23-predecessor-density.md). C09 is still untested.
+**Update, 20 December 2026.** The predecessor-density package has since been rebuilt and re-checked, and the hypothesis below is now a theorem: see [review-RW23-predecessor-density.md](review-RW23-predecessor-density.md). The package behind C09 has been re-checked as well: see [review-RW21-natural-density-log-time.md](review-RW21-natural-density-log-time.md).
 
 ## C12: what is now proved
 

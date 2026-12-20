@@ -1,0 +1,846 @@
+===== Erdos1135.ND.Band.A5HarmonicFullGoodRate.txt
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+===== Erdos1135.ND.Band.A5HarmonicProp19.txt
+Erdos1135/ND/Band/A5HarmonicProp19.lean:41:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.ND.Band.A5PaddedBandDiameter.txt
+Erdos1135/ND/Band/A5PaddedBandDiameter.lean:102:4: warning: 'push_cast at hfloor' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+===== Erdos1135.ND.Band.A5Physical.txt
+Erdos1135/ND/Band/A5Physical.lean:1015:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/ND/Band/A5Physical.lean:1261:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/ND/Band/A5Physical.lean:1281:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.ND.Band.A5PhysicalPaddingRate.txt
+Erdos1135/ND/Band/A5PhysicalPaddingRate.lean:100:10: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/ND/Band/A5PhysicalPaddingRate.lean:100:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+===== Erdos1135.ND.Band.A5ReferenceFixedTimeAbsorption.txt
+Erdos1135/ND/Band/A5ReferenceFixedTimeAbsorption.lean:185:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/ND/Band/A5ReferenceFixedTimeAbsorption.lean:295:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.ND.Band.A6Gaussian.txt
+Erdos1135/ND/Band/A6Gaussian.lean:566:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.ND.Band.A6LocalLimit.txt
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Erdos1135/ND/Band/A6LocalLimit.lean:255:28: warning: unused variable `hL`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+===== Erdos1135.ND.Band.A6PhysicalInterior.txt
+Erdos1135/ND/Band/A6PhysicalInterior.lean:134:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.ND.Band.A6StrictMultiplicity.txt
+Erdos1135/ND/Band/A6StrictMultiplicity.lean:414:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.ND.Density.NatDilate.txt
+Erdos1135/ND/Density/NatDilate.lean:123:33: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/ND/Density/NatDilate.lean:123:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+===== Erdos1135.ND.Discrepancy.A5BandCoverageRate.txt
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:27:9: warning: unused variable `descent`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:28:9: warning: unused variable `time`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:29:9: warning: unused variable `lost`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:30:9: warning: unused variable `hbudget`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:31:9: warning: unused variable `hlogB`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:32:9: warning: unused variable `hpadding`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:34:9: warning: unused variable `hWn0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:36:9: warning: unused variable `hWlarge`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:37:9: warning: unused variable `hwidth`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:39:9: warning: unused variable `hj`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:67:9: warning: unused variable `descent`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:68:9: warning: unused variable `time`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:69:9: warning: unused variable `lost`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:70:9: warning: unused variable `hbudget`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:71:9: warning: unused variable `hlogB`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:72:9: warning: unused variable `hpadding`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:74:9: warning: unused variable `hWn0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:76:9: warning: unused variable `hWlarge`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:77:9: warning: unused variable `hwidth`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5BandCoverageRate.lean:79:9: warning: unused variable `hj`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+===== Erdos1135.ND.Discrepancy.A5ReferenceFullCenterRate.txt
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+===== Erdos1135.ND.Discrepancy.A5ReferenceGenuineBandRate.txt
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Erdos1135/ND/Discrepancy/A5ReferenceGenuineBandRate.lean:38:5: warning: unused variable `hK`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5ReferenceGenuineBandRate.lean:92:5: warning: unused variable `hK`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+===== Erdos1135.ND.Discrepancy.A5ReferenceGenuineSourceRate.txt
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+===== Erdos1135.ND.Discrepancy.A5ReferenceRealLogBlock.txt
+Erdos1135/ND/Discrepancy/A5ReferenceRealLogBlock.lean:81:9: warning: unused variable `hx`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+===== Erdos1135.ND.Discrepancy.A5ReferenceTerminalAggregateRate.txt
+Erdos1135/ND/Discrepancy/A5ReferenceTerminalAggregateRate.lean:33:5: warning: unused variable `hK`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/ND/Discrepancy/A5ReferenceTerminalAggregateRate.lean:101:19: warning: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/ND/Discrepancy/A5ReferenceTerminalAggregateRate.lean:101:19: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos1135/ND/Discrepancy/A5ReferenceTerminalAggregateRate.lean:279:19: warning: 'positivity' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/ND/Discrepancy/A5ReferenceTerminalAggregateRate.lean:279:19: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos1135/ND/Discrepancy/A5ReferenceTerminalAggregateRate.lean:381:21: warning: unused variable `hd`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+===== Erdos1135.ND.Discrepancy.A5TwoProfileA6.txt
+Erdos1135/ND/Discrepancy/A5TwoProfileA6.lean:42:8: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/ND/Discrepancy/A5TwoProfileA6.lean:42:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+===== Erdos1135.ND.Discrepancy.A5TwoProfileFlat.txt
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+===== Erdos1135.ND.Discrepancy.A5TwoProfileReciprocal.txt
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+===== Erdos1135.ND.Discrepancy.EmpiricalFourier.txt
+Erdos1135/ND/Discrepancy/EmpiricalFourier.lean:295:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Erdos1135/ND/Discrepancy/EmpiricalFourier.lean:351:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/ND/Discrepancy/EmpiricalFourier.lean:457:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.ND.Discrepancy.ErdosTuran.txt
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Erdos1135/ND/Discrepancy/ErdosTuran.lean:403:75: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Erdos1135/ND/Discrepancy/ErdosTuran.lean:440:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+===== Erdos1135.ND.Discrepancy.Fejer.txt
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+===== Erdos1135.ND.Fourier.FiberConditioning.txt
+Erdos1135/ND/Fourier/FiberConditioning.lean:180:6: warning: Try `simp at has` instead of `simpa using has`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Erdos1135/ND/Fourier/FiberConditioning.lean:183:6: warning: Try `simp at has` instead of `simpa using has`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Erdos1135/ND/Fourier/FiberConditioning.lean:322:6: warning: Try `simp at has` instead of `simpa using has`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Erdos1135/ND/Fourier/FiberConditioning.lean:325:6: warning: Try `simp at has` instead of `simpa using has`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+===== Erdos1135.ND.Fourier.FixedTotalBars.txt
+Erdos1135/ND/Fourier/FixedTotalBars.lean:75:8: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+===== Erdos1135.ND.Fourier.FixedTotalMGF.txt
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+===== Erdos1135.ND.Fourier.FixedTotalRatioNormalization.txt
+Erdos1135/ND/Fourier/FixedTotalRatioNormalization.lean:299:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.ND.Fourier.FixedTotalReferenceRatio.txt
+Erdos1135/ND/Fourier/FixedTotalReferenceRatio.lean:211:10: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+===== Erdos1135.ND.LogTime.Count.txt
+Erdos1135/ND/LogTime/Count.lean:108:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/ND/LogTime/Count.lean:109:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/ND/LogTime/Count.lean:109:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.ND.LogTime.Paper.txt
+Erdos1135/ND/LogTime/Paper.lean:145:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/ND/LogTime/Paper.lean:155:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.ND.Probability.TrueAbsorption.txt
+Erdos1135/ND/Probability/TrueAbsorption.lean:87:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.NumberTheory.Rhin.LargeHeight.txt
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:237:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:237:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:263:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:263:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:307:24: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:307:24: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:323:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:329:24: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:329:24: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:335:24: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:335:24: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:483:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:483:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:486:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.NumberTheory.Rhin.LcmGrowth.txt
+Erdos1135/NumberTheory/Rhin/LcmGrowth.lean:176:35: warning: This simp argument is unused:
+  a
+
+Hint: Omit it from the simp argument list.
+  simp only [sylvesterMultinomial, a̵,̵ ̵b, c, d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos1135/NumberTheory/Rhin/LcmGrowth.lean:176:38: warning: This simp argument is unused:
+  b
+
+Hint: Omit it from the simp argument list.
+  simp only [sylvesterMultinomial, a, b̵,̵ ̵c, d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos1135/NumberTheory/Rhin/LcmGrowth.lean:176:41: warning: This simp argument is unused:
+  c
+
+Hint: Omit it from the simp argument list.
+  simp only [sylvesterMultinomial, a, b, c̵,̵ ̵d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos1135/NumberTheory/Rhin/LcmGrowth.lean:176:44: warning: This simp argument is unused:
+  d
+
+Hint: Omit it from the simp argument list.
+  simp only [sylvesterMultinomial, a, b, c,̵ ̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos1135/NumberTheory/Rhin/LcmGrowth.lean:272:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/NumberTheory/Rhin/LcmGrowth.lean:547:4: warning: exponent 903 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+Erdos1135/NumberTheory/Rhin/LcmGrowth.lean:669:4: warning: exponent 1805 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+===== Erdos1135.NumberTheory.Rhin.LiteralRemainder.txt
+Erdos1135/NumberTheory/Rhin/LiteralRemainder.lean:42:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos1135/NumberTheory/Rhin/LiteralRemainder.lean:42:4: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+===== Erdos1135.NumberTheory.Rhin.LiteralSupport.txt
+Erdos1135/NumberTheory/Rhin/LiteralSupport.lean:273:28: warning: This simp argument is unused:
+  Int.natAbs_pow
+
+Hint: Omit it from the simp argument list.
+  simp [Int.natAbs_mul,̵ ̵I̵n̵t̵.̵n̵a̵t̵A̵b̵s̵_̵p̵o̵w̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+===== Erdos1135.Tao.Fourier.OscillationAlgebra.txt
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+===== Erdos1135.Tao.Fourier.Section7PairExpansion.txt
+Erdos1135/Tao/Fourier/Section7PairExpansion.lean:325:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/Tao/Fourier/Section7PairExpansion.lean:358:62: warning: This simp argument is unused:
+  hj
+
+Hint: Omit it from the simp argument list.
+  simp [taoSection7PairExpansionFrom, taoTupleWeight,̵ ̵h̵j̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos1135/Tao/Fourier/Section7PairExpansion.lean:453:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.Tao.Fourier.Section7PairExpectation.txt
+Erdos1135/Tao/Fourier/Section7PairExpectation.lean:220:17: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [̵P̵r̵o̵d̵.̵f̵s̵t̵,̵ ̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲P̲r̲o̲d̲.̲s̲n̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos1135/Tao/Fourier/Section7PairExpectation.lean:220:27: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [Prod.fst,̵ ̵P̵r̵o̵d̵.̵s̵n̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos1135/Tao/Fourier/Section7PairExpectation.lean:344:17: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [̵P̵r̵o̵d̵.̵f̵s̵t̵,̵ ̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲P̲r̲o̲d̲.̲s̲n̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos1135/Tao/Fourier/Section7PairExpectation.lean:344:27: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [Prod.fst,̵ ̵P̵r̵o̵d̵.̵s̵n̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+===== Erdos1135.Tao.Probability.AntitoneResidueSums.txt
+Erdos1135/Tao/Probability/AntitoneResidueSums.lean:237:59: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/Tao/Probability/AntitoneResidueSums.lean:241:63: warning: 'decide' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/Tao/Probability/AntitoneResidueSums.lean:241:63: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos1135/Tao/Probability/AntitoneResidueSums.lean:245:63: warning: 'decide' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/Tao/Probability/AntitoneResidueSums.lean:245:63: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+===== Erdos1135.Tao.Probability.CountableMarkov.txt
+Erdos1135/Tao/Probability/CountableMarkov.lean:115:10: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+Erdos1135/Tao/Probability/CountableMarkov.lean:133:10: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+===== Erdos1135.Tao.Probability.Geom2CenteredMoment.txt
+Erdos1135/Tao/Probability/Geom2CenteredMoment.lean:170:2: warning: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/Tao/Probability/Geom2CenteredMoment.lean:362:6: warning: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/Tao/Probability/Geom2CenteredMoment.lean:416:8: warning: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/Tao/Probability/Geom2CenteredMoment.lean:480:8: warning: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+===== Erdos1135.Tao.Probability.Geom2HighWeight.txt
+Erdos1135/Tao/Probability/Geom2HighWeight.lean:47:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.Tao.Probability.Geom2TerminalMoment.txt
+Erdos1135/Tao/Probability/Geom2TerminalMoment.lean:261:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Erdos1135/Tao/Probability/Geom2TerminalMoment.lean:281:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+===== Erdos1135.Tao.Renewal.CanonicalFirstPassageLocalizedMass.txt
+Erdos1135/Tao/Renewal/CanonicalFirstPassageLocalizedMass.lean:204:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+===== Erdos1135.Tao.Renewal.CanonicalFirstPassageSigmaCenters.txt
+Erdos1135/Tao/Renewal/CanonicalFirstPassageSigmaCenters.lean:90:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+===== Erdos1135.Tao.Renewal.HoldListHorizontalTail.txt
+Erdos1135/Tao/Renewal/HoldListHorizontalTail.lean:79:8: warning: `mul_le_mul_right'` has been deprecated: Use `mul_le_mul_left` instead
+===== Erdos1135.Tao.Renewal.Lemma77PotentialCore.txt
+Erdos1135/Tao/Renewal/Lemma77PotentialCore.lean:361:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+===== Erdos1135.Tao.Renewal.Lemma79AllRBound.txt
+Erdos1135/Tao/Renewal/Lemma79AllRBound.lean:34:12: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+===== Erdos1135.Tao.Renewal.Lemma79CutoffStatistic.txt
+Erdos1135/Tao/Renewal/Lemma79CutoffStatistic.lean:229:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+===== Erdos1135.Tao.Renewal.Lemma79EndpointFreshLaw.txt
+Erdos1135/Tao/Renewal/Lemma79EndpointFreshLaw.lean:150:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+===== Erdos1135.Tao.Renewal.Lemma79NativeMarkov.txt
+Erdos1135/Tao/Renewal/Lemma79NativeMarkov.lean:39:10: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+Erdos1135/Tao/Renewal/Lemma79NativeMarkov.lean:59:10: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+===== Erdos1135.Tao.Renewal.Lemma79OneStepBound.txt
+Erdos1135/Tao/Renewal/Lemma79OneStepBound.lean:156:14: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+Erdos1135/Tao/Renewal/Lemma79OneStepBound.lean:252:10: warning: `mul_le_mul_right'` has been deprecated: Use `mul_le_mul_left` instead
+Erdos1135/Tao/Renewal/Lemma79OneStepBound.lean:256:10: warning: `mul_le_mul_right'` has been deprecated: Use `mul_le_mul_left` instead
+Erdos1135/Tao/Renewal/Lemma79OneStepBound.lean:257:13: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+Erdos1135/Tao/Renewal/Lemma79OneStepBound.lean:258:15: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+Erdos1135/Tao/Renewal/Lemma79OneStepBound.lean:268:10: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+===== Erdos1135.Tao.Renewal.Lemma79PostExitFreshTail.txt
+Erdos1135/Tao/Renewal/Lemma79PostExitFreshTail.lean:292:6: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+===== Erdos1135.Tao.Renewal.Lemma79R2EndpointContraction.txt
+Erdos1135/Tao/Renewal/Lemma79R2EndpointContraction.lean:75:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Erdos1135/Tao/Renewal/Lemma79R2EndpointContraction.lean:75:58: warning: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/Tao/Renewal/Lemma79R2EndpointContraction.lean:75:58: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos1135/Tao/Renewal/Lemma79R2EndpointContraction.lean:81:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/Tao/Renewal/Lemma79R2EndpointContraction.lean:167:8: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Erdos1135/Tao/Renewal/Lemma79R2EndpointContraction.lean:167:62: warning: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/Tao/Renewal/Lemma79R2EndpointContraction.lean:167:62: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+===== Erdos1135.Tao.Renewal.Lemma79R2PositiveKeyBound.txt
+Erdos1135/Tao/Renewal/Lemma79R2PositiveKeyBound.lean:266:14: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+Erdos1135/Tao/Renewal/Lemma79R2PositiveKeyBound.lean:336:10: warning: `mul_le_mul_right'` has been deprecated: Use `mul_le_mul_left` instead
+Erdos1135/Tao/Renewal/Lemma79R2PositiveKeyBound.lean:342:10: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+===== Erdos1135.Tao.Renewal.Lemma79TailExpectationCore.txt
+Erdos1135/Tao/Renewal/Lemma79TailExpectationCore.lean:3008:34: warning: This simp argument is unused:
+  and_left_comm
+
+Hint: Omit it from the simp argument list.
+  simp [lemma79KeyAtom, and_comm, a̵n̵d̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵ ̵and_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+===== Erdos1135.Tao.Renewal.PMFExpectationThreeRegion.txt
+Erdos1135/Tao/Renewal/PMFExpectationThreeRegion.lean:134:5: warning: unused variable `hbadCap0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/Tao/Renewal/PMFExpectationThreeRegion.lean:134:29: warning: unused variable `hlowCap0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/Tao/Renewal/PMFExpectationThreeRegion.lean:135:5: warning: unused variable `hgoodCap0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+===== Erdos1135.Tao.Renewal.Prop78CanonicalAssembly.txt
+Erdos1135/Tao/Renewal/Prop78CanonicalAssembly.lean:35:9: warning: unused variable `hxi`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/Tao/Renewal/Prop78CanonicalAssembly.lean:93:9: warning: unused variable `hxi`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+===== Erdos1135.Tao.Renewal.Prop78Case3ActiveCoverStopping.txt
+Erdos1135/Tao/Renewal/Prop78Case3ActiveCoverStopping.lean:25:7: warning: unused variable `J`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+===== Erdos1135.Tao.Renewal.Prop78Case3BaseKcutScheduleExistence.txt
+Erdos1135/Tao/Renewal/Prop78Case3BaseKcutScheduleExistence.lean:129:4: warning: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+===== Erdos1135.Tao.Renewal.Prop78Pointwise737.txt
+Erdos1135/Tao/Renewal/Prop78Pointwise737.lean:107:9: warning: unused variable `hxi`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/Tao/Renewal/Prop78Pointwise737.lean:131:9: warning: unused variable `hxi`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+===== Erdos1135.Tao.Renewal.QEndpointFreshEStarFixedOffset.txt
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+===== Erdos1135.Tao.Renewal.QEndpointFreshMarginals.txt
+Erdos1135/Tao/Renewal/QEndpointFreshMarginals.lean:43:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+===== Erdos1135.Tao.Renewal.QEndpointFreshOutsideEprimeBudget.txt
+Erdos1135/Tao/Renewal/QEndpointFreshOutsideEprimeBudget.lean:148:8: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.Tao.Renewal.QEndpointFreshOutsideEprimeNearSigma.txt
+Erdos1135/Tao/Renewal/QEndpointFreshOutsideEprimeNearSigma.lean:61:6: warning: unused variable `c`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+===== Erdos1135.Tao.Renewal.QEndpointFreshOutsideEprimeSourceMargin.txt
+Erdos1135/Tao/Renewal/QEndpointFreshOutsideEprimeSourceMargin.lean:106:12: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/Tao/Renewal/QEndpointFreshOutsideEprimeSourceMargin.lean:106:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+===== Erdos1135.Tao.Renewal.QEndpointFreshOutsideEprimeWindow.txt
+Erdos1135/Tao/Renewal/QEndpointFreshOutsideEprimeWindow.lean:69:48: warning: This simp argument is unused:
+  Set.mem_image
+
+Hint: Omit it from the simp argument list.
+  simp only [lemma79EndpointFreshNearSigmaHorizontalEvent, Set.mem_setOf_eq,
+  ̲  ̲ ̲ ̲ ̲ ̲s̵i̵g̵m̵a̵H̵o̵r̵i̵z̵o̵n̵t̵a̵l̵C̵e̵n̵t̵e̵r̵s̵,̵ ̵S̵e̵t̵.̵m̵e̵m̵_̵i̵m̵a̵g̵e̵]̵s̲i̲g̲m̲a̲H̲o̲r̲i̲z̲o̲n̲t̲a̲l̲C̲e̲n̲t̲e̲r̲s̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+===== Erdos1135.Tao.Renewal.QmHorizontalNormalization.txt
+Erdos1135/Tao/Renewal/QmHorizontalNormalization.lean:108:6: warning: 'change
+  ((m : ℝ) ^ A)⁻¹ * taoSection7Case3Outer754HorizontalScalar A m (Jtot omega) *
+      taoSection7SourceActualQmAtCutoff n A (m - 1) xi epsilon =
+    ((m : ℝ) ^ A)⁻¹ * taoSection7SourceActualQmAtCutoff n A (m - 1) xi epsilon *
+      taoSection7Case3Outer754HorizontalScalar A m (Jtot omega)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+===== Erdos1135.Tao.Section5.AffineAtomDenominatorComparison.txt
+Erdos1135/Tao/Section5/AffineAtomDenominatorComparison.lean:23:5: warning: unused variable `hmass`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos1135/Tao/Section5/AffineAtomDenominatorComparison.lean:72:5: warning: unused variable `hmass`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+===== Erdos1135.Tao.Section5.AffineAtomPointMass.txt
+Erdos1135/Tao/Section5/AffineAtomPointMass.lean:63:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+===== Erdos1135.Tao.Section5.EndpointCoefficientBound.txt
+Erdos1135/Tao/Section5/EndpointCoefficientBound.lean:50:8: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+===== Erdos1135.Tao.Section5.EndpointValuationFiber.txt
+Erdos1135/Tao/Section5/EndpointValuationFiber.lean:350:4: warning: Try `simp at hM` instead of `simpa using hM`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Erdos1135/Tao/Section5/EndpointValuationFiber.lean:376:4: warning: Try `simp at hM` instead of `simpa using hM`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Erdos1135/Tao/Section5/EndpointValuationFiber.lean:491:4: warning: Try `simp at hfalse` instead of `simpa using hfalse`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Erdos1135/Tao/Section5/EndpointValuationFiber.lean:493:4: warning: Try `simp at hM` instead of `simpa using hM`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+===== Erdos1135.Tao.Section5.PassTypicalFailure.txt
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Erdos1135/Tao/Section5/PassTypicalFailure.lean:141:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/Tao/Section5/PassTypicalFailure.lean:162:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Erdos1135/Tao/Section5/PassTypicalFailure.lean:359:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Erdos1135/Tao/Section5/PassTypicalFailure.lean:348:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.Tao.Section5.Prop19Output.txt
+Erdos1135/Tao/Section5/Prop19Output.lean:76:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.Tao.Section5.ReversePrefixScalar.txt
+Erdos1135/Tao/Section5/ReversePrefixScalar.lean:120:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/Tao/Section5/ReversePrefixScalar.lean:125:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+===== Erdos1135.Tao.Section6.ConductorProjectivity.txt
+Erdos1135/Tao/Section6/ConductorProjectivity.lean:147:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+===== Erdos1135.Tao.Section6.FiniteFourierCollision.txt
+Erdos1135/Tao/Section6/FiniteFourierCollision.lean:257:31: warning: This simp argument is unused:
+  zmodThreePowMultiple
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵z̵m̵o̵d̵T̵h̵r̵e̵e̵P̵o̵w̵M̵u̵l̵t̵i̵p̵l̵e̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+===== Erdos1135.Tao.Section6.FiniteFourierConvolution.txt
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+===== Erdos1135.Tao.Section6.FiniteFourierParseval.txt
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+===== Erdos1135.Tao.Section6.Geom2IntervalConcentration.txt
+Erdos1135/Tao/Section6/Geom2IntervalConcentration.lean:263:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+===== Erdos1135.Tao.Section6.UniformLift.txt
+Erdos1135/Tao/Section6/UniformLift.lean:28:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Erdos1135/Tao/Section6/UniformLift.lean:218:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+===== Erdos1135.Tao.Syracuse.TruncatedValuationGeom2.txt
+Erdos1135/Tao/Syracuse/TruncatedValuationGeom2.lean:93:10: warning: This simp argument is unused:
+  geom2PNatListPMF
+
+Hint: Omit it from the simp argument list.
+  simp [̵g̵e̵o̵m̵2̵P̵N̵a̵t̵L̵i̵s̵t̵P̵M̵F̵,̵ ̵t̵r̵u̵n̵c̵a̵t̵e̵V̵a̵l̵u̵a̵t̵i̵o̵n̵L̵i̵s̵t̵,̵[̲t̲r̲u̲n̲c̲a̲t̲e̲V̲a̲l̲u̲a̲t̲i̲o̲n̲L̲i̲s̲t̲,̲ taoTupleWeight]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+===== Erdos1135.Tao.Syracuse.TruncatedValuationUniformOdd.txt
+Erdos1135/Tao/Syracuse/TruncatedValuationUniformOdd.lean:108:21: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+===== FormalConjectures.Wikipedia.CollatzConjecture.txt
+FormalConjectures/Wikipedia/CollatzConjecture.lean:54:8: warning: declaration uses `sorry`

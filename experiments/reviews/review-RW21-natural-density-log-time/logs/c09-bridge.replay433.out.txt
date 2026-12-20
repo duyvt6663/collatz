@@ -1,0 +1,4 @@
+kernel: Lean 4.33.1
+parsed 64865 constants from the export
+REPLAY_OK: every exported declaration was accepted by the kernel
+ROOT CollatzBridgeC09.naturalDensityOne_descent_within_436_log kind=theorem reachable_constants=64115 axioms=[Quot.sound, Classical.choice, propext]
