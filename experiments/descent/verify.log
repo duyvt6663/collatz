@@ -1,0 +1,234 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Rebuilding all local modules from source
+Checking Collatz/Statements
+Checking Collatz/Cycles
+Checking Collatz/EscapeBlocks
+'Collatz.Escape.marks_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Escape.total_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Escape.block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Escape.block_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Collatz/Escape/Bands
+Checking Collatz/Escape/Score
+Checking Collatz/Escape/Tail
+Checking ManySmall
+Checking DBase
+Checking DCount
+Checking DEscape
+Checking DLate
+Checking DUpgrade
+Checking DLeast
+Checking DInverse
+Checking DSmaller
+Checking DHard
+Checking DHardSafe
+Checking DDelay
+Checking DTwo
+Checking DResult
+Checking DRise
+def Collatz.T : ℕ → ℕ :=
+fun n => if n % 2 = 0 then n / 2 else 3 * n + 1
+def Collatz.T₁ : ℕ → ℕ :=
+fun n => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2
+def Collatz.ReachesOne : ℕ → Prop :=
+fun n => ∃ k, T^[k] n = 1
+def Collatz.Cycles.oddCount : ℕ → ℕ → ℕ :=
+fun n L => ∑ i ∈ Finset.range L, T₁^[i] n % 2
+def Descent.Eligible : ℕ → Prop :=
+fun m => 36000 ≤ m ∧ m % 4 = 3 ∧ m % 3 ≠ 0
+def Descent.UpgradeStart : ℕ → Prop :=
+fun z => 54000 ≤ z ∧ (z % 18 = 11 ∨ z % 18 = 17)
+def Descent.Dip : ℕ → ℕ → Prop :=
+fun z d => ∃ n, 0 < n ∧ 5 * oddCount z n + d ≤ 3 * n
+def Descent.SafeTest : ℕ → ℕ → Prop :=
+fun m z =>
+  ∀ (a : Fin (m.log2 + 1)) (b : Fin ↑a),
+    have u := (2 ^ ↑b * z + 1) / 3 ^ ↑a;
+    2 ^ ↑b * z + 1 = 3 ^ ↑a * u → (2 ^ ↑a * u - 1) % 3 ≠ 0 → m + 1 ≤ 2 ^ ↑a * u
+def Descent.Survives : ℕ → ℕ → Prop :=
+fun m H =>
+  Eligible m ∧
+    (m % 3 = 2 → m % 9 = 5) ∧
+      (m % 9 = 4 → m % 27 = 4) ∧
+        ∀ (i : Fin (H + 1)), m ≤ T₁^[↑i] m ∧ SafeTest m (T₁^[↑i] m) ∧ (0 < ↑i → 253 * ↑i < 401 * oddCount m ↑i)
+Descent.drop_of_deficit {x m n : ℕ} (hx : 0 < x) (hm : m ≤ x)
+  (gap : (3 * m + 1) ^ oddCount x n < 2 ^ n * m ^ oddCount x n) : ∃ i ≤ n, T₁^[i] x < x
+Descent.drop_by_count {x n : ℕ} (hx : 36000 ≤ x) (hn : 0 < n) (hk : 401 * oddCount x n ≤ 253 * n) :
+  ∃ i ≤ n, T₁^[i] x < x
+Descent.hit_by_count (x : ℕ) (hx : 0 < x) : ReachesOne x ↔ ∃ j, x < 36000 * 2 ^ (j / 5) ∧ oddCount x (5 * j) ≤ 3 * j
+Descent.small_by_late {x n : ℕ} (h : x < 36000 * 2 ^ (n / 14)) (hk : oddCount (T₁^[2 * n] x) (6 * n) ≤ 3 * n) :
+  ∃ i ≤ 8 * n, T₁^[i] x < 36000
+Descent.late_iff (x : ℕ) (hx : 0 < x) :
+  ReachesOne x ↔ ∃ n, x < 36000 * 2 ^ (n / 14) ∧ oddCount (T₁^[2 * n] x) (6 * n) ≤ 3 * n
+Descent.hit_by_window {x i L b : ℕ} (hx : 0 < x) (hb : x < 36000 * 2 ^ b) (hlen : 522102 * (i + b) ≤ L)
+  (hk : 401 * oddCount (T₁^[i] x) L ≤ 253 * L) : ReachesOne x
+Descent.slope_escape {x : ℕ} (hx : 0 < x) (hu : ¬Escape.BoundedPath x) :
+  Filter.Tendsto (Descent.slope x) Filter.atTop Filter.atTop
+Descent.fast_tail {x : ℕ} (hx : 0 < x) (hu : ¬Escape.BoundedPath x) (N : ℕ) :
+  ∃ i ≥ N, ∀ (n : ℕ), 0 < n → 2 ^ n < 3 ^ oddCount (T₁^[i] x) n
+Descent.no_escape_iff : NoDivergentOrbits ↔ ∀ (m : ℕ), 0 < m → ∃ n, 0 < n ∧ 3 ^ oddCount m n < 2 ^ n
+Descent.upgrade_obstruction {x : ℕ} (hx : 0 < x) (miss : ¬ReachesOne x) (N : ℕ) :
+  ∃ i ≥ N, ∃ y, Crossing (T₁^[i] x) (T₁^[i + 1] x) y
+Descent.upgrade_iff : Conjecture ↔ ∀ (z : ℕ), UpgradeStart z → Falls z → ∃ k, 0 < k ∧ 3 * T₁^[k] z + 1 < 2 * z
+Descent.landing_iff :
+  Conjecture ↔ ∀ (z y : ℕ), UpgradeStart z → Eligible y → 2 * z ≤ 3 * y + 1 → y < z → (∃ j, T₁^[j] z = 2 * y) → Falls y
+Descent.two_more {p n : ℕ} (hp : Eligible p) (h : 5 * oddCount (T₁ p) n + 2 ≤ 3 * n) :
+  ∃ j ≤ n, 3 * T₁^[j] (T₁ p) + 1 < 2 * T₁ p
+Descent.two_obstruction {x : ℕ} (hx : 0 < x) (miss : ¬ReachesOne x) (N : ℕ) :
+  ∃ i ≥ N, UpgradeStart (T₁^[i] x) ∧ Dip (T₁^[i] x) 0 ∧ ¬Dip (T₁^[i] x) 2
+Descent.two_iff : Conjecture ↔ ∀ (z : ℕ), UpgradeStart z → Dip z 0 → Dip z 2
+Descent.exact_delay (a : ℕ) (ha : 16 ≤ a) :
+  ∃ p z y,
+    Eligible p ∧
+      UpgradeStart z ∧
+        Eligible y ∧
+          p < y ∧
+            y < z ∧
+              z < 36 * 4 ^ a ∧
+                z % 36 = 29 ∧
+                  T₁ p = z ∧
+                    T₁^[2] z = y ∧
+                      5 * oddCount z 2 + 1 = 3 * 2 ∧
+                        (∀ (k : ℕ), 2 < k → k ≤ a + 2 → 3 * k < 5 * oddCount z k) ∧
+                          (∀ k < a + 3 + 2 * a / 3, 3 * k < 5 * oddCount z k + 2) ∧
+                            have n := a + 3 + 2 * a / 3;
+                            5 * oddCount z n + 2 ≤ 3 * n ∧ ∃ j ≤ n, T₁^[j] z < p
+Descent.least_on_path {x : ℕ} (hx : 0 < x) (miss : ¬ReachesOne x) : ∃ m, Meets m x ∧ Least m
+Descent.Least.survives {m : ℕ} (h : Least m) (H : ℕ) : Survives m H
+Descent.test_iff {m z : ℕ} (hz : m ≤ z) : SafeTest m z ↔ BlockSafe m z
+Descent.residual_iff (H : ℕ → ℕ) :
+  Conjecture ↔ ∀ (m : ℕ), Survives m (H m) → ∃ n, H m < n ∧ 401 * oddCount m n ≤ 253 * n
+Descent.odd_excess {m y a i j : ℕ} (hm : 1 ≤ m) (hc : 3 ^ a ∣ m - 1) (hi : 2 ^ i * (T₁^[i] m + 1) = 3 ^ i * (m + 1))
+  (hy : y < m) (meet : T₁^[j] y = T₁^[i] m) : i + a < oddCount y j
+Descent.hard_family (a : ℕ) (ha : 16 ≤ a) :
+  ∃ m,
+    36000 ≤ m ∧
+      m % 4 = 3 ∧
+        m % 3 = 1 ∧
+          2 ^ a ≤ m + 1 ∧
+            m < 12 ^ a ∧
+              (∀ i < a, T₁^[i] m < T₁^[i + 1] m) ∧
+                T₁^[2 * a] m < m ∧ ∀ (y i j : ℕ), y < m → i ≤ a → T₁^[j] y = T₁^[i] m → i + a < oddCount y j
+Descent.hard_safe (a : ℕ) (ha : 16 ≤ a) :
+  ∃ m,
+    36000 ≤ m ∧
+      m % 4 = 3 ∧
+        m % 3 = 1 ∧
+          m % 27 = 1 ∧
+            3 ^ (3 * a) ∣ m - 1 ∧
+              2 ^ a ≤ m + 1 ∧
+                m < 108 ^ a ∧
+                  (∀ i < a, T₁^[i] m < T₁^[i + 1] m) ∧
+                    T₁^[2 * a] m < m ∧
+                      (∀ (y i j : ℕ), y < m → i ≤ a → T₁^[j] y = T₁^[i] m → i + 3 * a < oddCount y j) ∧
+                        ∀ i ≤ a, BlockSafe m (T₁^[i] m)
+Descent.delayed_upgrade (a : ℕ) (ha : 16 ≤ a) :
+  ∃ p z y,
+    Eligible p ∧
+      UpgradeStart z ∧
+        Eligible y ∧
+          p < y ∧
+            y < z ∧
+              z < 36 * 4 ^ a ∧
+                3 * p + 1 = 2 * z ∧
+                  T₁ p = z ∧
+                    z < T₁ z ∧
+                      T₁ z = 2 * y ∧
+                        T₁^[2] z = y ∧
+                          (∀ k ≤ a + 2, p < T₁^[k] z) ∧
+                            T₁^[2 * a + 2] z < p ∧ 2 ^ a ∣ T₁^[a] y ∧ (∀ i < a, T₁^[i] y < T₁^[i + 1] y) ∧ z % 36 = 29
+'Descent.drop_of_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.drop_by_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.hit_by_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.small_by_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.late_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.hit_by_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.slope_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.fast_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.no_escape_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.upgrade_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.upgrade_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.landing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.two_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.two_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.exact_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.least_on_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.Least.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.residual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.odd_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.hard_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.hard_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Descent.delayed_upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Descent.TopStart : ℕ → Prop :=
+fun z => 54000 ≤ z ∧ (z % 36 = 17 ∨ z % 36 = 29)
+Descent.first_two {z : ℕ} (hz : TopStart z) : z < T₁ z ∧ T₁^[2] z < z ∧ oddCount z 2 = 1
+'Descent.first_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Descent.late_descent {m r n : ℕ} (hm : 36000 ≤ m) (hr : 0 < r) (ho : oddCount m r = r) (hn : 12 * r ≤ n)
+  (hk : 5 * oddCount (T₁^[r] m) n ≤ 3 * n) : ∃ i ≤ r + n, T₁^[i] m < m
+'Descent.late_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Descent.single_descent {m n : ℕ} (hm : Eligible m) (hn : 0 < n) (hk : 5 * oddCount (T₁ m) n ≤ 3 * n)
+  (he : n ≠ 2 ∧ n ≠ 5 ∧ n ≠ 10) : ∃ i ≤ 1 + n, T₁^[i] m < m
+'Descent.single_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Descent.last_odd {m : ℕ} (h : Eligible m) : ∃ r, 0 < r ∧ oddCount m r = r ∧ TopStart (T₁^[r] m) ∧ 3 ^ r ∣ T₁^[r] m + 1
+'Descent.last_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Descent.early_only {x : ℕ} (hx : 0 < x) (miss : ¬ReachesOne x) (N : ℕ) :
+  ∃ i ≥ N,
+    ∃ r, 0 < r ∧ TopStart (T₁^[i] x) ∧ 3 ^ r ∣ T₁^[i] x + 1 ∧ ∀ (n : ℕ), 5 * oddCount (T₁^[i] x) n ≤ 3 * n → n < 12 * r
+'Descent.early_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+Descent.top_iff : Conjecture ↔ ∀ (z : ℕ), TopStart z → ∃ n, ¬3 ^ (n / 12 + 1) ∣ z + 1 ∧ 5 * oddCount z n ≤ 3 * n
+'Descent.top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Descent.top_delay (B : ℕ) :
+  ∃ z,
+    TopStart z ∧
+      z % 36 = 29 ∧
+        3 ∣ z + 1 ∧
+          ¬9 ∣ z + 1 ∧
+            (∀ (n : ℕ), 12 ≤ n → n ≤ B → 3 * n < 5 * oddCount z n) ∧ ∃ n, B < n ∧ 12 ≤ n ∧ 5 * oddCount z n ≤ 3 * n
+'Descent.top_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Source checks passed
+Roots Descent.first_two Descent.late_descent Descent.single_descent Descent.last_odd Descent.early_only Descent.top_iff Descent.top_delay Descent.drop_of_deficit Descent.drop_by_count Descent.hit_by_count Descent.small_by_late Descent.late_iff Descent.hit_by_window Descent.slope_escape Descent.fast_tail Descent.no_escape_iff Descent.upgrade_obstruction Descent.upgrade_iff Descent.landing_iff Descent.two_more Descent.two_obstruction Descent.two_iff Descent.exact_delay Descent.least_on_path Descent.Least.survives Descent.test_iff Descent.residual_iff Descent.odd_excess Descent.hard_family Descent.hard_safe Descent.delayed_upgrade
+export 85583691 bytes e75d79d3adfaa85ba7d3cff7b07aa2e5c0a9533daee69a00d3297f2dc80fd56c elapsed 3.6
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 18034 declarations with no errors
+nanoda exit 0
+kernel: Lean 4.33.1
+parsed 18034 constants from the export
+REPLAY_OK: every exported declaration was accepted by the kernel
+ROOT Descent.first_two kind=theorem reachable_constants=3478 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.late_descent kind=theorem reachable_constants=3789 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.single_descent kind=theorem reachable_constants=3817 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.last_odd kind=theorem reachable_constants=3608 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.early_only kind=theorem reachable_constants=5006 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.top_iff kind=theorem reachable_constants=5032 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.top_delay kind=theorem reachable_constants=5277 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.drop_of_deficit kind=theorem reachable_constants=3754 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.drop_by_count kind=theorem reachable_constants=3773 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.hit_by_count kind=theorem reachable_constants=4943 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.small_by_late kind=theorem reachable_constants=4878 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.late_iff kind=theorem reachable_constants=4980 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.hit_by_window kind=theorem reachable_constants=4942 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.slope_escape kind=theorem reachable_constants=16821 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.fast_tail kind=theorem reachable_constants=16950 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.no_escape_iff kind=theorem reachable_constants=16990 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.upgrade_obstruction kind=theorem reachable_constants=3414 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.upgrade_iff kind=theorem reachable_constants=3427 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.landing_iff kind=theorem reachable_constants=3428 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.two_more kind=theorem reachable_constants=3818 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.two_obstruction kind=theorem reachable_constants=5050 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.two_iff kind=theorem reachable_constants=5070 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.exact_delay kind=theorem reachable_constants=5263 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.least_on_path kind=theorem reachable_constants=3281 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.Least.survives kind=theorem reachable_constants=5089 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.test_iff kind=theorem reachable_constants=3225 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.residual_iff kind=theorem reachable_constants=5136 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.odd_excess kind=theorem reachable_constants=4799 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.hard_family kind=theorem reachable_constants=5175 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.hard_safe kind=theorem reachable_constants=5256 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Descent.delayed_upgrade kind=theorem reachable_constants=3709 axioms=[Quot.sound, Classical.choice, propext]
+Lean 4.33.1 replay exit 0
