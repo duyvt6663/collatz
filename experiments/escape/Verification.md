@@ -157,8 +157,12 @@ The comparison is easier to satisfy than the one in §4. Here are the first indi
 
 These indices give no successful comparison by themselves. The finite row is nonnegative and may exceed the remaining budget. `offset_certificates_iff` proves that finding such a comparison for every $B$ is equivalent to ruling out all escaping orbits. This is still open.
 
+## 7. Comparing whole components
+
+The [comparison guide](Comparison.md) gives the fixed and moving cutoff results for N2795. It distinguishes the formal comparison of weights and ordinary starts from the larger arithmetic checks. In particular, `four_best_le` shows that the limit counting each component once is at most one quarter of the equal-time limit in §5. Both vanish precisely when every orbit is bounded.
+
 ## Scope and replay
 
-Run `sh experiments/escape/verify.sh` from the project root with the pinned dependencies. The [entry point](../../Collatz/Escape.lean) prints 48 axiom reports, in addition to four in the parity-block module. The script checks the new modules with warnings treated as errors and replays each with `leanchecker`. Run `sh experiments/escape/check.sh` for the separate exact-arithmetic examples.
+Run `sh experiments/escape/verify.sh` from the project root with the pinned dependencies. The [entry point](../../Collatz/Escape.lean) prints 83 axiom reports, in addition to four in the parity-block module. The script checks the new modules with warnings treated as errors and replays each with `leanchecker`. Run `sh experiments/escape/check.sh` for the separate exact-arithmetic examples.
 
-The results above are formalized. The [critical exponent for the full row](Critical-row.md), the [comparison across dates](Filtered-row.md) and the [bounds from successive minima](Component-mass.md) are written proofs for independent review. The formalization does not prove that the limiting mass vanishes or exclude nontrivial cycles.
+The results above are formalized. The [critical exponent for the full row](Critical-row.md), the [critical power in the full box with competing dates](Filtered-row.md) and the [bounds from successive minima](Component-mass.md) are written proofs for independent review. The formalization does not prove that the limiting mass vanishes or exclude nontrivial cycles.

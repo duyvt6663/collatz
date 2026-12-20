@@ -18,6 +18,22 @@ escape through any given bound if the required inequality could be shown.
 also remains open. The following estimates and constructions are written proofs
 for independent review except where a Lean theorem is identified.
 
+## A finite test using only path meetings
+
+A start can be dropped from the search for the least escaping integer
+as soon as it repeats a state or meets a smaller start. Lean proves this
+criterion and a comparison with the weighted selection in
+[N2795](https://research-crafter.com/p/collatz/map?step=N2795).
+For example, 381,727 meets 362,343 after 9 steps on the first path and
+one step on the second. Waiting for descent would take 173 steps.
+
+| Review route | Result and verification scope |
+| --- | --- |
+| [Selection and convergence](Comparison.md) | Lean verifies the finite criterion, the fixed corrected-height count, convergence even for varying cutoffs, and the factor-four bound between the two limits. |
+| [Ordinary comparisons](Comparison.md#3-a-finite-separation-condition) | Lean certifies the switch to least origin for $n\le71$, $x\ge4106$. [Separate exact computations](Comparison.md#4-covering-the-small-starts-by-exact-arithmetic) extend agreement to every $x$ through date 50,000 and every date for $x\le2^{31}$. |
+| [Trace replay](Trace-check.md) | Among the first $2^{23}$ starts, 1,936,323 were eliminated sooner. The scan uses a shared table of visits. |
+| [Sharp diagonal tail](Diagonal-tail.md) | Written proof for review. The critical power is $0.949955527\ldots$ at the binary cutoff. The [lower construction](Diagonal-input.md) survives much longer searches from smaller starts. |
+
 ## What the class formula adds
 
 An escaping start $x$ would force $Q_\infty\ge4/(x+1)$. Distinct time shifts
@@ -111,7 +127,7 @@ sh experiments/escape/verify.sh
 
 The script builds both targets, checks the new sources with warnings treated
 as errors, and replays each module with `leanchecker`. The four block reports and
-the 48 reports in the entry point should list only `propext`, `Classical.choice`
+the 83 reports in the entry point should list only `propext`, `Classical.choice`
 and `Quot.sound`.
 
 Run the arithmetic and finite example checks with Python 3.9 or newer.
@@ -137,6 +153,10 @@ sh experiments/escape/check.sh
 | [Successive minima](charge.py) | All parity words through length 14, a rational upper estimate and descent below $2^{20}$ |
 | [Window obstruction](horizon.py) | Rational inequalities and all candidate periods through 41,984 |
 | [Filtered row](check_filtered.py) | 4,864 inverse cells, 85,110 projections in the larger pool and a rational bound on the critical power |
+| [Trace](check_trace.py) | All date pairs on a small box and the ordinary scan through $2^{20}$ by default |
+| [Origins](check_origins.py) | Direct comparison of thresholds and their neighboring-power certificates |
+| [Finite complement](check_range.py) | Agreement through date 1,024 by default, 50,000 with `--extended` |
+| [Binary cutoff](check_diagonal_input.py) | 1,306 joint witnesses and 18,766,086 states on smaller rival paths |
 
 The numerical checks cover finite examples and rational bounds on constants.
 The verification guide distinguishes the Lean theorems from the additional
