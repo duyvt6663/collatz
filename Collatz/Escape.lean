@@ -6,6 +6,8 @@ import Collatz.Escape.Components
 import Collatz.Escape.Calibration
 import Collatz.Escape.MassBridge
 import Collatz.Escape.Example
+import Collatz.Escape.FullMass
+import Collatz.Escape.Least
 
 /-!
 # Escape tests for the shortcut Collatz map
@@ -98,3 +100,34 @@ the conventions for integer iterates and the remaining open problems.
 #print axioms Collatz.Escape.first_descent_381727
 #print axioms Collatz.Escape.empty_4105
 #print axioms Collatz.Escape.bounded_4105
+#print axioms Collatz.Escape.unjoined_anti
+#print axioms Collatz.Escape.reach_of_meet
+#print axioms Collatz.Escape.short_cycle_witness
+#print axioms Collatz.Escape.cycle_witness
+#print axioms Collatz.Escape.clear_before_period
+#print axioms Collatz.Escape.permanent_obstruction
+#print axioms Collatz.Escape.verified_of_empty
+#print axioms Collatz.Escape.full_fixed_iff
+#print axioms Collatz.Escape.full_trace_iff
+#print axioms Collatz.Escape.cycles_iff_repeats
+#print axioms Collatz.Escape.full_split
+#print axioms Collatz.Escape.obstruction_summable
+#print axioms Collatz.Escape.failed_lower
+#print axioms Collatz.Escape.full_cert
+#print axioms Collatz.Escape.full_limit
+#print axioms Collatz.Escape.obstruction_zero_iff
+#print axioms Collatz.Escape.full_zero_iff
+#print axioms Collatz.Escape.verified_4105
+#print axioms Collatz.Escape.block_compare
+#print axioms Collatz.Escape.aligned_height
+#print axioms Collatz.Escape.height_boundary
+#print axioms Collatz.Escape.all_height_iff
+#print axioms Collatz.Escape.binary_membership
+#print axioms Collatz.Escape.binary_first_of_separated
+#print axioms Collatz.Escape.block_translate
+#print axioms Collatz.Escape.competes_period
+#print axioms Collatz.Escape.least_unjoined
+#print axioms Collatz.Escape.least_first
+#print axioms Collatz.Escape.least_competes
+#print axioms Collatz.Escape.extend_verified
+#print axioms Collatz.Escape.extend_by_competition

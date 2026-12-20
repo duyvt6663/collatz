@@ -1,4 +1,4 @@
-import Collatz.Escape.Trace
+import Collatz.Escape.Full
 
 /-!
 # Certified examples of the trace test
@@ -116,5 +116,17 @@ theorem empty_4105 : remaining 4105 81 = ∅ := by
 
 theorem bounded_4105 : ∀ x : ℕ, 0 < x → x ≤ 4105 → BoundedPath x :=
   empty_excludes empty_4105
+
+/-- The same finite descent witnesses prove return to 1, independently
+of any external verification hypothesis. -/
+theorem verified_4105 : VerifiedBelow 4106 := by
+  classical
+  apply verified_of_empty (B := 4105) (n := 81)
+  apply eq_empty_of_forall_notMem
+  intro x h
+  obtain ⟨hi,hu⟩ := mem_filter.mp h
+  obtain ⟨hl,hr⟩ := mem_Icc.mp hi
+  obtain ⟨i,_,hin,hd⟩ := dropsBy_spec (dropRange_spec checked_4105 hl hr)
+  exact hu _ (iterate_T₁_pos (show 0 < x by omega) i) hd i 0 hin (by decide) rfl
 
 end Collatz.Escape
