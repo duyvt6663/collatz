@@ -18,6 +18,30 @@ escape through any given bound if the required inequality could be shown.
 also remains open. The following estimates and constructions are written proofs
 for independent review except where a Lean theorem is identified.
 
+## What the class formula adds
+
+An escaping start $x$ would force $Q_\infty\ge4/(x+1)$. Distinct time shifts
+of that path contribute to different equal-time classes. Their weights
+telescope. The bounds add over arbitrary collections of paths that never meet.
+The [proof and the new finite comparison](Verification.md#6-a-stronger-finite-test-from-time-offsets)
+explain how the comparison changes and why a successful certificate is still missing.
+
+Lean also verifies [the class decomposition and convergence by starting value](Verification.md#5-the-class-formula-and-an-error-for-every-selection).
+The same error works for all moving subsets of destinations, and the total
+variation of the weights has an exact formula.
+
+## Three written arguments for review
+
+| Question | Proposed result | Where to check |
+| --- | --- | --- |
+| How far can we lower the power on the full row before the sum diverges? | The threshold is $0.9786268046\ldots$. The best uniform input cutoff power is $0.0213731953\ldots$. | [Full row](Critical-row.md), especially the collision count in §2 and the barrier in §4 |
+| What changes if the winning date must beat every other date through $2n$? | The threshold becomes $0.9684254531\ldots$. The height tail in N2795 (5) has matching upper and lower bounds. | [Filtered row](Filtered-row.md) and [the finite residue construction](Cylinder-input.md) |
+| What is the cost of counting each escaping component just once? | For the least ordinary start $a_C$ per component, $\sum_C 1/\max(2^{71},a_C)<0.004495737921$. A forward test using successive minima also has a proved minimum window length in a finite range. | [Component bounds](Component-mass.md), especially the rational calculation in §4 and the obstruction in §5 |
+
+The powers in the first two rows describe different sums. The lower bounds
+come from starts that grow with the date. They are consistent with all fixed
+starts having bounded orbits.
+
 ## Bounding the contribution from high destinations
 
 1. [Escape mass, §2](Escape-mass.md#2-a-finite-inequality-for-early-even-inputs)
@@ -87,7 +111,7 @@ sh experiments/escape/verify.sh
 
 The script builds both targets, checks the new sources with warnings treated
 as errors, and replays each module with `leanchecker`. The four block reports and
-the 22 reports in the entry point should list only `propext`, `Classical.choice`
+the 48 reports in the entry point should list only `propext`, `Classical.choice`
 and `Quot.sound`.
 
 Run the arithmetic and finite example checks with Python 3.9 or newer.
@@ -108,6 +132,11 @@ sh experiments/escape/check.sh
 | [Affine grid](check_affine.py) | Integral and size margins and 244,448 scaled products |
 | [Second suffix](second_suffix.py) | Entropy inequalities, quadratic sign and 4,240 targets |
 | [Alignment](terminal_alignment.py) | 49 windows and 11 one-step bounds |
+| [Time offsets](check_offsets.py) | 65,536 transitions, 8,192 ancestor identities and three pairs of thresholds |
+| [Full row](check_critical.py) | 29,524 destinations, 9,417 ties, 58,721 block concatenations and rational bounds on the exponents |
+| [Successive minima](charge.py) | All parity words through length 14, a rational upper estimate and descent below $2^{20}$ |
+| [Window obstruction](horizon.py) | Rational inequalities and all candidate periods through 41,984 |
+| [Filtered row](check_filtered.py) | 4,864 inverse cells, 85,110 projections in the larger pool and a rational bound on the critical power |
 
 The numerical checks cover finite examples and rational bounds on constants.
 The verification guide distinguishes the Lean theorems from the additional
