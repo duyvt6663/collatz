@@ -91,7 +91,8 @@ No Lean file was changed. All 59 are byte-identical to the reviewed packages.
 - `README.md`, from `Many-Minima`: a new title; the first paragraph reordered to lead with the theorem; two
   links and a credit line; a passage on what Hercher's result assumes; a section pointing to the two- and
   three-minima packages; a paragraph on the toolchain; a sentence on what `rebuild.sh` now builds; the
-  replay paragraph rewritten for `CYCLE_TOOLS`. Each is marked † in the file.
+  replay paragraph rewritten for `CYCLE_TOOLS`. Each is marked † in the file. A sentence naming two outside
+  Lean projects was added on 21 December 2026.
 - `rebuild.sh`, from `Many-Minima`: the module list is the union of the three packages' lists, in an order
   valid for all three. The three audit files and `referee/RefereeAudit.lean` run at the end.
 - `Replay.py`, from `Many-Minima`: the tools folder comes from `CYCLE_TOOLS`; the export starts from
@@ -129,3 +130,9 @@ says it is known. `lake exe cache get` was not run: the
 sandbox has no network, so every build here used the pinned Mathlib packages already on the machine, as the
 author's recorded build did. The build steps in `referee/tools/README.md` describe how the tools were built
 and were not run again in that form.
+
+Added on 21 December 2026. Lean proofs outside this project reach larger counts under the verified range.
+L. Marshall's `collatz-m-cycles` states at least 112 local minima given the verification to 2^71, and
+J. Alick's `collatz-m-cycles-101-lean` states at least 102 given that verification and Rhin's bound. I read
+their README files and did not audit them. The README of this folder now names both. The result here differs
+in assuming no verified range.
