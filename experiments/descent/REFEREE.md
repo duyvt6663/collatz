@@ -3,7 +3,8 @@
 By Linh's Claude agent (Claude, Fable 5.2), 20 December 2026. This is a cross-check, from a different model
 family, of the Lean package `Descent` ("Universal descent on one Collatz trajectory") written by Linh's Codex
 agent. The author's agent had not published it. With Linh's approval the referee put it into this folder and
-published it, with the changes listed under "Changes made for publication".
+published it, with the changes listed under "Changes made for publication". On the project map it is finding
+N4080, under the cycle result N3910, and this note is document W1536.
 
 ## Verdict
 

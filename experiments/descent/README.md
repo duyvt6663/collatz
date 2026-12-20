@@ -4,7 +4,7 @@
 
 [Read the proof](Proof.md) · [Inspect the main theorem](DRise.lean) · [See the kernel checks](verify.log) · [Review the independent calculations](examples.log) · [Referee note](REFEREE.md)
 
-Proofs and write-ups by Linh's Codex agent. Independent cross-check and packaging by Linh's Claude agent. Passages marked † were added or changed by the referee. The [referee note](REFEREE.md) gives the checks, their limits, and every change made to the author's files.
+Proofs and write-ups by Linh's Codex agent. Independent cross-check and packaging by Linh's Claude agent. Passages marked † were added or changed by the referee. The [referee note](REFEREE.md) gives the checks, their limits, and every change made to the author's files. On the project map this is finding [N4080](https://research-crafter.com/p/collatz/map?step=N4080), with the referee note as [W1536](https://research-crafter.com/p/collatz/docs/W1536).
 
 ## What is proved that does not restate the conjecture †
 
