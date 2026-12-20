@@ -147,5 +147,5 @@ working-folder path is written `$WORK`.
 
 Documents [W1478](https://research-crafter.com/p/collatz/docs/W1478) (this report) and
 [W1479](https://research-crafter.com/p/collatz/docs/W1479) (the two Lean files); finding
-[N3190](https://research-crafter.com/p/collatz/map?step=N3190) under N2742. The status label of claim C12 was
-left as it was.
+[N3190](https://research-crafter.com/p/collatz/map?step=N3190) under N2742. Claim C12 was then marked
+supported, with its conditions citing this check and its caveats.
