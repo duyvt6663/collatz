@@ -1,0 +1,9 @@
+# Inputs and large outputs that are not stored in this folder (SHA-256, then what it is).
+55ceb4df0cca17ae728dc65b30bf5077000e1b47f2dc322454eea9f637ac75b3  positive-lower-density-collatz-predecessors-v1.1-source.zip (publisher, 55,103 bytes)
+23f5cac4d66e696401144658752cf180a13ce70373a122f00693e1e1fe969c1f  positive-density-log-time-collatz-v2.1-source.zip (publisher, 914,975 bytes)
+6a23d26241fd78bcc3d1c24be97341bfe3f4635f2e6feabcbb5863035290ab1b  lean-4.30.0-rc2-darwin_aarch64.tar.zst (github.com/leanprover/lean4 release v4.30.0-rc2)
+0a302b9b550c221a057397a6b22de8c1305e0dd530b550eadc896438557dae40  export of the three public theorems, 43,866 declarations (roots.ndjson, 298,377,270 bytes)
+5c0a2a7eceb2a65310771a436296ffe16dd86071597db783deb6e85c8ff0a919  export of the four bridge theorems, 43,929 declarations (CollatzBridge.ndjson)
+23164be19bc9fa83a3a4022214b27a706bbe96d86aa8946be5c81a06c199383f  export of conjecture_of_signedMean, 44,186 declarations (CollatzBridgeMean.ndjson)
+a36fca1280b94481c83aaa474c16efb7f36f7106dc2551419ac04737bf7243ad  export of six headline theorems of this repository, 21,538 declarations (OurHeadlines.ndjson)
+57c77da0d86e9f356e08ce2c859a9c9f88cb159290baa71c943bddf2ad7e8af3  full output of the publisher's audit file, including 4,717 dependency lines

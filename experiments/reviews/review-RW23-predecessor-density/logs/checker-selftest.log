@@ -1,0 +1,7 @@
+tampered: literals changed 4 -> 5: 1
+[honest] nanoda exit=0 :: 
+[honest] Lean 4.33.1 kernel exit=1 :: REPLAY_OK: every exported declaration was accepted by the kernel ROOT honest kind=theorem reachable_constants=32 axioms=[] MISSING cheat 
+[cheat] nanoda exit=1 :: run with `-h` or `--help` for help
+[cheat] Lean 4.33.1 kernel exit=1 :: REPLAY_OK: every exported declaration was accepted by the kernel MISSING honest ROOT cheat kind=theorem reachable_constants=324 axioms=[sorryAx] 
+[tampered] nanoda exit=101 :: note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[tampered] Lean 4.33.1 kernel exit=1 :: but it is expected to have type 

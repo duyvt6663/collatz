@@ -1,0 +1,22 @@
+theorem CollatzPredecessorDensity.predecessors_positive_lower_density : ∀ {a : ℕ},
+  0 < a → ¬3 ∣ a → HasPositiveLowerDensity (predecessors a) :=
+fun {a} ha hthree => Erdos1135.ND.PositiveDensity.generalTarget_predecessors_positive_lower_density ha hthree
+theorem CollatzPredecessorDensity.nonconvergence_positive_lower_density_of_counterexample : (∃ n,
+    0 < n ∧ ¬Reaches n 1) →
+  HasPositiveLowerDensity nonconvergentStarts :=
+fun hbad => Erdos1135.ND.PositiveDensity.positive_nonconvergence_lower_density_of_counterexample hbad
+theorem CollatzPredecessorDensity.universal_reaches_one_of_arbitrarily_dense_convergence : ArbitrarilyDenseConvergence →
+  ∀ (n : ℕ), 0 < n → Reaches n 1 :=
+fun hstat => Erdos1135.ND.PositiveDensity.universal_reaches_one_of_arbitrarily_dense_convergence hstat
+'CollatzPredecessorDensity.predecessors_positive_lower_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzPredecessorDensity.nonconvergence_positive_lower_density_of_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzPredecessorDensity.universal_reaches_one_of_arbitrarily_dense_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PUBLIC_PROJECT_DECLARATIONS 4717
+AUDIT_EXIT=0
+(4,717 PUBLIC_DEPENDENCY lines omitted here; the full log has SHA-256 57c77da0d86e9f356e08ce2c859a9c9f88cb159290baa71c943bddf2ad7e8af3)

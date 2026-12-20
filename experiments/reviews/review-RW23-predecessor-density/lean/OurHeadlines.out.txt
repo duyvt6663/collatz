@@ -1,0 +1,35 @@
+Collatz.Terras.terrasEverett : Collatz.TerrasEverett
+Collatz.Dense.conjecture_of_arbitrarilyDense : Collatz.Dense.PredecessorsPositiveLowerDensity →
+  Collatz.ArbitrarilyDenseConvergence → Collatz.Conjecture
+Collatz.Records.typical_height_walk : ∀ (b : ℕ) (u : ℝ),
+  1 ≤ u →
+    ↑(Collatz.Records.failSomeRecordTest b (9 * b) u).card * Real.exp (2 * u) ≤
+        2 * ↑b * ((9 * ↑b + 1) ^ 3 * (9 * ↑b + 4)) * 2 ^ b ∧
+      ∀ x < 2 ^ b,
+        x ∉ Collatz.Records.failSomeRecordTest b (9 * b) u →
+          ∃ τ ≤ 9 * b,
+            Collatz.Records.IsRecord x τ ∧
+              ↑b - 400 * u ≤ Collatz.Records.height x τ ∧
+                Collatz.Records.height x τ ≤ ↑b ∧
+                  (∀ j ≤ τ,
+                      Collatz.Records.height x j ≤ ↑b ∧
+                        |Collatz.Records.height x j - Collatz.Records.drift * ↑j| ≤ 26 * √(↑b * u)) ∧
+                    ↑(Collatz.T₁^[τ] x) < 2 ^ (400 * u) + 3 * ↑b
+Collatz.Records.card_failSomeRecordTest_mul_exp_le : ∀ (b Lmax : ℕ) (u : ℝ),
+  0 ≤ u →
+    ↑(Collatz.Records.failSomeRecordTest b Lmax u).card * Real.exp (2 * u) ≤
+      2 * ↑b * ((↑Lmax + 1) ^ 3 * (↑Lmax + 4)) * 2 ^ b
+Collatz.MeanCriterion.conjecture_of_signedMean : Collatz.Dense.PredecessorsPositiveLowerDensity →
+  (∀ (ε : ℝ), 0 < ε → ∀ (B : ℕ), ∃ b ≥ B, Collatz.MeanCriterion.signedMean b (5 * b) ≤ ε * ↑b) → Collatz.Conjecture
+Collatz.Fourier.binary_input_of_certificate : Collatz.Fourier.W616Certificate →
+  ∃ C,
+    ∀ (n k : ℕ) (t : ℝ),
+      k ≤ n →
+        (∑ l ∈ Finset.range (2 ^ n),
+              ‖Collatz.Fourier.A (63 / 100) Collatz.Fourier.e n k ((↑l + t) / 2 ^ n)‖ ^ (47 / 16)) ^
+            (1 / (47 / 16)) ≤
+          C * (1022002 / 1000000) ^ (n / 20) * Collatz.Fourier.potential t
+'Collatz.Terras.terrasEverett' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Records.typical_height_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.MeanCriterion.conjecture_of_signedMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Fourier.binary_input_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

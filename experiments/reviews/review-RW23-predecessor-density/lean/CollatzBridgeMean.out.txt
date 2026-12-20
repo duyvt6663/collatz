@@ -1,0 +1,5 @@
+CollatzBridge.conjecture_of_signedMean : (∀ (ε : ℝ),
+    0 < ε → ∀ (B : ℕ), ∃ b ≥ B, Collatz.MeanCriterion.signedMean b (5 * b) ≤ ε * ↑b) →
+  Collatz.Conjecture
+'CollatzBridge.conjecture_of_signedMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Terras.terrasEverett' depends on axioms: [propext, Classical.choice, Quot.sound]

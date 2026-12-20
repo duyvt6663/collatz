@@ -1,0 +1,18 @@
+CollatzBridge.predecessorsPositiveLowerDensity : Collatz.Dense.PredecessorsPositiveLowerDensity
+CollatzBridge.conjecture_of_arbitrarilyDense : Collatz.ArbitrarilyDenseConvergence → Collatz.Conjecture
+CollatzBridge.conjecture_iff_arbitrarilyDense : Collatz.Conjecture ↔ Collatz.ArbitrarilyDenseConvergence
+def Collatz.Dense.PredecessorsPositiveLowerDensity : Prop :=
+∀ (a : ℕ),
+  0 < a →
+    ¬3 ∣ a →
+      ∃ c, 0 < c ∧ ∃ X₀, ∀ (X : ℕ), X₀ ≤ X → c * ↑X ≤ ↑{n ∈ Finset.range X | 0 < n ∧ ∃ k, Collatz.T^[k] n = a}.card
+def Collatz.ArbitrarilyDenseConvergence : Prop :=
+∀ (ε : ℝ), 0 < ε → ∀ (N : ℕ), ∃ X ≥ N, (1 - ε) * ↑X ≤ ↑{n ∈ Finset.range X | 0 < n ∧ Collatz.ReachesOne n}.card
+def Collatz.Conjecture : Prop :=
+∀ (n : ℕ), 0 < n → Collatz.ReachesOne n
+def Collatz.T : ℕ → ℕ :=
+fun n => if n % 2 = 0 then n / 2 else 3 * n + 1
+'CollatzBridge.predecessorsPositiveLowerDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBridge.conjecture_of_arbitrarilyDense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBridge.conjecture_iff_arbitrarilyDense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzBridge.conjecture_of_arbitrarilyDense_via_package' depends on axioms: [propext, Classical.choice, Quot.sound]

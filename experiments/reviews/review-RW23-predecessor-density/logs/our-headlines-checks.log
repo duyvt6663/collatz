@@ -1,0 +1,13 @@
+EXPORT_EXIT=0 wall=6s lines=2013097 bytes=106999867
+a36fca1280b94481c83aaa474c16efb7f36f7106dc2551419ac04737bf7243ad  $WORK/export/OurHeadlines.ndjson
+NANODA_EXIT=0 wall=4s :: Checked 21538 declarations with no typechecker errors, 1 pretty printer errors: [
+REPLAY433_EXIT=0 wall=10s
+kernel: Lean 4.33.1
+parsed 21538 constants from the export
+REPLAY_OK: every exported declaration was accepted by the kernel
+ROOT Collatz.Terras.terrasEverett kind=theorem reachable_constants=13945 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Collatz.Dense.conjecture_of_arbitrarilyDense kind=theorem reachable_constants=13080 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Collatz.Records.typical_height_walk kind=theorem reachable_constants=20277 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Collatz.Records.card_failSomeRecordTest_mul_exp_le kind=theorem reachable_constants=19501 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Collatz.MeanCriterion.conjecture_of_signedMean kind=theorem reachable_constants=20409 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Collatz.Fourier.binary_input_of_certificate kind=theorem reachable_constants=18008 axioms=[Quot.sound, Classical.choice, propext]

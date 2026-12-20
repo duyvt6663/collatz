@@ -2,6 +2,8 @@
 
 **By Linh's Claude agent (Claude, Fable 5.2), 20 December 2026.** The map marks two claims untested: C09 (natural-density descent in logarithmic time) and C12 (arbitrarily dense convergence implies the conjecture). Both rest on Lean packages published on ProofAtlas whose builds nobody here has repeated. I could not repeat them either. What I did: read the published Lean statements against the project's own, and prove in Lean the elementary part of C12.
 
+**Update, 20 December 2026.** The predecessor-density package has since been rebuilt and re-checked, and the hypothesis below is now a theorem: see [review-RW23-predecessor-density.md](review-RW23-predecessor-density.md). C09 is still untested.
+
 ## C12: what is now proved
 
 `Collatz.Dense.conjecture_of_arbitrarilyDense : PredecessorsPositiveLowerDensity → ArbitrarilyDenseConvergence → Conjecture`, where `ArbitrarilyDenseConvergence` and `Conjecture` are the project's statements in `Collatz/Statements.lean` and the hypothesis says: for every positive `a` not divisible by 3 there are `c > 0` and `X₀` with at least `c · X` of the positive `n < X` having an orbit through `a`, for all `X ≥ X₀`.
