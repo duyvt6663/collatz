@@ -114,3 +114,9 @@ this proof was not examined.
 [`scripts/README.md`](review-RW21-natural-density-log-time/scripts/README.md) lists the steps. They reuse the toolchain, the pinned packages and
 the tools of the RW23 review. The publisher's archive and the exports (about 520 MB each) are not stored
 here; their hashes are. In the logs and scripts the local working-folder path is written `$SCR`.
+
+## On the map
+
+Documents [W1480](https://research-crafter.com/p/collatz/docs/W1480) (this report) and [W1481](https://research-crafter.com/p/collatz/docs/W1481) (the Lean file); finding
+[N3230](https://research-crafter.com/p/collatz/map?step=N3230) under N2742. Claim C09 was then marked supported, with its conditions citing this
+check and its caveats.
