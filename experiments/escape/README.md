@@ -5,6 +5,10 @@ A positive start **escapes** if the shortcut orbit is unbounded. The test in
 to each destination at time $n$. Among all paths ending there, it keeps the largest
 weight. The sum through $3^n$ has limit zero exactly when no positive start escapes.
 
+## How this relates to the original conjecture
+
+[Start here for the full Collatz question](Full.md). The earlier escape test permits nontrivial cycles. If a path repeats before meeting a smaller start, the full test retains it as a counterexample witness. Lean proves that the resulting finite reciprocal sums converge to zero exactly when **every positive start reaches 1**. The proof leaves vanishing open.
+
 ## Lean verification
 
 Start with the [verification guide](Verification.md) and [Lean entry point](../../Collatz/Escape.lean).
@@ -30,7 +34,7 @@ one step on the second. Waiting for descent would take 173 steps.
 | Review route | Result and verification scope |
 | --- | --- |
 | [Selection and convergence](Comparison.md) | Lean verifies the finite criterion, the fixed corrected-height count, convergence even for varying cutoffs, and the factor-four bound between the two limits. |
-| [Ordinary comparisons](Comparison.md#3-a-finite-separation-condition) | Lean certifies the switch to least origin for $n\le71$, $x\ge4106$. [Separate exact computations](Comparison.md#4-covering-the-small-starts-by-exact-arithmetic) extend agreement to every $x$ through date 50,000 and every date for $x\le2^{31}$. |
+| [Ordinary comparisons](Comparison.md#3-a-finite-separation-condition) | Lean certifies the switch to least origin for $n\le71$, $x\ge4106$. [Separate exact computations](Comparison.md#4-covering-the-small-starts-by-exact-arithmetic) extend agreement to every $x$ through date 50,000 and every date for $x\le2^{31}$. [The follow-up](Directional.md) extends 50,000 to 79,470. [Larger ranges](Farey.md) distinguish the role of an external descent census. |
 | [Trace replay](Trace-check.md) | Among the first $2^{23}$ starts, 1,936,323 were eliminated sooner. The scan uses a shared table of visits. |
 | [Sharp diagonal tail](Diagonal-tail.md) | Written proof for review. The critical power is $0.949955527\ldots$ at the binary cutoff. The [lower construction](Diagonal-input.md) survives much longer searches from smaller starts. |
 
