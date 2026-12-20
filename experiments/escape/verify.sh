@@ -15,8 +15,9 @@ check_module() {
     }
     printf '%s\n' "$report"
     if [ "$module" = Collatz.Escape ]; then
-        count=$(printf '%s\n' "$report" | grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]')
-        test "$count" -eq 48
+        count=$(printf '%s\n' "$report" | grep -Ec \
+            '(depends on axioms: \[propext, (Classical\.choice, )?Quot\.sound\]|does not depend on any axioms)$')
+        test "$count" -eq 83
     fi
     leanchecker "$module"
     printf 'PASS  %s\n' "$module"
@@ -24,7 +25,8 @@ check_module() {
 
 check_module Collatz.EscapeBlocks
 for name in Bands Score Fibers Tail Rows Variation Charges Certificate Capture \
-    Winners Persistent Lifetime Atoms Turnover Shift Trajectory Offset Components; do
+    Winners Persistent Lifetime Atoms Turnover Shift Trajectory Offset Components \
+    Witness Rivals Best Height Diagonal Trace Origin FreshScore Separation Calibration MassBridge Example; do
     check_module "Collatz.Escape.$name"
 done
 check_module Collatz.Escape

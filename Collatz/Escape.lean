@@ -3,6 +3,9 @@ import Collatz.Escape.Certificate
 import Collatz.Escape.Charges
 import Collatz.Escape.Turnover
 import Collatz.Escape.Components
+import Collatz.Escape.Calibration
+import Collatz.Escape.MassBridge
+import Collatz.Escape.Example
 
 /-!
 # Escape tests for the shortcut Collatz map
@@ -60,3 +63,38 @@ the conventions for integer iterates and the remaining open problems.
 #print axioms Collatz.Escape.components_lower
 #print axioms Collatz.Escape.selector_offset
 #print axioms Collatz.Escape.selector_lower
+#print axioms Collatz.Escape.strongest_canon_exists
+#print axioms Collatz.Escape.strongest_strict
+#print axioms Collatz.Escape.fast_iff_escape
+#print axioms Collatz.Escape.competes_anti
+#print axioms Collatz.Escape.competes_iff_bounded
+#print axioms Collatz.Escape.best_exists
+#print axioms Collatz.Escape.best_unique
+#print axioms Collatz.Escape.retained_stable
+#print axioms Collatz.Escape.retainedMass_limit
+#print axioms Collatz.Escape.retained_all_iff
+#print axioms Collatz.Escape.retained_eq_checked
+#print axioms Collatz.Escape.diagonal_limit
+#print axioms Collatz.Escape.diagonal_zero_iff
+#print axioms Collatz.Escape.binary_limit
+#print axioms Collatz.Escape.linear_limit
+#print axioms Collatz.Escape.root_exists
+#print axioms Collatz.Escape.remaining_stable
+#print axioms Collatz.Escape.trace_iff
+#print axioms Collatz.Escape.trace_all_iff
+#print axioms Collatz.Escape.root_iff_firstOrigin
+#print axioms Collatz.Escape.firstOrigin_clear
+#print axioms Collatz.Escape.fresh_score_three
+#print axioms Collatz.Escape.competes_iff_firstOrigin
+#print axioms Collatz.Escape.trace_sandwich
+#print axioms Collatz.Escape.separated_of_neighbors
+#print axioms Collatz.Escape.separated_71_iff
+#print axioms Collatz.Escape.competes_iff_firstOrigin_71
+#print axioms Collatz.Escape.bestScore_root
+#print axioms Collatz.Escape.rootMass_bound
+#print axioms Collatz.Escape.four_best_le
+#print axioms Collatz.Escape.meeting_381727
+#print axioms Collatz.Escape.not_clear_381727
+#print axioms Collatz.Escape.first_descent_381727
+#print axioms Collatz.Escape.empty_4105
+#print axioms Collatz.Escape.bounded_4105
