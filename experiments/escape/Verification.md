@@ -2,7 +2,7 @@
 
 The full inverse sum converges. **Its limit is zero if and only if every positive Collatz orbit is bounded.** Lean checks both statements and a moving-set version of the test. The problem of proving the limit zero remains open. Boundedness alone would also leave nontrivial cycles to exclude.
 
-The starting point is [N2782, `1–4](https://research-crafter.com/p/collatz/map?step=N2782). The proof below uses a different estimate for the contribution from large starts. It does not require a verification floor, an assumed distribution of parities or the fractional-grid argument.
+The starting point is [N2782, sections 1–4](https://research-crafter.com/p/collatz/map?step=N2782). The proof below uses a different estimate for the contribution from large starts. It does not require a verification floor, an assumed distribution of parities or the fractional-grid argument.
 
 ## 1. Which sum is checked?
 
@@ -74,7 +74,7 @@ $$
  U_j=Q_{76j}^{[2^{38j}]}+E_j.
 $$
 
-It dominates every $Q_m$ for $m\ge76j$ and has the same limit. For any positive integer $B$, **one** index $j$ with $2^{266}B U_j<1$ would exclude unbounded trajectories from all starts through $B$, since $2^{-266}\le e^{-184}$. The theorem `certificates_iff` says that the existence of such an index for every $B$ is equivalent to `NoDivergentOrbits`. It does not produce the indices. The very large cutoffs make this a theoretical criterion.
+It dominates every $Q_m$ for $m\ge76j$ and has the same limit. For any positive integer $B$, **one** index $j$ with $2^{266}B U_j<1$ would exclude unbounded trajectories from all starts through $B$, since $2^{-266}\le e^{-184}$. The theorem `certificates_iff` says that the existence of such an index for every $B$ is equivalent to `NoDivergentOrbits`. It does not produce the indices. Even at $B=1$, the error term alone prevents success before $j=357$, since $2^{266}552(75/128)^{356}\ge1$. At the first possible index the cutoff is already $2^{13566}$. Direct enumeration is impractical.
 
 ## Scope and replay
 
