@@ -142,3 +142,10 @@ versions are in [`VERSIONS.txt`](review-RW23-predecessor-density/VERSIONS.txt) a
 and of the exports in [`INPUTS.sha256`](review-RW23-predecessor-density/INPUTS.sha256). The publisher's
 archives and the exports (about 300 MB each) are not stored here. In the logs and scripts the local
 working-folder path is written `$WORK`.
+
+## On the map
+
+Documents [W1478](https://research-crafter.com/p/collatz/docs/W1478) (this report) and
+[W1479](https://research-crafter.com/p/collatz/docs/W1479) (the two Lean files); finding
+[N3190](https://research-crafter.com/p/collatz/map?step=N3190) under N2742. The status label of claim C12 was
+left as it was.
