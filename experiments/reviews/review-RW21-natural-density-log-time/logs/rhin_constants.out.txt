@@ -1,0 +1,8 @@
+K = 1: log2(scaleFactor) = 1015.3 (terms 159.2, 1015.3); final factor 1/(2*scaleFactor) = 10^-305.9
+K = 1: scaleFactor = 4.3395e+305 -> bound |L| >= 1.152e-306 * H^-13.3 for H >= 2
+lcm(1..n) <= 3^n checked exactly at all 78250 prime powers below 993300 (so for every n < 993300): violations = [], 5s
+largest ratio log(lcm)/log(3^n) for n >= 100: 0.94558 at n = 113
+package's own K ~ lcm(1..993299): about 10^431215; then log2(1/factor) ~ 2.006e+07 bits
+one-cycle argument, Rhin's printed bound (factor 1): odd steps k at most about 98
+one-cycle argument, this proof with K = 1: odd steps k at most about 1,162
+one-cycle argument, this proof with the package's K: odd steps k at most about 20,055,846

@@ -1,0 +1,30 @@
+RhinExplicit.linearForm_lower : ∀ (K : ℕ),
+  0 < K →
+    (∀ (N : ℕ), rangeLCM N ≤ K * 3 ^ N) →
+      ∀ (u₀ u₁ u₂ : ℤ),
+        2 ≤ linearFormHeight u₁ u₂ →
+          1 / (2 * RhinExplicit.scaleFactor K) * (↑(linearFormHeight u₁ u₂)).rpow (-(133 / 10)) ≤ |linearForm u₀ u₁ u₂|
+RhinExplicit.linearForm_lower_unconditional : ∀ (u₀ u₁ u₂ : ℤ),
+  2 ≤ linearFormHeight u₁ u₂ →
+    1 / (2 * RhinExplicit.scaleFactor (1 + ∑ i ∈ Finset.range 993300, rangeLCM i)) *
+        (↑(linearFormHeight u₁ u₂)).rpow (-(133 / 10)) ≤
+      |linearForm u₀ u₁ u₂|
+RhinExplicit.linearForm_lower_of_hanson : (∀ (N : ℕ), rangeLCM N ≤ 3 ^ N) →
+  ∀ (u₀ u₁ u₂ : ℤ),
+    2 ≤ linearFormHeight u₁ u₂ →
+      1 / (2 * 10 ^ 306) * (↑(linearFormHeight u₁ u₂)).rpow (-(133 / 10)) ≤ |linearForm u₀ u₁ u₂|
+RhinExplicit.two_log_lower : ∀ (K : ℕ),
+  0 < K →
+    (∀ (N : ℕ), rangeLCM N ≤ K * 3 ^ N) →
+      ∀ (a b : ℤ),
+        2 ≤ max a.natAbs b.natAbs →
+          1 / (2 * RhinExplicit.scaleFactor K) * (↑(max a.natAbs b.natAbs)).rpow (-(133 / 10)) ≤
+            |↑a * Real.log 2 + ↑b * Real.log 3|
+def RhinExplicit.scaleFactor : ℕ → ℝ :=
+fun K =>
+  max (1296 * ↑K * (12 ^ 7) ^ 2 * (72 ^ 2) ^ 8)
+    (1296 * ↑K * (12 ^ 7) ^ 2 * 72 ^ 2 * (2 * (2592000 * ↑K * (12 ^ 7) ^ 2)) ^ 13)
+'RhinExplicit.linearForm_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RhinExplicit.linearForm_lower_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RhinExplicit.linearForm_lower_of_hanson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RhinExplicit.two_log_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

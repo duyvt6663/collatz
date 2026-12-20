@@ -1,0 +1,10 @@
+[rhin-explicit] EXPORT_EXIT=0 wall=11s lines=5259356 bytes=284043248 sha256=5048726d1f41d80def827498ca058b63d65f4ce7c0b32fb2ca77fa1721d4c77d
+[rhin-explicit] NANODA_EXIT=0 wall=12s :: Checked 44264 declarations with no typechecker errors, 1 pretty printer errors: [
+[rhin-explicit] REPLAY433_EXIT=0 wall=30s
+kernel: Lean 4.33.1
+parsed 44264 constants from the export
+REPLAY_OK: every exported declaration was accepted by the kernel
+ROOT RhinExplicit.linearForm_lower kind=theorem reachable_constants=43041 axioms=[Quot.sound, Classical.choice, propext]
+ROOT RhinExplicit.linearForm_lower_unconditional kind=theorem reachable_constants=43628 axioms=[Quot.sound, Classical.choice, propext]
+ROOT RhinExplicit.linearForm_lower_of_hanson kind=theorem reachable_constants=43045 axioms=[Quot.sound, Classical.choice, propext]
+ROOT RhinExplicit.two_log_lower kind=theorem reachable_constants=43043 axioms=[Quot.sound, Classical.choice, propext]

@@ -106,8 +106,25 @@ The package contains a 6,468-line Lean proof of a Rhin-type bound, `literalRhinL
 `|u₀ + u₁ log 2 + u₂ log 3| ≥ factor · H^(-13.3)`, with the factor and the threshold existential. It is among
 the declarations both kernels accepted. Gap G03 on the map says this kind of input is not formalized. The
 explicit uniform form, Rhin's printed equation (7), is stated in the package as a proposition
-(`PrintedUniformBound`) and not proved; that is the form cycle exclusion needs. Whether it can be reached from
-this proof was not examined.
+(`PrintedUniformBound`) and not proved; that is the form cycle exclusion needs.
+
+**Followed up the same day.** The proof is constructive, and
+[`RhinExplicit.lean`](review-RW21-natural-density-log-time/lean/RhinExplicit.lean) states what it establishes with every constant visible:
+
+- `linearForm_lower`: for any `K` with `lcm(1..N) ≤ K · 3^N` for all `N`, the bound holds for every height
+  `H ≥ 2` with factor `1 / (2 · S(K))`, where `S(K)` is written out in the file.
+- `linearForm_lower_unconditional`: the same with no hypothesis, for the `K` the package's own lcm argument
+  yields, `1 + Σ lcm(1..i)` over `i < 993300`, about `10^431215`. Explicit, and astronomically weak.
+- `linearForm_lower_of_hanson`: if `lcm(1..N) ≤ 3^N` for all `N`, the factor is `1 / (2 · 10^306)`. That
+  hypothesis is Hanson's theorem (1972) and is **not proved here**. Below 993300 it was checked numerically
+  outside Lean ([script](review-RW21-natural-density-log-time/scripts/rhin_constants.py), [output](review-RW21-natural-density-log-time/logs/rhin_constants.out.txt)).
+- `two_log_lower`: the case `|a log 2 + b log 3|`.
+
+The four theorems, exported with all 44,264 dependencies, are accepted by nanoda and by the Lean v4.33.1
+kernel, standard axioms only ([log](review-RW21-natural-density-log-time/logs/rhin-explicit-replay.log)). The last step of the argument is
+written out in the file; the rest uses the package's lemmas by name. Rhin's printed equation (7), with factor
+1, is still not proved, and no cycle statement is derived. The same script estimates what the constants would
+allow in the classical one-cycle argument; those numbers are computed outside Lean.
 
 ## 8. Reproduce
 
@@ -119,4 +136,5 @@ here; their hashes are. In the logs and scripts the local working-folder path is
 
 Documents [W1480](https://research-crafter.com/p/collatz/docs/W1480) (this report) and [W1481](https://research-crafter.com/p/collatz/docs/W1481) (the Lean file); finding
 [N3230](https://research-crafter.com/p/collatz/map?step=N3230) under N2742. Claim C09 was then marked supported, with its conditions citing this
-check and its caveats.
+check and its caveats. For section 7: document [W1482](https://research-crafter.com/p/collatz/docs/W1482) and finding
+[N3325](https://research-crafter.com/p/collatz/map?step=N3325).

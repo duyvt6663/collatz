@@ -4,3 +4,4 @@
 16e7ae79943d8a8ec1d04b3bac60f157c6d4133c45312c57376afcf8aad5caa1  export of the two public theorems, 64,876 declarations (521,839,016 bytes)
 bde65da87e8a581ff3d43def75c75e159fad0f54c4cb309fa61d7def0dddfb7a  export of the bridge theorem, 64,865 declarations
 f2e16f430ad2023142a743f5408e3c805ff2ec052e8871e4ad397852d302f84e  export of the control (the conjecture stated with sorry), 1,466 declarations
+5048726d1f41d80def827498ca058b63d65f4ce7c0b32fb2ca77fa1721d4c77d  export of the four RhinExplicit theorems, 44,264 declarations (284,043,248 bytes)

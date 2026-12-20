@@ -15,3 +15,7 @@ for this one. In the copies here the local path is written `$SCR`; nothing else 
    runs are in `../logs/export-and-replay.log`.
 
 Tool versions are in the RW23 review's `VERSIONS.txt`.
+5. `../lean/RhinExplicit.lean` is compiled and exported the same way as the bridge (module `RhinExplicit`,
+   tag `rhin-explicit`). Compile it under a time limit: an earlier draft that named the large lcm prefactor as
+   a closed definition made Lean's kernel try to evaluate it. `rhin_constants.py` sizes the constants and tests
+   `lcm(1..n) ≤ 3^n` below 993300 with exact integers; it needs only Python.

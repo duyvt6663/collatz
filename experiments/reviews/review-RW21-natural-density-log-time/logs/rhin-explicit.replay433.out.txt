@@ -1,0 +1,7 @@
+kernel: Lean 4.33.1
+parsed 44264 constants from the export
+REPLAY_OK: every exported declaration was accepted by the kernel
+ROOT RhinExplicit.linearForm_lower kind=theorem reachable_constants=43041 axioms=[Quot.sound, Classical.choice, propext]
+ROOT RhinExplicit.linearForm_lower_unconditional kind=theorem reachable_constants=43628 axioms=[Quot.sound, Classical.choice, propext]
+ROOT RhinExplicit.linearForm_lower_of_hanson kind=theorem reachable_constants=43045 axioms=[Quot.sound, Classical.choice, propext]
+ROOT RhinExplicit.two_log_lower kind=theorem reachable_constants=43043 axioms=[Quot.sound, Classical.choice, propext]
