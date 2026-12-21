@@ -44,6 +44,14 @@ The answer is yes for a class of symbolic words. There is still no proof that ev
 * [Exact thresholds](Calibration.md) and [ordering](Terminal.md). A single later integer endpoint determines every earlier jump decision on every restart. Four final jump dates in a row are impossible. Three require BABA at the launches and BBBA at the final jumps.
 * [Finite limits of the test](BeyondWindow.md). Any prescribed past ending at a restart admits ordinary integer examples that continue arbitrarily far past all the past readings' windows and then stop. The starting value changes with the requested length.
 
+## Can an irregular survivor avoid repetition?
+
+A fixed integer forces exact equalities between weighted sums, even when no long row pattern repeats. The [overview and proof](Irregular.md) connect these results to [N4259](https://research-crafter.com/p/collatz/map?step=N4259).
+
+* **Lean.** At sufficiently large depths, more than $3^n$ choices with coefficients zero through four give the same sum. The [one-fifth test](Relaunch/Irregular.lean) characterizes survival by counting small positive residues under a fixed height budget, allowing unrelated words at different depths. [Sharp examples](Sharp.md) show what can go wrong one choice below the recovery threshold.
+* **Written proof.** Two sums with coefficients through eight can be made equal with the [least possible positive slope difference](Unit.md). That difference recovers the initial integer. [Eight is sharp](UnitSharp.md) on finite integer orbits.
+* **Patterns of rows.** Lean proves [forced short matches in both directions](ForcedMatches.md) and [a congruence for an adjacent exchange](Swap.md). The [bound on the union of approximate copies](Copies.md), [minimum possible repeat ratio](Minimum.md) and [delayed integer examples](DelayedMinimum.md) are written arguments. They quantify the limits of using matching alone.
+
 ## What remains to prove
 
 For a given survivor, every restarted jump would have $27W_t\le21mX$. The challenge is to force even **one** violation on its own row sequence, or derive a different contradiction using that the same integer must realize every prefix. The two-date rule is a necessary condition. It does not imply that such a violation occurs. A proof based only on the change of reading for arbitrary finite words would miss precisely the fixed-integer requirement.
@@ -57,4 +65,4 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 37 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 13 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 47 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 20 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.

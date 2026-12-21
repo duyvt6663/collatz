@@ -6,6 +6,9 @@ import Relaunch.Beyond
 import Relaunch.Terminal
 import Relaunch.AllDigits
 import Relaunch.BeyondSuffix
+import Relaunch.Irregular
+import Relaunch.ForcedMatches
+import Relaunch.Swap
 
 open Collatz.RestartStudy
 
@@ -38,3 +41,12 @@ open Collatz.RestartStudy
 #print axioms Path.match_deadline
 #print axioms Path.past_pair
 #print axioms Reads.no_long_match
+
+#print axioms Packet.exponential_fiber
+#print axioms Packet.Dense.coordinate
+#print axioms Packet.Dense.recover
+#print axioms Packet.survivor_iff_packets
+#print axioms Weighted.finite_forced
+#print axioms Weighted.forced
+#print axioms Weighted.SwapAt.exact
+#print axioms Weighted.SwapAt.power_order
