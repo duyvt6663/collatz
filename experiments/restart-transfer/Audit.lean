@@ -33,6 +33,7 @@ import Relaunch.Interval
 import Relaunch.ShortReversal
 import Relaunch.MinimumRecord
 import Relaunch.VisitCharge
+import Relaunch.FirstCancellation
 
 open Collatz.RestartStudy
 
@@ -261,3 +262,14 @@ open Collatz.RestartStudy
 #print axioms VisitCharge.charge
 #print axioms VisitCharge.absorb
 #print axioms VisitCharge.compressed
+
+#print axioms FirstCancellation.parents
+#print axioms FirstCancellation.evolve
+#print axioms FirstCancellation.divide
+#print axioms FirstCancellation.opposite
+#print axioms FirstCancellation.outside
+#print axioms FirstCancellation.at_four
+#print axioms FirstCancellation.accumulated
+#print axioms FirstCancellation.symmetric
+#print axioms FirstCancellation.largest
+#print axioms FirstCancellation.all_dates
