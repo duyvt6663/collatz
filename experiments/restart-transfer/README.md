@@ -35,17 +35,172 @@ Restart at offset $d$ just after BA or take $d=0$. The new reading begins again 
 
 [Long gaps](LongGap.md) force many jumps before the next return. [Closely spaced returns](Simultaneous.md) force many jumps at a single physical date and give disjoint ternary witnesses. Both results apply to one hypothetical survivor. The third result shows why simply increasing either finite count does not establish the first result's unboundedness hypothesis.
 
+## Can the two-date window be violated?
+
+The answer is yes for a class of symbolic words. There is still no proof that every permanent candidate lies in that class. These results follow up [N4214](https://research-crafter.com/p/collatz/map?step=N4214).
+
+* [An explicit forced jump](Beyond.md). If the same $L$ rows start at $a<b$ and $2^{b+L}\ge5376 X\,3^b$, the reading must jump strictly after both dates predicted for the proposed start. A sharper width test also transfers such a jump from a restart to the original branch. [Lean proofs](Relaunch/Beyond.lean).
+* [Separated periodic stretches](Pieces.md). For any fixed number of short-period intervals, coverage above $2-2\log_3 2$ by a fixed positive margin on $[d,2d)$ forces a late jump at every sufficiently large such $d$. This is a written application of the Subspace Theorem.
+* [Exact thresholds](Calibration.md) and [ordering](Terminal.md). A single later integer endpoint determines every earlier jump decision on every restart. Four final jump dates in a row are impossible. Three require BABA at the launches and BBBA at the final jumps.
+* [Finite limits of the test](BeyondWindow.md). Any prescribed past ending at a restart admits ordinary integer examples that continue arbitrarily far past all the past readings' windows and then stop. The starting value changes with the requested length.
+
+## Can an irregular survivor avoid repetition?
+
+A fixed integer forces exact equalities between weighted sums, even when no long row pattern repeats. The [overview and proof](Irregular.md) connect these results to [N4259](https://research-crafter.com/p/collatz/map?step=N4259).
+
+* **Lean.** At sufficiently large depths, more than $3^n$ choices with coefficients zero through four give the same sum. The [one-fifth test](Relaunch/Irregular.lean) characterizes survival by counting small positive residues under a fixed height budget, allowing unrelated words at different depths. [Sharp examples](Sharp.md) show what can go wrong one choice below the recovery threshold.
+* **Written proof.** Two sums with coefficients through eight can be made equal with the [least possible positive slope difference](Unit.md). That difference recovers the initial integer. [Eight is sharp](UnitSharp.md) on finite integer orbits.
+* **Patterns of rows.** Lean proves [forced short matches in both directions](ForcedMatches.md) and [a congruence for an adjacent exchange](Swap.md). The [bound on the union of approximate copies](Copies.md), [minimum possible repeat ratio](Minimum.md) and [delayed integer examples](DelayedMinimum.md) are written arguments. They quantify the limits of using matching alone.
+
+## How far does the one-fifth test go?
+
+[The fixed-budget reduction](Fifth.md) removes the choice of moduli and row words. It also replaces the count at a fractional start by the existence of one reflected pair. For the universal question, a single failed length per budget would suffice. Lean proves these statements and excludes every budget through 174,764 at lengths of at least 29 rows.
+
+The [large computation](Records.md) and [score bound](Quantile.md) exclude all budgets up to 867,009,359,805,755,653,987,963 at 109 rows and beyond. At the top of this range a 108-row example passes. The large bound depends on the computation. The [one-seventh analysis](Stability.md) classifies additional near-passing examples.
+
+## Must one budget fail at some depth?
+
+[The moving interval criterion](Bands.md) reformulates [N4337](https://research-crafter.com/p/collatz/map?step=N4337). Count just the starts $x\equiv9\pmod{18}$ completing $n$ ordinary rows, ignoring all smaller starts up to $K$. The depth may depend on $K$.
+
+* **In Lean**, it suffices to have zero such starts in $(K,K^2]$ for arbitrarily large $K$. The [closed real interval test](Half.md) is also equivalent. Its written weighted length formula counts a single start even when the corresponding interval is exponentially small.
+* **On paper**, even a fixed upper bound on the count in $(K,K^{8/5}]$ for arbitrarily large $K$ suffices by the Subspace Theorem. [Restrictions on repeated digits](Algebraic.md) include stronger conclusions conditional on algebraicity of the real limit.
+* **Limits of specific approaches.** See [finite rational substitutions](Rigidity.md), [local ranks](LocalRanks.md) with [any finite list of primes](OtherPrimes.md), and [two counterexamples to intermediate claims about real sums](RealLimit.md). Each note separates its Lean checks from the written arguments.
+
+## Counting returns in $(K,K^{8/5}]$
+
+[The finite counts and proof guide](Counts.md) address [N4364](https://research-crafter.com/p/collatz/map?step=N4364). Lean proves a lower bound on how deep the test must go and an upper bound from binary prefix counts. The [forward](Fourier.md) and [backward](Reverse.md) written arguments save a small positive power over the corresponding prefix estimates. The bounds still grow with $K$.
+
+On one permanent path the returns must fit [one list obtained from the last return](Weights.md). Even ignoring a short interval, that list must contain increasingly many live entries. There is also an [explicit bound on the number of exceptional scales](Quantitative.md) for any fixed number of returns.
+
+## How many entries can survive on one list?
+
+[The anchored counts](AnchorLists.md) follow up [N4393](https://research-crafter.com/p/collatz/map?step=N4393). Keeping only entries that actually reach the anchor gives a single chain with $O(\log K)$ returns. The rounded list may contain $O((\log K)^2)$ entries. Both orders are attained at every fixed depth coefficient below $1.574598\ldots$ times $\log_2 K$, even after removing one interval of multiplicative width $K^{3/320}$. All constructed examples eventually stop.
+
+* [Genuine predecessors](Predictions.md) give a stricter ceiling and show why a uniform bound on prediction errors alone could exclude one survivor. [Long runs](Heavy.md) give a separate estimate on the rounded list.
+* [Ordinary Collatz predecessors](Inverse.md) explain how these chains appear among the first records in an unrestricted inverse search and exactly when a later record can first improve on them.
+* Lean checks the [chain bound](Relaunch/ChainCap.lean), [prescribed histories and stopping times](Relaunch/Past.lean), [block identities](Relaunch/Blocks.lean) and [rounded grid entries](Relaunch/Grid.lean). The asymptotic estimates and unrestricted comparison are written proofs.
+
+## Which failures would the short list miss?
+
+[Ordinary failures in a short interval](Local.md) uses [N4410](https://research-crafter.com/p/collatz/map?step=N4410) to return to the full conjecture. Even one failure would force at least a constant times $K^{4/5}$ failures among $4x-5$ with $K<x\le(1+\epsilon)K$ and $x\equiv9\bmod18$, for every sufficiently large $K$. We may specify any fixed initial word beginning with A and require that the partial rule stop immediately afterwards. This includes the possibility of a nontrivial cycle. The written proof cites N4410 separately and does not assume that ordinary Collatz stops when the partial rule does.
+
+## Can the number of ordinary failures in 535 mod 576 be bounded?
+
+[The first-entry test](Fast.md) follows up [N4435](https://research-crafter.com/p/collatz/map?step=N4435) and concerns **ordinary Collatz**, including cycles. Count starts $535\bmod576$ in $(Y,(1+\epsilon)Y]$ for fixed $0<\epsilon\le1$. Write $L=\log_2 Y$ and use the shortcut map.
+
+| First visit to a value at most $\lceil L\rceil$ | What the proof gives |
+|---|---|
+| By $1.98L$ | At most $O(Y^{0.79998})$ starts, counting all outcomes |
+| After $1.98L$ and by $3.17L$ | One failure would force $\gg Y^{0.801511\ldots}$ failures here |
+
+The [updated second-window bounds](Crossings.md) give $O(Y^{0.9937})$ for all arrivals through $3.17L$. [A larger integer certificate](Boundary.md) gives $O(Y^{0.79991015})$ through $1.99L$ and forces $\gg Y^{0.805614\ldots}$ failures after $2.009L$ and by $3.17L$ if even one failure exists.
+
+**One date now suffices.** In $(Y,2Y]$, fix any one integer $t$ from $2.03L$ through $3.17L$, for instance $\lceil2.03L\rceil$. The [exact-date test](ExactDate.md) prescribes a single odd count and a band of landing values before seeing any trajectories. Every allowed landing value prime to three has $\gg(Y/\lceil L\rceil)^{0.8001}$ starts with that exact first-entry date and odd count. A single permanent failure forces failed labels in the band, so an upper bound of $O(Y^{4/5})$ on failures in this test for arbitrarily large $Y$ would prove Collatz.
+
+* [Controlling every odd step](Clock.md) proves the predecessor estimate, with [integer verification](check_clock.py) over 398 intervals. [Lean](Relaunch/Arrival.lean) checks the four-odd adjustment and the exact concatenation identities. The analytic argument is written.
+* [Counting by time remaining after entry](Excursions.md) gives an independent approach to many labels and permits a larger cutoff $H=Y^{1/384}$ in the time-window test.
+
+The missing upper bound in the second row concerns failures only. Even $O(Y^{4/5})$ there for arbitrarily large $Y$ would suffice. The [five integer certificates](Pressure.md) also give other time windows. [Adding many targets](Incoming.md) keeps their contributions separate with a long step that identifies the target.
+
+* [A list of order exactly $Y^{4/5}$](Pruned.md) carries the failure proportion of a smaller interval. [N3190](https://research-crafter.com/p/collatz/map?step=N3190) supplies the positive-density theorem used for the implication from one permanent failure. The time-window proof above is independent of this external input.
+* [An obstruction to early comparisons](Comparison.md) and [its consequences for failures](Resistant.md) describe what a proof by matching smaller members of this same residue class would still need.
+* [A common time shift](Lifts.md) transfers signed sibling comparisons into this class. The arithmetic transfer is unconditional. The application uses Solver 4 and Solver 8's comparison framework.
+
+Lean verifies [finite weighted inequalities and exponent comparisons](Relaunch/Cutoff.lean) and [the alignment identities](Relaunch/Lifts.lean). The large finite checks use a [standalone integer verifier](check_pressure.py) with [C++17](pressure.cpp). The asymptotic proofs are written.
+
+## Which neighboring disagreements still matter?
+
+[The original test](LandingPairs.md) uses heights $H=\lceil q^{200/89}\rceil$ for convergent denominators of $\log_2 3$ and compares consecutive integers prime to three in a fixed band $[aH,bH]$ with $1/2<a<b\le1$. A disagreement means exactly one trajectory never reaches one. The full upper bound remains open.
+
+* [A partial upper bound](Exchange.md) gives $O(H^{0.44495})$ for two classes where the odd counts stay close or where the pair spends little time outside four specified states. Split gaps of two at their middle integer when applying this bound. Counting unresolved meetings through $1.55\log_2 H$ still leaves $\gg H^{0.447}$ pairs.
+* [A stronger necessary condition](Smoothing.md) shows that a single failure forces $\gg H^{0.445+\eta}$ disagreements **of each orientation** for some absolute $\eta>0$. Thus even $O(H^{0.445})$ of one orientation along a subsequence would suffice. [Lean](Relaunch/Neighbors.lean) checks the rounding, divisibility, contraction and signed variation algebra.
+* [An obstruction to the finite test](FiniteNeighbors.md) gives many fast centers with two slower neighbors. A time difference up to $0.89\log_2 H$ cannot separate permanent failures reliably enough for the proposed count.
+* [A different sufficient bound across scales](AcrossScales.md) would require only $O(H/(\sqrt{\log H}(\log\log H)^{1+\epsilon}))$ switches for all large $H$, even counting only pairs with one sustained lead in odd inputs. This argument uses the predecessor-density and affine meeting estimates cited there. The remaining upper estimate is open.
+
+These are written arguments for independent review. The three new finite checks cover [the four states](check_exchange.py), [merger packets and inverse costs](check_smoothing.py) and [neighbor triples](check_finite_neighbors.py).
+
+## Can a sustained lead give a permanent disagreement?
+
+[The N4804 test](AcrossScales.md) counts eligible pairs $x,x+2$ in a fixed band at all large heights $H$. Put $n=\lfloor\log_2 H\rfloor$. The target is $O(H/(\sqrt n(\log n)^{1+\epsilon}))$ actual switches. The following results narrow this question. The target for all remaining switches is open.
+
+* [One residue](OneResidue.md) suffices, $x\equiv128\bmod384$. An alternative test counts only odd $u$ where $u$ reaches one and $3u$ never does. The [affine identities](check_one_residue.py) are exact. The implication for Collatz uses N4804's density and meeting inputs.
+* [A lead through the last bit](TerminalLead.md) bounds the switches that approach a tie even at the end, or match a prescribed earlier prediction too closely. This uses N3330.
+* [Prescribing both signs](LeadSigns.md) allows separate choices of leader and failed arm, with a minimum over ternary classes for each low binary word. This is conditional on Solver 4's signed comparison and its supporting estimates.
+* [A deadline obstruction](LongSeparation.md) shows why counting pairs that have yet to meet can overestimate permanent switches even past $n/(1-\tfrac12\log_2 3)$ steps. The precise long deadline uses N3169. There is also a shorter elementary version and a [finite checker](check_long_separation.py).
+* [A table of first entries](LandingTable.md) reduces status comparisons to a polynomial in $n$ using the meeting bound, or to $n^{o(1)}$ pairs with the additional seed estimate N3169. Construction costs more than reading the list. [Lean](Relaunch/Lead.lean) checks the finite label transfer and rounding bounds. Separate tests check [all cuts of small tables](check_landing_table.py) and [grouping by exact futures](check_lead_groups.py).
+
+The asymptotic arguments are written for independent review. The estimates with separate inputs specify their scope individually.
+
+## Can odd $u$ reach one while $3u$ never does?
+
+[The N4847 test](OneResidue.md) asks for an upper bound on disagreements in this direction for $2^j\le u<2^{j+1}$. The general bound remains open. Three approaches target even one permanent failure.
+
+* [Direct descent](TripleDescent.md) gives a positive witness $u\equiv1\bmod4$ with $3u\le2x+1$ from any failure $x$. [Lean](Relaunch/Tripling.lean) proves this and the equivalence with Collatz without additional hypotheses. The written proof counts possible **first** witnesses and separately transfers the weighted test to this progression via [exact affine identities](check_triple_descent.py).
+* [One class per tile](TileChoice.md) is the strongest local selection result. On the N4463 assumptions one may pick a single binary and ternary class separately in each tile, even after seeing the outcomes. A simple instance has $u\equiv1\bmod 2^h$ for $h$ proportional to $j$ and ends the prescribed prefix at $X,3^{p+1}X-1$ with $p$ proportional to $\sqrt j$. The [checker](check_tile_choice.py) verifies finite examples of the affine formulas and the averaging identity.
+* [Sparse progressions](TriplingWords.md) use $u\equiv-5\bmod 2^r$, $\sqrt j\le r\le2\sqrt j$, $3\mid r$, for $2^j\le u<2^{j+1}$. Under N4463 and its inputs, it suffices to save a factor $(\log j)^{1+\delta}$ in the proportion for a positive fraction of these lengths, on just one ternary class per length. Lean checks the prefix counts and [an exact checker](check_tripling_words.py) tests the polynomial extrapolation.
+
+Four additional written arguments study the surviving disagreements. [Harmonic balance](TriplingBalance.md) controls class-by-class differences of the two exact first-entry distributions. [Smooth windows](SmoothTripling.md) give a common law to any fixed inverse power of $j$. [Chains](LandingChains.md) put most switches on long simple paths of actual entries. [Predecessor trees](TriplingTrees.md) give large collections with one parity exchange and even [simultaneous preservation of both futures](check_tripling_trees.py). These estimates use the stated map inputs. An upper bound on how many switches can have all this structure is still needed.
+
+## How often can $X$ succeed while $3^G X-1$ fails?
+
+[The N4953 endpoints](TileChoice.md) have $G=p+1$ of order $\sqrt j$. The upper bound for permanent failure remains open.
+
+* [Exact endpoints and least failure](FirstEndpoint.md). The first gap-two witness $X$ corresponds exactly to the least failure $4X-1$. Both $9X-1$ and $27X-1$ would fail. [Lean](Relaunch/Endpoint.lean) verifies the exact lift for every $p$, the least witness and the finite cutoff through $4H+2$.
+* [A gap-four descent](EndpointDescent.md) gives an unconditional alternative using $81X-1$ on indices prime to three. The [affine certificate](check_endpoint.py) checks all 768 progressions.
+* [Simultaneous mergers](AffineFamilies.md) bound the probability of differing labels in whole families. Combining this with [runs along powers](PowerRuns.md) gives a test involving [entire intervals of switches](EndpointBoxes.md) and [shared perturbations](ThickRuns.md). The [arithmetic checks](check_affine_families.py) cover small examples.
+* [A deadline obstruction](EndpointDeadline.md) shows why even genuine early successes paired with very late trajectories can be too numerous to give the desired saving. [A frequency criterion](LogSpectrum.md) identifies a more restricted sum of squared Fourier coefficients whose upper bound would suffice.
+
+The merger, counting, deadline and frequency estimates are written proofs for independent review with the comparison inputs identified in each note.
+
+## How long can an entire interval have opposite outcomes?
+
+Suppose every $X$ in a consecutive interval reaches one and every $3^G X-1$ in its image fails permanently, for an integer $G\ge1$. [An explicit meeting](IntervalContact.md) bounds the length independently of the starting height. [Lean](Relaunch/Interval.lean) proves the strict bound $16^G+6^G$. A written proof improves the bound to $O(2^{17G/8})$ with a [finite certificate](interval_cost.cpp) and [checker](check_interval_cost.py). This rules out unbounded lengths for each **fixed** $G$.
+
+[The N5011 criterion](EndpointBoxes.md) allows $G$ to grow and asks for both outcomes on whole families with two offsets of size at most $2^r$ and exponents in $[0,r]$ and $[G,G+r]$. These further results are written proofs for review with the inputs specified in each note.
+
+* [An exact gap obstruction](IntervalGap.md) forces $G\ge2r+2$ for $r\ge4$. Lean covers $G\le2r$ and an [affine check](check_interval_gap.py) excludes $2r+1$.
+* [Using both offsets](BoxBarrier.md) gives a summable bound in the N5011 series when $G\le(3-\epsilon)r$ for fixed $\epsilon>0$. [Common real shifts](ShiftBarrier.md) have a separate limit on their good proportion, sharpened by [counting the time to a meeting](ShiftClock.md).
+* Except on sets of summable weight, [the two groups must stay ordered](BoxOrder.md) through the available bits and [reach a much smaller scale in that order](OrderToFloor.md). [A finite deadline](BoxDeadline.md) can still leave all the high trajectories far above one, even when all the low trajectories have reached it.
+
+The remaining case includes arbitrarily small fixed $r/G>0$. None of the bounds excludes one permanent failure.
+
+## Can ordering alone exclude the remaining intervals?
+
+For [N5091](OrderToFloor.md) the issue is how often the earlier group succeeds while the later group fails permanently, even for small fixed $r/G$. These are conditional written proofs for independent review.
+
+* [A persistent lead](OrderedClocks.md) rules out a drop below $\sqrt j/(\ln j)^A$ steps down to log height $\lceil(\ln j)^2\rceil$, up to summable exceptions. It applies to the original sibling comparisons of Solver 4 as well. [Finite checks](check_order_amplification.py) verify the clock identities on actual paths. The same larger minimum delay applies to [Solver 4’s adaptive first-fall test](AdaptiveLead.md), including its comparison with two higher starts.
+* [One exact time and odd-count shift](EntryLag.md) allows comparisons to be joined at the same landing integer. This forces [many distinct reverse comparisons nearby](SpacedReturns.md). For [Solver 4's fixed deadline](MatchedLeaders.md) the sign of the clock shift controls every intervening hit or miss. [Finite checks](check_join_order.py) exhaust the admissible short paths and cycles.
+* At a higher floor, [long chains of distinct landing values](OrderedChains.md) can be required with a common ternary class and many shared low bits.
+* [A limit on this approach](OrderedDeadline.md) shows that even a lead proportional to $G$ can persist with either genuine outcome imposed separately. The summable bound for **both** opposite permanent outcomes together remains open.
+
+## Could even one landing value fail?
+
+The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
+
+* **Test a smaller list.** [Seven odd inputs](LandingList.md) place every candidate for the least failure up to $H/18$ in one of two fixed bands. Even with the original narrower bands, 41 odd inputs suffice up to $H/2^{24}$. At one prescribed date and odd count, it suffices to bound failures landing in a list of size $O(H^{0.949956}/(\log H)^{3/2})$. This includes the possibility of a least failure divisible by three.
+* **Compare neighbors.** In either band, [one failure forces many switches](LandingPairs.md) between neighboring eligible values. There are $\gg H^{0.445}$ such pairs at the indicated scales. The finite version counts large differences in times capped at a common deadline. It needs no assumption on the density of predecessors.
+* **Count first entries.** [The one-sided time limit](LandingPower.md) gives $\gg(Y/H)^{0.89}$ starts in the specified residue class for each eligible $v$, within $4\log_2(z/H)$ shortcut steps or $8.51\ln(z/H)$ ordinary steps. At $H=Y^{1/10}$ one failed label alone exceeds the $Y^{4/5}$ threshold.
+* **Explicit constants.** [An independent check of Gemini's N4696](Gemini.md) confirms the original certificate and reuses its weights for a new exponent $203/249$. Counting parents at the cutoff gives at least $X^{203/249}/10$ starts below $X$ reaching one within $10.46\ln n$ ordinary steps for every integer $X\ge2$. The separate [checker](audit_gemini.py) takes the pinned module from Gemini's branch as data.
+
+[Lean](Relaunch/Landings.lean) checks finite summation, the comparison induction and numerical implications. The large inequalities are checked separately. The asymptotic results are written for review.
+
 ## What remains to prove
 
 For a given survivor, every restarted jump would have $27W_t\le21mX$. The challenge is to force even **one** violation on its own row sequence, or derive a different contradiction using that the same integer must realize every prefix. The two-date rule is a necessary condition. It does not imply that such a violation occurs. A proof based only on the change of reading for arbitrary finite words would miss precisely the fixed-integer requirement.
 
 ## Reproduce the checks
 
-Use the repository toolchain and pinned Mathlib, plus Python 3.10 or later. From the repository root with the Lake dependencies available, run
+Use the repository toolchain and pinned Mathlib, Python 3.10 or later, and a C++17 compiler with unsigned 128-bit arithmetic and threads. From the repository root with the Lake dependencies available, run
 
 ```sh
 lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 29 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the seven exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 78 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 70 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+
+The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
+
+```sh
+python3 -I -B experiments/restart-transfer/sieve_full.py
+```

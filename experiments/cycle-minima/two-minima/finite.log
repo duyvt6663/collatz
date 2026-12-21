@@ -1,0 +1,6 @@
+Starts 1 through 79 all enter {1,2} by step 72 with equality for [73]
+Checked 4498 total odd counts using exact integer powers.
+Smallest separation ratio at K = 17 and D = 27 is 406205200/387420489
+Without the small-start check, remaining (K, floor(3*3^K/gap)) pairs: [(2, 3), (3, 16), (4, 5), (5, 56), (6, 7), (7, 3), (8, 12), (10, 27), (17, 76)]
+Long-range base and induction comparison passed.
+Checked 5000 complete rises and falls and 400000 shortcut transitions.

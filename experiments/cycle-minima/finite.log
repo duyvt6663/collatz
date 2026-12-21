@@ -1,0 +1,24 @@
+Scaled growth and exponential induction constants passed.
+Minima, H(t), strict odd-step cap
+1 1 1191
+2 3 3621
+3 6 7338
+4 10 12390
+5 16 20080
+6 26 33046
+7 42 54054
+8 67 87301
+9 107 141133
+10 170 226950
+11 271 366121
+12 430 587810
+13 682 943206
+14 1082 1513718
+Strict descent for each start 2..36001.
+Longest first descent: 135 at [35655]
+All 19,999 inequalities passed. Tightest K, D, minimum floor: 10281 16295 36000
+Smallest left/right ratio (rounded): 1.0173045596
+Rational comparison and long-range threshold passed.
+At 14 minima a numerical candidate survives. 36007 first drops at step 39 to 18500.
+Long-prefix examples from 16 to 20 initial rises passed.
+All checks passed. Universal statements are proved in Lean.

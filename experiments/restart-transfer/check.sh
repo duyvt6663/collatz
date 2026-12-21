@@ -22,7 +22,13 @@ lean --version
 for mod in Basic DigitLift Restart TransferLink ChainLink BackJump Trits \
     SelectA Conceal Mask Hidden LargeJumps JumpHorizon RestartSize RestartBA \
     Overlap JumpCount Bits Visits Separate Few Returns Low Coincidence Aligned \
-    LongGap GapBits Alternating Window
+    LongGap GapBits Alternating Window Beyond Calibration AllDigits Terminal \
+    TailChoice BeyondPrefix BeyondWindow BeyondSuffix \
+    Growth Packet Extract Recover Forward Irregular WeightedWords TwoDirections \
+    ForcedMatches Swap Normalize Seeds Reflect Center Budget Records Tree \
+    Bands Half Shadow Rigidity RealLimit Singletons PairCells LocalRanks \
+    Counts Anchor Phases \
+    Blocks Grid ChainCap Past Cutoff Lifts Arrival Landings Neighbors Lead Tripling Endpoint Interval
 do
     echo "Checking Relaunch/$mod"
     lean -DwarningAsError=true -o "$out/Relaunch/$mod.olean" "Relaunch/$mod.lean"
