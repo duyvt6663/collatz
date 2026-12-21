@@ -66,6 +66,12 @@ The [large computation](Records.md) and [score bound](Quantile.md) exclude all b
 * **On paper**, even a fixed upper bound on the count in $(K,K^{8/5}]$ for arbitrarily large $K$ suffices by the Subspace Theorem. [Restrictions on repeated digits](Algebraic.md) include stronger conclusions conditional on algebraicity of the real limit.
 * **Limits of specific approaches.** See [finite rational substitutions](Rigidity.md), [local ranks](LocalRanks.md) with [any finite list of primes](OtherPrimes.md), and [two counterexamples to intermediate claims about real sums](RealLimit.md). Each note separates its Lean checks from the written arguments.
 
+## Counting returns in $(K,K^{8/5}]$
+
+[The finite counts and proof guide](Counts.md) address [N4364](https://research-crafter.com/p/collatz/map?step=N4364). Lean proves a lower bound on how deep the test must go and an upper bound from binary prefix counts. The [forward](Fourier.md) and [backward](Reverse.md) written arguments save a small positive power over the corresponding prefix estimates. The bounds still grow with $K$.
+
+On one permanent path the returns must fit [one list obtained from the last return](Weights.md). Even ignoring a short interval, that list must contain increasingly many live entries. There is also an [explicit bound on the number of exceptional scales](Quantitative.md) for any fixed number of returns.
+
 ## What remains to prove
 
 For a given survivor, every restarted jump would have $27W_t\le21mX$. The challenge is to force even **one** violation on its own row sequence, or derive a different contradiction using that the same integer must realize every prefix. The two-date rule is a necessary condition. It does not imply that such a violation occurs. A proof based only on the change of reading for arbitrary finite words would miss precisely the fixed-integer requirement.
@@ -79,7 +85,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 62 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 30 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 65 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 35 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 

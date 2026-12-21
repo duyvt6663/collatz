@@ -16,6 +16,8 @@ import Relaunch.Shadow
 import Relaunch.Rigidity
 import Relaunch.RealLimit
 import Relaunch.LocalRanks
+import Relaunch.Anchor
+import Relaunch.Phases
 
 open Collatz.RestartStudy
 
@@ -93,3 +95,15 @@ open Collatz.RestartStudy
 #print axioms Packet.pair_cells
 #print axioms Packet.pair_lines
 #print axioms Packet.local_obstruction
+
+#print axioms Packet.count_split
+#print axioms Packet.dyadic_upper
+#print axioms Packet.dyadic_lower
+#print axioms Packet.return_upper
+#print axioms Packet.return_lower
+#print axioms Packet.early_obstruction
+#print axioms Packet.anchor
+#print axioms Packet.phase_record
+#print axioms Packet.phase_quiet
+#print axioms Packet.PhaseRecord.telescope
+#print axioms Packet.PhaseRecord.reconstruct
