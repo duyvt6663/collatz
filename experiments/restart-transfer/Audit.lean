@@ -25,6 +25,7 @@ import Relaunch.Cutoff
 import Relaunch.Lifts
 import Relaunch.Arrival
 import Relaunch.Landings
+import Relaunch.Neighbors
 
 open Collatz.RestartStudy
 
@@ -146,3 +147,8 @@ open Collatz.RestartStudy
 #print axioms Packet.landing_constants
 #print axioms Packet.landing_descent
 #print axioms Packet.landing_stable
+#print axioms Packet.neighbor_round
+#print axioms Packet.neighbor_chain
+#print axioms Packet.neighbor_contract
+#print axioms Packet.neighbor_decay
+#print axioms Packet.neighbor_signed

@@ -108,6 +108,17 @@ The missing upper bound in the second row concerns failures only. Even $O(Y^{4/5
 
 Lean verifies [finite weighted inequalities and exponent comparisons](Relaunch/Cutoff.lean) and [the alignment identities](Relaunch/Lifts.lean). The large finite checks use a [standalone integer verifier](check_pressure.py) with [C++17](pressure.cpp). The asymptotic proofs are written.
 
+## Which neighboring disagreements still matter?
+
+[The original test](LandingPairs.md) uses heights $H=\lceil q^{200/89}\rceil$ for convergent denominators of $\log_2 3$ and compares consecutive integers prime to three in a fixed band $[aH,bH]$ with $1/2<a<b\le1$. A disagreement means exactly one trajectory never reaches one. The full upper bound remains open.
+
+* [A partial upper bound](Exchange.md) gives $O(H^{0.44495})$ for two classes where the odd counts stay close or where the pair spends little time outside four specified states. Split gaps of two at their middle integer when applying this bound. Counting unresolved meetings through $1.55\log_2 H$ still leaves $\gg H^{0.447}$ pairs.
+* [A stronger necessary condition](Smoothing.md) shows that a single failure forces $\gg H^{0.445+\eta}$ disagreements **of each orientation** for some absolute $\eta>0$. Thus even $O(H^{0.445})$ of one orientation along a subsequence would suffice. [Lean](Relaunch/Neighbors.lean) checks the rounding, divisibility, contraction and signed variation algebra.
+* [An obstruction to the finite test](FiniteNeighbors.md) gives many fast centers with two slower neighbors. A time difference up to $0.89\log_2 H$ cannot separate permanent failures reliably enough for the proposed count.
+* [A different sufficient bound across scales](AcrossScales.md) would require only $O(H/(\sqrt{\log H}(\log\log H)^{1+\epsilon}))$ switches for all large $H$, even counting only pairs with one sustained lead in odd inputs. This argument uses the predecessor-density and affine meeting estimates cited there. The remaining upper estimate is open.
+
+These are written arguments for independent review. The three new finite checks cover [the four states](check_exchange.py), [merger packets and inverse costs](check_smoothing.py) and [neighbor triples](check_finite_neighbors.py).
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -132,7 +143,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 73 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 53 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 74 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 56 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
