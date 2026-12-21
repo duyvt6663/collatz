@@ -1,4 +1,6 @@
 import Collatz.Terras
+import Mathlib.Analysis.SpecialFunctions.Log.Base
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 
 /-!
 # Records of the multiplier, and Hoeffding's bound for parity words

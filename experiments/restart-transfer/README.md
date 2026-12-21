@@ -1,0 +1,51 @@
+# When does a Collatz restart force a jump on the original branch?
+
+A large jump on a restarted reading forces a jump on the original reading within an explicit lookback. For a single hypothetical surviving integer, we can also locate the final jump of **every** restarted reading to **two consecutive edges**. Yet arbitrarily many consecutive restarts can all jump at every available edge of a prescribed finite interval while the original reading moves by as little as desired.
+
+These results address the integer-realization question in [Research Crafter N393](https://research-crafter.com/p/collatz/map?step=N393). They leave the existence of a survivor open. The Lean development stands on its own in `Collatz.RestartStudy` and leaves the main library unchanged.
+
+## Which counterexamples are at stake?
+
+Use the shortcut map $T(n)=n/2$ on even inputs and $(3n+1)/2$ on odd inputs. Consider an infinite concatenation of parity blocks $1$ and $110$. Every block starts with two consecutive odd states, counting the first state of the next block if necessary. Hence its input is $3\bmod 4$, say $4u-5$. Direct substitution gives the following partial map on $u$.
+
+| Row | Parity block | Domain | $F(u)$ | Width $w$ | Scale factor $f$ |
+|---|---|---|---|---|---|
+| A | $1$ | $u$ odd | $(3u-1)/2$ | 2 | 3 |
+| B | $110$ | $8\mid u$ | $9u/8$ | 8 | 9 |
+
+Indeed the next block input is $6u-7$ or $9u/2-5$, respectively. Requiring this to be $3\bmod4$ gives exactly the domains in the table. Conversely the indicated domains ensure each block and its next input. This change of variables is a written argument. The Lean files start at $F$.
+
+The map stops at $2,4,6\bmod8$. For $u\ge2$ it strictly increases wherever defined. Infinite survival would therefore give an escaping Collatz orbit. Eliminating this pattern would still leave other possible Collatz itineraries.
+
+Every survivor above 1 must return to $9\bmod18$ infinitely often. Runs of A and B cannot be infinite since their lengths require $2^a\mid u-1$ and $8^b\mid u$, respectively. The first odd state after B is a multiple of nine. See [Basic](Relaunch/Basic.lean).
+
+## Reading the same rows at different scales
+
+Start at $u=9+18k$. The forced A gives $X=13+27k$. A reading starts here at node $(b,P)=(13,27)$ and represents integers $b+Ph$. Each row extracts the unique low digit $e\in[0,w)$ for which $b+Pe$ is in its domain. The next node is $(F(b+Pe),fP)$. The new quotient is the old quotient divided by $w$, rounded down. On an arbitrary symbolic path the row is chosen first. Each finite word admits an ordinary integer representative. Those representatives can change with the word length.
+
+A jump at edge $t$ is a change of at least $1/24$ in the ratio $r_t=b_t/P_t$. A qualifying branch has infinitely many digits different from $w-1$. The equivalence [`jump_iff`](Relaunch/DigitLift.lean) says that some positive integer in the return class survives exactly when some qualifying branch makes only finitely many jumps. Eventual quiet on such a branch forces all sufficiently late digits to be zero, giving a single ordinary integer.
+
+Restart at offset $d$ just after BA or take $d=0$. The new reading begins again at $(13,27)$ and follows the same subsequent rows. Let $m=P_d/27$ and let $W_t$ be the product of widths before edge $t$, with $W_0=1$. The restarted ratio at age $j$ is the fractional part of $m r_{d+j}$. The [exact carry equations](TransferLink.md) explain how successive changes of scale compose.
+
+## Three results for the original question
+
+1. **Delayed transfer.** Suppose the restart jumps at age $j$ and put $t=d+j$. For any $i\le t$ with $P_i\ge113$ and $W_t/W_i\ge2m$, the original reading jumps somewhere in $[i,t]$. Thus infinitely many jumps on any **one fixed restart** suffice. For moving restarts, unbounded $W_t/m$ on their jump dates also suffices. See the [proof and moving-restart criterion](TransferLink.md#how-far-back-a-jump-can-be-forced) and [BackJump](Relaunch/BackJump.lean).
+2. **Two possible dates.** On an ordinary survivor, let $t\ge d$ be the unique edge with $27W_t\le12m(X-1)<27W_{t+1}$. The restarted reading **always jumps at $t$**. Its last jump is at $t$ or $t+1$. The [proof](Window.md) bounds the absolute size of the state on the same orbit at every scale. See [`Link.two_dates`](Relaunch/Window.lean).
+3. **A finite obstruction.** For any length and positive tolerance, one can arrange for the first restart and every subsequent restart within that interval to jump by at least $7/100$ at every available edge while every aligned original jump is below the tolerance. The original path depends on the requested length. Both paths qualify. See the [construction](Hidden.md#many-consecutive-restarts-at-once) and [`alternating_hidden`](Relaunch/Alternating.lean).
+
+[Long gaps](LongGap.md) force many jumps before the next return. [Closely spaced returns](Simultaneous.md) force many jumps at a single physical date and give disjoint ternary witnesses. Both results apply to one hypothetical survivor. The third result shows why simply increasing either finite count does not establish the first result's unboundedness hypothesis.
+
+## What remains to prove
+
+For a given survivor, every restarted jump would have $27W_t\le21mX$. The challenge is to force even **one** violation on its own row sequence, or derive a different contradiction using that the same integer must realize every prefix. The two-date rule is a necessary condition. It does not imply that such a violation occurs. A proof based only on the change of reading for arbitrary finite words would miss precisely the fixed-integer requirement.
+
+## Reproduce the checks
+
+Use the repository toolchain and pinned Mathlib, plus Python 3.10 or later. From the repository root with the Lake dependencies available, run
+
+```sh
+lake exe cache get
+lake env sh experiments/restart-transfer/check.sh
+```
+
+[check.sh](check.sh) builds the 29 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the seven exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.

@@ -51,7 +51,7 @@ lemma reachesOne_implies_bounded (n : ℕ) (h : ReachesOne n) :
       @Finset.le_sup ℕ ℕ _ _ (Finset.range (m + 1)) (fun i => T^[i] n) k (Finset.mem_range.mpr (Nat.lt_succ_of_le hk))
     exact le_trans this (le_max_left _ _)
   · -- k > m: write k = (k - m) + m
-    push_neg at hk
+    push Not at hk
     have : k = (k - m) + m := by omega
     rw [this, Function.iterate_add_apply, hm]
     -- Now T^[k - m] 1 ≤ 4
@@ -92,7 +92,7 @@ lemma periodic_mod (n k : ℕ) (hk : 0 < k) (hperiod : T^[k] n = n) (m : ℕ) :
     | zero => simp
     | succ q ih =>
       rw [Nat.mul_succ, Function.iterate_add_apply, hperiod, ih]
-  have h_simp : (m % k + k * (m / k)) % k = m % k := by simp [Nat.add_mul_mod_self_right]
+  have h_simp : (m % k + k * (m / k)) % k = m % k := by simp
   rw [heq, Function.iterate_add_apply, h_iter, h_simp]
 
 -- Main theorem
