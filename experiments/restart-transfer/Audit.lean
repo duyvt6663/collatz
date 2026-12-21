@@ -1,0 +1,208 @@
+import Relaunch.Alternating
+import Relaunch.Aligned
+import Relaunch.GapBits
+import Relaunch.Window
+import Relaunch.Beyond
+import Relaunch.Terminal
+import Relaunch.AllDigits
+import Relaunch.BeyondSuffix
+import Relaunch.Irregular
+import Relaunch.ForcedMatches
+import Relaunch.Swap
+import Relaunch.Tree
+import Relaunch.Records
+import Relaunch.Bands
+import Relaunch.Shadow
+import Relaunch.Rigidity
+import Relaunch.RealLimit
+import Relaunch.LocalRanks
+import Relaunch.Anchor
+import Relaunch.Phases
+import Relaunch.ChainCap
+import Relaunch.Grid
+import Relaunch.Past
+import Relaunch.Cutoff
+import Relaunch.Lifts
+import Relaunch.Arrival
+import Relaunch.Landings
+import Relaunch.Neighbors
+import Relaunch.Lead
+import Relaunch.Tripling
+import Relaunch.Endpoint
+import Relaunch.Interval
+
+open Collatz.RestartStudy
+
+#print axioms jump_iff
+#print axioms Restart.link
+#print axioms Link.compose
+#print axioms Link.backward
+#print axioms Path.transfer
+#print axioms Restart.pull_recurrence
+#print axioms Link.two_dates
+#print axioms Path.mask
+#print axioms all_odd_hidden
+#print axioms alternating_hidden
+#print axioms single_date
+#print axioms quadratic_jumps
+#print axioms gap_bits
+
+#print axioms Path.quiet_model
+#print axioms Path.repeat_forces
+#print axioms Link.repeat_excludes
+#print axioms Link.repeat_transfer
+#print axioms WideRepeats.recurrent
+#print axioms Link.calibrated
+#print axioms Link.phase_jump
+#print axioms Terminal.ordered
+#print axioms Terminal.four
+#print axioms Terminal.triple
+#print axioms Restart.beyond
+#print axioms Restart.copy
+#print axioms Path.match_deadline
+#print axioms Path.past_pair
+#print axioms Reads.no_long_match
+
+#print axioms Packet.exponential_fiber
+#print axioms Packet.Dense.coordinate
+#print axioms Packet.Dense.recover
+#print axioms Packet.survivor_iff_packets
+#print axioms Weighted.finite_forced
+#print axioms Weighted.forced
+#print axioms Weighted.SwapAt.exact
+#print axioms Weighted.SwapAt.power_order
+
+#print axioms Packet.exact_iff
+#print axioms Packet.passes_iff_seeds
+#print axioms Packet.fractional_center
+#print axioms Packet.center_suffices
+#print axioms Packet.pass_earlier
+#print axioms Packet.one_depth
+#print axioms Packet.scalar_criterion
+#print axioms Packet.coverage_excludes
+#print axioms Packet.tree_checked
+#print axioms Packet.small_cap_fails
+#print axioms Packet.thirds_length
+#print axioms Packet.thirds_cost
+#print axioms Packet.ordinary_length
+#print axioms Packet.ordinary_cost
+#print axioms Packet.scaled_length
+#print axioms Packet.scaled_cost
+
+#print axioms Packet.next_band
+#print axioms Packet.in_band
+#print axioms Packet.universal_iff_bands
+#print axioms Half.local_step
+#print axioms Half.pullback
+#print axioms Half.Walk.interior
+#print axioms Half.Walk.survivor
+#print axioms Half.nested
+#print axioms Half.universal_iff_half
+#print axioms Rigidity.Scales.prefix
+#print axioms RealLimit.counterexample
+#print axioms RealLimit.prefix_return
+#print axioms RealLimit.exit_odd_denominator
+#print axioms RealLimit.prefix_limit
+#print axioms Packet.singleton_copy
+#print axioms Packet.pair_cells
+#print axioms Packet.pair_lines
+#print axioms Packet.local_obstruction
+
+#print axioms Packet.count_split
+#print axioms Packet.dyadic_upper
+#print axioms Packet.dyadic_lower
+#print axioms Packet.return_upper
+#print axioms Packet.return_lower
+#print axioms Packet.early_obstruction
+#print axioms Packet.anchor
+#print axioms Packet.phase_record
+#print axioms Packet.phase_quiet
+#print axioms Packet.PhaseRecord.telescope
+#print axioms Packet.PhaseRecord.reconstruct
+
+#print axioms Packet.play_block
+#print axioms Packet.play_repeated
+#print axioms Packet.grid_round
+#print axioms Packet.grid_entry
+#print axioms Packet.grid_reaches
+#print axioms Packet.return_gap
+#print axioms Packet.chain_cap
+#print axioms Packet.step_injective
+#print axioms Packet.Plays.unique
+#print axioms Packet.past_class
+#print axioms Packet.exact_stop
+#print axioms Packet.prescribe
+#print axioms Packet.forest_mass
+#print axioms Packet.forest_count
+#print axioms Packet.cut_count
+#print axioms Packet.window_exponents
+#print axioms Packet.first_three
+#print axioms Packet.lift_steps
+#print axioms Packet.align_clock
+#print axioms Packet.oddInputs_add
+#print axioms Packet.oddInputs_twos
+#print axioms Packet.oddInputs_edge
+#print axioms Packet.oddInputs_three
+#print axioms Packet.arrival_lift
+#print axioms Packet.exact_arrival
+#print axioms Packet.landing_charge
+#print axioms Packet.landing_parents
+#print axioms Packet.no_bad_landing
+#print axioms Packet.landing_constants
+#print axioms Packet.landing_descent
+#print axioms Packet.landing_stable
+#print axioms Packet.neighbor_round
+#print axioms Packet.neighbor_chain
+#print axioms Packet.neighbor_contract
+#print axioms Packet.neighbor_decay
+#print axioms Packet.neighbor_signed
+#print axioms Packet.lead_invariant
+#print axioms Packet.lead_read
+#print axioms Packet.lead_budget
+#print axioms Packet.lead_round
+#print axioms Packet.lead_loss
+#print axioms Packet.lead_select
+#print axioms Packet.back_step
+#print axioms Packet.back_read
+#print axioms Packet.back_five
+#print axioms Packet.back_one
+#print axioms Packet.back_fifteen
+#print axioms Packet.tripling_counts
+#print axioms Packet.tripling_even
+#print axioms Packet.tripling_odd
+#print axioms Packet.tripling_run
+#print axioms Packet.tripling_join
+#print axioms Packet.tripling_fork
+#print axioms Packet.tripling_witness
+#print axioms Packet.tripling_floor
+#print axioms Packet.reachesUnit_step
+#print axioms Packet.tripling_actual
+#print axioms Packet.tripling_criterion
+#print axioms Packet.endpoint_run
+#print axioms Packet.endpoint_lift
+#print axioms Packet.endpoint_base
+#print axioms Packet.endpoint_pair
+#print axioms Packet.endpoint_reach
+#print axioms Packet.endpoint_transfer
+#print axioms Packet.endpoint_lift_status
+#print axioms Packet.endpoint_one
+#print axioms Packet.endpoint_two_halves
+#print axioms Packet.endpoint_odd
+#print axioms Packet.firstFailed_exists
+#print axioms Packet.firstFailed_residue
+#print axioms Packet.firstFailed_next
+#print axioms Packet.firstFailed_endpoints
+#print axioms Packet.firstFailed_octave
+#print axioms Packet.endpoint_first_iff
+#print axioms Packet.endpoint_cutoff
+#print axioms Packet.endpoint_universal
+#print axioms Packet.interval_back_four
+#print axioms Packet.interval_back
+#print axioms Packet.interval_inverse
+#print axioms Packet.interval_contact
+#print axioms Packet.interval_shift
+#print axioms Packet.interval_meet
+#print axioms Packet.interval_partner
+#print axioms Packet.interval_length
+#print axioms Packet.interval_corner
+#print axioms Packet.interval_box

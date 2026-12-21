@@ -1,0 +1,10 @@
+name = "replay433"
+defaultTargets = ["replay433"]
+
+[[require]]
+name = "lean4export"
+path = "../lean4export-4.33"
+
+[[lean_exe]]
+name = "replay433"
+root = "Main"

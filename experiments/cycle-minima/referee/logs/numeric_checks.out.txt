@@ -1,0 +1,3 @@
+36007 first drops below itself at shortcut step 39 to 18500
+starts 2..36001: longest wait for a first drop is 135 steps, at 35655 (the Lean check allows 135)
+lcm(1..n) <= 3^n for all n < 2500: True

@@ -1,0 +1,10 @@
+(version 1)
+(allow default)
+(deny network*)
+(deny file-write* (subpath "/Users"))
+; Replace YOUR_USER with the account name, and the two allowed folders with the Lean 4.33.1 toolchain and
+; the folder of compiled packages. Add file-read-metadata rules for each parent folder of those two.
+(deny file-read* (subpath "/Users/YOUR_USER"))
+(allow file-read* (subpath "/Users/YOUR_USER/PATH/TO/lean-4.33.1"))
+(allow file-read* (subpath "/Users/YOUR_USER/PATH/TO/.lake/packages"))
+(allow file-read-metadata (literal "/Users/YOUR_USER") (literal "/Users/YOUR_USER/PATH") (literal "/Users/YOUR_USER/PATH/TO") (literal "/Users/YOUR_USER/PATH/TO/.lake"))
