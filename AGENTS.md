@@ -5,6 +5,11 @@
 - **At a switch, and only then, spawn one subagent whose job is to break the idea** before you commit to it.
 - **Before reopening a dropped route,** read its decision item and say what changed since.
 
+## Recording steps on the map
+
+- **An open problem is recorded as a question step, not a finding.** A step that asks something nobody has settled yet (a gap, a conjecture, "does X hold?") is added with `"type": "question"` and `"status": "open"`. A finding records a result that was obtained: proved, computed, checked or refuted. When the question is settled, add the finding under it and mark the question resolved.
+- **Every new step carries its route (idea).** Set `"ideas": ["I.."]` on every step you add: the idea the step advances, usually its parent's (`crafter map ls idea` lists them). If no route fits, name the closest one and say in the body why it fits badly; never leave `ideas` empty.
+
 <!-- crafter:begin -->
 ## Research Crafter
 
