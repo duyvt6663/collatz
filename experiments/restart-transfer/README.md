@@ -197,6 +197,17 @@ The following arguments are written proofs for independent review. Their project
 
 The [arithmetic checks](check_prescribed_triples.py) and [signed checks](check_signed_reversals.py) cover finite identities. No upper bound here contradicts the existence of a true permanent failure.
 
+## How much of the N5249 signed sum cancels?
+
+These are conditional written proofs for independent review. The analytic estimates they use are listed in each note. No conclusion below rules out a permanent failure.
+
+* [The late part cancels](CommonDeadline.md) at N5249's original dates. An alternative uses one common deadline. It can read [one orientation at consecutive starts](AdjacentRun.md).
+* [The single-octave tests](OneOctave.md) use either a frequency range with a known successful reference or the original target lists. [Prefix cancellation](PrefixCancellation.md) gives the exact squared response to reading a proportion of the leading bits, and vanishing for subexponentially many intervals.
+* [The integer count test](ReferenceSign.md) proves cancellation for fixed cutoffs on two reference counts. A comparison of the counts to each other remains open. Section 5 gives a small explicit rectangle on which cancellation alone would suffice.
+* [Changing the clock](DiagonalDates.md) gives the response for one date per octave, including [a single window](SingleWindowDates.md) at most dates in a nearly linear range. [Changing the reference](RobustReferences.md) handles false failures from altered transitions with the stated exceptions.
+
+The six finite checks cover the [adjacent lifts](check_adjacent_run.py), [endpoint calculations](check_common_deadline.py), [moving dates](check_diagonal_dates.py), [block identities](check_prefix_cancellation.py), [integer comparisons](check_reference_sign.py) and [reference lists](check_robust_references.py). They do not verify the asymptotic inputs.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -221,7 +232,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 79 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 74 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 79 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 80 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
