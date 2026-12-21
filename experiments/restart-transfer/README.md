@@ -249,6 +249,14 @@ These are conditional limiting results for independent review on the same sample
 
 Finite checks cover [boundary counts](check_boundary_law.py), [the corner ratio](check_corner_frequency.py) and [the cutoff and ceiling](check_rank_precision.py). The gap is a stronger opposing inequality for the actual integer counts. The limiting frequency calculations by themselves allow failure.
 
+## Can the two unsigned visit counts be checked on fewer sites?
+
+[VisitWindows](VisitWindows.md) keeps the original intervals of N5588 and accounts for repeated visits. The comparison with the two actual counts works up to $n^{6.804}$ in place of $n^{10}$ on the stated project inputs. The bound with $U^{12.608}$ in place of $U^{19}$ first uses the separate low test to exclude cycles. A fixed escaping site would still make a contribution.
+
+* [VisitCost](Relaunch/VisitCost.lean) and [VisitSites](Relaunch/VisitSites.lean) bound the correction at first entry, including an arrival in the table.
+* [VisitTransfer](Relaunch/VisitTransfer.lean) keeps the original history on a qualifying drop. [VisitCharge](Relaunch/VisitCharge.lean) accounts for merges given an incoming weight bound. The asymptotic estimate of that weight is a written proof.
+* The replays check [entry and intervals](check_visit_sites.py) and [transfer with exact rational costs](check_visit_charge.py).
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -273,7 +281,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 81 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 96 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 85 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 98 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 

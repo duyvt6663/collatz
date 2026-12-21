@@ -32,6 +32,7 @@ import Relaunch.Endpoint
 import Relaunch.Interval
 import Relaunch.ShortReversal
 import Relaunch.MinimumRecord
+import Relaunch.VisitCharge
 
 open Collatz.RestartStudy
 
@@ -232,3 +233,31 @@ open Collatz.RestartStudy
 #print axioms MinimumRecord.retain_record
 #print axioms MinimumRecord.site_gap
 #print axioms MinimumRecord.inner_gap
+
+#print axioms VisitCost.compose
+#print axioms VisitCost.weak_error
+#print axioms VisitCost.price_gap
+#print axioms VisitCost.suffix_error
+#print axioms VisitCost.small_room
+#print axioms VisitCost.Fits.trans
+#print axioms VisitCost.fresh_fits
+#print axioms VisitSites.no_short_entry
+#print axioms VisitSites.at_end
+#print axioms VisitSites.first_suffix
+#print axioms VisitSites.entry_error
+#print axioms VisitTransfer.first
+#print axioms VisitTransfer.Past.extend
+#print axioms VisitTransfer.Past.distinct
+#print axioms VisitTransfer.record_cut
+#print axioms VisitTransfer.floor_drop
+#print axioms VisitTransfer.move
+#print axioms VisitTransfer.Past.correction
+#print axioms VisitTransfer.inner
+#print axioms VisitTransfer.outer
+#print axioms VisitTransfer.adjusted
+#print axioms VisitTransfer.transfer
+#print axioms VisitTransfer.same_window
+#print axioms VisitTransfer.adjusted_count
+#print axioms VisitCharge.charge
+#print axioms VisitCharge.absorb
+#print axioms VisitCharge.compressed
