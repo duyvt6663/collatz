@@ -1,0 +1,6 @@
+.proof-build.*/
+.lake/
+referee/tools/lean4export-*/
+referee/tools/nanoda_master/
+referee/tools/replay433/.lake/
+referee/tools/replay433/lake-manifest.json

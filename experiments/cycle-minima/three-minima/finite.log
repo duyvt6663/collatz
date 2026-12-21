@@ -1,0 +1,11 @@
+All 349 positive starts below 350 enter {1, 2} by step 90.
+Only 327 requires all 90 steps.
+All 10,497 short comparisons passed for 3 <= K < 10,500.
+Minimum ratio gap * max(350, 2^(K//7)-1) / (4*3^K): 73586059793455445075/72945992754341572806 at K = 41 and D = 65
+Least uniform floor for this strict check: 347 (forced at K = 41).
+Exponential base at j = 1,500 and induction comparison passed.
+100,000 odd starts below 200,000 passed the three-leg identities.
+Product error checked on 13997 ordered triples with m >= 4.
+Only sampled closed walk was 1 -> 2 -> 1 repeated three times.
+Three valley dates, two distinct states, period six is not primitive.
+All finite checks passed. The sample alone proves no universal exclusion.

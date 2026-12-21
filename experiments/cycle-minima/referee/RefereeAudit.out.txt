@@ -1,0 +1,179 @@
+def Collatz.IsMCycle : ℕ → ℕ → Prop :=
+fun m n =>
+  0 < n ∧
+    ∃ p > 0,
+      Collatz.T₁^[p] n = n ∧
+        (List.map (fun x => Collatz.T₁^[x] n) (List.range p)).Nodup ∧
+          {i ∈ Finset.range p |
+                Collatz.T₁^[i + 1] n < Collatz.T₁^[i] n ∧ Collatz.T₁^[i + 1] n < Collatz.T₁^[i + 2] n}.card =
+            m
+def Collatz.NoMCyclesUpTo : ℕ → Prop :=
+fun M => ∀ m ≤ M, ∀ n > 2, ¬Collatz.IsMCycle m n
+inductive ManyRise.Chain : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop
+number of parameters: 1
+constructors:
+ManyRise.Chain.nil : ∀ {m : ℕ} (x : ℕ), ManyRise.Chain m 0 x x 0 0
+ManyRise.Chain.cons : ∀ {m x y z a b t K D : ℕ},
+  m ≤ x → TwoRise.Leg x y a b → ManyRise.Chain m t y z K D → ManyRise.Chain m (t + 1) x z (a + K) (a + b + D)
+def ManyRise.Period : ℕ → ℕ → ℕ → Prop :=
+fun t x d =>
+  Collatz.T₁^[d] x = x ∧
+    (List.map (fun x_1 => Collatz.T₁^[x_1] x) (List.range d)).Nodup ∧
+      {i ∈ Finset.range d |
+            Collatz.T₁^[i + 1] x < Collatz.T₁^[i] x ∧ Collatz.T₁^[i + 1] x < Collatz.T₁^[i + 2] x}.card =
+        t
+structure ManyRise.Constraints (t m K D : ℕ) : Prop
+number of parameters: 4
+fields:
+  ManyRise.Constraints.positive : 0 < t
+  ManyRise.Constraints.large : 36000 ≤ m
+  ManyRise.Constraints.rises : t ≤ K
+  ManyRise.Constraints.falls : K + t ≤ D
+  ManyRise.Constraints.time : D < 2 * K
+  ManyRise.Constraints.height : 2 ^ K ≤ (m + 1) ^ ManyRise.H t
+  ManyRise.Constraints.size : 2 ^ (K / ManyRise.H t) ≤ m + 1
+  ManyRise.Constraints.gt : 3 ^ K < 2 ^ D
+  ManyRise.Constraints.gap : (2 ^ D - 3 ^ K) * m < t * 2 ^ D
+  ManyRise.Constraints.logpos : 0 < ↑D * Real.log 2 - ↑K * Real.log 3
+  ManyRise.Constraints.logupper : ↑D * Real.log 2 - ↑K * Real.log 3 < ↑t / ↑m
+  ManyRise.Constraints.polynomial : m < 2 * 10 ^ 306 * t * (2 * K) ^ 14
+  ManyRise.Constraints.odd : K < ManyRise.oddCap t
+  ManyRise.Constraints.minimum : m < ManyRise.minCap t
+constructor:
+  ManyRise.Constraints.mk {t m K D : ℕ} (positive : 0 < t) (large : 36000 ≤ m) (rises : t ≤ K) (falls : K + t ≤ D)
+    (time : D < 2 * K) (height : 2 ^ K ≤ (m + 1) ^ ManyRise.H t) (size : 2 ^ (K / ManyRise.H t) ≤ m + 1)
+    (gt : 3 ^ K < 2 ^ D) (gap : (2 ^ D - 3 ^ K) * m < t * 2 ^ D) (logpos : 0 < ↑D * Real.log 2 - ↑K * Real.log 3)
+    (logupper : ↑D * Real.log 2 - ↑K * Real.log 3 < ↑t / ↑m) (polynomial : m < 2 * 10 ^ 306 * t * (2 * K) ^ 14)
+    (odd : K < ManyRise.oddCap t) (minimum : m < ManyRise.minCap t) : ManyRise.Constraints t m K D
+def ManyRise.Eligible : ℕ → Prop :=
+fun m => 36000 ≤ m ∧ m % 4 = 3 ∧ m % 3 ≠ 0
+def ManyRise.CyclicWitness : ℕ → Prop :=
+fun x =>
+  ∃ i t K D,
+    14 ≤ t ∧
+      ManyRise.Constraints t (Collatz.T^[i] x) K D ∧
+        ManyRise.Chain (Collatz.T^[i] x) t (Collatz.T^[i] x) (Collatz.T^[i] x) K D ∧
+          ManyRise.Period t (Collatz.T^[i] x) D
+def ManyRise.Escapes : ℕ → Prop :=
+fun x => ∀ (B : ℕ), ∃ N, ∀ i ≥ N, B < Collatz.T^[i] x
+def ManyRise.candidate : ℕ → Prop :=
+fun t => ∃ x d, 36000 ≤ ↑x ∧ 0 < ↑d ∧ ManyRise.Period t ↑x ↑d
+def ManyRise.passes : ℕ → Bool :=
+fun t => !decide (ManyRise.candidate t)
+def ManyRise.H : ℕ → ℕ :=
+fun t => (ManyRise.J t + 999) / 1000
+def ManyRise.oddCap : ℕ → ℕ :=
+fun t => ManyRise.cap t (ManyRise.H t)
+Hanson.all_n : ∀ (n : ℕ), Hanson.initialLCM n ≤ 3 ^ n
+Hanson.rangeLCM_le_three_pow : ∀ (n : ℕ), Erdos1135.NumberTheory.Rhin.rangeLCM n ≤ 3 ^ n
+OneRise.linear_form : ∀ (u₀ u₁ u₂ : ℤ),
+  2 ≤ Erdos1135.NumberTheory.Rhin.linearFormHeight u₁ u₂ →
+    1 / (2 * 10 ^ 306) * (↑(Erdos1135.NumberTheory.Rhin.linearFormHeight u₁ u₂)).rpow (-(133 / 10)) ≤
+      |Erdos1135.NumberTheory.Rhin.linearForm u₀ u₁ u₂|
+OneRise.log_gap : ∀ (d k : ℕ),
+  2 ≤ k → k ≤ d → d ≤ 2 * k → 1 / (2 * 10 ^ 306 * (2 * ↑k) ^ 14) ≤ |↑d * Real.log 2 - ↑k * Real.log 3|
+TwoRise.no_two : ∀ (x : ℕ), ¬Collatz.IsMCycle 2 x
+TwoRise.up_to_two : Collatz.NoMCyclesUpTo 2
+TwoRise.permanent : ∀ (x : ℕ),
+  0 < x →
+    ¬Collatz.ReachesOne x →
+      (∀ (B : ℕ), ∃ N, ∀ i ≥ N, B < Collatz.T^[i] x) ∨ ∃ i m, 3 ≤ m ∧ Collatz.IsMCycle m (Collatz.T^[i] x)
+TwoRise.bounded_returns : ∀ (x B : ℕ),
+  0 < x →
+    ¬Collatz.ReachesOne x →
+      (∀ (N : ℕ), ∃ i ≥ N, Collatz.T^[i] x ≤ B) → ∃ i m, 3 ≤ m ∧ Collatz.IsMCycle m (Collatz.T^[i] x)
+ThreeRise.no_three : ∀ (x : ℕ), ¬Collatz.IsMCycle 3 x
+ThreeRise.up_to_three : Collatz.NoMCyclesUpTo 3
+@ThreeRise.any_four : ∀ {x i j k l : ℕ},
+  0 < x →
+    ¬Collatz.ReachesOne x →
+      ThreeRise.Consecutive x i j →
+        ThreeRise.Consecutive x j k →
+          ThreeRise.Consecutive x k l →
+            [Collatz.T₁^[i + 1] x, Collatz.T₁^[j + 1] x, Collatz.T₁^[k + 1] x, Collatz.T₁^[l + 1] x].Nodup
+ThreeRise.four_on_every_tail : ∀ (x : ℕ),
+  0 < x →
+    ¬Collatz.ReachesOne x →
+      ∀ (N : ℕ),
+        ∃ i j k l,
+          N ≤ i ∧
+            ThreeRise.Consecutive x i j ∧
+              ThreeRise.Consecutive x j k ∧
+                ThreeRise.Consecutive x k l ∧
+                  [Collatz.T₁^[i + 1] x, Collatz.T₁^[j + 1] x, Collatz.T₁^[k + 1] x, Collatz.T₁^[l + 1] x].Nodup
+@ManyRise.cycle_bounds : ∀ {t x : ℕ},
+  2 < x →
+    Collatz.IsMCycle t x →
+      ∃ i K D,
+        ManyRise.Constraints t (Collatz.T₁^[i] x) K D ∧
+          ManyRise.Chain (Collatz.T₁^[i] x) t (Collatz.T₁^[i] x) (Collatz.T₁^[i] x) K D ∧
+            Collatz.T₁^[D] x = x ∧
+              (List.map (fun x_1 => Collatz.T₁^[x_1] x) (List.range D)).Nodup ∧
+                {j ∈ Finset.range D |
+                      Collatz.T₁^[j + 1] x < Collatz.T₁^[j] x ∧ Collatz.T₁^[j + 1] x < Collatz.T₁^[j + 2] x}.card =
+                  t
+ManyRise.exact_test : ∀ (t : ℕ), (∃ x, 2 < x ∧ Collatz.IsMCycle t x) ↔ ManyRise.candidate t
+ManyRise.through_iff : ∀ (T : ℕ), Collatz.NoMCyclesUpTo T ↔ ∀ (t : Fin (T + 1)), ManyRise.passes ↑t = true
+ManyRise.up_to_thirteen : Collatz.NoMCyclesUpTo 13
+ManyRise.miss_iff : ∀ (x : ℕ), 0 < x → (¬Collatz.ReachesOne x ↔ ManyRise.Escapes x ∨ ManyRise.CyclicWitness x)
+@ManyRise.bounded_returns : ∀ {x B : ℕ},
+  0 < x → ¬Collatz.ReachesOne x → (∀ (N : ℕ), ∃ i ≥ N, Collatz.T^[i] x ≤ B) → ManyRise.CyclicWitness x
+ManyRise.all_tests_iff : (∀ (t : ℕ), 14 ≤ t → ManyRise.passes t = true) ↔
+  ∀ (x : ℕ), 0 < x → ¬Collatz.ReachesOne x → ManyRise.Escapes x
+ManyRise.conjecture_iff : Collatz.Conjecture ↔
+  (∀ (t : ℕ), 14 ≤ t → ManyRise.passes t = true) ∧ ∀ (x : ℕ), 0 < x → ¬ManyRise.Escapes x
+@ManyRise.repeat_minima : ∀ {x i j : ℕ},
+  0 < x → ¬Collatz.ReachesOne x → i < j → Collatz.T₁^[i] x = Collatz.T₁^[j] x → 14 ≤ ManyRise.window x i j
+@ManyRise.fourteen_distinct : ∀ {x i j : ℕ},
+  0 < x →
+    ¬Collatz.ReachesOne x →
+      i < j →
+        TwoRise.Valley x i →
+          TwoRise.Valley x j → ManyRise.window x i j ≤ 13 → Collatz.T₁^[i + 1] x ≠ Collatz.T₁^[j + 1] x
+@ManyRise.every_tail : ∀ {x : ℕ},
+  0 < x →
+    ¬Collatz.ReachesOne x →
+      ∀ (N : ℕ),
+        ∃ i ≥ N, ManyRise.Eligible (Collatz.T₁^[i] x) ∧ ∀ (k : ℕ), Collatz.T₁^[i] x ≤ Collatz.T₁^[k] (Collatz.T₁^[i] x)
+ManyRise.descent_iff : Collatz.Conjecture ↔ ∀ (m : ℕ), ManyRise.Eligible m → ∃ k, Collatz.T₁^[k] m < m
+ManyRise.obstruction : ∀ (t m : ℕ), 36000 ≤ m → m ≤ t → ManyRise.Constraints t m (2 * t) (ManyRise.nextExponent (2 * t))
+ManyRise.false_positives : ∀ (n : ℕ),
+  3000 ≤ n →
+    have m := 12 * n + 1;
+    ManyRise.Constraints m m (2 * m) (ManyRise.nextExponent (2 * m)) ∧
+      m % 2 = 1 ∧ m % 3 = 1 ∧ ∀ (t K D : ℕ), 0 < t → ¬ManyRise.Chain m t m m K D
+ManyRise.prefix_obstruction : ∀ (B : ℕ),
+  ∃ m K D,
+    ManyRise.Eligible m ∧
+      ManyRise.Constraints m m K D ∧ (∀ i < B, Collatz.T₁^[i] m < Collatz.T₁^[i + 1] m) ∧ ∃ j, Collatz.T₁^[j] m < m
+ManyRise.boundary_example : ManyRise.Eligible 36007 ∧
+  ManyRise.Constraints 14 36007 10281 16295 ∧
+    (∀ (i : Fin 39), 36007 ≤ Collatz.T₁^[↑i] 36007) ∧ Collatz.T₁^[39] 36007 = 18500
+'Hanson.all_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanson.rangeLCM_le_three_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneRise.linear_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneRise.log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoRise.no_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoRise.up_to_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoRise.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoRise.bounded_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRise.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRise.up_to_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRise.any_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRise.four_on_every_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyRise.cycle_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyRise.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyRise.through_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyRise.up_to_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyRise.miss_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyRise.bounded_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyRise.all_tests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyRise.conjecture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyRise.repeat_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyRise.fourteen_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyRise.every_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyRise.descent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyRise.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyRise.false_positives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyRise.prefix_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManyRise.boundary_example' depends on axioms: [propext, Classical.choice, Quot.sound]
