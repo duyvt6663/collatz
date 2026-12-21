@@ -9,6 +9,8 @@ import Relaunch.BeyondSuffix
 import Relaunch.Irregular
 import Relaunch.ForcedMatches
 import Relaunch.Swap
+import Relaunch.Tree
+import Relaunch.Records
 
 open Collatz.RestartStudy
 
@@ -50,3 +52,20 @@ open Collatz.RestartStudy
 #print axioms Weighted.forced
 #print axioms Weighted.SwapAt.exact
 #print axioms Weighted.SwapAt.power_order
+
+#print axioms Packet.exact_iff
+#print axioms Packet.passes_iff_seeds
+#print axioms Packet.fractional_center
+#print axioms Packet.center_suffices
+#print axioms Packet.pass_earlier
+#print axioms Packet.one_depth
+#print axioms Packet.scalar_criterion
+#print axioms Packet.coverage_excludes
+#print axioms Packet.tree_checked
+#print axioms Packet.small_cap_fails
+#print axioms Packet.thirds_length
+#print axioms Packet.thirds_cost
+#print axioms Packet.ordinary_length
+#print axioms Packet.ordinary_cost
+#print axioms Packet.scaled_length
+#print axioms Packet.scaled_cost

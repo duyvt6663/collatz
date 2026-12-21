@@ -25,7 +25,7 @@ for mod in Basic DigitLift Restart TransferLink ChainLink BackJump Trits \
     LongGap GapBits Alternating Window Beyond Calibration AllDigits Terminal \
     TailChoice BeyondPrefix BeyondWindow BeyondSuffix \
     Growth Packet Extract Recover Forward Irregular WeightedWords TwoDirections \
-    ForcedMatches Swap
+    ForcedMatches Swap Normalize Seeds Reflect Center Budget Records Tree
 do
     echo "Checking Relaunch/$mod"
     lean -DwarningAsError=true -o "$out/Relaunch/$mod.olean" "Relaunch/$mod.lean"

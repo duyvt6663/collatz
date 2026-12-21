@@ -52,17 +52,29 @@ A fixed integer forces exact equalities between weighted sums, even when no long
 * **Written proof.** Two sums with coefficients through eight can be made equal with the [least possible positive slope difference](Unit.md). That difference recovers the initial integer. [Eight is sharp](UnitSharp.md) on finite integer orbits.
 * **Patterns of rows.** Lean proves [forced short matches in both directions](ForcedMatches.md) and [a congruence for an adjacent exchange](Swap.md). The [bound on the union of approximate copies](Copies.md), [minimum possible repeat ratio](Minimum.md) and [delayed integer examples](DelayedMinimum.md) are written arguments. They quantify the limits of using matching alone.
 
+## How far does the one-fifth test go?
+
+[The fixed-budget reduction](Fifth.md) removes the choice of moduli and row words. It also replaces the count at a fractional start by the existence of one reflected pair. For the universal question, a single failed length per budget would suffice. Lean proves these statements and excludes every budget through 174,764 at lengths of at least 29 rows.
+
+The [large computation](Records.md) and [score bound](Quantile.md) exclude all budgets up to 867,009,359,805,755,653,987,963 at 109 rows and beyond. At the top of this range a 108-row example passes. The large bound depends on the computation. The [one-seventh analysis](Stability.md) classifies additional near-passing examples.
+
 ## What remains to prove
 
 For a given survivor, every restarted jump would have $27W_t\le21mX$. The challenge is to force even **one** violation on its own row sequence, or derive a different contradiction using that the same integer must realize every prefix. The two-date rule is a necessary condition. It does not imply that such a violation occurs. A proof based only on the change of reading for arbitrary finite words would miss precisely the fixed-integer requirement.
 
 ## Reproduce the checks
 
-Use the repository toolchain and pinned Mathlib, plus Python 3.10 or later. From the repository root with the Lake dependencies available, run
+Use the repository toolchain and pinned Mathlib, Python 3.10 or later, and a C++17 compiler with unsigned 128-bit arithmetic and threads. From the repository root with the Lake dependencies available, run
 
 ```sh
 lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 47 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 20 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 54 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 24 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+
+The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
+
+```sh
+python3 -I -B experiments/restart-transfer/sieve_full.py
+```
