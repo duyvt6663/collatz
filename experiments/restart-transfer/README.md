@@ -296,6 +296,14 @@ Finite checks cover [boundary counts](check_boundary_law.py), [the corner ratio]
 
 [LongerAges](LongerAges.md) shows that most present weight and most departing weight at almost all large depths come from starts selected more than any fixed multiple of the log of the depth ago. Every younger departure can be omitted from the divergence test, including at exceptional dates. This works also when testing partners up to an increasing size, leaving one minimum per missed component in the limit. [Lean](Relaunch/LateEntries.lean) checks the finite congruence and partner reductions. [The replay](check_longer_ages.py) reconstructs the entries from binary words. No lower for the required sum of relative losses has been proved.
 
+### Estimates with no exceptional lengths
+
+[PhaseChanges](PhaseChanges.md) compares two earlier counts on the same word. It gives decay to any inverse power for the frequencies in its stated range at every length. The proof uses Schlickewei's Subspace Theorem. [Lean](Relaunch/PhaseChanges.lean) verifies the divisibility and size argument for two changes, and the [replay](check_phase_changes.py) includes temporary returns and conditional parity signs.
+
+[UniformIntervals](UniformIntervals.md) gives an upper on the original signed time sums even after putting absolute values inside the sum. For frequencies prime to three it works at every exponential base below four in the odd count. The **exponential rate** in the signed problem remains open. In the two-sided interval counts we can now keep any fixed initial fraction less than one of the word with no exceptional lengths.
+
+[LinearRecords](LinearRecords.md) combines N2710 with a single cut to bound the number of distinct full minimum records for **all** starts in one octave. The exponent falls below the critical entropy and the observation time is linear in the number of bits. [UniformLoss](UniformLoss.md) gives a test on the original rows with exact rational cutoffs using the current total. For either the height test or the growing partner list, arbitrarily late accepted departures would rule out a single missed component. [The row replay](check_uniform_rows.py) includes six early examples and 15,250 retained minimum records. The limiting claim on departures is open.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -320,7 +328,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 92 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 109 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 93 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 111 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 

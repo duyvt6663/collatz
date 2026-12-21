@@ -39,6 +39,7 @@ import Relaunch.FirstLoss
 import Relaunch.PhaseCode
 import Relaunch.LossThreshold
 import Relaunch.LateEntries
+import Relaunch.PhaseChanges
 
 open Collatz.RestartStudy
 
@@ -317,3 +318,8 @@ open Collatz.RestartStudy
 #print axioms LateEntries.height_only
 #print axioms LateEntries.expand
 #print axioms LateEntries.shifted
+#print axioms PhaseChanges.extend
+#print axioms PhaseChanges.unique
+#print axioms PhaseChanges.move
+#print axioms PhaseChanges.positions
+#print axioms PhaseChanges.distance
