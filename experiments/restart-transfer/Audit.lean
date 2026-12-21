@@ -38,6 +38,7 @@ import Relaunch.StrictLabel
 import Relaunch.FirstLoss
 import Relaunch.PhaseCode
 import Relaunch.LossThreshold
+import Relaunch.LateEntries
 
 open Collatz.RestartStudy
 
@@ -308,3 +309,11 @@ open Collatz.RestartStudy
 #print axioms PhaseCode.injective
 #print axioms LossThreshold.last_crossing
 #print axioms LossThreshold.at_peak
+#print axioms LateEntries.monotone
+#print axioms LateEntries.all_clocks
+#print axioms LateEntries.convergence_iff
+#print axioms LateEntries.scaled
+#print axioms LateEntries.out_of_range
+#print axioms LateEntries.height_only
+#print axioms LateEntries.expand
+#print axioms LateEntries.shifted

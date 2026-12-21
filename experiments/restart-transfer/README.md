@@ -290,6 +290,12 @@ Finite checks cover [boundary counts](check_boundary_law.py), [the corner ratio]
 
 [LossThreshold](LossThreshold.md) uses the original rows with an explicit rational threshold, and delayed rows with the following date's weight. Both divergence tests include a possible single missed minimum. [Lean](Relaunch/LossThreshold.lean) verifies the finite loss accounting. The [replay](check_loss_threshold.py) checks the recurrence and finite lists. Proving that the retained losses suffice to make the series diverge remains open.
 
+## Which losses have to come from older starts?
+
+[ParityComparison](ParityComparison.md) estimates both sides of the count after any fixed logarithmic number of extra steps, at almost every length. It keeps the early history and input residues. The [arithmetic proof](ShiftedFractions.md) handles a common shift and an odd multiplier. The [check](check_shifted_fractions.py) exercises the shift, restrictions on pairs, arithmetic progressions and examples requiring a quadratic relation.
+
+[LongerAges](LongerAges.md) shows that most present weight and most departing weight at almost all large depths come from starts selected more than any fixed multiple of the log of the depth ago. Every younger departure can be omitted from the divergence test, including at exceptional dates. This works also when testing partners up to an increasing size, leaving one minimum per missed component in the limit. [Lean](Relaunch/LateEntries.lean) checks the finite congruence and partner reductions. [The replay](check_longer_ages.py) reconstructs the entries from binary words. No lower for the required sum of relative losses has been proved.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -314,7 +320,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 91 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 107 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 92 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 109 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
