@@ -84,6 +84,23 @@ On one permanent path the returns must fit [one list obtained from the last retu
 
 [Ordinary failures in a short interval](Local.md) uses [N4410](https://research-crafter.com/p/collatz/map?step=N4410) to return to the full conjecture. Even one failure would force at least a constant times $K^{4/5}$ failures among $4x-5$ with $K<x\le(1+\epsilon)K$ and $x\equiv9\bmod18$, for every sufficiently large $K$. We may specify any fixed initial word beginning with A and require that the partial rule stop immediately afterwards. This includes the possibility of a nontrivial cycle. The written proof cites N4410 separately and does not assume that ordinary Collatz stops when the partial rule does.
 
+## Can the number of ordinary failures in 535 mod 576 be bounded?
+
+[The first-entry test](Fast.md) follows up [N4435](https://research-crafter.com/p/collatz/map?step=N4435) and concerns **ordinary Collatz**, including cycles. Count starts $535\bmod576$ in $(Y,(1+\epsilon)Y]$ for fixed $0<\epsilon\le1$. Write $L=\log_2 Y$ and use the shortcut map.
+
+| First visit to a value at most $\lceil L\rceil$ | What the proof gives |
+|---|---|
+| By $1.98L$ | At most $O(Y^{0.79998})$ starts, counting all outcomes |
+| After $1.98L$ and by $3.17L$ | One failure would force $\gg Y^{0.801511\ldots}$ failures here |
+
+The missing upper bound in the second row concerns failures only. Even $O(Y^{4/5})$ there for arbitrarily large $Y$ would suffice. The [five integer certificates](Pressure.md) also give other time windows. [Adding many targets](Incoming.md) keeps their contributions separate with a long step that identifies the target.
+
+* [A list of order exactly $Y^{4/5}$](Pruned.md) carries the failure proportion of a smaller interval. [N3190](https://research-crafter.com/p/collatz/map?step=N3190) supplies the positive-density theorem used for the implication from one permanent failure. The time-window proof above is independent of this external input.
+* [An obstruction to early comparisons](Comparison.md) and [its consequences for failures](Resistant.md) describe what a proof by matching smaller members of this same residue class would still need.
+* [A common time shift](Lifts.md) transfers signed sibling comparisons into this class. The arithmetic transfer is unconditional. The application uses Solver 4 and Solver 8's comparison framework.
+
+Lean verifies [finite weighted inequalities and exponent comparisons](Relaunch/Cutoff.lean) and [the alignment identities](Relaunch/Lifts.lean). The large finite checks use a [standalone integer verifier](check_pressure.py) with [C++17](pressure.cpp). The asymptotic proofs are written.
+
 ## What remains to prove
 
 For a given survivor, every restarted jump would have $27W_t\le21mX$. The challenge is to force even **one** violation on its own row sequence, or derive a different contradiction using that the same integer must realize every prefix. The two-date rule is a necessary condition. It does not imply that such a violation occurs. A proof based only on the change of reading for arbitrary finite words would miss precisely the fixed-integer requirement.
@@ -97,7 +114,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 69 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 40 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 71 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 45 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 

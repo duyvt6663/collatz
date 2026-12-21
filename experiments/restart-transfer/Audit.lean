@@ -21,6 +21,8 @@ import Relaunch.Phases
 import Relaunch.ChainCap
 import Relaunch.Grid
 import Relaunch.Past
+import Relaunch.Cutoff
+import Relaunch.Lifts
 
 open Collatz.RestartStudy
 
@@ -123,3 +125,10 @@ open Collatz.RestartStudy
 #print axioms Packet.past_class
 #print axioms Packet.exact_stop
 #print axioms Packet.prescribe
+#print axioms Packet.forest_mass
+#print axioms Packet.forest_count
+#print axioms Packet.cut_count
+#print axioms Packet.window_exponents
+#print axioms Packet.first_three
+#print axioms Packet.lift_steps
+#print axioms Packet.align_clock
