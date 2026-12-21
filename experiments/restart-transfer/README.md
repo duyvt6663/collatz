@@ -93,6 +93,13 @@ On one permanent path the returns must fit [one list obtained from the last retu
 | By $1.98L$ | At most $O(Y^{0.79998})$ starts, counting all outcomes |
 | After $1.98L$ and by $3.17L$ | One failure would force $\gg Y^{0.801511\ldots}$ failures here |
 
+The [updated second-window bounds](Crossings.md) give $O(Y^{0.9937})$ for all arrivals through $3.17L$. [A larger integer certificate](Boundary.md) gives $O(Y^{0.79991015})$ through $1.99L$ and forces $\gg Y^{0.805614\ldots}$ failures after $2.009L$ and by $3.17L$ if even one failure exists.
+
+**One date now suffices.** In $(Y,2Y]$, fix any one integer $t$ from $2.03L$ through $3.17L$, for instance $\lceil2.03L\rceil$. The [exact-date test](ExactDate.md) prescribes a single odd count and a band of landing values before seeing any trajectories. Every allowed landing value prime to three has $\gg(Y/\lceil L\rceil)^{0.8001}$ starts with that exact first-entry date and odd count. A single permanent failure forces failed labels in the band, so an upper bound of $O(Y^{4/5})$ on failures in this test for arbitrarily large $Y$ would prove Collatz.
+
+* [Controlling every odd step](Clock.md) proves the predecessor estimate, with [integer verification](check_clock.py) over 398 intervals. [Lean](Relaunch/Arrival.lean) checks the four-odd adjustment and the exact concatenation identities. The analytic argument is written.
+* [Counting by time remaining after entry](Excursions.md) gives an independent approach to many labels and permits a larger cutoff $H=Y^{1/384}$ in the time-window test.
+
 The missing upper bound in the second row concerns failures only. Even $O(Y^{4/5})$ there for arbitrarily large $Y$ would suffice. The [five integer certificates](Pressure.md) also give other time windows. [Adding many targets](Incoming.md) keeps their contributions separate with a long step that identifies the target.
 
 * [A list of order exactly $Y^{4/5}$](Pruned.md) carries the failure proportion of a smaller interval. [N3190](https://research-crafter.com/p/collatz/map?step=N3190) supplies the positive-density theorem used for the implication from one permanent failure. The time-window proof above is independent of this external input.
@@ -114,7 +121,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 71 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 45 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 72 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 50 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 

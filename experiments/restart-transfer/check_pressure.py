@@ -11,33 +11,33 @@ CASES = [(10, 1, 52, 0, 416), (14, 0, 50, 547, 132), (15, 0, 64, 875, 5),
          (14, 1, 72, 200, 303), (15, 0, 68, 468, 168)]
 
 
-def coefficient(s, cost, upper):
-    """Round 2^30 3^(s/1000) 2^(-cost/1000) outward as required."""
+def coefficient(s, cost, upper, denominator=1000):
+    """Round 2^30 3^(s/denominator) 2^(-cost/denominator) outward as required."""
     l, r = 0, 2*D
-    target = D**1000 * 3**s
+    target = D**denominator * 3**s
     while l+1 < r:
         a = (l+r)//2
-        if (a**1000 << cost) <= target:
+        if (a**denominator << cost) <= target:
             l = a
         else:
             r = a
-    assert (l**1000 << cost) <= target < (r**1000 << cost)
+    assert (l**denominator << cost) <= target < (r**denominator << cost)
     return r if upper else l
 
 
-def check():
+def check_certificates(cases, denominator=1000):
     assert __debug__
     directory = Path(__file__).resolve().parent
     lines = []
-    for k, upper, rounds, s, d in CASES:
-        c = [coefficient(s, j*(s+d), upper) for j in range(1, J+1)]
+    for k, upper, rounds, s, d in cases:
+        c = [coefficient(s, j*(s+d), upper, denominator) for j in range(1, J+1)]
         if upper:
             # 3^s < 2, 2^(-(s+d)) < 3/4, 2^(-65(s+d)) < 2^-27.
-            assert 3**s < 2**1000
-            assert 4**1000 < 3**1000 << (s+d)
-            assert 65*(s+d) > 27000
+            assert 3**s < 2**denominator
+            assert 4**denominator < 3**denominator << (s+d)
+            assert 65*(s+d) > 27*denominator
             assert 2*4*D < 200*(1 << 27)
-        ratio = coefficient(0, 2*(s+d), 0)
+        ratio = coefficient(0, 2*(s+d), 0, denominator)
         lines.append(' '.join(map(str, [k, upper, rounds, ratio]+c)))
     with TemporaryDirectory() as tmp:
         exe = Path(tmp)/'pressure'
@@ -47,7 +47,11 @@ def check():
         if res.returncode:
             print(res.stderr)
             res.check_returncode()
-        assert len(res.stdout.splitlines()) == len(CASES)
+        assert len(res.stdout.splitlines()) == len(cases)
+
+
+def check():
+    check_certificates(CASES)
     for i, A, B, target in [
             (1, '2.02', '3.44', Fraction(46447, 57000)),
             (2, '2.26', '26', Fraction(2113, 2384)),

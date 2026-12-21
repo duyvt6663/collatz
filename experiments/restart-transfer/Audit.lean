@@ -23,6 +23,7 @@ import Relaunch.Grid
 import Relaunch.Past
 import Relaunch.Cutoff
 import Relaunch.Lifts
+import Relaunch.Arrival
 
 open Collatz.RestartStudy
 
@@ -132,3 +133,9 @@ open Collatz.RestartStudy
 #print axioms Packet.first_three
 #print axioms Packet.lift_steps
 #print axioms Packet.align_clock
+#print axioms Packet.oddInputs_add
+#print axioms Packet.oddInputs_twos
+#print axioms Packet.oddInputs_edge
+#print axioms Packet.oddInputs_three
+#print axioms Packet.arrival_lift
+#print axioms Packet.exact_arrival

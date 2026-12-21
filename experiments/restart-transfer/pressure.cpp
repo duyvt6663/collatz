@@ -13,7 +13,7 @@ constexpr U scale = 1u << 30;
 constexpr int J = 64;
 using Coeffs = std::array<U, J + 1>;
 
-// All supported m are powers of 3 below 2^24. The affine cycle v -> 4v+1
+// All supported m are powers of 3 below 2^26. The affine cycle v -> 4v+1
 // enumerates child residues for successive j of fixed parity. The three
 // lifts of a parent give three positions spaced m/3 apart in that cycle.
 // This fast search is independent of the final integer inequality check.
@@ -117,7 +117,7 @@ int main() {
     int k, mode, rounds;
     U ratio;
     while (std::cin >> k >> mode >> rounds >> ratio) {
-        assert(3 <= k && k <= 15 && ratio <= 3ull*scale/5);
+        assert(3 <= k && k <= 16 && ratio <= 3ull*scale/5);
         Coeffs c{};
         for (int j = 1; j <= J; ++j) {
             std::cin >> c[j];
