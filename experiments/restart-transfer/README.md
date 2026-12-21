@@ -108,6 +108,17 @@ The missing upper bound in the second row concerns failures only. Even $O(Y^{4/5
 
 Lean verifies [finite weighted inequalities and exponent comparisons](Relaunch/Cutoff.lean) and [the alignment identities](Relaunch/Lifts.lean). The large finite checks use a [standalone integer verifier](check_pressure.py) with [C++17](pressure.cpp). The asymptotic proofs are written.
 
+## Could even one landing value fail?
+
+The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
+
+* **Test a smaller list.** [Seven odd inputs](LandingList.md) place every candidate for the least failure up to $H/18$ in one of two fixed bands. Even with the original narrower bands, 41 odd inputs suffice up to $H/2^{24}$. At one prescribed date and odd count, it suffices to bound failures landing in a list of size $O(H^{0.949956}/(\log H)^{3/2})$. This includes the possibility of a least failure divisible by three.
+* **Compare neighbors.** In either band, [one failure forces many switches](LandingPairs.md) between neighboring eligible values. There are $\gg H^{0.445}$ such pairs at the indicated scales. The finite version counts large differences in times capped at a common deadline. It needs no assumption on the density of predecessors.
+* **Count first entries.** [The one-sided time limit](LandingPower.md) gives $\gg(Y/H)^{0.89}$ starts in the specified residue class for each eligible $v$, within $4\log_2(z/H)$ shortcut steps or $8.51\ln(z/H)$ ordinary steps. At $H=Y^{1/10}$ one failed label alone exceeds the $Y^{4/5}$ threshold.
+* **Explicit constants.** [An independent check of Gemini's N4696](Gemini.md) confirms the original certificate and reuses its weights for a new exponent $203/249$. Counting parents at the cutoff gives at least $X^{203/249}/10$ starts below $X$ reaching one within $10.46\ln n$ ordinary steps for every integer $X\ge2$. The separate [checker](audit_gemini.py) takes the pinned module from Gemini's branch as data.
+
+[Lean](Relaunch/Landings.lean) checks finite summation, the comparison induction and numerical implications. The large inequalities are checked separately. The asymptotic results are written for review.
+
 ## What remains to prove
 
 For a given survivor, every restarted jump would have $27W_t\le21mX$. The challenge is to force even **one** violation on its own row sequence, or derive a different contradiction using that the same integer must realize every prefix. The two-date rule is a necessary condition. It does not imply that such a violation occurs. A proof based only on the change of reading for arbitrary finite words would miss precisely the fixed-integer requirement.
@@ -121,7 +132,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 72 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 50 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 73 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 53 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 

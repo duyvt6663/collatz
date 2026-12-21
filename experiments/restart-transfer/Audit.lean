@@ -24,6 +24,7 @@ import Relaunch.Past
 import Relaunch.Cutoff
 import Relaunch.Lifts
 import Relaunch.Arrival
+import Relaunch.Landings
 
 open Collatz.RestartStudy
 
@@ -139,3 +140,9 @@ open Collatz.RestartStudy
 #print axioms Packet.oddInputs_three
 #print axioms Packet.arrival_lift
 #print axioms Packet.exact_arrival
+#print axioms Packet.landing_charge
+#print axioms Packet.landing_parents
+#print axioms Packet.no_bad_landing
+#print axioms Packet.landing_constants
+#print axioms Packet.landing_descent
+#print axioms Packet.landing_stable
