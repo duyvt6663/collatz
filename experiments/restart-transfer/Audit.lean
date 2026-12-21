@@ -35,6 +35,7 @@ import Relaunch.MinimumRecord
 import Relaunch.VisitCharge
 import Relaunch.FirstCancellation
 import Relaunch.StrictLabel
+import Relaunch.FirstLoss
 
 open Collatz.RestartStudy
 
@@ -285,3 +286,17 @@ open Collatz.RestartStudy
 #print axioms StrictLabel.strict_finite
 #print axioms StrictLabel.first_word
 #print axioms StrictLabel.candidates_iff
+#print axioms FirstLoss.clear_above
+#print axioms FirstLoss.clear_mono
+#print axioms FirstLoss.success_transfer
+#print axioms FirstLoss.all_iff
+#print axioms FirstLoss.two_parents
+#print axioms FirstLoss.loss_iff
+#print axioms FirstLoss.affine_bound
+#print axioms FirstLoss.new_bound
+#print axioms FirstLoss.new_prefix
+#print axioms FirstLoss.drop_iff
+#print axioms FirstLoss.above_iff
+#print axioms FirstLoss.first_loss
+#print axioms FirstLoss.octave
+#print axioms FirstLoss.octave_count

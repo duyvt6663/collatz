@@ -276,6 +276,12 @@ Finite checks cover [boundary counts](check_boundary_law.py), [the corner ratio]
 
 [PeakComparison](PeakComparison.md) relates the adjacent dates at 4 to the central odd count. Under the stated inputs a difference of these two measurements detects a weighted sum of finite delays. Its absolute values are summable at doubling indices. A permanent failure would contribute equally to both shortfalls and disappear from the difference. The [rational replay](check_peak_comparison.py) compares the formula with actual arrivals, including the exceptional last gap.
 
+## Can one loss test include both types of failure?
+
+[FirstLoss](FirstLoss.md) retains $1/x$ until an actual drop below $x$. A second version retains it until meeting any smaller start, allowing different arrival times. Either test would retain the minimum of a failed component forever. [Lean](Relaunch/FirstLoss.lean) checks the finite reductions, correction bound and first loss alternatives. [Exact checks](check_first_loss.py) bound all future additions at several depths.
+
+[AgedLoss](AgedLoss.md) compares present and lost weights at each selection age up to a quarter of the binary log of the depth on almost all large depths. It retains all but a logarithmic number of initial gaps and also groups starts by odd moduli. The [replay](check_aged_loss.py) checks both the calendar and the congruence. The covered ages still exclude any fixed permanent entry at late dates. Proving the divergence in FirstLoss (2) remains open.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -300,7 +306,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 88 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 103 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 89 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 105 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
