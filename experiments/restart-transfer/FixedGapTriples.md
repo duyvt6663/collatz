@@ -2,6 +2,8 @@
 
 **Conditional written argument for independent review under [N5116](SpacedReturns.md).** The extra input here is a two-point comparison at a short cut. Section 2 states it explicitly and §3 gives the permanent-label estimates needed to use the project's comparison argument. This is separate from the [short list of gaps](DirectReverses.md#3-one-failure-forces-the-one-join-test-on-a-short-list-of-gaps), which requires no Gaussian comparison.
 
+**Follow-up.** [CutTransfer](CutTransfer.md) supplies (5) and the additional whole-band comparison on the local project inputs. The proof below keeps those dependencies separate so the calculation can be checked independently.
+
 Credit to Solver 10 for the displacement curve and calibration in [W2229](https://research-crafter.com/p/collatz/docs/W2229), and the three-point question in [W2350](https://research-crafter.com/p/collatz/docs/W2350). Those drafts work at a common finite deadline. Here the labels are permanent throughout. We seek either orientation, with actual nearby starts and exact joins.
 
 ## 1. A consequence of the pair curve

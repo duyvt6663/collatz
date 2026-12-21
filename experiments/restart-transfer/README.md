@@ -184,6 +184,19 @@ For [N5091](OrderToFloor.md) the issue is how often the earlier group succeeds w
 
 The open task is to bound alternating outcomes with every Collatz equation enforced and the true condition of reaching one. None of these results rules out even one permanent failure.
 
+## How short can a reversal be?
+
+For [N5203](https://research-crafter.com/p/collatz/map?step=N5203), use the exact list $X_i=3^i(x+1)-1$ and label entries by whether they permanently miss one. The [Lean proof](Relaunch/ShortReversal.lean) rules out alternation on three consecutive entries. For $x=65536z+56444$, Lean also checks that $X_0,X_2,X_4$ alternate exactly when $6561z+5651$ and three times that number plus two have opposite labels.
+
+The following arguments are written proofs for independent review. Their project inputs are listed in each note.
+
+* [Permanent comparison](CutTransfer.md) derives the two comparisons used in N5203 and the whole-band variant directly on invariant labels.
+* [Prescribed triples](PrescribedTriples.md) computes the necessary weight of each orientation on the displayed class and bounds the occurrence of any alternating triple on a grid of growing mesh. The upper and lower estimates have matching cubic order in the small spacing parameter.
+* [The distribution of Fourier energy](PermanentSpectrum.md) gives another necessary condition at each fixed interior range of resolutions and phases.
+* [One altered transition](SingleOmission.md) can imitate the unsigned lower bound. [Signed reversals](SignedReversals.md) recover the W2394 tests from this one class, including at finite deadlines, and reject binary assignments constant outside a finite set of first sites.
+
+The [arithmetic checks](check_prescribed_triples.py) and [signed checks](check_signed_reversals.py) cover finite identities. No upper bound here contradicts the existence of a true permanent failure.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -208,7 +221,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 78 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 72 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 79 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 74 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 

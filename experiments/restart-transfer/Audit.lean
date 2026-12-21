@@ -30,6 +30,7 @@ import Relaunch.Lead
 import Relaunch.Tripling
 import Relaunch.Endpoint
 import Relaunch.Interval
+import Relaunch.ShortReversal
 
 open Collatz.RestartStudy
 
@@ -206,3 +207,8 @@ open Collatz.RestartStudy
 #print axioms Packet.interval_length
 #print axioms Packet.interval_corner
 #print axioms Packet.interval_box
+#print axioms ShortReversal.spacing_one_alignment
+#print axioms ShortReversal.spacing_two_certificate
+#print axioms ShortReversal.shortest_run_iff
+#print axioms ShortReversal.no_alternating_failures
+#print axioms ShortReversal.alternating_failures_iff
