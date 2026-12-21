@@ -35,6 +35,15 @@ Restart at offset $d$ just after BA or take $d=0$. The new reading begins again 
 
 [Long gaps](LongGap.md) force many jumps before the next return. [Closely spaced returns](Simultaneous.md) force many jumps at a single physical date and give disjoint ternary witnesses. Both results apply to one hypothetical survivor. The third result shows why simply increasing either finite count does not establish the first result's unboundedness hypothesis.
 
+## Can the two-date window be violated?
+
+The answer is yes for a class of symbolic words. There is still no proof that every permanent candidate lies in that class. These results follow up [N4214](https://research-crafter.com/p/collatz/map?step=N4214).
+
+* [An explicit forced jump](Beyond.md). If the same $L$ rows start at $a<b$ and $2^{b+L}\ge5376 X\,3^b$, the reading must jump strictly after both dates predicted for the proposed start. A sharper width test also transfers such a jump from a restart to the original branch. [Lean proofs](Relaunch/Beyond.lean).
+* [Separated periodic stretches](Pieces.md). For any fixed number of short-period intervals, coverage above $2-2\log_3 2$ by a fixed positive margin on $[d,2d)$ forces a late jump at every sufficiently large such $d$. This is a written application of the Subspace Theorem.
+* [Exact thresholds](Calibration.md) and [ordering](Terminal.md). A single later integer endpoint determines every earlier jump decision on every restart. Four final jump dates in a row are impossible. Three require BABA at the launches and BBBA at the final jumps.
+* [Finite limits of the test](BeyondWindow.md). Any prescribed past ending at a restart admits ordinary integer examples that continue arbitrarily far past all the past readings' windows and then stop. The starting value changes with the requested length.
+
 ## What remains to prove
 
 For a given survivor, every restarted jump would have $27W_t\le21mX$. The challenge is to force even **one** violation on its own row sequence, or derive a different contradiction using that the same integer must realize every prefix. The two-date rule is a necessary condition. It does not imply that such a violation occurs. A proof based only on the change of reading for arbitrary finite words would miss precisely the fixed-integer requirement.
@@ -48,4 +57,4 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 29 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the seven exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 37 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 13 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
