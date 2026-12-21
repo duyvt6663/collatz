@@ -218,6 +218,17 @@ Use [N5401](ReferenceSign.md)'s original block selection and triple deadline $5K
 
 The remaining question in ReferenceFlow §7 is whether, on the selected starts keeping the lead through $K$, the proportion of $101$ can exceed the proportion of $010$ by a fixed positive amount at every sufficiently large level. The constant bounds leave this open.
 
+## How large can the strict-lead excess be?
+
+The following are conditional written results for review under [N5458](ReferenceFlow.md). Each uses the original deadline. The assumptions include the project's coalescing limit and short-interval comparisons.
+
+* [The sharp threshold](LeadExtremes.md) lies between 37.528% and 37.529%. Even one permanent failure would force a positive fraction of blocks in the original box with a $101$ excess over $3/8$ and arbitrarily few $010$s. The threshold applies to positive frequencies of blocks, allowing isolated exceptions. The [rational check](check_lead_extremes.py) certifies the constants.
+* [Sorting every ordinary start in a block](RankLaw.md) recovers both strict-lead fractions in mean absolute error. Section 5 gives a sufficient test on just one list of parity words. Order them by a drop in the parity product and predict whether the odd count exceeds $2.51K$ from membership in the last quarter. Proving that 95% accuracy is rare would exclude both types of failure. The [replay](check_rank_law.py) checks the barrier and rank sums.
+* [Odd counts through step $5K$](LeadDates.md) also distinguish the escape and nontrivial cycle contributions in the limit. The [finite checks](check_lead_dates.py) cover the clock and sign identities.
+* [Prescribing low bits](AlternatingTags.md) would expose almost unanimous reversals in both directions inside the same high blocks. [Their frequency](CellTail.md) admits an exponential upper bound at sublinear depth and a sharp conditional exponent at small fixed linear depths. The replays cover [residue lifts](check_alternating_tags.py) and [stopped prefixes](check_cell_tail.py).
+
+The missing step is an arithmetic bound ruling out the concentrations required by a failure. The finite replays and the conditional limits do not supply it.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -242,7 +253,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 79 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 84 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 79 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 89 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
