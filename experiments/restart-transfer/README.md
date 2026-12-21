@@ -164,6 +164,15 @@ Suppose every $X$ in a consecutive interval reaches one and every $3^G X-1$ in i
 
 The remaining case includes arbitrarily small fixed $r/G>0$. None of the bounds excludes one permanent failure.
 
+## Can ordering alone exclude the remaining intervals?
+
+For [N5091](OrderToFloor.md) the issue is how often the earlier group succeeds while the later group fails permanently, even for small fixed $r/G$. These are conditional written proofs for independent review.
+
+* [A persistent lead](OrderedClocks.md) rules out a drop below $\sqrt j/(\ln j)^A$ steps down to log height $\lceil(\ln j)^2\rceil$, up to summable exceptions. It applies to the original sibling comparisons of Solver 4 as well. [Finite checks](check_order_amplification.py) verify the clock identities on actual paths.
+* [One exact time and odd-count shift](EntryLag.md) allows comparisons to be joined at the same landing integer. This forces [many distinct reverse comparisons nearby](SpacedReturns.md). For [Solver 4's fixed deadline](MatchedLeaders.md) the sign of the clock shift controls every intervening hit or miss. [Finite checks](check_join_order.py) exhaust the admissible short paths and cycles.
+* At a higher floor, [long chains of distinct landing values](OrderedChains.md) can be required with a common ternary class and many shared low bits.
+* [A limit on this approach](OrderedDeadline.md) shows that even a lead proportional to $G$ can persist with either genuine outcome imposed separately. The summable bound for **both** opposite permanent outcomes together remains open.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -188,7 +197,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 78 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 68 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 78 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 70 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
