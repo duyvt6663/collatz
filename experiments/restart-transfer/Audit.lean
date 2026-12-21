@@ -26,6 +26,7 @@ import Relaunch.Lifts
 import Relaunch.Arrival
 import Relaunch.Landings
 import Relaunch.Neighbors
+import Relaunch.Lead
 
 open Collatz.RestartStudy
 
@@ -152,3 +153,9 @@ open Collatz.RestartStudy
 #print axioms Packet.neighbor_contract
 #print axioms Packet.neighbor_decay
 #print axioms Packet.neighbor_signed
+#print axioms Packet.lead_invariant
+#print axioms Packet.lead_read
+#print axioms Packet.lead_budget
+#print axioms Packet.lead_round
+#print axioms Packet.lead_loss
+#print axioms Packet.lead_select

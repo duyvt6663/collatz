@@ -119,6 +119,18 @@ Lean verifies [finite weighted inequalities and exponent comparisons](Relaunch/C
 
 These are written arguments for independent review. The three new finite checks cover [the four states](check_exchange.py), [merger packets and inverse costs](check_smoothing.py) and [neighbor triples](check_finite_neighbors.py).
 
+## Can a sustained lead give a permanent disagreement?
+
+[The N4804 test](AcrossScales.md) counts eligible pairs $x,x+2$ in a fixed band at all large heights $H$. Put $n=\lfloor\log_2 H\rfloor$. The target is $O(H/(\sqrt n(\log n)^{1+\epsilon}))$ actual switches. The following results narrow this question. The target for all remaining switches is open.
+
+* [One residue](OneResidue.md) suffices, $x\equiv128\bmod384$. An alternative test counts only odd $u$ where $u$ reaches one and $3u$ never does. The [affine identities](check_one_residue.py) are exact. The implication for Collatz uses N4804's density and meeting inputs.
+* [A lead through the last bit](TerminalLead.md) bounds the switches that approach a tie even at the end, or match a prescribed earlier prediction too closely. This uses N3330.
+* [Prescribing both signs](LeadSigns.md) allows separate choices of leader and failed arm, with a minimum over ternary classes for each low binary word. This is conditional on Solver 4's signed comparison and its supporting estimates.
+* [A deadline obstruction](LongSeparation.md) shows why counting pairs that have yet to meet can overestimate permanent switches even past $n/(1-\tfrac12\log_2 3)$ steps. The precise long deadline uses N3169. There is also a shorter elementary version and a [finite checker](check_long_separation.py).
+* [A table of first entries](LandingTable.md) reduces status comparisons to a polynomial in $n$ using the meeting bound, or to $n^{o(1)}$ pairs with the additional seed estimate N3169. Construction costs more than reading the list. [Lean](Relaunch/Lead.lean) checks the finite label transfer and rounding bounds. Separate tests check [all cuts of small tables](check_landing_table.py) and [grouping by exact futures](check_lead_groups.py).
+
+The asymptotic arguments are written for independent review. The estimates with separate inputs specify their scope individually.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -143,7 +155,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 74 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 56 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 75 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 60 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
