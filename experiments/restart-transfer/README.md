@@ -229,6 +229,16 @@ The following are conditional written results for review under [N5458](Reference
 
 The missing step is an arithmetic bound ruling out the concentrations required by a failure. The finite replays and the conditional limits do not supply it.
 
+## How much of the rank test can come from high minima?
+
+The [95 percent test](RankFloor.md) now has a finite upper bound with an explicit unresolved term. In a qualifying block at least one in five starts must either stay above the chosen floor through $4.86K$ or visit a lower integer that needs more than $\lfloor K/50\rfloor$ further steps. [Lean](Relaunch/RankFloor.lean) checks this deterministic inequality for every $K\ge600$ and every ordering with exactly a quarter predicted one. A low permanent failure could still account for positive limiting mass.
+
+* [The high-minimum estimate](CriticalFloor.md) gives the two endpoint powers and logarithmic factors of [W2651 (4)](https://research-crafter.com/p/collatz/docs/W2651) at a finite deadline linear in the bit lengths. It uses the [translated pair count](TranslatedBarrier.md). The transfers to the first-site law and the specific $4.86K$ date have additional project inputs.
+* [Exact minimum records](MinimumRecords.md) retain the first date and odd count at the minimum for both true and long finite trajectories. This reaches the critical exponent in [W2614 (3)](https://research-crafter.com/p/collatz/docs/W2614). The finite version here allows a longer deadline of order $b\log b$. [Lean](Relaunch/MinimumRecord.lean) verifies the last cut and record transfer when it starts no later than the minimum. The earlier-minimum estimate and the asymptotic bounds are written proofs for review.
+* [A separate conditional improvement](LongMinima.md) gives exponent $.07348964$ and a linear deadline even with records under W2555's long-path input. It does not independently certify the numerical operator bounds.
+
+The four new replays test [translated prefixes](check_translated_barrier.py), [cuts and constants](check_critical_floor.py), [lost and preserved dates](check_minimum_records.py), and [the integer rank test](check_rank_floor.py).
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -253,7 +263,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 79 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 89 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 81 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 93 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 

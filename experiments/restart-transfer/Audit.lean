@@ -31,6 +31,7 @@ import Relaunch.Tripling
 import Relaunch.Endpoint
 import Relaunch.Interval
 import Relaunch.ShortReversal
+import Relaunch.MinimumRecord
 
 open Collatz.RestartStudy
 
@@ -212,3 +213,22 @@ open Collatz.RestartStudy
 #print axioms ShortReversal.shortest_run_iff
 #print axioms ShortReversal.no_alternating_failures
 #print axioms ShortReversal.alternating_failures_iff
+#print axioms RankFloor.run_add
+#print axioms RankFloor.odd_add
+#print axioms RankFloor.odd_lower
+#print axioms RankFloor.entry_count
+#print axioms RankFloor.count_forces_delay
+#print axioms RankFloor.floor_attained
+#print axioms RankFloor.floor_lower
+#print axioms RankFloor.delay_at_min
+#print axioms RankFloor.block_bound
+#print axioms RankFloor.frequency_bound
+#print axioms MinimumRecord.last_exists
+#print axioms MinimumRecord.LastCut.suffix
+#print axioms MinimumRecord.LastCut.following
+#print axioms MinimumRecord.path_bound
+#print axioms MinimumRecord.above_cut
+#print axioms MinimumRecord.Record.tail
+#print axioms MinimumRecord.retain_record
+#print axioms MinimumRecord.site_gap
+#print axioms MinimumRecord.inner_gap
