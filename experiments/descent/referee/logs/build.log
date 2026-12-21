@@ -1,0 +1,24 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+OK Collatz/Statements 1s warnings=0 errors=0 sorry=0
+OK Collatz/Cycles 4s warnings=0 errors=0 sorry=0
+OK Collatz/EscapeBlocks 1s warnings=0 errors=0 sorry=0
+OK Collatz/Escape/Bands 2s warnings=0 errors=0 sorry=0
+OK Collatz/Escape/Score 1s warnings=0 errors=0 sorry=0
+OK Collatz/Escape/Tail 2s warnings=0 errors=0 sorry=0
+OK ManySmall 13s warnings=0 errors=0 sorry=0
+OK DBase 2s warnings=0 errors=0 sorry=0
+OK DCount 1s warnings=0 errors=0 sorry=0
+OK DEscape 2s warnings=0 errors=0 sorry=0
+OK DLate 1s warnings=0 errors=0 sorry=0
+OK DUpgrade 2s warnings=0 errors=0 sorry=0
+OK DLeast 2s warnings=0 errors=0 sorry=0
+OK DInverse 1s warnings=0 errors=0 sorry=0
+OK DSmaller 2s warnings=0 errors=0 sorry=0
+OK DHard 2s warnings=0 errors=0 sorry=0
+OK DHardSafe 1s warnings=0 errors=0 sorry=0
+OK DDelay 3s warnings=0 errors=0 sorry=0
+OK DTwo 2s warnings=0 errors=0 sorry=0
+OK DResult 2s warnings=0 errors=0 sorry=0
+OK DRise 3s warnings=0 errors=0 sorry=0
+AUDIT_EXIT=0 1s lines=161
+BUILD_DONE ok=21 failed=0 total=21 wall=51s

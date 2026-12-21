@@ -1,0 +1,16 @@
+Exact integer comparisons passed. The one-step exceptions are 2, 5, 10.
+z ≡ 17 mod 36, 54000 ≤ z < 1000000: 26278 cases, median first qualifying date 24, latest 200 at z=518921.
+z ≡ 29 mod 36, 54000 ≤ z < 1000000: 26277 cases, median first qualifying date 12, latest 205 at z=615017.
+All 160666 eligible m below 1000000 dropped within the certified time. Largest initial r was 18.
+Delayed family a=16, z=107212090025, first later dip at 29, first score ≤ -2 at 29, first drop below p at 28.
+a=16 starts p=71474726683, z=107212090025, y=80409067519.
+Delayed family a=17, z=258544413353, first later dip at 30, first score ≤ -2 at 31, first drop below p at 30.
+Delayed family a=21, z=81487326784169, first later dip at 37, first score ≤ -2 at 38, first drop below p at 36.
+Delayed family a=32, z=583235669547614382761, first later dip at 55, first score ≤ -2 at 56, first drop below p at 53.
+Delayed family a=64, z=869523933443703041992074360407468976809, first later dip at 109, first score ≤ -2 at 109, first drop below p at 104.
+Delayed family a=128, z=3593909961823661922354913831905044462955040392672334416408366700240070081424041, first later dip at 215, first score ≤ -2 at 216, first drop below p at 206.
+All inverse blocks passed the finite test during the first 16 rises for m=56370467840497544561593176621055.
+All inverse blocks passed the finite test during the first 17 rises for m=32116143703672811339136500741046271.
+All inverse blocks passed the finite test during the first 21 rises for m=2955500920650476357500580950991796577501183.
+All inverse blocks passed the finite test during the first 32 rises for m=81789344155162219254861731665325615412327808813726563193365463039.
+All independent checks passed.
