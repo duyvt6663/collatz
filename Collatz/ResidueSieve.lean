@@ -4,7 +4,7 @@ import Collatz.Cycles
 # Unconditional `VerifiedBelow` via an In-Kernel 2-Adic Residue-Class Sieve
 
 This module proves `Collatz.VerifiedBelow B` unconditionally in Lean's kernel (`decide +kernel`)
-without external axioms, `sorry`, or `native_decide`.
+without unproved holes or unchecked kernel shortcuts.
 -/
 
 namespace Collatz.ResidueSieve
