@@ -173,6 +173,17 @@ For [N5091](OrderToFloor.md) the issue is how often the earlier group succeeds w
 * At a higher floor, [long chains of distinct landing values](OrderedChains.md) can be required with a common ternary class and many shared low bits.
 * [A limit on this approach](OrderedDeadline.md) shows that even a lead proportional to $G$ can persist with either genuine outcome imposed separately. The summable bound for **both** opposite permanent outcomes together remains open.
 
+## Can the nearby reverse disagreements coexist?
+
+[N5116](SpacedReturns.md) starts with a successful $X$ for which $3^GX-1$ fails permanently. The nearby starts with opposite outcomes can share the same cause. These conditional written arguments are for independent review.
+
+* [One direct join](DirectReverses.md) connects many nearby starts on each side to the same alternating triple. One permanent failure forces a divergent weighted count on a short list of doubled gaps. [Integer checks](check_direct_reverses.py) cover the joins and the counting identity.
+* [One prescribed gap](FixedGapTriples.md) gives a positive lower share of direct returns under an additional comparison for permanent outcomes. [A gap chosen separately on each band](Adaptive.md) uses a further whole-band comparison.
+* [A common reverse depth](CommonReturn.md) works even when the lag varies at every step, with [finite checks](check_common_return.py). [Synchronized returns](SynchronizedReturns.md) retain a linear number of shared bits and entire reverse neighborhoods on a population of divergent weight.
+* [An auxiliary coloring](PhaseGrid.md) tests the arithmetic of the positions. [A finite set of omitted equations](OmittedShell.md) can support many reverse disagreements even as its reciprocal weight tends to zero. [Extensions](ControlExtensions.md) cover the stronger chain tests. These examples change the terminal conditions.
+
+The open task is to bound alternating outcomes with every Collatz equation enforced and the true condition of reaching one. None of these results rules out even one permanent failure.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -197,7 +208,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 78 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 70 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 78 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 72 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
