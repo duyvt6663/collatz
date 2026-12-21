@@ -1,6 +1,5 @@
 import Collatz.Cycles
 import Collatz.Parity
-import Mathlib
 
 /-
 Lean formalization for the referee report on W616 and W1239 (Collatz research map, December 2026).
