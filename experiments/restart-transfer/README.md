@@ -208,6 +208,16 @@ These are conditional written proofs for independent review. The analytic estima
 
 The six finite checks cover the [adjacent lifts](check_adjacent_run.py), [endpoint calculations](check_common_deadline.py), [moving dates](check_diagonal_dates.py), [block identities](check_prefix_cancellation.py), [integer comparisons](check_reference_sign.py) and [reference lists](check_robust_references.py). They do not verify the asymptotic inputs.
 
+## What remains inside the N5401 box?
+
+Use [N5401](ReferenceSign.md)'s original block selection and triple deadline $5K+16$. For each parent $a$ keep a lead of one plus the number of odd steps from $3a+2$ minus the number from $a$. The following are conditional written proofs, each with its map inputs.
+
+* [First ties](FirstTie.md) remove every parent whose lead hits zero in the first $K$ steps, at a cost $K^{-1/2+o(1)}$ in the normalized sum. This works for arbitrary block selections. The [integer check](check_first_tie.py) gives a lower bound on the mean absolute lead.
+* [The two first sites](ReferenceFlow.md) determine where the remaining signed imbalance can occur. Within the original box, pairs with neither first site at $65536$ cancel in the limit. Under a failure, less than $1/40$ of the unsigned disagreement mass with a reference arm survives in the limiting signed sum. The [finite checks](check_reference_flow.py) cover the marked partitions, integer lifts and kernel arithmetic.
+* [Matching by site](SiteSurplus.md) and [the matching replay](check_site_surplus.py) isolate an unsigned list of right-hand starts. [Rare blocks](BoxTails.md) and [their replay](check_box_tails.py) give separate tests for escape and other cycles.
+
+The remaining question in ReferenceFlow §7 is whether, on the selected starts keeping the lead through $K$, the proportion of $101$ can exceed the proportion of $010$ by a fixed positive amount at every sufficiently large level. The constant bounds leave this open.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -232,7 +242,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 79 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 80 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 79 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 84 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
