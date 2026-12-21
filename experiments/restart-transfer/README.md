@@ -239,6 +239,16 @@ The [95 percent test](RankFloor.md) now has a finite upper bound with an explici
 
 The four new replays test [translated prefixes](check_translated_barrier.py), [cuts and constants](check_critical_floor.py), [lost and preserved dates](check_minimum_records.py), and [the integer rank test](check_rank_floor.py).
 
+## How often can strict-lead blocks approach their ceiling?
+
+These are conditional limiting results for independent review on the same sample. Always let $K$ grow at a fixed tolerance $\delta$ first.
+
+* [The original box](CornerFrequency.md) has a comparison with one sorted list using three labels. If even one permanent failure exists, the frequency of blocks with a signed $101$ excess within $\delta$ of the ceiling divided by the frequency with less than $\delta$ prediction error tends to a constant between $.9371477$ and $.9371482$. The numerator can also count $101$ alone with the same cutoff.
+* [The last-quarter test](RankPrecision.md) would have error below $\delta$ with frequency $o(\delta)$ but larger than any fixed power $\delta^{1+\eta}$ with $\eta>0$ as $\delta$ shrinks. The exact small-error rate gives a comparison to the strict-lead excess outside the box restriction.
+* [The probability calculation](BoundaryLaw.md) distinguishes a meeting boundary from a visible color change, bounds extra nearby boundaries, and compares locations of changes with both outer colors fixed on long intervals. It uses [FitzGerald, Tribe and Zaboronski, Corollary 7](https://arxiv.org/pdf/2107.14504#page=18) for the one-color rate.
+
+Finite checks cover [boundary counts](check_boundary_law.py), [the corner ratio](check_corner_frequency.py) and [the cutoff and ceiling](check_rank_precision.py). The gap is a stronger opposing inequality for the actual integer counts. The limiting frequency calculations by themselves allow failure.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -263,7 +273,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 81 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 93 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 81 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 96 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
