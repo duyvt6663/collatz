@@ -29,6 +29,7 @@ import Relaunch.Neighbors
 import Relaunch.Lead
 import Relaunch.Tripling
 import Relaunch.Endpoint
+import Relaunch.Interval
 
 open Collatz.RestartStudy
 
@@ -195,3 +196,13 @@ open Collatz.RestartStudy
 #print axioms Packet.endpoint_first_iff
 #print axioms Packet.endpoint_cutoff
 #print axioms Packet.endpoint_universal
+#print axioms Packet.interval_back_four
+#print axioms Packet.interval_back
+#print axioms Packet.interval_inverse
+#print axioms Packet.interval_contact
+#print axioms Packet.interval_shift
+#print axioms Packet.interval_meet
+#print axioms Packet.interval_partner
+#print axioms Packet.interval_length
+#print axioms Packet.interval_corner
+#print axioms Packet.interval_box

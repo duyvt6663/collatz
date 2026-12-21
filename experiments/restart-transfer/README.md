@@ -152,6 +152,18 @@ Four additional written arguments study the surviving disagreements. [Harmonic b
 
 The merger, counting, deadline and frequency estimates are written proofs for independent review with the comparison inputs identified in each note.
 
+## How long can an entire interval have opposite outcomes?
+
+Suppose every $X$ in a consecutive interval reaches one and every $3^G X-1$ in its image fails permanently, for an integer $G\ge1$. [An explicit meeting](IntervalContact.md) bounds the length independently of the starting height. [Lean](Relaunch/Interval.lean) proves the strict bound $16^G+6^G$. A written proof improves the bound to $O(2^{17G/8})$ with a [finite certificate](interval_cost.cpp) and [checker](check_interval_cost.py). This rules out unbounded lengths for each **fixed** $G$.
+
+[The N5011 criterion](EndpointBoxes.md) allows $G$ to grow and asks for both outcomes on whole families with two offsets of size at most $2^r$ and exponents in $[0,r]$ and $[G,G+r]$. These further results are written proofs for review with the inputs specified in each note.
+
+* [An exact gap obstruction](IntervalGap.md) forces $G\ge2r+2$ for $r\ge4$. Lean covers $G\le2r$ and an [affine check](check_interval_gap.py) excludes $2r+1$.
+* [Using both offsets](BoxBarrier.md) gives a summable bound in the N5011 series when $G\le(3-\epsilon)r$ for fixed $\epsilon>0$. [Common real shifts](ShiftBarrier.md) have a separate limit on their good proportion, sharpened by [counting the time to a meeting](ShiftClock.md).
+* Except on sets of summable weight, [the two groups must stay ordered](BoxOrder.md) through the available bits and [reach a much smaller scale in that order](OrderToFloor.md). [A finite deadline](BoxDeadline.md) can still leave all the high trajectories far above one, even when all the low trajectories have reached it.
+
+The remaining case includes arbitrarily small fixed $r/G>0$. None of the bounds excludes one permanent failure.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -176,7 +188,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 77 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 66 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 78 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 68 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
