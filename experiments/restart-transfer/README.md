@@ -72,6 +72,18 @@ The [large computation](Records.md) and [score bound](Quantile.md) exclude all b
 
 On one permanent path the returns must fit [one list obtained from the last return](Weights.md). Even ignoring a short interval, that list must contain increasingly many live entries. There is also an [explicit bound on the number of exceptional scales](Quantitative.md) for any fixed number of returns.
 
+## How many entries can survive on one list?
+
+[The anchored counts](AnchorLists.md) follow up [N4393](https://research-crafter.com/p/collatz/map?step=N4393). Keeping only entries that actually reach the anchor gives a single chain with $O(\log K)$ returns. The rounded list may contain $O((\log K)^2)$ entries. Both orders are attained at every fixed depth coefficient below $1.574598\ldots$ times $\log_2 K$, even after removing one interval of multiplicative width $K^{3/320}$. All constructed examples eventually stop.
+
+* [Genuine predecessors](Predictions.md) give a stricter ceiling and show why a uniform bound on prediction errors alone could exclude one survivor. [Long runs](Heavy.md) give a separate estimate on the rounded list.
+* [Ordinary Collatz predecessors](Inverse.md) explain how these chains appear among the first records in an unrestricted inverse search and exactly when a later record can first improve on them.
+* Lean checks the [chain bound](Relaunch/ChainCap.lean), [prescribed histories and stopping times](Relaunch/Past.lean), [block identities](Relaunch/Blocks.lean) and [rounded grid entries](Relaunch/Grid.lean). The asymptotic estimates and unrestricted comparison are written proofs.
+
+## Which failures would the short list miss?
+
+[Ordinary failures in a short interval](Local.md) uses [N4410](https://research-crafter.com/p/collatz/map?step=N4410) to return to the full conjecture. Even one failure would force at least a constant times $K^{4/5}$ failures among $4x-5$ with $K<x\le(1+\epsilon)K$ and $x\equiv9\bmod18$, for every sufficiently large $K$. We may specify any fixed initial word beginning with A and require that the partial rule stop immediately afterwards. This includes the possibility of a nontrivial cycle. The written proof cites N4410 separately and does not assume that ordinary Collatz stops when the partial rule does.
+
 ## What remains to prove
 
 For a given survivor, every restarted jump would have $27W_t\le21mX$. The challenge is to force even **one** violation on its own row sequence, or derive a different contradiction using that the same integer must realize every prefix. The two-date rule is a necessary condition. It does not imply that such a violation occurs. A proof based only on the change of reading for arbitrary finite words would miss precisely the fixed-integer requirement.
@@ -85,7 +97,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 65 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 35 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 69 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 40 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 

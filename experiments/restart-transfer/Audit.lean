@@ -18,6 +18,9 @@ import Relaunch.RealLimit
 import Relaunch.LocalRanks
 import Relaunch.Anchor
 import Relaunch.Phases
+import Relaunch.ChainCap
+import Relaunch.Grid
+import Relaunch.Past
 
 open Collatz.RestartStudy
 
@@ -107,3 +110,16 @@ open Collatz.RestartStudy
 #print axioms Packet.phase_quiet
 #print axioms Packet.PhaseRecord.telescope
 #print axioms Packet.PhaseRecord.reconstruct
+
+#print axioms Packet.play_block
+#print axioms Packet.play_repeated
+#print axioms Packet.grid_round
+#print axioms Packet.grid_entry
+#print axioms Packet.grid_reaches
+#print axioms Packet.return_gap
+#print axioms Packet.chain_cap
+#print axioms Packet.step_injective
+#print axioms Packet.Plays.unique
+#print axioms Packet.past_class
+#print axioms Packet.exact_stop
+#print axioms Packet.prescribe
