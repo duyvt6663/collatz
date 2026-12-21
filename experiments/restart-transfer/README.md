@@ -58,6 +58,14 @@ A fixed integer forces exact equalities between weighted sums, even when no long
 
 The [large computation](Records.md) and [score bound](Quantile.md) exclude all budgets up to 867,009,359,805,755,653,987,963 at 109 rows and beyond. At the top of this range a 108-row example passes. The large bound depends on the computation. The [one-seventh analysis](Stability.md) classifies additional near-passing examples.
 
+## Must one budget fail at some depth?
+
+[The moving interval criterion](Bands.md) reformulates [N4337](https://research-crafter.com/p/collatz/map?step=N4337). Count just the starts $x\equiv9\pmod{18}$ completing $n$ ordinary rows, ignoring all smaller starts up to $K$. The depth may depend on $K$.
+
+* **In Lean**, it suffices to have zero such starts in $(K,K^2]$ for arbitrarily large $K$. The [closed real interval test](Half.md) is also equivalent. Its written weighted length formula counts a single start even when the corresponding interval is exponentially small.
+* **On paper**, even a fixed upper bound on the count in $(K,K^{8/5}]$ for arbitrarily large $K$ suffices by the Subspace Theorem. [Restrictions on repeated digits](Algebraic.md) include stronger conclusions conditional on algebraicity of the real limit.
+* **Limits of specific approaches.** See [finite rational substitutions](Rigidity.md), [local ranks](LocalRanks.md) with [any finite list of primes](OtherPrimes.md), and [two counterexamples to intermediate claims about real sums](RealLimit.md). Each note separates its Lean checks from the written arguments.
+
 ## What remains to prove
 
 For a given survivor, every restarted jump would have $27W_t\le21mX$. The challenge is to force even **one** violation on its own row sequence, or derive a different contradiction using that the same integer must realize every prefix. The two-date rule is a necessary condition. It does not imply that such a violation occurs. A proof based only on the change of reading for arbitrary finite words would miss precisely the fixed-integer requirement.
@@ -71,7 +79,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 54 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 24 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 62 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 30 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 

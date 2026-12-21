@@ -11,6 +11,11 @@ import Relaunch.ForcedMatches
 import Relaunch.Swap
 import Relaunch.Tree
 import Relaunch.Records
+import Relaunch.Bands
+import Relaunch.Shadow
+import Relaunch.Rigidity
+import Relaunch.RealLimit
+import Relaunch.LocalRanks
 
 open Collatz.RestartStudy
 
@@ -69,3 +74,22 @@ open Collatz.RestartStudy
 #print axioms Packet.ordinary_cost
 #print axioms Packet.scaled_length
 #print axioms Packet.scaled_cost
+
+#print axioms Packet.next_band
+#print axioms Packet.in_band
+#print axioms Packet.universal_iff_bands
+#print axioms Half.local_step
+#print axioms Half.pullback
+#print axioms Half.Walk.interior
+#print axioms Half.Walk.survivor
+#print axioms Half.nested
+#print axioms Half.universal_iff_half
+#print axioms Rigidity.Scales.prefix
+#print axioms RealLimit.counterexample
+#print axioms RealLimit.prefix_return
+#print axioms RealLimit.exit_odd_denominator
+#print axioms RealLimit.prefix_limit
+#print axioms Packet.singleton_copy
+#print axioms Packet.pair_cells
+#print axioms Packet.pair_lines
+#print axioms Packet.local_obstruction
