@@ -34,6 +34,7 @@ import Relaunch.ShortReversal
 import Relaunch.MinimumRecord
 import Relaunch.VisitCharge
 import Relaunch.FirstCancellation
+import Relaunch.StrictLabel
 
 open Collatz.RestartStudy
 
@@ -273,3 +274,14 @@ open Collatz.RestartStudy
 #print axioms FirstCancellation.symmetric
 #print axioms FirstCancellation.largest
 #print axioms FirstCancellation.all_dates
+#print axioms StrictLabel.small_hits
+#print axioms StrictLabel.floor
+#print axioms StrictLabel.high_clock
+#print axioms StrictLabel.deadline
+#print axioms StrictLabel.cut_strict
+#print axioms StrictLabel.reached
+#print axioms StrictLabel.every_start_iff
+#print axioms StrictLabel.before_iff
+#print axioms StrictLabel.strict_finite
+#print axioms StrictLabel.first_word
+#print axioms StrictLabel.candidates_iff

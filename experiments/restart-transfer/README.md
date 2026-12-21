@@ -264,6 +264,14 @@ Finite checks cover [boundary counts](check_boundary_law.py), [the corner ratio]
 * [MeetingRecords](MeetingRecords.md) proves the time approximation to the precision needed for one step. It uses quadratic interpolation of the adjacent counts. [Exact checks](check_meeting_records.py) cover the interpolation, rotation and summation.
 * [FirstCancellation](Relaunch/FirstCancellation.lean) proves the finite identities on the actual shortcut map. The [replay](check_first_cancellation.py) checks integer weights, fresh matches and cumulative matches. The limiting laws are written proofs for review.
 
+## How accurately can short runs measure the missing mass at 4?
+
+[StrictCount](StrictCount.md) assigns every failure to a fixed integer prime to three with more than 6309 odd departures per 10000 steps in the sense of **every** prefix. [VerifiedFloor](Relaunch/VerifiedFloor.lean) checks the small interval by kernel reduction. [StrictLabel](Relaunch/StrictLabel.lean) proves the reduction and a finite test for which starts to keep. Whether all of those starts eventually reach 4 is still open.
+
+* An unconditional positive sum vanishes in the limit precisely if every start reaches 1. [The finite checks](check_strict_count.py) include the exceptional last gap at a multiple of three and the central counts through index 12.
+* Under the stated joint seed estimate, a second signed sum recovers the shortfall of W2777 to an error small even relative to the shortfall plus $1/n$. [StrictSampling](StrictSampling.md) gives the randomized costs. [Rank and sampling checks](check_strict_sampling.py) include an independent scan of two entire octaves.
+* [The small replay](strict_score.py) runs with `python3 -I -B strict_score.py` from this directory. Its example sizes and arithmetic serve to check the formulas only.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -288,7 +296,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 86 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 100 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 88 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 102 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
