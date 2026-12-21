@@ -3,17 +3,18 @@ import Collatz.Dense
 import Collatz.MeanCriterion
 
 /-!
-# Universal `X ^ (4 / 5)` Collatz Predecessor Growth & Subpolynomial-Failure Equivalences
+# Universal Krasikov–Lagarias (`X ^ 0.841` & Claim `C04` `X ^ 0.84`) Collatz Predecessor Growth & Subpolynomial-Failure Equivalences
 
 `Collatz/PredecessorGrowth.lean` constructs certified inverse Syracuse Riesz potentials establishing
-`c · X ^ (4 / 5)` predecessor growth for odd targets `a ≥ 5` with `a % 3 ≠ 0` under the assumption
+`c · X ^ (841 / 1000) = c · X ^ 0.841` (surpassing Krasikov–Lagarias 2003 Claim `C04` `X ^ (21 / 25) = X ^ 0.84`)
+and `c · X ^ (4 / 5)` predecessor growth for odd targets `a ≥ 5` with `a % 3 ≠ 0` under the assumption
 `ReachesOne a` (used solely to rule out positive-length cycles passing through the tree root `a`).
-Meanwhile, `Collatz/Dense.lean` and `Collatz/MeanCriterion.lean` assume an external unproved
+Meanwhile, `Collatz/Dense.lean` and `Collatz/MeanCriterion.lean` assume an unproved
 hypothesis `Dense.PredecessorsPositiveLowerDensity` for arbitrary positive targets `a` not divisible
 by `3` (without `ReachesOne a`).
 
 This module eliminates **both** `ReachesOne a` and `PredecessorsPositiveLowerDensity` completely,
-proving **unconditionally** (with zero external hypotheses):
+proving **unconditionally** (with zero unproved hypotheses):
 
 1. **Acyclic Odd Predecessor Seed Lemma (`exists_acyclic_odd_predecessor`)**:
    For **every** `a : ℕ` with `0 < a` and `¬ 3 ∣ a` (not assuming `ReachesOne a`), we construct an
@@ -25,23 +26,31 @@ proving **unconditionally** (with zero external hypotheses):
    `M = (Finset.range p).sup (fun i => T^[i] a)`, so every `u₂ = seedPred a t > M` cannot be
    periodic (`u₂ = T^[q * k₂] u₂ = T^[(q - 1) * k₂] a ≤ M < u₂`).
 
-2. **Acyclic Certificate Expansion & Unconditional Universal Predecessor Growth**:
-   - `card_filter_ge_certConst_acyclic` / `universal_predecessors_ge_of_cert`: any valid
-     `PredecessorGrowth.Cert` of exponent `p / q` produces `c · X ^ (p / q)` predecessors below `X`
+2. **Acyclic Single-Mode & Multi-Mode Certificate Expansion & Unconditional Krasikov–Lagarias Growth**:
+   - `card_filter_ge_certConst_acyclic` / `universal_predecessors_ge_of_cert` and
+     `card_filter_ge_modeCertConst_acyclic` / `universal_predecessors_ge_of_modeCert`: any valid
+     `Cert` or `ValidModeCert` of exponent `p / q` produces `c · X ^ (p / q)` predecessors below `X`
      for **every** `a > 0` with `¬ 3 ∣ a`, replacing `ReachesOne` by acyclicity of the seed `u`.
-   - `universal_predecessors_ge_rpow_four_fifths`: unconditional `c · X ^ (4 / 5)` predecessor
-     growth for every `a > 0` with `¬ 3 ∣ a` via `PredecessorGrowth.certFourFifths`.
+   - `universal_predecessors_ge_rpow_841_1000` & `universal_predecessors_ge_rpow_c04`
+     (alongside `universal_predecessors_ge_rpow_four_fifths`): unconditional `c · X ^ (841 / 1000)`
+     and `c · X ^ (21 / 25)` predecessor growth for every `a > 0` with `¬ 3 ∣ a` via `cert841Params`.
+   - `universal_coalescing_predecessors_ge_rpow_841_1000` &
+     `universal_coalescing_predecessors_ge_rpow_c04`: unconditional `X ^ 0.841` and `X ^ 0.84`
+     coalescing predecessor growth (`∃ k j, T^[k] n = T^[j] a`) for **every** `a > 0` (including `3 ∣ a`).
 
-3. **Unconditional Subpolynomial-Failure Equivalences & `MeanCriterion` Corollaries**:
-   - `exists_counterexample_predecessors_ge_rpow_four_fifths`: `¬ Collatz.Conjecture` forces at
-     least `c · X ^ (4 / 5)` counterexamples `0 < n < X` for all `X ≥ X₀`.
-   - `conjecture_iff_subpolynomial_failures` & `conjecture_iff_reachesOne_subpolynomial_deficit`:
-     unconditional characterizations of `Collatz.Conjecture` eliminating
+3. **Unconditional Krasikov–Lagarias Subpolynomial-Failure Equivalences & `MeanCriterion` Corollaries**:
+   - `exists_counterexample_predecessors_ge_rpow_841_1000` &
+     `exists_counterexample_predecessors_ge_rpow_c04`: `¬ Collatz.Conjecture` forces at least
+     `c · X ^ (841 / 1000)` (and `c · X ^ (21 / 25)`) counterexamples `0 < n < X` for all `X ≥ X₀`.
+   - `conjecture_iff_subpolynomial_failures_841_1000`, `conjecture_iff_subpolynomial_failures_c04`,
+     `conjecture_iff_reachesOne_deficit_841_1000`, and `conjecture_iff_reachesOne_deficit_c04`:
+     unconditional Krasikov–Lagarias characterizations of `Collatz.Conjecture` eliminating
      `PredecessorsPositiveLowerDensity` from `Dense.conjecture_iff_arbitrarilyDense`.
-   - `neverSet_card_ge_rpow_four_fifths`, `signedSum_neverSet_ge_rpow_four_fifths`,
-     `conjecture_iff_signedSum_neverSet_subpolynomial`, and
-     `conjecture_iff_signedSum_sub_convSet_subpolynomial`: unconditional `MeanCriterion`
-     corollaries replacing `PredecessorsPositiveLowerDensity` with `c · (2 ^ b) ^ (4 / 5)`.
+   - `neverSet_card_ge_rpow_841_1000`, `signedSum_neverSet_ge_rpow_841_1000`,
+     `conjecture_iff_signedSum_neverSet_841_1000`, and
+     `conjecture_iff_signedSum_sub_convSet_841_1000` (and `_c04` companions): unconditional
+     `MeanCriterion` corollaries upgrading the horizon `10 * b` signed-sum threshold to
+     `ε · b · 2 ^ (841 * b / 1000)`.
 -/
 
 namespace Collatz.UniversalPredecessors
@@ -817,6 +826,740 @@ theorem conjecture_iff_signedSum_sub_convSet_subpolynomial :
   simp_rw [hrew]
   exact conjecture_iff_signedSum_neverSet_subpolynomial
 
+/-! ## §4. Unconditional Universal Krasikov–Lagarias (`X ^ 0.841` & Claim `C04` `X ^ 0.84`) Predecessor Growth & Subpolynomial-Failure Equivalences -/
+
+/-- Acyclic multi-mode top-down expansion step: `∀ m > 0, T^[m] u₀ ≠ u₀` suffices in place of
+`ReachesOne u₀` to rule out backward-tree collisions across unequal depths. -/
+lemma modeExpansionInv_step_acyclic {c : ModeCertParams} {nextMode : ℕ → ℕ → Option ℕ}
+    {getW : ℕ → ℕ → ℕ} (hc : ValidModeCert c nextMode getW)
+    {u₀ b_root X : ℕ} {ModeOK : ℕ → ℕ → Prop}
+    (hu₀_acyclic : ∀ m : ℕ, 0 < m → T^[m] u₀ ≠ u₀)
+    (hStepOK : ∀ v b j b' u, ModeOK b v → 5 ≤ v → v % 2 = 1 →
+      c.jmin ≤ j → j ≤ c.J → nextMode b j = some b' →
+      3 * u + 1 = 2 ^ j * v → T^[j + 1] u = v → ModeOK b' u)
+    {F E : Finset ℕ} {mode : ℕ → ℕ}
+    (hInv : ModeExpansionInv c getW u₀ b_root X ModeOK F E mode)
+    {v₀ : ℕ} (hv₀F : v₀ ∈ F) (hv₀_bound : 2 ^ c.J * v₀ ≤ 3 * X) :
+    ∃ mode' : ℕ → ℕ,
+      ModeExpansionInv c getW u₀ b_root X ModeOK
+        (F.erase v₀ ∪ modeChildren c.jmin c.J nextMode (mode v₀) v₀) (insert v₀ E) mode' := by
+  have hv₀_mem : v₀ ∈ F ∪ E := mem_union_left E hv₀F
+  obtain ⟨hv₀X, hv₀5, hv₀_odd, hv₀3, ⟨kv₀, hkv₀⟩, hb₀_lt, hv₀_ok⟩ := hInv.valid v₀ hv₀_mem
+  have hv₀_not_E : v₀ ∉ E := Finset.disjoint_left.mp hInv.disj hv₀F
+  let b₀ := mode v₀
+  let C := modeChildren c.jmin c.J nextMode b₀ v₀
+  let findJ (u : ℕ) : ℕ :=
+    ((branchList c.jmin c.J v₀).find? (fun j => childVal j v₀ == u)).getD c.jmin
+  let mode' (w : ℕ) : ℕ :=
+    if w ∈ C then (nextMode b₀ (findJ w)).getD 0 else mode w
+  have hC_sub : C ⊆ validChildren c.jmin c.J v₀ := by
+    intro u hu
+    simp only [C, modeChildren, validChildren, mem_image, List.mem_toFinset, modeBranchList,
+      List.mem_filter] at hu ⊢
+    obtain ⟨j, ⟨hj_bl, _⟩, rfl⟩ := hu
+    exact ⟨j, hj_bl, rfl⟩
+  have hC_props : ∀ u ∈ C,
+      u < X ∧ 5 ≤ u ∧ u % 2 = 1 ∧ u % 3 ≠ 0 ∧ (∃ k, T^[k] u = u₀) ∧
+        mode' u < c.B ∧ ModeOK (mode' u) u ∧ u ≠ u₀ ∧ u ∉ F ∪ E := by
+    intro u huC
+    have hu_vc := hC_sub huC
+    have huC' := huC
+    simp only [C, modeChildren, mem_image, List.mem_toFinset, modeBranchList,
+      List.mem_filter] at huC'
+    obtain ⟨j, ⟨hj_bl, hj_some⟩, rfl⟩ := huC'
+    obtain ⟨hj1, hj2, hdiv3, hmod3⟩ := (mem_branchList_iff hc.hJ).mp hj_bl
+    have hj_1 : 1 ≤ j := le_trans hc.hjmin hj1
+    obtain ⟨heq_u, hu5, hu_odd, hu3, hit_u⟩ :=
+      childVal_props hj_1 hv₀5 hdiv3 hmod3
+    have hpow_le : 2 ^ j * v₀ ≤ 2 ^ c.J * v₀ :=
+      Nat.mul_le_mul_right v₀ (Nat.pow_le_pow_right (by norm_num) hj2)
+    have huX : childVal j v₀ < X := by linarith
+    have hu_reach_u₀ : T^[kv₀ + (j + 1)] (childVal j v₀) = u₀ := by
+      rw [Function.iterate_add_apply, hit_u, hkv₀]
+    have hfind : findJ (childVal j v₀) = j :=
+      find_branch_eq hc.hjmin hc.hJ hv₀5 hv₀_odd hj_bl
+    obtain ⟨b', hb'_eq⟩ := Option.isSome_iff_exists.mp hj_some
+    have hmode'_u : mode' (childVal j v₀) = b' := by
+      dsimp [mode']
+      rw [if_pos huC, hfind, hb'_eq, Option.getD_some]
+    have hj_range : j ∈ List.range' c.jmin (c.J + 1 - c.jmin) := by
+      rw [List.mem_range']
+      exact ⟨j - c.jmin, by omega, by omega⟩
+    have hb'_lt : b' < c.B := hc.hmode_lt b₀ hb₀_lt j hj_range b' hb'_eq
+    have hu_ok : ModeOK b' (childVal j v₀) :=
+      hStepOK v₀ b₀ j b' (childVal j v₀) hv₀_ok hv₀5 hv₀_odd hj1 hj2 hb'_eq heq_u hit_u
+    have hu_ne_u₀ : childVal j v₀ ≠ u₀ := by
+      intro h_eq
+      rw [h_eq] at hu_reach_u₀
+      exact hu₀_acyclic (kv₀ + (j + 1)) (by omega) hu_reach_u₀
+    have hu_not_FE : childVal j v₀ ∉ F ∪ E := by
+      intro hmem
+      obtain ⟨v₁, hv₁E, hu_v₁⟩ := hInv.parent _ hmem hu_ne_u₀
+      have hv₁_props := hInv.valid v₁ (mem_union_right F hv₁E)
+      have hv_eq := unique_parent_of_validChildren hc.hjmin hc.hJ hv₀5 hv₀_odd
+        hv₁_props.2.1 hv₁_props.2.2.1 hu_vc hu_v₁
+      exact hv₀_not_E (hv_eq ▸ hv₁E)
+    rw [hmode'_u]
+    exact ⟨huX, hu5, hu_odd, hu3, ⟨kv₀ + (j + 1), hu_reach_u₀⟩, hb'_lt, hu_ok, hu_ne_u₀, hu_not_FE⟩
+  have hDisj_C_FE : Disjoint C (F ∪ E) :=
+    Finset.disjoint_left.mpr fun u huC huFE => (hC_props u huC).2.2.2.2.2.2.2.2 huFE
+  have hDisj_F'_E' : Disjoint (F.erase v₀ ∪ C) (insert v₀ E) := by
+    rw [Finset.disjoint_left]
+    intro w hwF' hwE'
+    rcases mem_union.mp hwF' with hwEr | hwC
+    · rcases mem_insert.mp hwE' with rfl | hwE
+      · exact notMem_erase w F hwEr
+      · exact Finset.disjoint_left.mp hInv.disj (mem_of_mem_erase hwEr) hwE
+    · rcases mem_insert.mp hwE' with rfl | hwE
+      · exact (hC_props w hwC).2.2.2.2.2.2.2.2 (mem_union_left E hv₀F)
+      · exact (hC_props w hwC).2.2.2.2.2.2.2.2 (mem_union_right F hwE)
+  have hUnion_sub : (F.erase v₀ ∪ C) ∪ insert v₀ E = (F ∪ E) ∪ C := by
+    ext w
+    simp only [mem_union, mem_erase, mem_insert]
+    by_cases hw : w = v₀
+    · subst hw; tauto
+    · tauto
+  have hu₀_not_C : u₀ ∉ C := fun hu₀C => (hC_props u₀ hu₀C).2.2.2.2.2.2.2.1 rfl
+  have hroot_mode' : mode' u₀ = b_root := by
+    dsimp [mode']
+    rw [if_neg hu₀_not_C, hInv.root_mode]
+  refine ⟨mode', hDisj_F'_E', hroot_mode', ?_, ?_, ?_⟩
+  · intro w hw
+    rw [hUnion_sub] at hw
+    rcases mem_union.mp hw with hwFE | hwC
+    · have hw_not_C : w ∉ C := Finset.disjoint_right.mp hDisj_C_FE hwFE
+      have hm_eq : mode' w = mode w := by dsimp [mode']; rw [if_neg hw_not_C]
+      rw [hm_eq]
+      exact hInv.valid w hwFE
+    · obtain ⟨h1, h2, h3, h4, h5, h6, h7, _, _⟩ := hC_props w hwC
+      exact ⟨h1, h2, h3, h4, h5, h6, h7⟩
+  · intro w hw hne
+    rw [hUnion_sub] at hw
+    rcases mem_union.mp hw with hwFE | hwC
+    · obtain ⟨v₁, hv₁E, hwv₁⟩ := hInv.parent w hwFE hne
+      exact ⟨v₁, mem_insert_of_mem hv₁E, hwv₁⟩
+    · exact ⟨v₀, mem_insert_self v₀ E, hC_sub hwC⟩
+  · have hDisj_Er_C : Disjoint (F.erase v₀) C :=
+      Disjoint.mono_left (erase_subset v₀ F)
+        (Disjoint.mono_right subset_union_left hDisj_C_FE).symm
+    have hpot_Er_eq :
+        modePotential c getW X mode' (F.erase v₀) =
+          modePotential c getW X mode (F.erase v₀) := by
+      unfold modePotential
+      refine Finset.sum_congr rfl fun w hwEr => ?_
+      have hw_not_C : w ∉ C := Finset.disjoint_left.mp hDisj_Er_C hwEr
+      have hm_eq : mode' w = mode w := by dsimp [mode']; rw [if_neg hw_not_C]
+      rw [hm_eq]
+    have hpot_F :
+        modePotential c getW X mode F =
+          modePotential c getW X mode (F.erase v₀) +
+            (getW b₀ (v₀ % 3 ^ c.k) : ℝ) * ((X : ℝ) / (v₀ : ℝ)) ^ ((c.p : ℝ) / (c.q : ℝ)) := by
+      unfold modePotential
+      rw [← Finset.sum_erase_add _ _ hv₀F]
+    have hpot_F' :
+        modePotential c getW X mode' (F.erase v₀ ∪ C) =
+          modePotential c getW X mode (F.erase v₀) + modePotential c getW X mode' C := by
+      unfold modePotential at hpot_Er_eq ⊢
+      rw [Finset.sum_union hDisj_Er_C, hpot_Er_eq]
+    have hmode'_on_C : ∀ j ∈ modeBranchList c.jmin c.J nextMode b₀ v₀,
+        mode' (childVal j v₀) = (nextMode b₀ j).getD 0 := by
+      intro j hj_mbl
+      have huC : childVal j v₀ ∈ C := by
+        simp only [C, modeChildren, mem_image, List.mem_toFinset]
+        exact ⟨j, hj_mbl, rfl⟩
+      have hj_bl : j ∈ branchList c.jmin c.J v₀ := (List.mem_filter.mp hj_mbl).1
+      dsimp [mode', findJ]
+      rw [if_pos huC, find_branch_eq hc.hjmin hc.hJ hv₀5 hv₀_odd hj_bl]
+    have hstep_pot := modePotential_single_le_children (X := X) hc (by omega)
+      hv₀5 hv₀_odd hv₀3 b₀ hb₀_lt hmode'_on_C
+    have hle : modePotential c getW X mode F ≤ modePotential c getW X mode' (F.erase v₀ ∪ C) := by
+      rw [hpot_F, hpot_F']
+      linarith
+    exact le_trans hInv.pot_ge hle
+
+/-- Fuel-bounded multi-mode frontier expansion from an acyclic odd root `u₀`. -/
+lemma exists_terminal_mode_frontier_acyclic {c : ModeCertParams} {nextMode : ℕ → ℕ → Option ℕ}
+    {getW : ℕ → ℕ → ℕ} (hc : ValidModeCert c nextMode getW)
+    {u₀ b_root X : ℕ} {ModeOK : ℕ → ℕ → Prop}
+    (hu₀_acyclic : ∀ m : ℕ, 0 < m → T^[m] u₀ ≠ u₀)
+    (hStepOK : ∀ v b j b' u, ModeOK b v → 5 ≤ v → v % 2 = 1 →
+      c.jmin ≤ j → j ≤ c.J → nextMode b j = some b' →
+      3 * u + 1 = 2 ^ j * v → T^[j + 1] u = v → ModeOK b' u) :
+    ∀ (fuel : ℕ) (F E : Finset ℕ) (mode : ℕ → ℕ),
+      ModeExpansionInv c getW u₀ b_root X ModeOK F E mode →
+      X - E.card ≤ fuel →
+      ∃ (F' E' : Finset ℕ) (mode' : ℕ → ℕ),
+        ModeExpansionInv c getW u₀ b_root X ModeOK F' E' mode' ∧
+          ∀ v ∈ F', 3 * X < 2 ^ c.J * v := by
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro F E mode hInv hfuel
+    refine ⟨F, E, mode, hInv, fun v hvF => ?_⟩
+    exfalso
+    have hsub : insert v E ⊆ Finset.range X := by
+      intro w hw
+      rw [Finset.mem_range]
+      rcases mem_insert.mp hw with rfl | hwE
+      · exact (hInv.valid w (mem_union_left E hvF)).1
+      · exact (hInv.valid w (mem_union_right F hwE)).1
+    have hv_not_E : v ∉ E := Finset.disjoint_left.mp hInv.disj hvF
+    have hcard := Finset.card_le_card hsub
+    rw [Finset.card_insert_of_notMem hv_not_E, Finset.card_range] at hcard
+    omega
+  | succ fuel ih =>
+    intro F E mode hInv hfuel
+    by_cases hex : ∃ v₀ ∈ F, 2 ^ c.J * v₀ ≤ 3 * X
+    · obtain ⟨v₀, hv₀F, hv₀_le⟩ := hex
+      have hsub : insert v₀ E ⊆ Finset.range X := by
+        intro w hw
+        rw [Finset.mem_range]
+        rcases mem_insert.mp hw with rfl | hwE
+        · exact (hInv.valid w (mem_union_left E hv₀F)).1
+        · exact (hInv.valid w (mem_union_right F hwE)).1
+      have hv₀_not_E : v₀ ∉ E := Finset.disjoint_left.mp hInv.disj hv₀F
+      have hcard := Finset.card_le_card hsub
+      rw [Finset.card_insert_of_notMem hv₀_not_E, Finset.card_range] at hcard
+      obtain ⟨mode', hInv'⟩ :=
+        modeExpansionInv_step_acyclic hc hu₀_acyclic hStepOK hInv hv₀F hv₀_le
+      have hfuel' : X - (insert v₀ E).card ≤ fuel := by
+        rw [Finset.card_insert_of_notMem hv₀_not_E]
+        omega
+      exact ih _ _ mode' hInv' hfuel'
+    · have hex' : ∀ v ∈ F, 3 * X < 2 ^ c.J * v := by
+        intro v hvF
+        by_contra hle
+        exact hex ⟨v, hvF, by omega⟩
+      exact ⟨F, E, mode, hInv, hex'⟩
+
+/-- **Acyclic Multi-Mode Master Certificate Lower Bound Theorem.**
+Any valid multi-mode minimax certificate `(c, nextMode, getW)` applied to an **acyclic** odd
+integer `u₀ ≥ 5` with `u₀ % 3 ≠ 0` guarantees `modeCertConst > 0` and at least
+`modeCertConst · X ^ (c.p / c.q)` positive predecessors `n < X` of `u₀` satisfying `ModeOK b n`
+for some mode `b < c.B` for every `X > u₀` (without assuming `ReachesOne u₀`). -/
+theorem card_filter_ge_modeCertConst_acyclic {c : ModeCertParams} {nextMode : ℕ → ℕ → Option ℕ}
+    {getW : ℕ → ℕ → ℕ} (hc : ValidModeCert c nextMode getW) (u₀ b_root : ℕ)
+    (hu₀5 : 5 ≤ u₀) (hu₀_odd : u₀ % 2 = 1) (hu₀_mod3 : u₀ % 3 ≠ 0)
+    (hu₀_acyclic : ∀ m : ℕ, 0 < m → T^[m] u₀ ≠ u₀)
+    (hb_root : b_root < c.B) (ModeOK : ℕ → ℕ → Prop) (hu₀_ok : ModeOK b_root u₀)
+    (hStepOK : ∀ v b j b' u, ModeOK b v → 5 ≤ v → v % 2 = 1 →
+      c.jmin ≤ j → j ≤ c.J → nextMode b j = some b' →
+      3 * u + 1 = 2 ^ j * v → T^[j + 1] u = v → ModeOK b' u) :
+    0 < modeCertConst c getW b_root u₀ ∧ ∀ X : ℕ, u₀ < X →
+      modeCertConst c getW b_root u₀ * (X : ℝ) ^ ((c.p : ℝ) / (c.q : ℝ)) ≤
+        (((Finset.range X).filter
+          (fun n => 0 < n ∧ (∃ k, T^[k] n = u₀) ∧ ∃ b < c.B, ModeOK b n)).card : ℝ) := by
+  let α : ℝ := (c.p : ℝ) / (c.q : ℝ)
+  have hα : 0 ≤ α := by positivity
+  have hu₀_rem_lt : u₀ % 3 ^ c.k < 3 ^ c.k := Nat.mod_lt u₀ (pow_pos (by norm_num) c.k)
+  have hu₀_rem3 : (u₀ % 3 ^ c.k) % 3 ≠ 0 := by
+    rw [mod_three_pow_mod_three hc.hk]
+    exact hu₀_mod3
+  have hwu₀_pos : 0 < getW b_root (u₀ % 3 ^ c.k) :=
+    (hc.hw_bounds b_root hb_root _ hu₀_rem_lt hu₀_rem3).1
+  have hwu₀R_pos : (0 : ℝ) < getW b_root (u₀ % 3 ^ c.k) := by exact_mod_cast hwu₀_pos
+  have hu₀R_pos : (0 : ℝ) < u₀ := by exact_mod_cast (by omega : 0 < u₀)
+  have hwmaxR_pos : (0 : ℝ) < c.wmax := by exact_mod_cast hc.hwmax_pos
+  let B_ub : ℝ := (c.wmax : ℝ) * (((2 : ℝ) ^ c.J) / 3) ^ α
+  have hB_pos : 0 < B_ub :=
+    mul_pos hwmaxR_pos (Real.rpow_pos_of_pos (by positivity) α)
+  have hc₀_pos : 0 < modeCertConst c getW b_root u₀ := by
+    unfold modeCertConst
+    exact div_pos hwu₀R_pos (mul_pos (Real.rpow_pos_of_pos hu₀R_pos α) hB_pos)
+  refine ⟨hc₀_pos, fun X hu₀X => ?_⟩
+  have hInit := modeExpansionInv_init c getW hu₀X hu₀5 hu₀_odd hu₀_mod3 hb_root hu₀_ok
+  obtain ⟨F, E, mode, hInv, hTerm⟩ :=
+    exists_terminal_mode_frontier_acyclic hc hu₀_acyclic hStepOK X {u₀} ∅
+      (fun _ => b_root) hInit (by simp)
+  have hpot_upper : modePotential c getW X mode F ≤ (F.card : ℝ) * B_ub := by
+    unfold modePotential
+    calc
+      ∑ w ∈ F, (getW (mode w) (w % 3 ^ c.k) : ℝ) * ((X : ℝ) / (w : ℝ)) ^ α
+        ≤ ∑ _w ∈ F, B_ub := by
+          refine Finset.sum_le_sum fun w hwF => ?_
+          obtain ⟨_, hw5, _, hw3, _, hmw_lt, _⟩ := hInv.valid w (mem_union_left E hwF)
+          have hw_pos : (0 : ℝ) < w := by exact_mod_cast (by omega : 0 < w)
+          have h3X_lt : 3 * (X : ℝ) ≤ (2 : ℝ) ^ c.J * (w : ℝ) := by
+            have := (hTerm w hwF).le
+            exact_mod_cast this
+          have hXw_le : (X : ℝ) / (w : ℝ) ≤ ((2 : ℝ) ^ c.J) / 3 := by
+            rw [div_le_div_iff₀ hw_pos (by norm_num)]
+            linarith
+          have hrpow_le : ((X : ℝ) / (w : ℝ)) ^ α ≤ (((2 : ℝ) ^ c.J) / 3) ^ α :=
+            Real.rpow_le_rpow (by positivity) hXw_le hα
+          have hw_rem_lt : w % 3 ^ c.k < 3 ^ c.k := Nat.mod_lt w (pow_pos (by norm_num) c.k)
+          have hw_rem3 : (w % 3 ^ c.k) % 3 ≠ 0 := by
+            rw [mod_three_pow_mod_three hc.hk]
+            exact hw3
+          have hw_wmax : (getW (mode w) (w % 3 ^ c.k) : ℝ) ≤ c.wmax := by
+            exact_mod_cast (hc.hw_bounds (mode w) hmw_lt _ hw_rem_lt hw_rem3).2
+          exact mul_le_mul hw_wmax hrpow_le (Real.rpow_nonneg (by positivity) α) (by positivity)
+      _ = (F.card : ℝ) * B_ub := by simp
+  have hpot_init :
+      (getW b_root (u₀ % 3 ^ c.k) : ℝ) * ((X : ℝ) ^ α / (u₀ : ℝ) ^ α) =
+        (getW b_root (u₀ % 3 ^ c.k) : ℝ) * ((X : ℝ) / (u₀ : ℝ)) ^ α := by
+    rw [Real.div_rpow (by positivity) (by positivity) α]
+  have hchain :
+      (getW b_root (u₀ % 3 ^ c.k) : ℝ) * ((X : ℝ) ^ α / (u₀ : ℝ) ^ α) ≤ (F.card : ℝ) * B_ub :=
+    le_trans (le_of_eq hpot_init) (le_trans hInv.pot_ge hpot_upper)
+  have hF_le_filter :
+      F ⊆ (Finset.range X).filter
+        (fun n => 0 < n ∧ (∃ k, T^[k] n = u₀) ∧ ∃ b < c.B, ModeOK b n) := by
+    intro w hwF
+    obtain ⟨hwX, hw5, _, _, hw_reach, hmw_lt, hw_ok⟩ := hInv.valid w (mem_union_left E hwF)
+    rw [Finset.mem_filter, Finset.mem_range]
+    exact ⟨hwX, by omega, hw_reach, ⟨mode w, hmw_lt, hw_ok⟩⟩
+  have hcard_le : (F.card : ℝ) ≤
+      (((Finset.range X).filter
+        (fun n => 0 < n ∧ (∃ k, T^[k] n = u₀) ∧ ∃ b < c.B, ModeOK b n)).card : ℝ) := by
+    exact_mod_cast Finset.card_le_card hF_le_filter
+  have hc₀_le_F : modeCertConst c getW b_root u₀ * (X : ℝ) ^ α ≤ (F.card : ℝ) := by
+    unfold modeCertConst
+    change ((getW b_root (u₀ % 3 ^ c.k) : ℝ) / ((u₀ : ℝ) ^ α * B_ub)) * (X : ℝ) ^ α ≤ (F.card : ℝ)
+    rw [div_mul_eq_mul_div, div_le_iff₀ (mul_pos (Real.rpow_pos_of_pos hu₀R_pos α) hB_pos)]
+    have hrew :
+        (getW b_root (u₀ % 3 ^ c.k) : ℝ) * (X : ℝ) ^ α =
+          ((getW b_root (u₀ % 3 ^ c.k) : ℝ) * ((X : ℝ) ^ α / (u₀ : ℝ) ^ α)) * (u₀ : ℝ) ^ α := by
+      have hu₀α_ne : (u₀ : ℝ) ^ α ≠ 0 := (Real.rpow_pos_of_pos hu₀R_pos α).ne'
+      field_simp
+    rw [hrew]
+    have hu₀α_nonneg : 0 ≤ (u₀ : ℝ) ^ α := (Real.rpow_pos_of_pos hu₀R_pos α).le
+    calc
+      ((getW b_root (u₀ % 3 ^ c.k) : ℝ) * ((X : ℝ) ^ α / (u₀ : ℝ) ^ α)) * (u₀ : ℝ) ^ α
+        ≤ ((F.card : ℝ) * B_ub) * (u₀ : ℝ) ^ α :=
+          mul_le_mul_of_nonneg_right hchain hu₀α_nonneg
+      _ = (F.card : ℝ) * ((u₀ : ℝ) ^ α * B_ub) := by ring
+  exact le_trans hc₀_le_F hcard_le
+
+/-- **Generic Unconditional Universal Predecessor Growth from Any Multi-Mode Certificate.**
+For **any** valid multi-mode certificate `ValidModeCert c nextMode getW` and **every** `a : ℕ` with
+`0 < a` and `¬ 3 ∣ a` (with **no** `ReachesOne a` assumption), at least `c₀ · X ^ (c.p / c.q)`
+positive integers `n < X` reach `a` under `T` for all `X ≥ X₀`. -/
+theorem universal_predecessors_ge_of_modeCert {c : ModeCertParams}
+    {nextMode : ℕ → ℕ → Option ℕ} {getW : ℕ → ℕ → ℕ}
+    (hc : ValidModeCert c nextMode getW) (a : ℕ) (ha : 0 < a) (h3 : ¬ 3 ∣ a) :
+    ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ X₀ : ℕ, ∀ X ≥ X₀,
+      c₀ * (X : ℝ) ^ ((c.p : ℝ) / (c.q : ℝ)) ≤
+        (((Finset.range X).filter fun n => 0 < n ∧ ∃ k : ℕ, T^[k] n = a).card : ℝ) := by
+  obtain ⟨u, hu5, hu_odd, hu3, ⟨ku, _, hku⟩, hu_acyclic⟩ :=
+    exists_acyclic_odd_predecessor a ha h3
+  obtain ⟨hc₀, hbound⟩ :=
+    card_filter_ge_modeCertConst_acyclic hc u 0 hu5 hu_odd hu3 hu_acyclic
+      hc.hB (fun _ _ => True) trivial (fun _ _ _ _ _ _ _ _ _ _ _ _ _ => trivial)
+  refine ⟨modeCertConst c getW 0 u, hc₀, u + 1, fun X hX => ?_⟩
+  have huX : u < X := by omega
+  refine MeanCriterion.le_card_of_le_card_filter (hbound X huX) ?_
+  intro n hnX ⟨hn0, ⟨k, hk⟩, _⟩
+  rw [Finset.mem_filter, Finset.mem_range]
+  refine ⟨hnX, hn0, ku + k, ?_⟩
+  rw [Function.iterate_add_apply, hk, hku]
+
+/-- **Unconditional Universal `X ^ (841 / 1000) = X ^ 0.841` Predecessor Growth.**
+For **every** positive integer `a` not divisible by `3` (whether or not `a` reaches `1`), there
+exist `c > 0` and `X₀` such that at least `c · X ^ (841 / 1000)` positive integers `n < X` have a
+Collatz trajectory passing through `a` for all `X ≥ X₀`. -/
+theorem universal_predecessors_ge_rpow_841_1000 (a : ℕ) (ha : 0 < a) (h3 : ¬ 3 ∣ a) :
+    ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X ≥ X₀,
+      c * (X : ℝ) ^ ((841 : ℝ) / 1000) ≤
+        (((Finset.range X).filter fun n => 0 < n ∧ ∃ k : ℕ, T^[k] n = a).card : ℝ) := by
+  obtain ⟨getW, hvalid⟩ := exists_validModeCert_841
+  obtain ⟨c, hc, X₀, hX⟩ := universal_predecessors_ge_of_modeCert hvalid a ha h3
+  refine ⟨c, hc, X₀, fun X hXX₀ => ?_⟩
+  simpa [cert841Params] using hX X hXX₀
+
+/-- **Unconditional Universal Krasikov–Lagarias Claim `C04` (`X ^ (21 / 25) = X ^ 0.84`) Predecessor Growth.**
+For **every** positive integer `a` not divisible by `3` (whether or not `a` reaches `1`), there
+exist `c > 0` and `X₀` such that at least `c · X ^ (21 / 25)` positive integers `n < X` have a
+Collatz trajectory passing through `a` for all `X ≥ X₀`. -/
+theorem universal_predecessors_ge_rpow_c04 (a : ℕ) (ha : 0 < a) (h3 : ¬ 3 ∣ a) :
+    ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X ≥ X₀,
+      c * (X : ℝ) ^ ((21 : ℝ) / 25) ≤
+        (((Finset.range X).filter fun n => 0 < n ∧ ∃ k : ℕ, T^[k] n = a).card : ℝ) := by
+  obtain ⟨c, hc, X₀, hX⟩ := universal_predecessors_ge_rpow_841_1000 a ha h3
+  refine ⟨c, hc, max X₀ 1, fun X hXmax => ?_⟩
+  have hXX₀ : X₀ ≤ X := le_trans (le_max_left X₀ 1) hXmax
+  have hX1 : (1 : ℝ) ≤ (X : ℝ) := by
+    exact_mod_cast (le_trans (le_max_right X₀ 1) hXmax)
+  have hexp : (X : ℝ) ^ ((21 : ℝ) / 25) ≤ (X : ℝ) ^ ((841 : ℝ) / 1000) :=
+    Real.rpow_le_rpow_of_exponent_le hX1 (by norm_num)
+  exact le_trans (mul_le_mul_of_nonneg_left hexp hc.le) (hX X hXX₀)
+
+/-- **Unconditional `X ^ (841 / 1000)` Coalescing Predecessor Growth for Every `a > 0` (Including `3 ∣ a`).**
+For **every** `a > 0` without exception, at least `c · X ^ (841 / 1000)` positive integers `n < X`
+coalesce with the forward orbit of `a` (`∃ k j, T^[k] n = T^[j] a`). -/
+theorem universal_coalescing_predecessors_ge_rpow_841_1000 (a : ℕ) (ha : 0 < a) :
+    ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X ≥ X₀,
+      c * (X : ℝ) ^ ((841 : ℝ) / 1000) ≤
+        (((Finset.range X).filter fun n => 0 < n ∧ ∃ k j : ℕ, T^[k] n = T^[j] a).card : ℝ) := by
+  obtain ⟨j, hj⟩ := Dense.exists_iterate_not_three_dvd a ha
+  obtain ⟨c, hc, X₀, hX⟩ :=
+    universal_predecessors_ge_rpow_841_1000 (T^[j] a) (Dense.iterate_T_pos ha j) hj
+  refine ⟨c, hc, X₀, fun X hXX₀ => ?_⟩
+  refine MeanCriterion.le_card_of_le_card_filter (hX X hXX₀) ?_
+  intro n hnX ⟨hn0, k, hk⟩
+  rw [Finset.mem_filter, Finset.mem_range]
+  exact ⟨hnX, hn0, k, j, hk⟩
+
+/-- **Unconditional Claim `C04` (`X ^ (21 / 25) = X ^ 0.84`) Coalescing Predecessor Growth for Every `a > 0`.**
+For **every** `a > 0` (including multiples of `3`), at least `c · X ^ (21 / 25)` positive integers
+`n < X` coalesce with the forward orbit of `a` (`∃ k j, T^[k] n = T^[j] a`). -/
+theorem universal_coalescing_predecessors_ge_rpow_c04 (a : ℕ) (ha : 0 < a) :
+    ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X ≥ X₀,
+      c * (X : ℝ) ^ ((21 : ℝ) / 25) ≤
+        (((Finset.range X).filter fun n => 0 < n ∧ ∃ k j : ℕ, T^[k] n = T^[j] a).card : ℝ) := by
+  obtain ⟨j, hj⟩ := Dense.exists_iterate_not_three_dvd a ha
+  obtain ⟨c, hc, X₀, hX⟩ :=
+    universal_predecessors_ge_rpow_c04 (T^[j] a) (Dense.iterate_T_pos ha j) hj
+  refine ⟨c, hc, X₀, fun X hXX₀ => ?_⟩
+  refine MeanCriterion.le_card_of_le_card_filter (hX X hXX₀) ?_
+  intro n hnX ⟨hn0, k, hk⟩
+  rw [Finset.mem_filter, Finset.mem_range]
+  exact ⟨hnX, hn0, k, j, hk⟩
+
+/-- **Unconditional `X ^ (841 / 1000)` Lower Bound on Collatz Counterexamples.**
+If `Collatz.Conjecture` is false, at least `c · X ^ (841 / 1000)` positive integers `n < X` fail to
+reach `1` for all `X ≥ X₀` (with zero unproved density hypotheses). -/
+theorem exists_counterexample_predecessors_ge_rpow_841_1000 :
+    ¬ Collatz.Conjecture →
+      ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X ≥ X₀,
+        c * (X : ℝ) ^ ((841 : ℝ) / 1000) ≤
+          (((Finset.range X).filter fun n => 0 < n ∧ ¬ Collatz.ReachesOne n).card : ℝ) := by
+  intro hnot
+  obtain ⟨a, ha, h3, hanot⟩ := exists_counterexample_not_three_dvd hnot
+  obtain ⟨c, hc, X₀, hX⟩ := universal_predecessors_ge_rpow_841_1000 a ha h3
+  refine ⟨c, hc, X₀, fun X hXX₀ => ?_⟩
+  refine MeanCriterion.le_card_of_le_card_filter (hX X hXX₀) ?_
+  intro n hnX ⟨hn0, hreach_a⟩
+  rw [Finset.mem_filter, Finset.mem_range]
+  exact ⟨hnX, hn0, Dense.not_reachesOne_of_reaches hanot hreach_a⟩
+
+/-- **Unconditional Claim `C04` (`X ^ (21 / 25) = X ^ 0.84`) Lower Bound on Collatz Counterexamples.**
+If `Collatz.Conjecture` is false, at least `c · X ^ (21 / 25)` positive integers `n < X` fail to
+reach `1` for all `X ≥ X₀`. -/
+theorem exists_counterexample_predecessors_ge_rpow_c04 :
+    ¬ Collatz.Conjecture →
+      ∃ c : ℝ, 0 < c ∧ ∃ X₀ : ℕ, ∀ X ≥ X₀,
+        c * (X : ℝ) ^ ((21 : ℝ) / 25) ≤
+          (((Finset.range X).filter fun n => 0 < n ∧ ¬ Collatz.ReachesOne n).card : ℝ) := by
+  intro hnot
+  obtain ⟨a, ha, h3, hanot⟩ := exists_counterexample_not_three_dvd hnot
+  obtain ⟨c, hc, X₀, hX⟩ := universal_predecessors_ge_rpow_c04 a ha h3
+  refine ⟨c, hc, X₀, fun X hXX₀ => ?_⟩
+  refine MeanCriterion.le_card_of_le_card_filter (hX X hXX₀) ?_
+  intro n hnX ⟨hn0, hreach_a⟩
+  rw [Finset.mem_filter, Finset.mem_range]
+  exact ⟨hnX, hn0, Dense.not_reachesOne_of_reaches hanot hreach_a⟩
+
+/-- **Unconditional `X ^ (841 / 1000)` Subpolynomial-Failure Equivalence for `Collatz.Conjecture`.**
+The Collatz conjecture holds if and only if along an unbounded sequence of thresholds `X`, fewer
+than `ε · X ^ (841 / 1000)` positive integers `n < X` fail to reach `1`. -/
+theorem conjecture_iff_subpolynomial_failures_841_1000 :
+    Collatz.Conjecture ↔
+      ∀ ε : ℝ, 0 < ε → ∀ N : ℕ, ∃ X ≥ N,
+        (((Finset.range X).filter fun n => 0 < n ∧ ¬ Collatz.ReachesOne n).card : ℝ) <
+          ε * (X : ℝ) ^ ((841 : ℝ) / 1000) := by
+  constructor
+  · intro hconj ε hε N
+    refine ⟨max N 1, le_max_left N 1, ?_⟩
+    have hempty :
+        ((Finset.range (max N 1)).filter fun n => 0 < n ∧ ¬ Collatz.ReachesOne n) = ∅ := by
+      rw [Finset.filter_eq_empty_iff]
+      intro n _ ⟨hn0, hnr⟩
+      exact hnr (hconj n hn0)
+    rw [hempty, Finset.card_empty, Nat.cast_zero]
+    have hXr : (0 : ℝ) < (max N 1 : ℕ) := by exact_mod_cast (by omega : 0 < max N 1)
+    exact mul_pos hε (Real.rpow_pos_of_pos hXr ((841 : ℝ) / 1000))
+  · intro hsub
+    by_contra hnot
+    obtain ⟨c, hc, X₀, hX⟩ := exists_counterexample_predecessors_ge_rpow_841_1000 hnot
+    obtain ⟨X, hXX₀, hlt⟩ := hsub c hc X₀
+    have hle := hX X hXX₀
+    linarith
+
+/-- **Unconditional Krasikov–Lagarias Claim `C04` (`X ^ (21 / 25) = X ^ 0.84`) Subpolynomial-Failure Equivalence.**
+The Collatz conjecture holds if and only if along an unbounded sequence of thresholds `X`, fewer
+than `ε · X ^ (21 / 25)` positive integers `n < X` fail to reach `1`. -/
+theorem conjecture_iff_subpolynomial_failures_c04 :
+    Collatz.Conjecture ↔
+      ∀ ε : ℝ, 0 < ε → ∀ N : ℕ, ∃ X ≥ N,
+        (((Finset.range X).filter fun n => 0 < n ∧ ¬ Collatz.ReachesOne n).card : ℝ) <
+          ε * (X : ℝ) ^ ((21 : ℝ) / 25) := by
+  constructor
+  · intro hconj ε hε N
+    refine ⟨max N 1, le_max_left N 1, ?_⟩
+    have hempty :
+        ((Finset.range (max N 1)).filter fun n => 0 < n ∧ ¬ Collatz.ReachesOne n) = ∅ := by
+      rw [Finset.filter_eq_empty_iff]
+      intro n _ ⟨hn0, hnr⟩
+      exact hnr (hconj n hn0)
+    rw [hempty, Finset.card_empty, Nat.cast_zero]
+    have hXr : (0 : ℝ) < (max N 1 : ℕ) := by exact_mod_cast (by omega : 0 < max N 1)
+    exact mul_pos hε (Real.rpow_pos_of_pos hXr ((21 : ℝ) / 25))
+  · intro hsub
+    by_contra hnot
+    obtain ⟨c, hc, X₀, hX⟩ := exists_counterexample_predecessors_ge_rpow_c04 hnot
+    obtain ⟨X, hXX₀, hlt⟩ := hsub c hc X₀
+    have hle := hX X hXX₀
+    linarith
+
+/-- Exact partition of positive integers `0 < n < X` (`1 ≤ X`) into non-convergent and convergent
+Collatz starts. -/
+lemma card_failures_add_card_reachesOne {X : ℕ} (hX1 : 1 ≤ X) :
+    (((Finset.range X).filter fun n => 0 < n ∧ ¬ Collatz.ReachesOne n).card : ℝ) +
+      (((Finset.range X).filter fun n => 0 < n ∧ Collatz.ReachesOne n).card : ℝ) =
+        (X - 1 : ℝ) := by
+  have hf1 :
+      ((Finset.range X).filter fun n => 0 < n ∧ ¬ Collatz.ReachesOne n) =
+        ((Finset.range X).erase 0).filter (fun n => ¬ Collatz.ReachesOne n) := by
+    ext n
+    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_erase]
+    exact ⟨fun ⟨hX, h0, hr⟩ => ⟨⟨by omega, hX⟩, hr⟩,
+      fun ⟨⟨h0, hX⟩, hr⟩ => ⟨hX, by omega, hr⟩⟩
+  have hf2 :
+      ((Finset.range X).filter fun n => 0 < n ∧ Collatz.ReachesOne n) =
+        ((Finset.range X).erase 0).filter (fun n => Collatz.ReachesOne n) := by
+    ext n
+    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_erase]
+    exact ⟨fun ⟨hX, h0, hr⟩ => ⟨⟨by omega, hX⟩, hr⟩,
+      fun ⟨⟨h0, hX⟩, hr⟩ => ⟨hX, by omega, hr⟩⟩
+  have hsum :
+      (((Finset.range X).filter fun n => 0 < n ∧ ¬ Collatz.ReachesOne n).card) +
+        (((Finset.range X).filter fun n => 0 < n ∧ Collatz.ReachesOne n).card) = X - 1 := by
+    rw [hf1, hf2, Finset.card_filter, Finset.card_filter, ← Finset.sum_add_distrib]
+    have hcongr :
+        (∑ x ∈ (Finset.range X).erase 0,
+          ((if ¬ Collatz.ReachesOne x then 1 else 0) +
+            (if Collatz.ReachesOne x then 1 else 0))) =
+        ∑ _x ∈ (Finset.range X).erase 0, (1 : ℕ) := by
+      refine Finset.sum_congr rfl fun x _ => ?_
+      by_cases hr : Collatz.ReachesOne x <;> simp [hr]
+    rw [hcongr]
+    simp [Finset.card_erase_of_mem (Finset.mem_range.mpr hX1)]
+  calc
+    (((Finset.range X).filter fun n => 0 < n ∧ ¬ Collatz.ReachesOne n).card : ℝ) +
+        (((Finset.range X).filter fun n => 0 < n ∧ Collatz.ReachesOne n).card : ℝ)
+      = ((((Finset.range X).filter fun n => 0 < n ∧ ¬ Collatz.ReachesOne n).card +
+          ((Finset.range X).filter fun n => 0 < n ∧ Collatz.ReachesOne n).card : ℕ) : ℝ) :=
+        (Nat.cast_add _ _).symm
+    _ = ((X - 1 : ℕ) : ℝ) := by rw [hsum]
+    _ = (X - 1 : ℝ) := by rw [Nat.cast_sub hX1, Nat.cast_one]
+
+/-- **Unconditional `X ^ (841 / 1000)` `ReachesOne` Deficit Equivalence.**
+The Collatz conjecture holds if and only if for every `ε > 0` there are arbitrarily large `X` for
+which more than `(X - 1) - ε · X ^ (841 / 1000)` positive integers `n < X` reach `1`. -/
+theorem conjecture_iff_reachesOne_deficit_841_1000 :
+    Collatz.Conjecture ↔
+      ∀ ε : ℝ, 0 < ε → ∀ N : ℕ, ∃ X ≥ N,
+        (X - 1 : ℝ) - ε * (X : ℝ) ^ ((841 : ℝ) / 1000) <
+          (((Finset.range X).filter fun n => 0 < n ∧ Collatz.ReachesOne n).card : ℝ) := by
+  constructor
+  · intro hconj ε hε N
+    let X : ℕ := max N 1
+    have hX1 : 1 ≤ X := le_max_right N 1
+    refine ⟨X, le_max_left N 1, ?_⟩
+    rw [Dense.card_filter_pos_reaches hconj hX1]
+    have hcast : ((X - 1 : ℕ) : ℝ) = (X - 1 : ℝ) := by
+      rw [Nat.cast_sub hX1, Nat.cast_one]
+    rw [hcast]
+    have hXr : (0 : ℝ) < (X : ℝ) := by exact_mod_cast (by omega : 0 < X)
+    have hrpow : 0 < ε * (X : ℝ) ^ ((841 : ℝ) / 1000) :=
+      mul_pos hε (Real.rpow_pos_of_pos hXr ((841 : ℝ) / 1000))
+    linarith
+  · intro hdef
+    by_contra hnot
+    obtain ⟨c, hc, X₀, hX⟩ := exists_counterexample_predecessors_ge_rpow_841_1000 hnot
+    obtain ⟨X, hXN, hlt⟩ := hdef c hc (max X₀ 1)
+    have hX0 : X₀ ≤ X := le_trans (le_max_left X₀ 1) hXN
+    have hX1 : 1 ≤ X := le_trans (le_max_right X₀ 1) hXN
+    have hle := hX X hX0
+    have hpart := card_failures_add_card_reachesOne hX1
+    linarith
+
+/-- **Unconditional Claim `C04` (`X ^ (21 / 25) = X ^ 0.84`) `ReachesOne` Deficit Equivalence.**
+The Collatz conjecture holds if and only if for every `ε > 0` there are arbitrarily large `X` for
+which more than `(X - 1) - ε · X ^ (21 / 25)` positive integers `n < X` reach `1`. -/
+theorem conjecture_iff_reachesOne_deficit_c04 :
+    Collatz.Conjecture ↔
+      ∀ ε : ℝ, 0 < ε → ∀ N : ℕ, ∃ X ≥ N,
+        (X - 1 : ℝ) - ε * (X : ℝ) ^ ((21 : ℝ) / 25) <
+          (((Finset.range X).filter fun n => 0 < n ∧ Collatz.ReachesOne n).card : ℝ) := by
+  constructor
+  · intro hconj ε hε N
+    let X : ℕ := max N 1
+    have hX1 : 1 ≤ X := le_max_right N 1
+    refine ⟨X, le_max_left N 1, ?_⟩
+    rw [Dense.card_filter_pos_reaches hconj hX1]
+    have hcast : ((X - 1 : ℕ) : ℝ) = (X - 1 : ℝ) := by
+      rw [Nat.cast_sub hX1, Nat.cast_one]
+    rw [hcast]
+    have hXr : (0 : ℝ) < (X : ℝ) := by exact_mod_cast (by omega : 0 < X)
+    have hrpow : 0 < ε * (X : ℝ) ^ ((21 : ℝ) / 25) :=
+      mul_pos hε (Real.rpow_pos_of_pos hXr ((21 : ℝ) / 25))
+    linarith
+  · intro hdef
+    by_contra hnot
+    obtain ⟨c, hc, X₀, hX⟩ := exists_counterexample_predecessors_ge_rpow_c04 hnot
+    obtain ⟨X, hXN, hlt⟩ := hdef c hc (max X₀ 1)
+    have hX0 : X₀ ≤ X := le_trans (le_max_left X₀ 1) hXN
+    have hX1 : 1 ≤ X := le_trans (le_max_right X₀ 1) hXN
+    have hle := hX X hX0
+    have hpart := card_failures_add_card_reachesOne hX1
+    linarith
+
+lemma two_pow_rpow_eq (p q : ℝ) (b : ℕ) :
+    ((2 : ℝ) ^ b) ^ (p / q) = (2 : ℝ) ^ (p * b / q) := by
+  rw [← Real.rpow_natCast (2 : ℝ) b, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
+  congr 1
+  ring
+
+/-- **Unconditional `2 ^ (841 * b / 1000)` Lower Bound on `MeanCriterion.neverSet b`.** -/
+theorem neverSet_card_ge_rpow_841_1000 :
+    ¬ Collatz.Conjecture →
+      ∃ c : ℝ, 0 < c ∧ ∃ B₀ : ℕ, ∀ b ≥ B₀,
+        c * (2 : ℝ) ^ ((841 : ℝ) * b / 1000) ≤ ((MeanCriterion.neverSet b).card : ℝ) := by
+  intro hnot
+  obtain ⟨c, hc, X₀, hX⟩ := exists_counterexample_predecessors_ge_rpow_841_1000 hnot
+  refine ⟨c, hc, X₀, fun b hb => ?_⟩
+  have hX0 : X₀ ≤ 2 ^ b := le_trans hb (le_of_lt (@Nat.lt_two_pow_self b))
+  have h1 := hX (2 ^ b) hX0
+  rw [← neverSet_eq_filter_not_reachesOne b] at h1
+  push_cast at h1
+  rwa [two_pow_rpow_eq 841 1000 b] at h1
+
+/-- **Unconditional Claim `C04` (`2 ^ (21 * b / 25)`) Lower Bound on `MeanCriterion.neverSet b`.** -/
+theorem neverSet_card_ge_rpow_c04 :
+    ¬ Collatz.Conjecture →
+      ∃ c : ℝ, 0 < c ∧ ∃ B₀ : ℕ, ∀ b ≥ B₀,
+        c * (2 : ℝ) ^ ((21 : ℝ) * b / 25) ≤ ((MeanCriterion.neverSet b).card : ℝ) := by
+  intro hnot
+  obtain ⟨c, hc, X₀, hX⟩ := exists_counterexample_predecessors_ge_rpow_c04 hnot
+  refine ⟨c, hc, X₀, fun b hb => ?_⟩
+  have hX0 : X₀ ≤ 2 ^ b := le_trans hb (le_of_lt (@Nat.lt_two_pow_self b))
+  have h1 := hX (2 ^ b) hX0
+  rw [← neverSet_eq_filter_not_reachesOne b] at h1
+  push_cast at h1
+  rwa [two_pow_rpow_eq 21 25 b] at h1
+
+/-- **Unconditional `b · 2 ^ (841 * b / 1000)` Signed-Drift Lower Bound on `MeanCriterion.neverSet b`.**
+If `Collatz.Conjecture` is false, the signed odd-count sum over `MeanCriterion.neverSet b` at
+horizon `10 * b` grows at least as `c · b · 2 ^ (841 * b / 1000)` for all `b ≥ B₀`. -/
+theorem signedSum_neverSet_ge_rpow_841_1000 :
+    ¬ Collatz.Conjecture →
+      ∃ c : ℝ, 0 < c ∧ ∃ B₀ : ℕ, ∀ b ≥ B₀,
+        c * (b : ℝ) * (2 : ℝ) ^ ((841 : ℝ) * b / 1000) ≤
+          ∑ x ∈ MeanCriterion.neverSet b, MeanCriterion.signed x (10 * b) := by
+  intro hnot
+  obtain ⟨c₀, hc₀, B₀, hB⟩ := neverSet_card_ge_rpow_841_1000 hnot
+  refine ⟨(2 / 7 : ℝ) * c₀, by positivity, B₀, fun b hb => ?_⟩
+  have hcard := hB b hb
+  have hb0 : (0 : ℝ) ≤ (2 / 7 : ℝ) * (b : ℝ) := by positivity
+  calc
+    (2 / 7 : ℝ) * c₀ * (b : ℝ) * (2 : ℝ) ^ ((841 : ℝ) * b / 1000)
+      = ((2 / 7 : ℝ) * (b : ℝ)) * (c₀ * (2 : ℝ) ^ ((841 : ℝ) * b / 1000)) := by ring
+    _ ≤ ((2 / 7 : ℝ) * (b : ℝ)) * ((MeanCriterion.neverSet b).card : ℝ) :=
+          mul_le_mul_of_nonneg_left hcard hb0
+    _ ≤ ∑ x ∈ MeanCriterion.neverSet b, MeanCriterion.signed x (10 * b) :=
+          signedSum_neverSet_ge_card b
+
+/-- **Unconditional Claim `C04` (`b · 2 ^ (21 * b / 25)`) Signed-Drift Lower Bound on `MeanCriterion.neverSet b`.** -/
+theorem signedSum_neverSet_ge_rpow_c04 :
+    ¬ Collatz.Conjecture →
+      ∃ c : ℝ, 0 < c ∧ ∃ B₀ : ℕ, ∀ b ≥ B₀,
+        c * (b : ℝ) * (2 : ℝ) ^ ((21 : ℝ) * b / 25) ≤
+          ∑ x ∈ MeanCriterion.neverSet b, MeanCriterion.signed x (10 * b) := by
+  intro hnot
+  obtain ⟨c₀, hc₀, B₀, hB⟩ := neverSet_card_ge_rpow_c04 hnot
+  refine ⟨(2 / 7 : ℝ) * c₀, by positivity, B₀, fun b hb => ?_⟩
+  have hcard := hB b hb
+  have hb0 : (0 : ℝ) ≤ (2 / 7 : ℝ) * (b : ℝ) := by positivity
+  calc
+    (2 / 7 : ℝ) * c₀ * (b : ℝ) * (2 : ℝ) ^ ((21 : ℝ) * b / 25)
+      = ((2 / 7 : ℝ) * (b : ℝ)) * (c₀ * (2 : ℝ) ^ ((21 : ℝ) * b / 25)) := by ring
+    _ ≤ ((2 / 7 : ℝ) * (b : ℝ)) * ((MeanCriterion.neverSet b).card : ℝ) :=
+          mul_le_mul_of_nonneg_left hcard hb0
+    _ ≤ ∑ x ∈ MeanCriterion.neverSet b, MeanCriterion.signed x (10 * b) :=
+          signedSum_neverSet_ge_card b
+
+/-- **Unconditional `2 ^ (841 * b / 1000)` `MeanCriterion` Signed-Sum Equivalence on `neverSet b`.**
+`Collatz.Conjecture` holds if and only if along an unbounded sequence of bit-widths `b`, the signed
+odd-count sum over `MeanCriterion.neverSet b` at date `10 * b` is `< ε · b · 2 ^ (841 * b / 1000)`. -/
+theorem conjecture_iff_signedSum_neverSet_841_1000 :
+    Collatz.Conjecture ↔
+      ∀ ε : ℝ, 0 < ε → ∀ B : ℕ, ∃ b ≥ B,
+        (∑ x ∈ MeanCriterion.neverSet b, MeanCriterion.signed x (10 * b)) <
+          ε * (b : ℝ) * (2 : ℝ) ^ ((841 : ℝ) * b / 1000) := by
+  constructor
+  · intro hconj ε hε B
+    refine ⟨max B 1, le_max_left B 1, ?_⟩
+    rw [neverSet_eq_empty_of_conjecture hconj (max B 1), Finset.sum_empty]
+    have hb_pos : (0 : ℝ) < (max B 1 : ℕ) := by exact_mod_cast (by omega : 0 < max B 1)
+    have h2b_pos : (0 : ℝ) < (2 : ℝ) ^ ((841 : ℝ) * (max B 1 : ℕ) / 1000) :=
+      Real.rpow_pos_of_pos (by norm_num) _
+    exact mul_pos (mul_pos hε hb_pos) h2b_pos
+  · intro hsub
+    by_contra hnot
+    obtain ⟨c, hc, B₀, hB⟩ := signedSum_neverSet_ge_rpow_841_1000 hnot
+    obtain ⟨b, hbB₀, hlt⟩ := hsub c hc B₀
+    have hle := hB b hbB₀
+    linarith
+
+/-- **Unconditional Claim `C04` (`2 ^ (21 * b / 25)`) `MeanCriterion` Signed-Sum Equivalence on `neverSet b`.** -/
+theorem conjecture_iff_signedSum_neverSet_c04 :
+    Collatz.Conjecture ↔
+      ∀ ε : ℝ, 0 < ε → ∀ B : ℕ, ∃ b ≥ B,
+        (∑ x ∈ MeanCriterion.neverSet b, MeanCriterion.signed x (10 * b)) <
+          ε * (b : ℝ) * (2 : ℝ) ^ ((21 : ℝ) * b / 25) := by
+  constructor
+  · intro hconj ε hε B
+    refine ⟨max B 1, le_max_left B 1, ?_⟩
+    rw [neverSet_eq_empty_of_conjecture hconj (max B 1), Finset.sum_empty]
+    have hb_pos : (0 : ℝ) < (max B 1 : ℕ) := by exact_mod_cast (by omega : 0 < max B 1)
+    have h2b_pos : (0 : ℝ) < (2 : ℝ) ^ ((21 : ℝ) * (max B 1 : ℕ) / 25) :=
+      Real.rpow_pos_of_pos (by norm_num) _
+    exact mul_pos (mul_pos hε hb_pos) h2b_pos
+  · intro hsub
+    by_contra hnot
+    obtain ⟨c, hc, B₀, hB⟩ := signedSum_neverSet_ge_rpow_c04 hnot
+    obtain ⟨b, hbB₀, hlt⟩ := hsub c hc B₀
+    have hle := hB b hbB₀
+    linarith
+
+/-- **Unconditional `2 ^ (841 * b / 1000)` Box Signed-Sum Equivalence (`MeanCriterion.signedSum`).**
+`Collatz.Conjecture` holds if and only if for every `ε > 0` there are arbitrarily large widths `b`
+with `MeanCriterion.signedSum b (10 * b) - ∑_{x ∈ convSet b} signed x (10 * b) < ε · b · 2 ^ (841 * b / 1000)`. -/
+theorem conjecture_iff_signedSum_sub_convSet_841_1000 :
+    Collatz.Conjecture ↔
+      ∀ ε : ℝ, 0 < ε → ∀ B : ℕ, ∃ b ≥ B,
+        MeanCriterion.signedSum b (10 * b) -
+          (∑ x ∈ convSet b, MeanCriterion.signed x (10 * b)) <
+            ε * (b : ℝ) * (2 : ℝ) ^ ((841 : ℝ) * b / 1000) := by
+  have hrew : ∀ b : ℕ,
+      MeanCriterion.signedSum b (10 * b) -
+        (∑ x ∈ convSet b, MeanCriterion.signed x (10 * b)) =
+          ∑ x ∈ MeanCriterion.neverSet b, MeanCriterion.signed x (10 * b) := by
+    intro b
+    rw [signedSum_eq_convSet_add_neverSet b (10 * b)]
+    ring
+  simp_rw [hrew]
+  exact conjecture_iff_signedSum_neverSet_841_1000
+
+/-- **Unconditional Claim `C04` (`2 ^ (21 * b / 25)`) Box Signed-Sum Equivalence (`MeanCriterion.signedSum`).** -/
+theorem conjecture_iff_signedSum_sub_convSet_c04 :
+    Collatz.Conjecture ↔
+      ∀ ε : ℝ, 0 < ε → ∀ B : ℕ, ∃ b ≥ B,
+        MeanCriterion.signedSum b (10 * b) -
+          (∑ x ∈ convSet b, MeanCriterion.signed x (10 * b)) <
+            ε * (b : ℝ) * (2 : ℝ) ^ ((21 : ℝ) * b / 25) := by
+  have hrew : ∀ b : ℕ,
+      MeanCriterion.signedSum b (10 * b) -
+        (∑ x ∈ convSet b, MeanCriterion.signed x (10 * b)) =
+          ∑ x ∈ MeanCriterion.neverSet b, MeanCriterion.signed x (10 * b) := by
+    intro b
+    rw [signedSum_eq_convSet_add_neverSet b (10 * b)]
+    ring
+  simp_rw [hrew]
+  exact conjecture_iff_signedSum_neverSet_c04
+
 end Collatz.UniversalPredecessors
 
 #print axioms Collatz.UniversalPredecessors.seedPred_strictMono
@@ -834,3 +1577,23 @@ end Collatz.UniversalPredecessors
 #print axioms Collatz.UniversalPredecessors.signedSum_neverSet_ge_rpow_four_fifths
 #print axioms Collatz.UniversalPredecessors.conjecture_iff_signedSum_neverSet_subpolynomial
 #print axioms Collatz.UniversalPredecessors.conjecture_iff_signedSum_sub_convSet_subpolynomial
+#print axioms Collatz.UniversalPredecessors.card_filter_ge_modeCertConst_acyclic
+#print axioms Collatz.UniversalPredecessors.universal_predecessors_ge_of_modeCert
+#print axioms Collatz.UniversalPredecessors.universal_predecessors_ge_rpow_841_1000
+#print axioms Collatz.UniversalPredecessors.universal_predecessors_ge_rpow_c04
+#print axioms Collatz.UniversalPredecessors.universal_coalescing_predecessors_ge_rpow_841_1000
+#print axioms Collatz.UniversalPredecessors.universal_coalescing_predecessors_ge_rpow_c04
+#print axioms Collatz.UniversalPredecessors.exists_counterexample_predecessors_ge_rpow_841_1000
+#print axioms Collatz.UniversalPredecessors.exists_counterexample_predecessors_ge_rpow_c04
+#print axioms Collatz.UniversalPredecessors.conjecture_iff_subpolynomial_failures_841_1000
+#print axioms Collatz.UniversalPredecessors.conjecture_iff_subpolynomial_failures_c04
+#print axioms Collatz.UniversalPredecessors.conjecture_iff_reachesOne_deficit_841_1000
+#print axioms Collatz.UniversalPredecessors.conjecture_iff_reachesOne_deficit_c04
+#print axioms Collatz.UniversalPredecessors.neverSet_card_ge_rpow_841_1000
+#print axioms Collatz.UniversalPredecessors.neverSet_card_ge_rpow_c04
+#print axioms Collatz.UniversalPredecessors.signedSum_neverSet_ge_rpow_841_1000
+#print axioms Collatz.UniversalPredecessors.signedSum_neverSet_ge_rpow_c04
+#print axioms Collatz.UniversalPredecessors.conjecture_iff_signedSum_neverSet_841_1000
+#print axioms Collatz.UniversalPredecessors.conjecture_iff_signedSum_neverSet_c04
+#print axioms Collatz.UniversalPredecessors.conjecture_iff_signedSum_sub_convSet_841_1000
+#print axioms Collatz.UniversalPredecessors.conjecture_iff_signedSum_sub_convSet_c04
