@@ -272,6 +272,10 @@ Finite checks cover [boundary counts](check_boundary_law.py), [the corner ratio]
 * Under the stated joint seed estimate, a second signed sum recovers the shortfall of W2777 to an error small even relative to the shortfall plus $1/n$. [StrictSampling](StrictSampling.md) gives the randomized costs. [Rank and sampling checks](check_strict_sampling.py) include an independent scan of two entire octaves.
 * [The small replay](strict_score.py) runs with `python3 -I -B strict_score.py` from this directory. Its example sizes and arithmetic serve to check the formulas only.
 
+## Can a comparison separate late successes from permanent failures?
+
+[PeakComparison](PeakComparison.md) relates the adjacent dates at 4 to the central odd count. Under the stated inputs a difference of these two measurements detects a weighted sum of finite delays. Its absolute values are summable at doubling indices. A permanent failure would contribute equally to both shortfalls and disappear from the difference. The [rational replay](check_peak_comparison.py) compares the formula with actual arrivals, including the exceptional last gap.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -296,7 +300,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 88 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 102 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 88 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 103 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
