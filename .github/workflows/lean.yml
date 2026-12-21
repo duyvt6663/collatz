@@ -1,0 +1,40 @@
+name: Lean
+
+# Every pull request to main must pass this before it merges (the "Protect main" ruleset requires the "lean" check):
+# the library builds, no sorry/admit/axiom or kernel-skipping switch, and every theorem rests only on Lean's three
+# standard axioms. tools/ci-check.sh is the whole check; run it locally the same way.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Cache this library's build
+        uses: actions/cache@v4
+        with:
+          path: .lake
+          key: lake-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      - name: Fetch Mathlib's prebuilt files
+        run: lake exe cache get
+      - name: Check
+        run: bash tools/ci-check.sh
