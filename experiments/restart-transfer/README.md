@@ -141,6 +141,17 @@ The asymptotic arguments are written for independent review. The estimates with 
 
 Four additional written arguments study the surviving disagreements. [Harmonic balance](TriplingBalance.md) controls class-by-class differences of the two exact first-entry distributions. [Smooth windows](SmoothTripling.md) give a common law to any fixed inverse power of $j$. [Chains](LandingChains.md) put most switches on long simple paths of actual entries. [Predecessor trees](TriplingTrees.md) give large collections with one parity exchange and even [simultaneous preservation of both futures](check_tripling_trees.py). These estimates use the stated map inputs. An upper bound on how many switches can have all this structure is still needed.
 
+## How often can $X$ succeed while $3^G X-1$ fails?
+
+[The N4953 endpoints](TileChoice.md) have $G=p+1$ of order $\sqrt j$. The upper bound for permanent failure remains open.
+
+* [Exact endpoints and least failure](FirstEndpoint.md). The first gap-two witness $X$ corresponds exactly to the least failure $4X-1$. Both $9X-1$ and $27X-1$ would fail. [Lean](Relaunch/Endpoint.lean) verifies the exact lift for every $p$, the least witness and the finite cutoff through $4H+2$.
+* [A gap-four descent](EndpointDescent.md) gives an unconditional alternative using $81X-1$ on indices prime to three. The [affine certificate](check_endpoint.py) checks all 768 progressions.
+* [Simultaneous mergers](AffineFamilies.md) bound the probability of differing labels in whole families. Combining this with [runs along powers](PowerRuns.md) gives a test involving [entire intervals of switches](EndpointBoxes.md) and [shared perturbations](ThickRuns.md). The [arithmetic checks](check_affine_families.py) cover small examples.
+* [A deadline obstruction](EndpointDeadline.md) shows why even genuine early successes paired with very late trajectories can be too numerous to give the desired saving. [A frequency criterion](LogSpectrum.md) identifies a more restricted sum of squared Fourier coefficients whose upper bound would suffice.
+
+The merger, counting, deadline and frequency estimates are written proofs for independent review with the comparison inputs identified in each note.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -165,7 +176,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 76 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 64 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 77 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 66 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 

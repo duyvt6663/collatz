@@ -28,6 +28,7 @@ import Relaunch.Landings
 import Relaunch.Neighbors
 import Relaunch.Lead
 import Relaunch.Tripling
+import Relaunch.Endpoint
 
 open Collatz.RestartStudy
 
@@ -176,3 +177,21 @@ open Collatz.RestartStudy
 #print axioms Packet.reachesUnit_step
 #print axioms Packet.tripling_actual
 #print axioms Packet.tripling_criterion
+#print axioms Packet.endpoint_run
+#print axioms Packet.endpoint_lift
+#print axioms Packet.endpoint_base
+#print axioms Packet.endpoint_pair
+#print axioms Packet.endpoint_reach
+#print axioms Packet.endpoint_transfer
+#print axioms Packet.endpoint_lift_status
+#print axioms Packet.endpoint_one
+#print axioms Packet.endpoint_two_halves
+#print axioms Packet.endpoint_odd
+#print axioms Packet.firstFailed_exists
+#print axioms Packet.firstFailed_residue
+#print axioms Packet.firstFailed_next
+#print axioms Packet.firstFailed_endpoints
+#print axioms Packet.firstFailed_octave
+#print axioms Packet.endpoint_first_iff
+#print axioms Packet.endpoint_cutoff
+#print axioms Packet.endpoint_universal
