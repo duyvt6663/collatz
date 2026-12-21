@@ -27,6 +27,7 @@ import Relaunch.Arrival
 import Relaunch.Landings
 import Relaunch.Neighbors
 import Relaunch.Lead
+import Relaunch.Tripling
 
 open Collatz.RestartStudy
 
@@ -159,3 +160,19 @@ open Collatz.RestartStudy
 #print axioms Packet.lead_round
 #print axioms Packet.lead_loss
 #print axioms Packet.lead_select
+#print axioms Packet.back_step
+#print axioms Packet.back_read
+#print axioms Packet.back_five
+#print axioms Packet.back_one
+#print axioms Packet.back_fifteen
+#print axioms Packet.tripling_counts
+#print axioms Packet.tripling_even
+#print axioms Packet.tripling_odd
+#print axioms Packet.tripling_run
+#print axioms Packet.tripling_join
+#print axioms Packet.tripling_fork
+#print axioms Packet.tripling_witness
+#print axioms Packet.tripling_floor
+#print axioms Packet.reachesUnit_step
+#print axioms Packet.tripling_actual
+#print axioms Packet.tripling_criterion

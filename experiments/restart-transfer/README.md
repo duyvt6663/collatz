@@ -131,6 +131,16 @@ These are written arguments for independent review. The three new finite checks 
 
 The asymptotic arguments are written for independent review. The estimates with separate inputs specify their scope individually.
 
+## Can odd $u$ reach one while $3u$ never does?
+
+[The N4847 test](OneResidue.md) asks for an upper bound on disagreements in this direction for $2^j\le u<2^{j+1}$. The general bound remains open. Three approaches target even one permanent failure.
+
+* [Direct descent](TripleDescent.md) gives a positive witness $u\equiv1\bmod4$ with $3u\le2x+1$ from any failure $x$. [Lean](Relaunch/Tripling.lean) proves this and the equivalence with Collatz without additional hypotheses. The written proof counts possible **first** witnesses and separately transfers the weighted test to this progression via [exact affine identities](check_triple_descent.py).
+* [One class per tile](TileChoice.md) is the strongest local selection result. On the N4463 assumptions one may pick a single binary and ternary class separately in each tile, even after seeing the outcomes. A simple instance has $u\equiv1\bmod 2^h$ for $h$ proportional to $j$ and ends the prescribed prefix at $X,3^{p+1}X-1$ with $p$ proportional to $\sqrt j$. The [checker](check_tile_choice.py) verifies finite examples of the affine formulas and the averaging identity.
+* [Sparse progressions](TriplingWords.md) use $u\equiv-5\bmod 2^r$, $\sqrt j\le r\le2\sqrt j$, $3\mid r$, for $2^j\le u<2^{j+1}$. Under N4463 and its inputs, it suffices to save a factor $(\log j)^{1+\delta}$ in the proportion for a positive fraction of these lengths, on just one ternary class per length. Lean checks the prefix counts and [an exact checker](check_tripling_words.py) tests the polynomial extrapolation.
+
+Four additional written arguments study the surviving disagreements. [Harmonic balance](TriplingBalance.md) controls class-by-class differences of the two exact first-entry distributions. [Smooth windows](SmoothTripling.md) give a common law to any fixed inverse power of $j$. [Chains](LandingChains.md) put most switches on long simple paths of actual entries. [Predecessor trees](TriplingTrees.md) give large collections with one parity exchange and even [simultaneous preservation of both futures](check_tripling_trees.py). These estimates use the stated map inputs. An upper bound on how many switches can have all this structure is still needed.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -155,7 +165,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 75 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 60 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 76 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 64 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
