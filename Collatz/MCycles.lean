@@ -6,10 +6,13 @@ import Collatz.MCycles.Certificate
 # Multi-minimum shortcut cycles (`IsMCycle` / `NoMCyclesUpTo`)
 
 Root module for `Collatz.MCycles`, unifying:
-- **Unconditional Rhin + Hanson + ResidueSieve exclusion through `m ≤ 18`**
-  (`Collatz.MCycles.noMCyclesUpTo_18`, plus `ManyRise.up_to_thirteen` as
-  `Collatz.MCycles.noMCyclesUpTo_13`), together with `m ≤ 37` modulo `shortCaps`
-  (`Collatz.MCycles.noMCyclesUpTo_37_of_shortCaps`), the exact finite-test
+- **Unconditional Rhin + Hanson + ResidueSieve (`2 ^ 26`) exclusion through `m ≤ 21`**
+  (`Collatz.MCycles.noMCyclesUpTo_21`, `Collatz.MCycles.noMCyclesUpTo_20`,
+  `Collatz.MCycles.noMCyclesUpTo_18`, plus `ManyRise.up_to_thirteen` as
+  `Collatz.MCycles.noMCyclesUpTo_13`), together with `m ≤ 39` modulo `shortCaps`
+  (`Collatz.MCycles.noMCyclesUpTo_39_of_shortCaps`,
+  `Collatz.MCycles.noMCyclesUpTo_38_of_shortCaps`, and
+  `Collatz.MCycles.noMCyclesUpTo_37_of_shortCaps`), the exact finite-test
   characterizations (`ManyFinite`), and individual trajectory consequences
   (`ManyTail`, `FourValleys`).
 - **Reusable single-floor and parameterized rank-cut bridges**

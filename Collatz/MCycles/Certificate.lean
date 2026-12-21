@@ -380,6 +380,62 @@ theorem noMCyclesUpTo_37_of_shortCaps (hvalid : ∀ c ∈ shortCaps, c.Valid) :
   noMCyclesUpTo_of_verified_gen 23 171982650873 (10 ^ 16) 37 heightGrid23 fareyRows37 shortCaps
     (by decide) verifiedBelow_2pow23 height_slack_23_le hvalid (by decide +kernel)
 
+/-- Unconditional `VerifiedBelow (2 ^ 25)` from `Collatz.ResidueSieve.verifiedBelow_2pow25`. -/
+theorem verifiedBelow_2pow25 : VerifiedBelow (2 ^ 25) :=
+  Collatz.ResidueSieve.verifiedBelow_2pow25
+
+/-- Unconditional `VerifiedBelow (2 ^ 26)` from `Collatz.ResidueSieve.verifiedBelow_2pow26`. -/
+theorem verifiedBelow_2pow26 : VerifiedBelow (2 ^ 26) :=
+  Collatz.ResidueSieve.verifiedBelow_2pow26
+
+/-- Height grid `[26..100, 110, 120, 140, 160, 190, 220]` starting above `H0 = 25`. -/
+def heightGrid25 : List ℕ :=
+  List.range' 26 75 ++ [110, 120, 140, 160, 190, 220]
+
+/-- Height grid `[27..100, 110, 120, 140, 160, 190, 220]` starting above `H0 = 26`. -/
+def heightGrid26 : List ℕ :=
+  List.range' 27 74 ++ [110, 120, 140, 160, 190, 220]
+
+/-- Three-row unimodular Farey cover of `[1, 10^16)` certifying `m ≤ 20`, `m ≤ 21`,
+`m ≤ 38`, and `m ≤ 39`. -/
+def fareyRows21 : List FareyRow :=
+  [ { a := 1, b := 190536, p := 176251, q := 111202, r := 125743, s := 79335 },
+    { a := 190537, b := 10781273, p := 16785921, q := 10590737, r := 301994, s := 190537 },
+    { a := 10781274
+      b := 9999999999999999
+      p := 9881527843552324
+      q := 6234549927241963
+      r := 9115015689657667
+      s := 5750934602875680 } ]
+
+/-- **Unconditional exclusion of nontrivial `m`-cycles through `m ≤ 20`**
+(from `VerifiedBelow (2 ^ 25)`, zero external hypotheses and zero search tables). -/
+theorem noMCyclesUpTo_20 : NoMCyclesUpTo 20 :=
+  noMCyclesUpTo_of_verified_gen 25 28663775144 (10 ^ 16) 20 heightGrid25 fareyRows21 []
+    (by decide) verifiedBelow_2pow25 height_slack_25_le (by intro _ h; cases h)
+    (by decide +kernel)
+
+/-- **Unconditional exclusion of nontrivial `m`-cycles through `m ≤ 21`**
+(from `VerifiedBelow (2 ^ 26)`, zero external hypotheses and zero search tables). -/
+theorem noMCyclesUpTo_21 : NoMCyclesUpTo 21 :=
+  noMCyclesUpTo_of_verified_gen 26 14331887572 (10 ^ 16) 21 heightGrid26 fareyRows21 []
+    (by decide) verifiedBelow_2pow26 height_slack_26_le (by intro _ h; cases h)
+    (by decide +kernel)
+
+/-- **Exclusion of nontrivial `m`-cycles through `m ≤ 38`** from `shortCaps` alone
+(using unconditional `VerifiedBelow (2 ^ 25)` from `Collatz.ResidueSieve`). -/
+theorem noMCyclesUpTo_38_of_shortCaps (hvalid : ∀ c ∈ shortCaps, c.Valid) :
+    NoMCyclesUpTo 38 :=
+  noMCyclesUpTo_of_verified_gen 25 28663775144 (10 ^ 16) 38 heightGrid25 fareyRows21 shortCaps
+    (by decide) verifiedBelow_2pow25 height_slack_25_le hvalid (by decide +kernel)
+
+/-- **Exclusion of nontrivial `m`-cycles through `m ≤ 39`** from `shortCaps` alone
+(using unconditional `VerifiedBelow (2 ^ 26)` from `Collatz.ResidueSieve`). -/
+theorem noMCyclesUpTo_39_of_shortCaps (hvalid : ∀ c ∈ shortCaps, c.Valid) :
+    NoMCyclesUpTo 39 :=
+  noMCyclesUpTo_of_verified_gen 26 14331887572 (10 ^ 16) 39 heightGrid26 fareyRows21 shortCaps
+    (by decide) verifiedBelow_2pow26 height_slack_26_le hvalid (by decide +kernel)
+
 /-- Minimal 26-entry unrestricted `r ∈ {2, 3, 4}` cap list certifying `m ≤ 133` at `H0 = 71`. -/
 def extendedCaps26 : List RiseCap :=
   [ ⟨2, 125, 130⟩,
