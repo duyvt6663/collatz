@@ -36,6 +36,8 @@ import Relaunch.VisitCharge
 import Relaunch.FirstCancellation
 import Relaunch.StrictLabel
 import Relaunch.FirstLoss
+import Relaunch.PhaseCode
+import Relaunch.LossThreshold
 
 open Collatz.RestartStudy
 
@@ -300,3 +302,9 @@ open Collatz.RestartStudy
 #print axioms FirstLoss.first_loss
 #print axioms FirstLoss.octave
 #print axioms FirstLoss.octave_count
+#print axioms PhaseCode.defect
+#print axioms PhaseCode.unmarked
+#print axioms PhaseCode.telescope
+#print axioms PhaseCode.injective
+#print axioms LossThreshold.last_crossing
+#print axioms LossThreshold.at_peak

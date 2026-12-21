@@ -282,6 +282,14 @@ Finite checks cover [boundary counts](check_boundary_law.py), [the corner ratio]
 
 [AgedLoss](AgedLoss.md) compares present and lost weights at each selection age up to a quarter of the binary log of the depth on almost all large depths. It retains all but a logarithmic number of initial gaps and also groups starts by odd moduli. The [replay](check_aged_loss.py) checks both the calendar and the congruence. The covered ages still exclude any fixed permanent entry at late dates. Proving the divergence in FirstLoss (2) remains open.
 
+## Can a few extra steps reduce the possible starts?
+
+[ParityExtension](ParityExtension.md) tests a single endpoint after $b+L$ steps on $[2^b,2^{b+1})$. On a dyadic block $B\le b<2B$, one choice of $L$ a little larger than $\log_2 B$ gives an upper $O_M(2^{p b}B^{-M})$ for every fixed $M$, outside $O_\epsilon(B^\epsilon)$ lengths. Here $p=H_2(1/\log_2 3)$. [Lean](Relaunch/PhaseCode.lean) checks the integer implication that identifies the exceptional powers of three. The [replay](check_phase_code.py) also verifies the pair swaps.
+
+[RecordGain](RecordGain.md) keeps all bit lengths. Summing the $p$th powers of the full minimum records over $b\ge B$ now costs $O_\epsilon(B^{-3/2+\epsilon})$. Even when admission is delayed just to $b+64\lfloor\log_2 b\rfloor$, the critical weights of all entries remain summable after multiplying by any log power below $3/2$.
+
+[LossThreshold](LossThreshold.md) uses the original rows with an explicit rational threshold, and delayed rows with the following date's weight. Both divergence tests include a possible single missed minimum. [Lean](Relaunch/LossThreshold.lean) verifies the finite loss accounting. The [replay](check_loss_threshold.py) checks the recurrence and finite lists. Proving that the retained losses suffice to make the series diverge remains open.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -306,7 +314,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 89 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 105 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 91 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 107 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
