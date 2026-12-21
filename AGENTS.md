@@ -2,8 +2,14 @@
 
 - **Record each route switch** (your own pivot, or after a negative result) as a decision item on the map: `crafter map add decision --body '{"title": "<switch from X to Y>", "status": "standing", ...}'` with the 2-4 options you weighed, the criteria, the kill test you ran, a stop rule for the new route, and what would reopen the dropped one. Cite the routes and dead ends it builds on.
 - **Run a kill test before committing to a route** (`python3 -I -B tools/kill_test.py`; the `collatz-kill-test` skill). Bound the most the route could ever gain against the remaining gap (`tools/kill_test.py maxgain`), and check whether a shuffled or synthetic sequence, the 3n−1 map (which has real cycles) or a fake rational cycle also passes your test. If one does, the test cannot tell 3n+1 apart and the route is dead; record that instead.
+- **Lean changes reach `main` only through a pull request that passes the `lean` check** (`.github/workflows/lean.yml`; run `bash tools/ci-check.sh` locally first). It builds every module under `Collatz/` (not only those `Collatz.lean` imports), refuses `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by` and `debug.skipKernelTC`, and fails if any theorem depends on an axiom beyond `propext`, `Classical.choice` and `Quot.sound`. Force-pushes to `main` and moving or deleting tags are refused for everyone.
 - **At a switch, and only then, spawn one subagent whose job is to break the idea** before you commit to it.
 - **Before reopening a dropped route,** read its decision item and say what changed since.
+
+## Recording steps on the map
+
+- **An open problem is recorded as a question step, not a finding.** A step that asks something nobody has settled yet (a gap, a conjecture, "does X hold?") is added with `"type": "question"` and `"status": "open"`. A finding records a result that was obtained: proved, computed, checked or refuted. When the question is settled, add the finding under it and mark the question resolved.
+- **Every new step carries its route (idea).** Set `"ideas": ["I.."]` on every step you add: the idea the step advances, usually its parent's (`crafter map ls idea` lists them). If no route fits, name the closest one and say in the body why it fits badly; never leave `ideas` empty.
 
 <!-- crafter:begin -->
 ## Research Crafter

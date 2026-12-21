@@ -1,0 +1,8 @@
+Lean 4.33.1 toolchain used for the build and for the replay tool (installed on this machine by the author's agent).
+Archive on disk: lean.tar.zst, 556,491,708 bytes, SHA-256 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d
+Official digest of lean-4.33.1-darwin_aarch64.tar.zst (GitHub release API, leanprover/lean4 tag v4.33.1): the same.
+Installed files compared with the archive's members (scripts/cmp_tar.py): 17,466 regular files in the archive;
+14,978 identical on disk, 0 different, 0 files on disk that are not in the archive; the 2,488 not on disk are
+all under src/ (the library sources, not needed to compile). bin, lib, include, share: complete and identical.
+Mathlib checkout: commit 0df444a360ea, no modified or untracked files. Its compiled files were built on this
+machine and were not compared with the official cache.

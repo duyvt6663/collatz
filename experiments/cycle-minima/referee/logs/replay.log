@@ -1,0 +1,34 @@
+[cycles] EXPORT_EXIT=0 wall=13s lines=5471665 bytes=294987677 sha256=69f52e31c000b79da8feee44a993802c2efb2c09d430ed36255602802786ea1b
+[cycles] NANODA_EXIT=0 wall=40s :: Checked 44982 declarations with no typechecker errors, 1 pretty printer errors: [
+[cycles] REPLAY433_EXIT=0 wall=112s
+kernel: Lean 4.33.1
+parsed 44982 constants from the export
+REPLAY_OK: every exported declaration was accepted by the kernel
+ROOT Hanson.all_n kind=theorem reachable_constants=7404 axioms=[Quot.sound, Classical.choice, propext]
+ROOT Hanson.rangeLCM_le_three_pow kind=theorem reachable_constants=7547 axioms=[Quot.sound, Classical.choice, propext]
+ROOT OneRise.linear_form kind=theorem reachable_constants=43619 axioms=[Quot.sound, Classical.choice, propext]
+ROOT OneRise.log_gap kind=theorem reachable_constants=43623 axioms=[Quot.sound, Classical.choice, propext]
+ROOT TwoRise.no_two kind=theorem reachable_constants=43786 axioms=[Quot.sound, Classical.choice, propext]
+ROOT TwoRise.up_to_two kind=theorem reachable_constants=43810 axioms=[Quot.sound, Classical.choice, propext]
+ROOT TwoRise.permanent kind=theorem reachable_constants=43861 axioms=[Quot.sound, Classical.choice, propext]
+ROOT TwoRise.bounded_returns kind=theorem reachable_constants=43862 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ThreeRise.no_three kind=theorem reachable_constants=43796 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ThreeRise.up_to_three kind=theorem reachable_constants=43889 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ThreeRise.any_four kind=theorem reachable_constants=43830 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ThreeRise.four_on_every_tail kind=theorem reachable_constants=43844 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ManyRise.cycle_bounds kind=theorem reachable_constants=43845 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ManyRise.exact_test kind=theorem reachable_constants=43872 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ManyRise.through_iff kind=theorem reachable_constants=43891 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ManyRise.up_to_thirteen kind=theorem reachable_constants=43900 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ManyRise.miss_iff kind=theorem reachable_constants=43978 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ManyRise.bounded_returns kind=theorem reachable_constants=43972 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ManyRise.all_tests_iff kind=theorem reachable_constants=44002 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ManyRise.conjecture_iff kind=theorem reachable_constants=44009 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ManyRise.repeat_minima kind=theorem reachable_constants=43931 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ManyRise.fourteen_distinct kind=theorem reachable_constants=43935 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ManyRise.every_tail kind=theorem reachable_constants=1889 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ManyRise.descent_iff kind=theorem reachable_constants=1908 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ManyRise.obstruction kind=theorem reachable_constants=43681 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ManyRise.false_positives kind=theorem reachable_constants=43745 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ManyRise.prefix_obstruction kind=theorem reachable_constants=43748 axioms=[Quot.sound, Classical.choice, propext]
+ROOT ManyRise.boundary_example kind=theorem reachable_constants=16108 axioms=[Quot.sound, Classical.choice, propext]

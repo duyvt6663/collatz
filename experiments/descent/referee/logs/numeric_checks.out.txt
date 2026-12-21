@@ -1,0 +1,12 @@
+108001^253 < 2^401 * 36000^253: True
+two forms of the time bound agree for u <= 20000, n <= 120: True
+class 17 mod 36: 26278 starts, median first date 24, latest 200 at z=518921
+class 29 mod 36: 26277 starts, median first date 12, latest 205 at z=615017
+every such z rises once, is below itself at step two, with one odd input among the first two: True
+eligible m below one million: 160666; all reach the two classes and drop by the predicted date: True; largest r: 18
+a=16: p, z, y = 71474726683 107212090025 80409067519
+a=16: first score <= -2 at date 29 (formula 29), first value below p at date 28
+a=17: first score <= -2 at date 31 (formula 31), first value below p at date 30
+a=21: first score <= -2 at date 38 (formula 38), first value below p at date 36
+a=32: first score <= -2 at date 56 (formula 56), first value below p at date 53
+delay family, a = 16..40, 64, 128: date formula and drop below p hold: True
