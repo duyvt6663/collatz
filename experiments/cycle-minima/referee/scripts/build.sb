@@ -1,0 +1,6 @@
+(version 1)
+(allow default)
+(deny network*)
+(deny file-write* (subpath "/Users"))
+; replace YOUR_USER with the account name before use
+(deny file-read* (subpath "/Users/YOUR_USER"))

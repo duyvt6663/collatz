@@ -1,0 +1,32 @@
+# A transfer to genuine failures, conditional on the project progression estimate
+
+Here is how to combine [the comparison bound](Comparison.md) with [N3622 §1](https://research-crafter.com/p/collatz/map?step=N3622). This corollary **assumes** that written progression estimate and the unmarked mass asymptotic from [N3553](https://research-crafter.com/p/collatz/map?step=N3553) cited with it. Neither is verified here.
+
+Suppose even one integer fails to reach one. Then for each fixed $0<\epsilon\le1$ there is a constant $\delta>0$ such that for $0\le L\le\delta\log_2 Y$, at every sufficiently large $Y$, the interval $(Y,(1+\epsilon)Y]$ contains $\gg Y/2^L$ **genuine failures** in $535\bmod576$ taking $L$ additional consecutive odd steps after date six and passing the comparison obstruction. Thus one can discard all the starts with an early comparison to a smaller class member. At $L=0$ this allows the larger bound of $Y^{1/30}$ additional odd inputs. The implied constant may depend on one fixed failure.
+
+To see this, take a fixed failed target $v>4096$ prime to three. Such a target exists by stripping initial factors of two, taking an odd step if necessary and multiplying by a power of two. Write $R_v$ for the launches of the integral inverse words in N3622, with at most $100i/199$ odd steps in each first $i$ inverse steps. All launches reach $v$, hence fail. We need just the following counting statement without timing marks. For a constant $w(v)>0$ and some $\rho>0$,
+$$
+ \#\{Q\in R_v:Q\le X,\quad Q\equiv b\bmod3^d\}
+ =(w(v)+o(1))X/3^d
+$$
+uniformly in $b$ for $d\le\rho\log_2(X/v)$. This is the assumed input, using uniqueness of the launches. Indeed, at prefix length $i$ the cumulative inverse slope $A_i$ is at least $2^{(1-(100/199)\log_2 3)i}>2^{i/5}$. Dividing the inverse state by its cumulative slope gives at least $v-\sum_{j\ge1}2^{-j/5}/3>v-3$. Hence all nonempty prefixes exceed $v$. A repeated launch with two lengths would give a return to $v$ on the longer path, which is excluded. Equal lengths give the same path by determinism.
+
+For $z=535+576j$, put $q=226+243j$ and require $2^L\mid q+1$. As $j$ runs along this progression, $Q=(3/2)^L(q+1)-1$ runs through a progression with stride $3^{L+5}$. The box for $Q$ has lower endpoint $\asymp (3/2)^L Y$ and length $\asymp_\epsilon (3/2)^L Y$. Each additional condition fixing $j\bmod3^h$ increases the stride by a factor $3^h$. Choose $\delta<\min(1,\rho)/2$ so the counting statement applies with $d=L+5+h$ for any fixed $h$, eventually. Subtracting at the two endpoints shows that $(w(v)+o(1))N$ of the $N$ starts have $Q\in R_v$. These all fail, and any one extra condition on $j\bmod3^h$ has relative frequency $3^{-h}+o(1)$ in this family.
+
+For every fixed cut $H_0\ge255$ the union bound for $h\le H_0$ in [the comparison proof](Comparison.md) thus applies within this family with the same main constants. The tail $h>H_0$ up to the comparison limit costs $O(N\cdot0.948^{H_0})+o(N)$ among *all* starts. At $L=0$ include the larger range by the binary compression estimate there. Divide by the family size, take $Y\to\infty$ first and then $H_0\to\infty$. The upper limiting matched fraction remains below $0.006$. In particular more than $99.4\%$ of **this family** of failures have no such comparison. This does not quantify their share of all failures or give the upper bound requested in N4435.
+
+## A cumulative result independent of the progression estimate
+
+For the full class up to $Y$, there is a separate argument using just the [comparison estimates](Comparison.md) and the [positive lower density theorem recorded at N3190](https://research-crafter.com/p/collatz/map?step=N3190). In particular the following criterion does **not** require the input about $R_v$ above.
+
+Call a start $z\in\mathcal C$ removable if a smaller member of $\mathcal C$ meets its trajectory through date six, using at most $z^{1/30}$ additional odd inputs. This is an individual, finite test independent of $Y$. Let $F(Y)$ count ordinary failures in $\mathcal C$ up to $Y$, and $U(Y)$ just those failures that are not removable. For every fixed integer $m\ge256$,
+$$
+ F(Y)\le 2m\,U(Y) + O(0.948^m Y)+o_m(Y),
+$$
+with an absolute constant in the big-O term.
+
+Indeed a comparison of $z$ with $z'<z$ is equivalent to a path from $q'=T^6(z')$ to $q=T^6(z)$ using the specified number of additional odd inputs. This follows by continuing both paths to date six on the larger start and using the early residue check in [the alignment argument](Comparison.md). Since $q'<q$, this path has at least one odd input and strictly fewer even inputs than odd ones. Starting at each failure, repeatedly remove it in favor of one such smaller failure until the accumulated odd count reaches $m$ or the current failure is not removable. The starts strictly decrease. The corresponding paths from smaller to larger sixth states concatenate in reverse order of the removals.
+
+If the total stays below $m$, the original sixth state lies within $2m-1$ steps of the final sixth state. Hence each nonremovable failure contributes at most $2m$ original starts. Otherwise the truncated chain itself gives a single smaller comparison using $m\le h<m+Y^{1/30}$ odd inputs. In any fixed relative interval $(cY,2cY]$ with $0<c\le1/2$, the number of such endpoints is $O(0.948^m cY)+o_{m,c}(Y)$ by the tail estimate at $L=0$. The power bound can be multiplied by any fixed constant there, since the binary compression estimate has a strict exponent saving. Sum over any fixed number of dyadic intervals below $Y$, then use the trivial count in the omitted range and let the number of intervals tend to infinity. The main constant is absolute because the geometric part of the comparison bound is at most $2\sum_{h\ge m}0.948^h$ times the population of each interval.
+
+A single failure gives $F(Y)\gg Y$ by positive lower density and [the bounded-multiplicity placement](Local.md) with one row A. For instance take $K=\lfloor Y/8\rfloor$, $\epsilon=1$ in that placement. Every failed input below a fixed positive multiple of $K$ maps to a failed output $4x-5\le Y$ in $\mathcal C$. Choose $m$ large enough to absorb the geometric term. Then $U(Y)\gg Y$ as well. Thus a vanishing proportion of nonremovable failures up to $Y$ along any unbounded sequence would suffice for ordinary Collatz. A fixed proportion in each individual short interval needs the additional argument above.

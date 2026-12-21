@@ -1,0 +1,203 @@
+Building all modules from source
+Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)
+Checking Collatz/Statements
+Checking Erdos1135/NumberTheory/Rhin/RangeLCM
+Checking Erdos1135/NumberTheory/Rhin/LcmGrowth
+Erdos1135/NumberTheory/Rhin/LcmGrowth.lean:176:35: warning: This simp argument is unused:
+  a
+
+Hint: Omit it from the simp argument list.
+  simp only [sylvesterMultinomial, a̵,̵ ̵b, c, d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos1135/NumberTheory/Rhin/LcmGrowth.lean:176:38: warning: This simp argument is unused:
+  b
+
+Hint: Omit it from the simp argument list.
+  simp only [sylvesterMultinomial, a, b̵,̵ ̵c, d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos1135/NumberTheory/Rhin/LcmGrowth.lean:176:41: warning: This simp argument is unused:
+  c
+
+Hint: Omit it from the simp argument list.
+  simp only [sylvesterMultinomial, a, b, c̵,̵ ̵d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos1135/NumberTheory/Rhin/LcmGrowth.lean:176:44: warning: This simp argument is unused:
+  d
+
+Hint: Omit it from the simp argument list.
+  simp only [sylvesterMultinomial, a, b, c,̵ ̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos1135/NumberTheory/Rhin/LcmGrowth.lean:272:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/NumberTheory/Rhin/LcmGrowth.lean:547:4: warning: exponent 903 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+Erdos1135/NumberTheory/Rhin/LcmGrowth.lean:669:4: warning: exponent 1805 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+Checking Erdos1135/NumberTheory/Rhin/Statement
+Checking Erdos1135/NumberTheory/Rhin/LiteralPolynomial
+Checking Erdos1135/NumberTheory/Rhin/LiteralSupport
+Erdos1135/NumberTheory/Rhin/LiteralSupport.lean:273:28: warning: This simp argument is unused:
+  Int.natAbs_pow
+
+Hint: Omit it from the simp argument list.
+  simp [Int.natAbs_mul,̵ ̵I̵n̵t̵.̵n̵a̵t̵A̵b̵s̵_̵p̵o̵w̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Checking Erdos1135/NumberTheory/Rhin/RemainderCore
+Checking Erdos1135/NumberTheory/Rhin/LiteralRemainder
+Erdos1135/NumberTheory/Rhin/LiteralRemainder.lean:42:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos1135/NumberTheory/Rhin/LiteralRemainder.lean:42:4: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Checking Erdos1135/NumberTheory/Rhin/LiteralCoefficientBound
+Checking Erdos1135/NumberTheory/Rhin/RemainderCells
+Checking Erdos1135/NumberTheory/Rhin/ContinuousRemainder
+Checking Erdos1135/NumberTheory/Rhin/LargeHeight
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:237:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:237:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:263:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:263:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:307:24: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:307:24: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:323:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:329:24: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:329:24: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:335:24: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:335:24: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:483:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:483:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos1135/NumberTheory/Rhin/LargeHeight.lean:486:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Checking Erdos1135/NumberTheory/Rhin/LiteralLargeHeight
+Checking Small
+Checking Weight
+Checking Size
+Checking Division
+Checking Hanson
+Checking RangeBridge
+Checking RhinExplicit
+RhinExplicit.linearForm_lower : ∀ (K : ℕ),
+  0 < K →
+    (∀ (N : ℕ), rangeLCM N ≤ K * 3 ^ N) →
+      ∀ (u₀ u₁ u₂ : ℤ),
+        2 ≤ linearFormHeight u₁ u₂ →
+          1 / (2 * RhinExplicit.scaleFactor K) * (↑(linearFormHeight u₁ u₂)).rpow (-(133 / 10)) ≤ |linearForm u₀ u₁ u₂|
+RhinExplicit.linearForm_lower_unconditional : ∀ (u₀ u₁ u₂ : ℤ),
+  2 ≤ linearFormHeight u₁ u₂ →
+    1 / (2 * RhinExplicit.scaleFactor (1 + ∑ i ∈ Finset.range 993300, rangeLCM i)) *
+        (↑(linearFormHeight u₁ u₂)).rpow (-(133 / 10)) ≤
+      |linearForm u₀ u₁ u₂|
+RhinExplicit.linearForm_lower_of_hanson : (∀ (N : ℕ), rangeLCM N ≤ 3 ^ N) →
+  ∀ (u₀ u₁ u₂ : ℤ),
+    2 ≤ linearFormHeight u₁ u₂ →
+      1 / (2 * 10 ^ 306) * (↑(linearFormHeight u₁ u₂)).rpow (-(133 / 10)) ≤ |linearForm u₀ u₁ u₂|
+RhinExplicit.two_log_lower : ∀ (K : ℕ),
+  0 < K →
+    (∀ (N : ℕ), rangeLCM N ≤ K * 3 ^ N) →
+      ∀ (a b : ℤ),
+        2 ≤ max a.natAbs b.natAbs →
+          1 / (2 * RhinExplicit.scaleFactor K) * (↑(max a.natAbs b.natAbs)).rpow (-(133 / 10)) ≤
+            |↑a * Real.log 2 + ↑b * Real.log 3|
+def RhinExplicit.scaleFactor : ℕ → ℝ :=
+fun K =>
+  max (1296 * ↑K * (12 ^ 7) ^ 2 * (72 ^ 2) ^ 8)
+    (1296 * ↑K * (12 ^ 7) ^ 2 * 72 ^ 2 * (2 * (2592000 * ↑K * (12 ^ 7) ^ 2)) ^ 13)
+'RhinExplicit.linearForm_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RhinExplicit.linearForm_lower_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RhinExplicit.linearForm_lower_of_hanson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RhinExplicit.two_log_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhinClosed
+Checking Leg
+Checking SmallTwo
+Checking ShortTwo
+Checking LongTwo
+Checking TwoBounds
+Checking MinExists
+Checking Between
+Checking TwoMinima
+Checking SinglePath
+Checking Counterexample
+def Collatz.T : ℕ → ℕ :=
+fun n => if n % 2 = 0 then n / 2 else 3 * n + 1
+def Collatz.T₁ : ℕ → ℕ :=
+fun n => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2
+def Collatz.IsMCycle : ℕ → ℕ → Prop :=
+fun m n =>
+  0 < n ∧
+    ∃ p > 0,
+      Collatz.T₁^[p] n = n ∧
+        (List.map (fun x => Collatz.T₁^[x] n) (List.range p)).Nodup ∧
+          {i ∈ Finset.range p |
+                Collatz.T₁^[i + 1] n < Collatz.T₁^[i] n ∧ Collatz.T₁^[i + 1] n < Collatz.T₁^[i + 2] n}.card =
+            m
+def Collatz.NoMCyclesUpTo : ℕ → Prop :=
+fun M => ∀ m ≤ M, ∀ n > 2, ¬Collatz.IsMCycle m n
+def Collatz.ReachesOne : ℕ → Prop :=
+fun n => ∃ k, Collatz.T^[k] n = 1
+TwoRise.two_legs {m n a b c e : ℕ} (A : TwoRise.Leg m n a b) (B : TwoRise.Leg n m c e) :
+  m = 1 ∧ n = 1 ∧ a = 1 ∧ b = 1 ∧ c = 1 ∧ e = 1
+TwoRise.no_two (x : ℕ) : ¬Collatz.IsMCycle 2 x
+TwoRise.up_to_two : Collatz.NoMCyclesUpTo 2
+TwoRise.permanent (x : ℕ) (hx : 0 < x) (miss : ¬Collatz.ReachesOne x) :
+  (∀ (B : ℕ), ∃ N, ∀ i ≥ N, B < Collatz.T^[i] x) ∨ ∃ i m, 3 ≤ m ∧ Collatz.IsMCycle m (Collatz.T^[i] x)
+TwoRise.bounded_returns (x B : ℕ) (hx : 0 < x) (miss : ¬Collatz.ReachesOne x)
+  (returns : ∀ (N : ℕ), ∃ i ≥ N, Collatz.T^[i] x ≤ B) : ∃ i m, 3 ≤ m ∧ Collatz.IsMCycle m (Collatz.T^[i] x)
+'TwoRise.short' does not depend on any axioms
+'TwoRise.small_return' depends on axioms: [propext, Quot.sound]
+'TwoRise.long_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoRise.two_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoRise.no_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoRise.up_to_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoRise.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoRise.bounded_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Roots TwoRise.no_two TwoRise.up_to_two TwoRise.two_legs TwoRise.permanent TwoRise.bounded_returns
+export 286901004 bytes 3337d34ae4a5f642d6d1d114ac22ad280e79c9fae94836c317f9b16951dc830f elapsed 10.5
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 44493 declarations with no errors
+nanoda exit 0
+kernel: Lean 4.33.1
+parsed 44493 constants from the export
+REPLAY_OK: every exported declaration was accepted by the kernel
+ROOT TwoRise.no_two kind=theorem reachable_constants=43786 axioms=[Quot.sound, Classical.choice, propext]
+ROOT TwoRise.up_to_two kind=theorem reachable_constants=43810 axioms=[Quot.sound, Classical.choice, propext]
+ROOT TwoRise.two_legs kind=theorem reachable_constants=43718 axioms=[Quot.sound, Classical.choice, propext]
+ROOT TwoRise.permanent kind=theorem reachable_constants=43861 axioms=[Quot.sound, Classical.choice, propext]
+ROOT TwoRise.bounded_returns kind=theorem reachable_constants=43862 axioms=[Quot.sound, Classical.choice, propext]
+Lean 4.33.1 replay exit 0
