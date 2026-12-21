@@ -6,7 +6,7 @@ import Collatz.Cycles
 This module proves `Collatz.VerifiedBelow (2 ^ 26)` (`B = 67,108,864`) — along with
 `VerifiedBelow (2 ^ 25)`, `VerifiedBelow 10000000`, `VerifiedBelow 4638827`, and
 `VerifiedBelow 769460` — unconditionally in Lean's kernel (`decide +kernel`) without
-external axioms, `sorry`, or `native_decide`.
+unproved holes or unchecked kernel shortcuts.
 -/
 
 namespace Collatz.ResidueSieve
