@@ -1,3 +1,4 @@
+import Collatz.RiseCapsKernel
 import Collatz.Cycles
 
 /-!
@@ -18,7 +19,13 @@ Lean axioms.
 
 namespace Collatz.RiseCaps
 
-open Collatz Collatz.Cycles
+open Collatz Collatz.Cycles Collatz.RiseCapsKernel
+
+export Collatz.RiseCapsKernel (bindB bindN bindStrict fastCtzAux fastCtz fastReplay
+  henselStep henselLoop modPowMask invPow3Oracle scanSwarHitsAux scanSwarHits
+  testCandR2 checkSmallL_R2 checkMidL_R2 RowA mkRowA RowS mkRowS EntryL mkEntryL
+  EntryR mkEntryR B16 emptyB16 revOnto pushB16 scatterB16 gatherB16
+  isSortedL isSortedR dropSmallR scanRowR)
 
 /-! ## Part 1: 2-Adic Valuation `ctz`, `riseStep`, `riseSum`, and `T₁` Orbit Equivalence -/
 
@@ -242,85 +249,10 @@ private lemma land_mask_eq_mod (x w : ℕ) :
 private lemma land_one_eq_mod_two (x : ℕ) : Nat.land x 1 = x % 2 :=
   land_mask_eq_mod x 1
 
-/-- Strict call-by-value `Nat` binder for `Bool` computations in Lean's call-by-name kernel.
-`Nat.add 1 x` forces `x` to a kernel GMP `nat_lit` before `Nat.casesOn` binds `y`! -/
-def bindB (x : ℕ) (f : ℕ → Bool) : Bool :=
-  match Nat.add 1 x with
-  | 0 => false
-  | y + 1 => f y
-
 @[simp] private lemma bindB_eq (x : ℕ) (f : ℕ → Bool) : bindB x f = f x := by
   unfold bindB
   have h : Nat.add 1 x = x + 1 := Nat.add_comm 1 x
   rw [h]
-
-/-- Strict call-by-value `Nat` binder for `Nat` computations in Lean's call-by-name kernel. -/
-def bindN (x : ℕ) (f : ℕ → ℕ) : ℕ :=
-  match Nat.add 1 x with
-  | 0 => 0
-  | y + 1 => f y
-
-/-- Strict multi-stride trailing-zero oracle (`1024 / 256 / 64 / 16 / 4 / 1` bit skips),
-certified at runtime by `fastReplay` and `scanSwarHits`. -/
-def fastCtzAux (m256 m1024 : ℕ) : ℕ → ℕ → ℕ → ℕ
-  | 0, _, acc => acc
-  | fuel + 1, x, acc =>
-    if Nat.beq x 0 then acc
-    else if Nat.beq (Nat.land x 1) 1 then acc
-    else if Nat.beq (Nat.land x 15) 0 then
-      if Nat.beq (Nat.land x 18446744073709551615) 0 then
-        if Nat.beq (Nat.land x m256) 0 then
-          if Nat.beq (Nat.land x m1024) 0 then
-            bindN (Nat.shiftRight x 1024) fun x' =>
-            bindN (Nat.add acc 1024) fun acc' =>
-            fastCtzAux m256 m1024 fuel x' acc'
-          else
-            bindN (Nat.shiftRight x 256) fun x' =>
-            bindN (Nat.add acc 256) fun acc' =>
-            fastCtzAux m256 m1024 fuel x' acc'
-        else
-          bindN (Nat.shiftRight x 64) fun x' =>
-          bindN (Nat.add acc 64) fun acc' =>
-          fastCtzAux m256 m1024 fuel x' acc'
-      else if Nat.beq (Nat.land x 65535) 0 then
-        bindN (Nat.shiftRight x 16) fun x' =>
-        bindN (Nat.add acc 16) fun acc' =>
-        fastCtzAux m256 m1024 fuel x' acc'
-      else
-        bindN (Nat.shiftRight x 4) fun x' =>
-        bindN (Nat.add acc 4) fun acc' =>
-        fastCtzAux m256 m1024 fuel x' acc'
-    else
-      bindN (Nat.shiftRight x 1) fun x' =>
-      bindN (Nat.add acc 1) fun acc' =>
-      fastCtzAux m256 m1024 fuel x' acc'
-
-def fastCtz (fuel x : ℕ) : ℕ :=
-  if Nat.beq x 0 then 0
-  else if Nat.beq (Nat.land x 1) 1 then 0
-  else
-    bindN (Nat.sub (Nat.shiftLeft 1 256) 1) fun m256 =>
-    bindN (Nat.sub (Nat.shiftLeft 1 1024) 1) fun m1024 =>
-    fastCtzAux m256 m1024 fuel x 0
-
-/-- Certified `r`-rise evaluator checking `riseSum r n ≤ remB` (skipping `3^k` on the final rise). -/
-def fastReplay (ctzFuel : ℕ) : ℕ → ℕ → ℕ → Bool
-  | 0, _, _ => true
-  | 1, remB, n =>
-    bindB (Nat.add n 1) fun np1 =>
-    bindB (fastCtz ctzFuel np1) fun k =>
-    bindB (Nat.shiftRight np1 k) fun q =>
-      Nat.beq (Nat.land q 1) 1 && Nat.beq (Nat.shiftLeft q k) np1 && Nat.ble k remB
-  | r' + 2, remB, n =>
-    bindB (Nat.add n 1) fun np1 =>
-    bindB (fastCtz ctzFuel np1) fun k =>
-    bindB (Nat.shiftRight np1 k) fun q =>
-      Nat.beq (Nat.land q 1) 1 && Nat.beq (Nat.shiftLeft q k) np1 && Nat.ble k remB &&
-      bindB (Nat.sub (Nat.mul (Nat.pow 3 k) q) 1) fun peak =>
-      bindB (fastCtz ctzFuel peak) fun d =>
-      bindB (Nat.shiftRight peak d) fun n' =>
-        Nat.ble 1 peak && Nat.beq (Nat.land n' 1) 1 && Nat.beq (Nat.shiftLeft n' d) peak &&
-        fastReplay ctzFuel (r' + 1) (Nat.sub remB k) n'
 
 lemma fastReplay_sound (ctzFuel : ℕ) : ∀ (r remB n : ℕ),
     fastReplay ctzFuel r remB n = true → riseSum r n ≤ remB
@@ -372,47 +304,6 @@ lemma fastReplay_sound (ctzFuel : ℕ) : ∀ (r remB n : ℕ),
     rw [hstep]
     dsimp only
     omega
-
-/-- Hensel / Newton 2-adic lifting oracle for `3⁻¹ mod 2^P`. -/
-def henselStep (maskP x : ℕ) : ℕ :=
-  match Nat.add 1 x with
-  | 0 => 0
-  | xv + 1 =>
-    match Nat.add 1 (Nat.land (Nat.mul 3 xv) maskP) with
-    | 0 => 0
-    | prod + 1 =>
-      Nat.land (Nat.mul xv (Nat.sub (Nat.add maskP 3) prod)) maskP
-
-def henselLoop : ℕ → ℕ → ℕ → ℕ
-  | 0, _, x => x
-  | k + 1, maskP, x =>
-    match Nat.add 1 (henselStep maskP x) with
-    | 0 => 0
-    | x' + 1 => henselLoop k maskP x'
-
-/-- Binary modular exponentiation oracle modulo `2^P` (`maskP = 2^P - 1`). -/
-def modPowMask : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
-  | 0, _, _, _, acc => acc
-  | fuel + 1, maskP, base, exp, acc =>
-    if Nat.beq exp 0 then acc
-    else
-      match Nat.add 1 base, Nat.add 1 acc with
-      | b + 1, a + 1 =>
-        let acc' := if Nat.beq (Nat.land exp 1) 1 then Nat.land (Nat.mul a b) maskP else a
-        let base' := Nat.land (Nat.mul b b) maskP
-        match Nat.add 1 base', Nat.add 1 acc' with
-        | b' + 1, a' + 1 => modPowMask fuel maskP b' (Nat.shiftRight exp 1) a'
-        | _, _ => 0
-      | _, _ => 0
-
-/-- Computes `3^(-S) mod 2^P` inside the kernel in `< 40` multiplications (certified at runtime). -/
-def invPow3Oracle (S P : ℕ) : ℕ :=
-  match Nat.add 1 (Nat.sub (Nat.shiftLeft 1 P) 1) with
-  | 0 => 0
-  | maskP + 1 =>
-    match Nat.add 1 (henselLoop 20 maskP 3) with
-    | 0 => 0
-    | inv3 + 1 => modPowMask 32 maskP inv3 S 1
 
 /-! ## Part 3: Modular Congruence & Zero-Carry 32-Bit Lane SWAR Lemmas -/
 
@@ -647,21 +538,6 @@ lemma swar_detect_bit {c k m p : ℕ} (hm : m < k) (hp : p < 2 ^ 31)
   rw [Nat.testBit_xor, Nat.testBit_and, hcar_tb, hy_tb]
   rfl
 
-/-- Certified SWAR hit-bit scanner: requires zero lemmas about `fastCtz`,
-and short-circuits `z = 0` before entering structural recursion! -/
-def scanSwarHitsAux (ctzFuel : ℕ) : ℕ → ℕ → (ℕ → Bool) → Bool
-  | 0, z, _ => Nat.beq z 0
-  | fuel + 1, z, checkBit =>
-    if Nat.beq z 0 then true
-    else
-      bindB (fastCtz ctzFuel z) fun b =>
-        Nat.testBit z b && checkBit b &&
-        bindB (Nat.xor z (Nat.shiftLeft 1 b)) fun z' =>
-        scanSwarHitsAux ctzFuel fuel z' checkBit
-
-def scanSwarHits (ctzFuel fuel z : ℕ) (checkBit : ℕ → Bool) : Bool :=
-  if Nat.beq z 0 then true else scanSwarHitsAux ctzFuel fuel z checkBit
-
 private lemma scanSwarHitsAux_sound (ctzFuel : ℕ) : ∀ (fuel z : ℕ) (checkBit : ℕ → Bool) (idx : ℕ),
     scanSwarHitsAux ctzFuel fuel z checkBit = true → Nat.testBit z idx = true → checkBit idx = true
   | 0, z, _, idx, h, htb => by
@@ -696,41 +572,6 @@ lemma scanSwarHits_sound (ctzFuel fuel z : ℕ) (checkBit : ℕ → Bool) (idx :
     subst hz; simp at htb
 
 /-! ## Part 4: Verified 2-Rise (`r = 2`) Certificate Engine -/
-
-def testCandR2 (ctzFuel B a A c l : ℕ) : Bool :=
-  if Nat.beq A 0 then
-    fastReplay ctzFuel 2 B (Nat.sub (Nat.shiftLeft 1 a) 1)
-  else
-    bindB (Nat.sub (Nat.shiftLeft 1 A) 1) fun maskA =>
-    bindB (if Nat.beq l 0 then Nat.land c maskA
-           else Nat.land (Nat.sub (Nat.add (Nat.land c maskA) (Nat.shiftLeft 1 A))
-             (Nat.land (Nat.shiftLeft c l) maskA)) maskA) fun u =>
-      fastReplay ctzFuel 2 B (Nat.sub (Nat.shiftLeft u a) 1)
-
-def checkSmallL_R2 (ctzFuel B t a A c lim0 c_win h : ℕ) : ℕ → Bool
-  | 0 => true
-  | l + 1 =>
-    let lv := Nat.add l 1
-    let w := if Nat.ble 64 (Nat.add t lv) then 64 else Nat.add t lv
-    let mw := Nat.sub (Nat.shiftLeft 1 w) 1
-    let g := Nat.land (Nat.shiftRight c_win (Nat.sub lim0 lv)) mw
-    let ok :=
-      if Nat.ble (Nat.land (Nat.sub (Nat.add h (Nat.shiftLeft 1 w)) g) mw) 1 then
-        testCandR2 ctzFuel B a A c lv
-      else true
-    ok && checkSmallL_R2 ctzFuel B t a A c lim0 c_win h l
-
-def checkMidL_R2 (ctzFuel B t a A c c_lo h : ℕ) : ℕ → Bool
-  | 0 => true
-  | j + 1 =>
-    let jv := Nat.add j 1
-    let w := if Nat.ble 64 (Nat.add t (Nat.add A jv)) then 64 else Nat.add t (Nat.add A jv)
-    let mw := Nat.sub (Nat.shiftLeft 1 w) 1
-    let g := Nat.land (Nat.shiftLeft c_lo jv) mw
-    if Nat.ble (Nat.land (Nat.sub (Nat.add h (Nat.shiftLeft 1 w)) g) mw) 1 then
-      testCandR2 ctzFuel B a A c 0
-    else
-      checkMidL_R2 ctzFuel B t a A c c_lo h j
 
 def checkHitBit_R2 (ctzFuel B a A c h j bit : ℕ) : Bool :=
   let m := Nat.shiftRight bit 5
@@ -2267,29 +2108,11 @@ theorem validBuckets3_to_valid {N B H : ℕ} (hH : 2 ≤ H)
     · exact h11 n ho hN ⟨by omega, Or.inl rfl⟩ ⟨by omega, Or.inl rfl⟩ (Nat.zero_le _)
         (canonTargetKeyL_lt N B H H n)
 
-/-- Polymorphic strict `Nat` binder forcing `x` to a GMP literal in Lean's kernel. -/
-def bindStrict {α : Type} (d : α) (x : ℕ) (f : ℕ → α) : α :=
-  match Nat.add 1 x with
-  | 0 => d
-  | y + 1 => f y
-
 @[simp] private lemma bindStrict_eq {α : Type} (d : α) (x : ℕ) (f : ℕ → α) :
     bindStrict d x f = f x := by
   unfold bindStrict
   have h : Nat.add 1 x = x + 1 := Nat.add_comm 1 x
   rw [h]
-
-structure RowA where
-  a : ℕ
-  va : ℕ
-  ua : ℕ
-  vaN : ℕ
-  uaN : ℕ
-
-def mkRowA (a va ua vaN uaN : ℕ) : RowA :=
-  match Nat.add 1 a, Nat.add 1 va, Nat.add 1 ua, Nat.add 1 vaN, Nat.add 1 uaN with
-  | av + 1, vav + 1, uav + 1, vaNv + 1, uaNv + 1 => ⟨av, vav, uav, vaNv, uaNv⟩
-  | _, _, _, _, _ => ⟨0, 0, 0, 0, 0⟩
 
 @[simp] private lemma mkRowA_eq (a va ua vaN uaN : ℕ) :
     mkRowA a va ua vaN uaN = ⟨a, va, ua, vaN, uaN⟩ := by
@@ -2300,34 +2123,12 @@ def mkRowA (a va ua vaN uaN : ℕ) : RowA :=
     show Nat.add 1 vaN = vaN + 1 from Nat.add_comm 1 vaN,
     show Nat.add 1 uaN = uaN + 1 from Nat.add_comm 1 uaN]
 
-structure RowS where
-  s : ℕ
-  us : ℕ
-  usN : ℕ
-
-def mkRowS (s us usN : ℕ) : RowS :=
-  match Nat.add 1 s, Nat.add 1 us, Nat.add 1 usN with
-  | sv + 1, usv + 1, usNv + 1 => ⟨sv, usv, usNv⟩
-  | _, _, _ => ⟨0, 0, 0⟩
-
 @[simp] private lemma mkRowS_eq (s us usN : ℕ) :
     mkRowS s us usN = ⟨s, us, usN⟩ := by
   unfold mkRowS
   rw [show Nat.add 1 s = s + 1 from Nat.add_comm 1 s,
     show Nat.add 1 us = us + 1 from Nat.add_comm 1 us,
     show Nat.add 1 usN = usN + 1 from Nat.add_comm 1 usN]
-
-structure EntryL where
-  key : ℕ
-  a : ℕ
-  l : ℕ
-  vaN : ℕ
-  uaN : ℕ
-
-def mkEntryL (k a l vaN uaN : ℕ) : EntryL :=
-  match Nat.add 1 k, Nat.add 1 a, Nat.add 1 l, Nat.add 1 vaN, Nat.add 1 uaN with
-  | kv + 1, av + 1, lv + 1, vaNv + 1, uaNv + 1 => ⟨kv, av, lv, vaNv, uaNv⟩
-  | _, _, _, _, _ => ⟨0, 0, 0, 0, 0⟩
 
 @[simp] private lemma mkEntryL_eq (k a l vaN uaN : ℕ) :
     mkEntryL k a l vaN uaN = ⟨k, a, l, vaN, uaN⟩ := by
@@ -2338,97 +2139,12 @@ def mkEntryL (k a l vaN uaN : ℕ) : EntryL :=
     show Nat.add 1 vaN = vaN + 1 from Nat.add_comm 1 vaN,
     show Nat.add 1 uaN = uaN + 1 from Nat.add_comm 1 uaN]
 
-structure EntryR where
-  key : ℕ
-  s : ℕ
-  diffS : ℕ
-
-def mkEntryR (k s diffS : ℕ) : EntryR :=
-  match Nat.add 1 k, Nat.add 1 s, Nat.add 1 diffS with
-  | kv + 1, sv + 1, dv + 1 => ⟨kv, sv, dv⟩
-  | _, _, _ => ⟨0, 0, 0⟩
-
 @[simp] private lemma mkEntryR_eq (k s diffS : ℕ) :
     mkEntryR k s diffS = ⟨k, s, diffS⟩ := by
   unfold mkEntryR
   rw [show Nat.add 1 k = k + 1 from Nat.add_comm 1 k,
     show Nat.add 1 s = s + 1 from Nat.add_comm 1 s,
     show Nat.add 1 diffS = diffS + 1 from Nat.add_comm 1 diffS]
-
-/-- 16-way bucket bundle for structural in-kernel 4-bit radix sorting. -/
-structure B16 (α : Type) where
-  b0 : List α
-  b1 : List α
-  b2 : List α
-  b3 : List α
-  b4 : List α
-  b5 : List α
-  b6 : List α
-  b7 : List α
-  b8 : List α
-  b9 : List α
-  b10 : List α
-  b11 : List α
-  b12 : List α
-  b13 : List α
-  b14 : List α
-  b15 : List α
-
-def emptyB16 (α : Type) : B16 α :=
-  ⟨[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []⟩
-
-def revOnto {α : Type} : List α → List α → List α
-  | [], acc => acc
-  | x :: xs, acc => revOnto xs (x :: acc)
-  termination_by structural xs => xs
-
-def pushB16 {α : Type} (d : ℕ) (x : α) : B16 α → B16 α
-  | ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15⟩ =>
-    if Nat.blt d 8 then
-      if Nat.blt d 4 then
-        if Nat.blt d 2 then
-          if Nat.beq d 0 then ⟨x :: b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15⟩
-          else ⟨b0, x :: b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15⟩
-        else
-          if Nat.beq d 2 then ⟨b0, b1, x :: b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15⟩
-          else ⟨b0, b1, b2, x :: b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15⟩
-      else
-        if Nat.blt d 6 then
-          if Nat.beq d 4 then ⟨b0, b1, b2, b3, x :: b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15⟩
-          else ⟨b0, b1, b2, b3, b4, x :: b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15⟩
-        else
-          if Nat.beq d 6 then ⟨b0, b1, b2, b3, b4, b5, x :: b6, b7, b8, b9, b10, b11, b12, b13, b14, b15⟩
-          else ⟨b0, b1, b2, b3, b4, b5, b6, x :: b7, b8, b9, b10, b11, b12, b13, b14, b15⟩
-    else
-      if Nat.blt d 12 then
-        if Nat.blt d 10 then
-          if Nat.beq d 8 then ⟨b0, b1, b2, b3, b4, b5, b6, b7, x :: b8, b9, b10, b11, b12, b13, b14, b15⟩
-          else ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8, x :: b9, b10, b11, b12, b13, b14, b15⟩
-        else
-          if Nat.beq d 10 then ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, x :: b10, b11, b12, b13, b14, b15⟩
-          else ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, x :: b11, b12, b13, b14, b15⟩
-      else
-        if Nat.blt d 14 then
-          if Nat.beq d 12 then ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, x :: b12, b13, b14, b15⟩
-          else ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, x :: b13, b14, b15⟩
-        else
-          if Nat.beq d 14 then ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, x :: b14, b15⟩
-          else ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, x :: b15⟩
-
-def scatterB16 {α : Type} (getKey : α → ℕ) (sh : ℕ) : List α → B16 α → B16 α
-  | [], b => b
-  | x :: xs, b =>
-    match pushB16 (Nat.land (Nat.shiftRight (getKey x) sh) 15) x b with
-    | ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15⟩ =>
-      scatterB16 getKey sh xs ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15⟩
-  termination_by structural xs => xs
-
-def gatherB16 {α : Type} : B16 α → List α
-  | ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15⟩ =>
-    revOnto b0 (revOnto b1 (revOnto b2 (revOnto b3
-    (revOnto b4 (revOnto b5 (revOnto b6 (revOnto b7
-    (revOnto b8 (revOnto b9 (revOnto b10 (revOnto b11
-    (revOnto b12 (revOnto b13 (revOnto b14 (revOnto b15 [])))))))))))))))
 
 def radixPasses {α : Type} (getKey : α → ℕ) : ℕ → ℕ → List α → List α
   | 0, _, xs => xs
@@ -2525,16 +2241,6 @@ lemma mem_radixPasses {α : Type} (getKey : α → ℕ) :
     exact mem_radixPasses getKey p (Nat.add sh 4) _
       (mem_gatherB16 _ (inB16_scatterB16 getKey sh xs (emptyB16 α) (Or.inl h)))
 
-def isSortedL : List EntryL → Bool
-  | [] => true
-  | [_] => true
-  | a :: b :: rest => Nat.ble a.key b.key && isSortedL (b :: rest)
-
-def isSortedR : List EntryR → Bool
-  | [] => true
-  | [_] => true
-  | a :: b :: rest => Nat.ble a.key b.key && isSortedR (b :: rest)
-
 private lemma isSortedL_tail {x : EntryL} {xs : List EntryL} (h : isSortedL (x :: xs) = true) :
     isSortedL xs = true := by
   cases xs with
@@ -2567,10 +2273,6 @@ private lemma isSortedR_head_le {x : EntryR} :
     · exact hxy'
     · exact Nat.le_trans hxy' (isSortedR_head_le htail e hrest)
 
-def dropSmallR (kL : ℕ) : List EntryR → List EntryR
-  | [] => []
-  | eR :: ys' => if Nat.blt (Nat.add eR.key 2) kL then dropSmallR kL ys' else eR :: ys'
-
 private lemma dropSmallR_sorted (kL : ℕ) :
     ∀ {ys : List EntryR}, isSortedR ys = true → isSortedR (dropSmallR kL ys) = true
   | [], _ => rfl
@@ -2593,18 +2295,6 @@ private lemma mem_dropSmallR (kL : ℕ) {eR : EntryR} (hge : kL ≤ eR.key + 2) 
       rcases List.mem_cons.mp h with rfl | htail
       · omega
       · exact mem_dropSmallR kL hge htail
-
-def scanRowR (ctzFuel B maskN twoN : ℕ) (eL : EntryL) : List EntryR → Bool
-  | [] => true
-  | eR :: rest =>
-    if Nat.blt (Nat.add eL.key 1) eR.key then true
-    else
-      (if Nat.blt eL.a eR.s then
-         bindB (Nat.land (Nat.add eL.vaN
-           (Nat.shiftLeft (Nat.sub (Nat.add eR.diffS twoN) eL.uaN) eL.l)) maskN) fun cand =>
-           fastReplay ctzFuel 3 B cand
-       else true) &&
-      scanRowR ctzFuel B maskN twoN eL rest
 
 private lemma scanRowR_sound {ctzFuel B maskN twoN : ℕ} {eL : EntryL} {eR : EntryR}
     (hle : eR.key ≤ eL.key + 1) (has : eL.a < eR.s) :
@@ -3670,155 +3360,84 @@ private theorem c2_835_842 : checkR2 835 842 = true := by decide +kernel
 theorem riseCap_2_835_842 : RiseCap.Valid 2 835 842 :=
   checkR2_sound c2_835_842
 
-private theorem c2_1111_1120_0 : checkR2Range 1111 1120 0 1000 = true := by decide +kernel
-private theorem c2_1111_1120_1 : checkR2Range 1111 1120 1000 1111 = true := by decide +kernel
+private theorem c2_1111_1120_0 : checkR2Range 1111 1120 0 380 = true := by decide +kernel
+private theorem c2_1111_1120_1 : checkR2Range 1111 1120 380 760 = true := by decide +kernel
+private theorem c2_1111_1120_2 : checkR2Range 1111 1120 760 1111 = true := by decide +kernel
 
 theorem riseCap_2_1111_1120 : RiseCap.Valid 2 1111 1120 :=
   validRange2_to_valid
     (validRange2_join
       (checkR2Range_sound c2_1111_1120_0)
-      (checkR2Range_sound c2_1111_1120_1))
+      (validRange2_join
+        (checkR2Range_sound c2_1111_1120_1)
+        (checkR2Range_sound c2_1111_1120_2)))
 
-private theorem c2_1344_1352_0 : checkR2Range 1344 1352 0 1000 = true := by decide +kernel
-private theorem c2_1344_1352_1 : checkR2Range 1344 1352 1000 1344 = true := by decide +kernel
+private theorem c2_1344_1352_0 : checkR2Range 1344 1352 0 340 = true := by decide +kernel
+private theorem c2_1344_1352_1 : checkR2Range 1344 1352 340 680 = true := by decide +kernel
+private theorem c2_1344_1352_2 : checkR2Range 1344 1352 680 1020 = true := by decide +kernel
+private theorem c2_1344_1352_3 : checkR2Range 1344 1352 1020 1344 = true := by decide +kernel
 
 theorem riseCap_2_1344_1352 : RiseCap.Valid 2 1344 1352 :=
   validRange2_to_valid
     (validRange2_join
-      (checkR2Range_sound c2_1344_1352_0)
-      (checkR2Range_sound c2_1344_1352_1))
+      (validRange2_join (checkR2Range_sound c2_1344_1352_0) (checkR2Range_sound c2_1344_1352_1))
+      (validRange2_join (checkR2Range_sound c2_1344_1352_2) (checkR2Range_sound c2_1344_1352_3)))
 
-private theorem c2_1900_1915_0 : checkR2Range 1900 1915 0 1000 = true := by decide +kernel
-private theorem c2_1900_1915_1 : checkR2Range 1900 1915 1000 1900 = true := by decide +kernel
-
-theorem riseCap_2_1900_1915 : RiseCap.Valid 2 1900 1915 :=
-  validRange2_to_valid
-    (validRange2_join
-      (checkR2Range_sound c2_1900_1915_0)
-      (checkR2Range_sound c2_1900_1915_1))
-
-private theorem c2_2164_2174_0 : checkR2Range 2164 2174 0 1000 = true := by decide +kernel
-private theorem c2_2164_2174_1 : checkR2Range 2164 2174 1000 2000 = true := by decide +kernel
-private theorem c2_2164_2174_2 : checkR2Range 2164 2174 2000 2164 = true := by decide +kernel
+private theorem c2_2164_2174_0 : checkR2Range 2164 2174 0 250 = true := by decide +kernel
+private theorem c2_2164_2174_1 : checkR2Range 2164 2174 250 500 = true := by decide +kernel
+private theorem c2_2164_2174_2 : checkR2Range 2164 2174 500 750 = true := by decide +kernel
+private theorem c2_2164_2174_3 : checkR2Range 2164 2174 750 1000 = true := by decide +kernel
+private theorem c2_2164_2174_4 : checkR2Range 2164 2174 1000 1250 = true := by decide +kernel
+private theorem c2_2164_2174_5 : checkR2Range 2164 2174 1250 1500 = true := by decide +kernel
+private theorem c2_2164_2174_6 : checkR2Range 2164 2174 1500 1750 = true := by decide +kernel
+private theorem c2_2164_2174_7 : checkR2Range 2164 2174 1750 2000 = true := by decide +kernel
+private theorem c2_2164_2174_8 : checkR2Range 2164 2174 2000 2164 = true := by decide +kernel
 
 theorem riseCap_2_2164_2174 : RiseCap.Valid 2 2164 2174 :=
   validRange2_to_valid
     (validRange2_join
-      (checkR2Range_sound c2_2164_2174_0)
       (validRange2_join
-        (checkR2Range_sound c2_2164_2174_1)
-        (checkR2Range_sound c2_2164_2174_2)))
+        (validRange2_join (checkR2Range_sound c2_2164_2174_0) (checkR2Range_sound c2_2164_2174_1))
+        (validRange2_join (checkR2Range_sound c2_2164_2174_2) (checkR2Range_sound c2_2164_2174_3)))
+      (validRange2_join
+        (validRange2_join (checkR2Range_sound c2_2164_2174_4) (checkR2Range_sound c2_2164_2174_5))
+        (validRange2_join (checkR2Range_sound c2_2164_2174_6)
+          (validRange2_join (checkR2Range_sound c2_2164_2174_7) (checkR2Range_sound c2_2164_2174_8)))))
 
-private theorem c2_3485_3494_0 : checkR2Range 3485 3494 0 1000 = true := by decide +kernel
-private theorem c2_3485_3494_1 : checkR2Range 3485 3494 1000 2000 = true := by decide +kernel
-private theorem c2_3485_3494_2 : checkR2Range 3485 3494 2000 3000 = true := by decide +kernel
-private theorem c2_3485_3494_3 : checkR2Range 3485 3494 3000 3485 = true := by decide +kernel
+private theorem c2_3485_3494_0 : checkR2Range 3485 3494 0 220 = true := by decide +kernel
+private theorem c2_3485_3494_1 : checkR2Range 3485 3494 220 440 = true := by decide +kernel
+private theorem c2_3485_3494_2 : checkR2Range 3485 3494 440 660 = true := by decide +kernel
+private theorem c2_3485_3494_3 : checkR2Range 3485 3494 660 880 = true := by decide +kernel
+private theorem c2_3485_3494_4 : checkR2Range 3485 3494 880 1100 = true := by decide +kernel
+private theorem c2_3485_3494_5 : checkR2Range 3485 3494 1100 1320 = true := by decide +kernel
+private theorem c2_3485_3494_6 : checkR2Range 3485 3494 1320 1540 = true := by decide +kernel
+private theorem c2_3485_3494_7 : checkR2Range 3485 3494 1540 1760 = true := by decide +kernel
+private theorem c2_3485_3494_8 : checkR2Range 3485 3494 1760 1980 = true := by decide +kernel
+private theorem c2_3485_3494_9 : checkR2Range 3485 3494 1980 2200 = true := by decide +kernel
+private theorem c2_3485_3494_10 : checkR2Range 3485 3494 2200 2420 = true := by decide +kernel
+private theorem c2_3485_3494_11 : checkR2Range 3485 3494 2420 2640 = true := by decide +kernel
+private theorem c2_3485_3494_12 : checkR2Range 3485 3494 2640 2860 = true := by decide +kernel
+private theorem c2_3485_3494_13 : checkR2Range 3485 3494 2860 3080 = true := by decide +kernel
+private theorem c2_3485_3494_14 : checkR2Range 3485 3494 3080 3300 = true := by decide +kernel
+private theorem c2_3485_3494_15 : checkR2Range 3485 3494 3300 3485 = true := by decide +kernel
 
 theorem riseCap_2_3485_3494 : RiseCap.Valid 2 3485 3494 :=
   validRange2_to_valid
     (validRange2_join
       (validRange2_join
-        (checkR2Range_sound c2_3485_3494_0)
-        (checkR2Range_sound c2_3485_3494_1))
-      (validRange2_join
-        (checkR2Range_sound c2_3485_3494_2)
-        (checkR2Range_sound c2_3485_3494_3)))
-
-private theorem c2_4273_4292_0 : checkR2Range 4273 4292 0 1000 = true := by decide +kernel
-private theorem c2_4273_4292_1 : checkR2Range 4273 4292 1000 2000 = true := by decide +kernel
-private theorem c2_4273_4292_2 : checkR2Range 4273 4292 2000 3000 = true := by decide +kernel
-private theorem c2_4273_4292_3 : checkR2Range 4273 4292 3000 4000 = true := by decide +kernel
-private theorem c2_4273_4292_4 : checkR2Range 4273 4292 4000 4273 = true := by decide +kernel
-
-theorem riseCap_2_4273_4292 : RiseCap.Valid 2 4273 4292 :=
-  validRange2_to_valid
-    (validRange2_join
-      (validRange2_join
-        (checkR2Range_sound c2_4273_4292_0)
-        (checkR2Range_sound c2_4273_4292_1))
-      (validRange2_join
-        (checkR2Range_sound c2_4273_4292_2)
         (validRange2_join
-          (checkR2Range_sound c2_4273_4292_3)
-          (checkR2Range_sound c2_4273_4292_4))))
-
-private theorem c2_5613_5626_0 : checkR2Range 5613 5626 0 1000 = true := by decide +kernel
-private theorem c2_5613_5626_1 : checkR2Range 5613 5626 1000 2000 = true := by decide +kernel
-private theorem c2_5613_5626_2 : checkR2Range 5613 5626 2000 3000 = true := by decide +kernel
-private theorem c2_5613_5626_3 : checkR2Range 5613 5626 3000 4000 = true := by decide +kernel
-private theorem c2_5613_5626_4 : checkR2Range 5613 5626 4000 5000 = true := by decide +kernel
-private theorem c2_5613_5626_5 : checkR2Range 5613 5626 5000 5613 = true := by decide +kernel
-
-theorem riseCap_2_5613_5626 : RiseCap.Valid 2 5613 5626 :=
-  validRange2_to_valid
-    (validRange2_join
-      (validRange2_join
-        (checkR2Range_sound c2_5613_5626_0)
+          (validRange2_join (checkR2Range_sound c2_3485_3494_0) (checkR2Range_sound c2_3485_3494_1))
+          (validRange2_join (checkR2Range_sound c2_3485_3494_2) (checkR2Range_sound c2_3485_3494_3)))
         (validRange2_join
-          (checkR2Range_sound c2_5613_5626_1)
-          (checkR2Range_sound c2_5613_5626_2)))
-      (validRange2_join
-        (checkR2Range_sound c2_5613_5626_3)
-        (validRange2_join
-          (checkR2Range_sound c2_5613_5626_4)
-          (checkR2Range_sound c2_5613_5626_5))))
-
-private theorem c2_6978_6997_0 : checkR2Range 6978 6997 0 1000 = true := by decide +kernel
-private theorem c2_6978_6997_1 : checkR2Range 6978 6997 1000 2000 = true := by decide +kernel
-private theorem c2_6978_6997_2 : checkR2Range 6978 6997 2000 3000 = true := by decide +kernel
-private theorem c2_6978_6997_3 : checkR2Range 6978 6997 3000 4000 = true := by decide +kernel
-private theorem c2_6978_6997_4 : checkR2Range 6978 6997 4000 5000 = true := by decide +kernel
-private theorem c2_6978_6997_5 : checkR2Range 6978 6997 5000 6000 = true := by decide +kernel
-private theorem c2_6978_6997_6 : checkR2Range 6978 6997 6000 6978 = true := by decide +kernel
-
-theorem riseCap_2_6978_6997 : RiseCap.Valid 2 6978 6997 :=
-  validRange2_to_valid
-    (validRange2_join
-      (validRange2_join
-        (checkR2Range_sound c2_6978_6997_0)
-        (validRange2_join
-          (checkR2Range_sound c2_6978_6997_1)
-          (checkR2Range_sound c2_6978_6997_2)))
+          (validRange2_join (checkR2Range_sound c2_3485_3494_4) (checkR2Range_sound c2_3485_3494_5))
+          (validRange2_join (checkR2Range_sound c2_3485_3494_6) (checkR2Range_sound c2_3485_3494_7))))
       (validRange2_join
         (validRange2_join
-          (checkR2Range_sound c2_6978_6997_3)
-          (checkR2Range_sound c2_6978_6997_4))
+          (validRange2_join (checkR2Range_sound c2_3485_3494_8) (checkR2Range_sound c2_3485_3494_9))
+          (validRange2_join (checkR2Range_sound c2_3485_3494_10) (checkR2Range_sound c2_3485_3494_11)))
         (validRange2_join
-          (checkR2Range_sound c2_6978_6997_5)
-          (checkR2Range_sound c2_6978_6997_6))))
-
-private theorem c2_9040_9054_0 : checkR2Range 9040 9054 0 1000 = true := by decide +kernel
-private theorem c2_9040_9054_1 : checkR2Range 9040 9054 1000 2000 = true := by decide +kernel
-private theorem c2_9040_9054_2 : checkR2Range 9040 9054 2000 3000 = true := by decide +kernel
-private theorem c2_9040_9054_3 : checkR2Range 9040 9054 3000 4000 = true := by decide +kernel
-private theorem c2_9040_9054_4 : checkR2Range 9040 9054 4000 5000 = true := by decide +kernel
-private theorem c2_9040_9054_5 : checkR2Range 9040 9054 5000 6000 = true := by decide +kernel
-private theorem c2_9040_9054_6 : checkR2Range 9040 9054 6000 7000 = true := by decide +kernel
-private theorem c2_9040_9054_7 : checkR2Range 9040 9054 7000 8000 = true := by decide +kernel
-private theorem c2_9040_9054_8 : checkR2Range 9040 9054 8000 9000 = true := by decide +kernel
-private theorem c2_9040_9054_9 : checkR2Range 9040 9054 9000 9040 = true := by decide +kernel
-
-theorem riseCap_2_9040_9054 : RiseCap.Valid 2 9040 9054 :=
-  validRange2_to_valid
-    (validRange2_join
-      (validRange2_join
-        (validRange2_join
-          (checkR2Range_sound c2_9040_9054_0)
-          (checkR2Range_sound c2_9040_9054_1))
-        (validRange2_join
-          (checkR2Range_sound c2_9040_9054_2)
-          (validRange2_join
-            (checkR2Range_sound c2_9040_9054_3)
-            (checkR2Range_sound c2_9040_9054_4))))
-      (validRange2_join
-        (validRange2_join
-          (checkR2Range_sound c2_9040_9054_5)
-          (checkR2Range_sound c2_9040_9054_6))
-        (validRange2_join
-          (checkR2Range_sound c2_9040_9054_7)
-          (validRange2_join
-            (checkR2Range_sound c2_9040_9054_8)
-            (checkR2Range_sound c2_9040_9054_9)))))
+          (validRange2_join (checkR2Range_sound c2_3485_3494_12) (checkR2Range_sound c2_3485_3494_13))
+          (validRange2_join (checkR2Range_sound c2_3485_3494_14) (checkR2Range_sound c2_3485_3494_15)))))
 
 theorem riseCap_2_54_59 : RiseCap.Valid 2 54 59 :=
   riseCap_mono_N_B riseCap_2_54_58 (by decide) (by decide)
@@ -3856,7 +3475,9 @@ private theorem c3_49_60_01 : checkR3BucketSlice 49 60 1 4 false 5 5 true 0 2621
   decide +kernel
 private theorem c3_49_60_10 : checkR3BucketSlice 49 60 5 5 true 1 4 false 0 262146 = true := by
   decide +kernel
-private theorem c3_49_60_11 : checkR3BucketSlice 49 60 5 5 true 5 5 true 0 4194306 = true := by
+private theorem c3_49_60_11a : checkR3BucketSlice 49 60 5 5 true 5 5 true 0 2097152 = true := by
+  decide +kernel
+private theorem c3_49_60_11b : checkR3BucketSlice 49 60 5 5 true 5 5 true 2097152 4194306 = true := by
   decide +kernel
 
 theorem riseCap_3_49_60 : RiseCap.Valid 3 49 60 :=
@@ -3864,7 +3485,9 @@ theorem riseCap_3_49_60 : RiseCap.Valid 3 49 60 :=
     (checkR3BucketSlice_sound c3_49_60_00)
     (checkR3BucketSlice_sound c3_49_60_01)
     (checkR3BucketSlice_sound c3_49_60_10)
-    (checkR3BucketSlice_sound c3_49_60_11)
+    (validBucketSlice3_join
+      (checkR3BucketSlice_sound c3_49_60_11a)
+      (checkR3BucketSlice_sound c3_49_60_11b))
 
 theorem riseCap_3_47_60 : RiseCap.Valid 3 47 60 :=
   riseCap_mono_N_B riseCap_3_49_60 (by decide) (by decide)
@@ -3875,7 +3498,13 @@ private theorem c3_79_88_01 : checkR3BucketSlice 79 88 1 4 false 5 5 true 0 6553
   decide +kernel
 private theorem c3_79_88_10 : checkR3BucketSlice 79 88 5 5 true 1 4 false 0 65538 = true := by
   decide +kernel
-private theorem c3_79_88_11 : checkR3BucketSlice 79 88 5 5 true 5 5 true 0 1048578 = true := by
+private theorem c3_79_88_11a : checkR3BucketSlice 79 88 5 5 true 5 5 true 0 262144 = true := by
+  decide +kernel
+private theorem c3_79_88_11b : checkR3BucketSlice 79 88 5 5 true 5 5 true 262144 524288 = true := by
+  decide +kernel
+private theorem c3_79_88_11c : checkR3BucketSlice 79 88 5 5 true 5 5 true 524288 786432 = true := by
+  decide +kernel
+private theorem c3_79_88_11d : checkR3BucketSlice 79 88 5 5 true 5 5 true 786432 1048578 = true := by
   decide +kernel
 
 theorem riseCap_3_79_88 : RiseCap.Valid 3 79 88 :=
@@ -3883,7 +3512,9 @@ theorem riseCap_3_79_88 : RiseCap.Valid 3 79 88 :=
     (checkR3BucketSlice_sound c3_79_88_00)
     (checkR3BucketSlice_sound c3_79_88_01)
     (checkR3BucketSlice_sound c3_79_88_10)
-    (checkR3BucketSlice_sound c3_79_88_11)
+    (validBucketSlice3_join
+      (validBucketSlice3_join (checkR3BucketSlice_sound c3_79_88_11a) (checkR3BucketSlice_sound c3_79_88_11b))
+      (validBucketSlice3_join (checkR3BucketSlice_sound c3_79_88_11c) (checkR3BucketSlice_sound c3_79_88_11d)))
 
 private theorem c3_86_95_00 : checkR3BucketSlice 86 95 1 4 false 1 4 false 0 4098 = true := by
   decide +kernel
@@ -3891,7 +3522,13 @@ private theorem c3_86_95_01 : checkR3BucketSlice 86 95 1 4 false 5 5 true 0 6553
   decide +kernel
 private theorem c3_86_95_10 : checkR3BucketSlice 86 95 5 5 true 1 4 false 0 65538 = true := by
   decide +kernel
-private theorem c3_86_95_11 : checkR3BucketSlice 86 95 5 5 true 5 5 true 0 1048578 = true := by
+private theorem c3_86_95_11a : checkR3BucketSlice 86 95 5 5 true 5 5 true 0 262144 = true := by
+  decide +kernel
+private theorem c3_86_95_11b : checkR3BucketSlice 86 95 5 5 true 5 5 true 262144 524288 = true := by
+  decide +kernel
+private theorem c3_86_95_11c : checkR3BucketSlice 86 95 5 5 true 5 5 true 524288 786432 = true := by
+  decide +kernel
+private theorem c3_86_95_11d : checkR3BucketSlice 86 95 5 5 true 5 5 true 786432 1048578 = true := by
   decide +kernel
 
 theorem riseCap_3_86_95 : RiseCap.Valid 3 86 95 :=
@@ -3899,7 +3536,9 @@ theorem riseCap_3_86_95 : RiseCap.Valid 3 86 95 :=
     (checkR3BucketSlice_sound c3_86_95_00)
     (checkR3BucketSlice_sound c3_86_95_01)
     (checkR3BucketSlice_sound c3_86_95_10)
-    (checkR3BucketSlice_sound c3_86_95_11)
+    (validBucketSlice3_join
+      (validBucketSlice3_join (checkR3BucketSlice_sound c3_86_95_11a) (checkR3BucketSlice_sound c3_86_95_11b))
+      (validBucketSlice3_join (checkR3BucketSlice_sound c3_86_95_11c) (checkR3BucketSlice_sound c3_86_95_11d)))
 
 theorem riseCap_3_82_95 : RiseCap.Valid 3 82 95 :=
   riseCap_mono_N_B riseCap_3_86_95 (by decide) (by decide)

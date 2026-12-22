@@ -13,7 +13,11 @@ importing `Collatz.RiseCaps`:
 
 namespace Collatz.RiseCapsFastR2
 
-open Collatz Collatz.Cycles Collatz.RiseCaps
+open Collatz Collatz.Cycles Collatz.RiseCaps Collatz.RiseCapsKernel
+
+export Collatz.RiseCapsKernel (powModAux shiftAnd28Flat checkHitFast28 fastR2Loop28
+  checkR2Fast28Range checkHitLargeS28_R3 checkLargeS_Small18
+  checkTablesR3Fast28RangeLoop checkTablesR3Fast28Range CertRange2 CertTables3)
 
 private lemma nat_land_eq (a b : ℕ) : Nat.land a b = a &&& b := rfl
 private lemma nat_xor_eq (a b : ℕ) : Nat.xor a b = a ^^^ b := rfl
@@ -58,16 +62,6 @@ private lemma land_m64_eq_mod (x : ℕ) : Nat.land x 18446744073709551615 = x % 
 private lemma land_m32_eq_mod (x : ℕ) : Nat.land x 4294967295 = x % 2 ^ 32 := by
   have : (4294967295 : ℕ) = Nat.sub (Nat.shiftLeft 1 32) 1 := by decide
   rw [this, land_mask_eq_mod]
-
-/-- Binary modular exponentiation modulo `2^P` (`maskP = 2^P - 1`), returning `0` if fuel expires. -/
-def powModAux (maskP : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ
-  | 0, _, exp, acc => if Nat.beq exp 0 then acc else 0
-  | fuel + 1, base, exp, acc =>
-    if Nat.beq exp 0 then acc
-    else
-      bindN (if Nat.beq (Nat.land exp 1) 1 then Nat.land (Nat.mul acc base) maskP else acc) fun acc' =>
-      bindN (Nat.land (Nat.mul base base) maskP) fun base' =>
-      powModAux maskP fuel base' (Nat.shiftRight exp 1) acc'
 
 private lemma powModAux_spec {P maskP : ℕ} (hmaskP : maskP = Nat.sub (Nat.shiftLeft 1 P) 1) :
     ∀ (fuel base exp acc : ℕ),
@@ -118,38 +112,6 @@ lemma powModAux_inv_cert {P maskP fuel e c : ℕ}
   · change pm % 2 ^ P = (1 * 3 ^ e) % 2 ^ P at hmod
     rw [Nat.mul_mod, hmod, one_mul, ← Nat.mul_mod] at h1
     exact h1
-
-/-- 28-bit straight-line Shift-And detector on `[4..31]` (`false-positive rate = 2^-28`). -/
-def shiftAnd28Flat (c nc p : ℕ) : ℕ :=
-  let s := if Nat.beq (Nat.land (Nat.shiftRight p 27) 1) 1 then c else nc
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 26) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 25) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 24) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 23) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 22) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 21) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 20) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 19) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 18) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 17) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 16) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 15) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 14) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 13) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 12) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 11) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 10) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 9) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 8) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 7) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 6) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 5) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 4) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 3) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 2) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land (Nat.shiftRight p 1) 1) 1 then c else nc)
-  let s := Nat.land (Nat.shiftRight s 1) (if Nat.beq (Nat.land p 1) 1 then c else nc)
-  Nat.shiftRight s 4
 
 private lemma testBit_choice {c nc P p q k : ℕ} (hqk : q + 4 + k < P)
     (hnc : nc = Nat.xor c (Nat.sub (Nat.shiftLeft 1 P) 1))
@@ -257,67 +219,6 @@ private lemma testBit_match_of_mod32 {C q val : ℕ} (hm : (C / 2 ^ q) % 2 ^ 32 
   congr 1; omega
 
 /-! ## Part 2: Fast 28-Bit Flat-SWAR 2-Rise Range Engine (`checkR2Fast28Range`) -/
-
-def checkHitFast28 (ctzFuel B t a A c h64 q : ℕ) : Bool :=
-  if Nat.ble (Nat.add q 19) A then
-    bindB (Nat.sub A q) fun l =>
-    bindB (if Nat.ble 64 (Nat.add t l) then 64 else Nat.add t l) fun w =>
-    bindB (Nat.sub (Nat.shiftLeft 1 w) 1) fun mw =>
-    bindB (Nat.land (Nat.shiftRight c q) mw) fun g =>
-    if Nat.ble (Nat.land (Nat.sub (Nat.add (Nat.land h64 mw) (Nat.shiftLeft 1 w)) g) mw) 1 then
-      testCandR2 ctzFuel B a A c l
-    else true
-  else true
-
-def fastR2Loop28 (ctzFuel N B t t1Pow mask128 maskP : ℕ) : ℕ → ℕ → ℕ → ℕ → Bool
-  | 0, _, _, _ => true
-  | cnt' + 1, a, c, maskLim =>
-    bindB (Nat.sub N a) fun A =>
-    bindB (if Nat.ble 18 A then Nat.add (Nat.shiftLeft maskLim 1) 1 else 0) fun maskLimNext =>
-    (if Nat.ble a (Nat.add t 1) && Nat.blt a N && Nat.blt (Nat.pow 3 a) t1Pow then
-       true
-     else
-       let m64 := 18446744073709551615
-       bindB (Nat.land (Nat.shiftRight c A) m64) fun h64 =>
-       (if Nat.beq A 0 || Nat.ble h64 1 then testCandR2 ctzFuel B a A c 0 else true) &&
-       (if Nat.beq A 0 then true
-        else
-          bindB (if Nat.ble 18 A then 18 else A) fun lim18 =>
-          bindB (Nat.land (Nat.shiftRight c (Nat.sub A lim18)) mask128) fun c_win =>
-          bindB (Nat.land c m64) fun c_lo =>
-          checkSmallL_R2 ctzFuel B t a A c lim18 c_win h64 lim18 &&
-          checkMidL_R2 ctzFuel B t a A c c_lo h64 63) &&
-       (if Nat.ble 19 A then
-          bindB (Nat.xor c maskP) fun nc =>
-          bindB (Nat.land h64 4294967295) fun h32 =>
-          bindB (Nat.land (Nat.add h32 4294967295) 4294967295) fun hm32 =>
-          bindB (Nat.shiftRight h32 4) fun p0 =>
-          bindB (Nat.land (shiftAnd28Flat c nc p0) maskLim) fun z0 =>
-          scanSwarHits ctzFuel 256 z0 (checkHitFast28 ctzFuel B t a A c h64) &&
-          bindB (Nat.shiftRight hm32 4) fun p1 =>
-          (if Nat.beq p1 p0 then true
-           else
-             bindB (Nat.land (shiftAnd28Flat c nc p1) maskLim) fun z1 =>
-             scanSwarHits ctzFuel 256 z1 (checkHitFast28 ctzFuel B t a A c h64))
-        else true)) &&
-    bindB (Nat.land (Nat.mul 3 c) maskP) fun c_next =>
-    bindB (Nat.sub a 1) fun a_next =>
-    fastR2Loop28 ctzFuel N B t t1Pow mask128 maskP cnt' a_next c_next maskLimNext
-
-def checkR2Fast28Range (N B a_lo a_hi : ℕ) : Bool :=
-  Nat.ble 1 N && Nat.ble (Nat.add N 12) B && Nat.ble a_lo a_hi && Nat.ble a_hi N &&
-  bindB (Nat.sub (Nat.add B 1) N) fun t =>
-  bindB (Nat.shiftLeft 1 (Nat.add t 1)) fun t1Pow =>
-  bindB (Nat.sub (Nat.shiftLeft 1 128) 1) fun mask128 =>
-  bindB (Nat.add N 64) fun P =>
-  bindB (Nat.add (Nat.shiftRight (Nat.add B N) 8) 32) fun ctzFuel =>
-  bindB (Nat.sub a_hi a_lo) fun cnt =>
-  bindB (Nat.sub (Nat.shiftLeft 1 P) 1) fun maskP =>
-  bindB (invPow3Oracle a_hi P) fun c_init =>
-  bindB (powModAux maskP 24 3 a_hi 1) fun pow3_hi =>
-  bindB (Nat.sub (Nat.shiftLeft 1 (Nat.sub (Nat.sub N a_hi) 18)) 1) fun maskLimInit =>
-    Nat.beq (Nat.land (Nat.mul pow3_hi c_init) maskP) 1 &&
-    fastR2Loop28 ctzFuel N B t t1Pow mask128 maskP cnt a_hi c_init maskLimInit
 
 private lemma checkSmallL_R2_mem' {ctzFuel B t a A c lim0 c_win h : ℕ}
     (hlim0_63 : lim0 ≤ 63) (hlim0_A : lim0 ≤ A)
@@ -549,7 +450,7 @@ private lemma checkR2_extract_cong' {N B t P a A c n : ℕ}
 
 private lemma fastR2_dispatch {ctzFuel B t P maskP a A c lim18 c_win c_lo h64 maskLim m₁ l n : ℕ}
     (ht13 : 13 ≤ t) (hP : P = N + 64) (hAP : A + 64 ≤ P)
-    (hmaskP : maskP = Nat.sub (Nat.shiftLeft 1 P) 1)
+    (_hmaskP : maskP = Nat.sub (Nat.shiftLeft 1 P) 1)
     (hmaskLim : maskLim = 2 ^ (A - 18) - 1)
     (hA0 : A ≠ 0) (hlim18 : lim18 = min 18 A)
     (hc_win : c_win = (c / 2 ^ (A - lim18)) % 2 ^ 128)
@@ -559,18 +460,21 @@ private lemma fastR2_dispatch {ctzFuel B t P maskP a A c lim18 c_win c_lo h64 ma
     (hcong : (m₁ + 2 ^ l * c) % 2 ^ (A + min 64 (t + l)) = c % 2 ^ (A + min 64 (t + l)))
     (hbranch0 : (if Nat.beq A 0 || Nat.ble h64 1 then testCandR2 ctzFuel B a A c 0 else true) = true)
     (hsmall : checkSmallL_R2 ctzFuel B t a A c lim18 c_win h64 lim18 = true)
-    (hmid : checkMidL_R2 ctzFuel B t a A c c_lo h64 63 = true)
+    (hmid : (if Nat.ble (Nat.land h64 15) 1 then checkMidL_R2 ctzFuel B t a A c c_lo h64 63
+             else checkMidL_R2 ctzFuel B t a A c c_lo h64 3) = true)
     (hswar : (if Nat.ble 19 A then
-                bindB (Nat.xor c maskP) fun nc =>
+                bindB (Nat.sub (Nat.shiftLeft 1 (Nat.add A 14)) 1) fun maskSub =>
+                bindB (Nat.land c maskSub) fun c_sub =>
+                bindB (Nat.xor c_sub maskSub) fun nc_sub =>
                 bindB (Nat.land h64 4294967295) fun h32 =>
                 bindB (Nat.land (Nat.add h32 4294967295) 4294967295) fun hm32 =>
                 bindB (Nat.shiftRight h32 4) fun p0 =>
-                bindB (Nat.land (shiftAnd28Flat c nc p0) maskLim) fun z0 =>
+                bindB (Nat.land (shiftAnd28Flat c_sub nc_sub p0) maskLim) fun z0 =>
                 scanSwarHits ctzFuel 256 z0 (checkHitFast28 ctzFuel B t a A c h64) &&
                 bindB (Nat.shiftRight hm32 4) fun p1 =>
                 (if Nat.beq p1 p0 then true
                  else
-                   bindB (Nat.land (shiftAnd28Flat c nc p1) maskLim) fun z1 =>
+                   bindB (Nat.land (shiftAnd28Flat c_sub nc_sub p1) maskLim) fun z1 =>
                    scanSwarHits ctzFuel 256 z1 (checkHitFast28 ctzFuel B t a A c h64))
               else true) = true) :
     riseSum 2 n ≤ B := by
@@ -620,22 +524,31 @@ private lemma fastR2_dispatch {ctzFuel B t P maskP a A c lim18 c_win c_lo h64 ma
       set p0 := Nat.shiftRight h32 4
       set p1 := Nat.shiftRight hm32 4
       have hhit : checkHitFast28 ctzFuel B t a A c h64 q = true := by
+        set maskSub := Nat.sub (Nat.shiftLeft 1 (Nat.add A 14)) 1
+        set c_sub := Nat.land c maskSub
+        set nc_sub := Nat.xor c_sub maskSub
+        have hqSub : q + 32 ≤ Nat.add A 14 := by rw [nat_add_eq]; omega
+        have htb_sub : ∀ k < 28, Nat.testBit c_sub (q + 4 + k) = Nat.testBit c (q + 4 + k) := by
+          intro k hk
+          dsimp only [c_sub, maskSub]
+          rw [land_mask_eq_mod, Nat.testBit_mod_two_pow,
+            decide_eq_true (by rw [nat_add_eq]; omega), Bool.true_and]
         rcases hcases32 with hm0 | hm1
-        · have htb : Nat.testBit (Nat.land (shiftAnd28Flat c (Nat.xor c maskP) p0) maskLim) q = true := by
+        · have htb : Nat.testBit (Nat.land (shiftAnd28Flat c_sub nc_sub p0) maskLim) q = true := by
             rw [nat_land_eq, Nat.testBit_and, htb_lim, Bool.and_true]
-            exact shiftAnd28Flat_spec hqP (by rw [hmaskP]) (testBit_match_of_mod32 hm0)
+            exact shiftAnd28Flat_spec hqSub rfl fun k hk => (htb_sub k hk).trans (testBit_match_of_mod32 hm0 k hk)
           exact scanSwarHits_sound ctzFuel 256 _ _ q hscan0 htb
         · by_cases hp_eq : Nat.beq p1 p0 = true
           · have hp10 : p1 = p0 := Nat.eq_of_beq_eq_true hp_eq
-            have htb : Nat.testBit (Nat.land (shiftAnd28Flat c (Nat.xor c maskP) p0) maskLim) q = true := by
+            have htb : Nat.testBit (Nat.land (shiftAnd28Flat c_sub nc_sub p0) maskLim) q = true := by
               rw [nat_land_eq, Nat.testBit_and, htb_lim, Bool.and_true]
-              refine shiftAnd28Flat_spec hqP (by rw [hmaskP]) fun k hk => ?_
+              refine shiftAnd28Flat_spec hqSub rfl fun k hk => (htb_sub k hk).trans ?_
               rw [← hp10]; exact testBit_match_of_mod32 hm1 k hk
             exact scanSwarHits_sound ctzFuel 256 _ _ q hscan0 htb
           · rw [Bool.eq_false_iff.mpr hp_eq, ite_cond_false] at hscan1
-            have htb : Nat.testBit (Nat.land (shiftAnd28Flat c (Nat.xor c maskP) p1) maskLim) q = true := by
+            have htb : Nat.testBit (Nat.land (shiftAnd28Flat c_sub nc_sub p1) maskLim) q = true := by
               rw [nat_land_eq, Nat.testBit_and, htb_lim, Bool.and_true]
-              exact shiftAnd28Flat_spec hqP (by rw [hmaskP]) (testBit_match_of_mod32 hm1)
+              exact shiftAnd28Flat_spec hqSub rfl fun k hk => (htb_sub k hk).trans (testBit_match_of_mod32 hm1 k hk)
             exact scanSwarHits_sound ctzFuel 256 _ _ q hscan1 htb
       unfold checkHitFast28 at hhit
       rw [Nat.ble_eq_true_of_le (by rw [nat_add_eq]; omega : Nat.add q 19 ≤ A), ite_cond_true] at hhit
@@ -681,7 +594,42 @@ private lemma fastR2_dispatch {ctzFuel B t P maskP a A c lim18 c_win c_lo h64 ma
           rw [hh_modW, hclo_mod, ← hdiv_eq]; exact hborW
         have hW_eq : W = min 64 (t + (A + j)) := by dsimp only [W]; rw [← hl_eq]
         rw [hW_eq] at hbor_mid
-        have htest := checkMidL_R2_mem' 63 j hj1 hj63 hmid hbor_mid
+        have htest : testCandR2 ctzFuel B a A c 0 = true := by
+          cases hg15 : Nat.ble (Nat.land h64 15) 1
+          · rw [hg15, ite_cond_false] at hmid
+            by_cases hj3 : j ≤ 3
+            · exact checkMidL_R2_mem' 3 j hj1 hj3 hmid hbor_mid
+            · exfalso
+              set w4 := min 64 (t + (A + j))
+              have hdvd16_w : 16 ∣ 2 ^ w4 := by
+                change 2 ^ 4 ∣ 2 ^ w4; exact Nat.pow_dvd_pow 2 (by dsimp only [w4]; omega)
+              have hdvd16_j : 16 ∣ c_lo * 2 ^ j :=
+                dvd_mul_of_dvd_right (by change 2 ^ 4 ∣ 2 ^ j; exact Nat.pow_dvd_pow 2 (by omega)) c_lo
+              set g4 := (c_lo * 2 ^ j) % 2 ^ w4
+              have hg4_lt : g4 < 2 ^ w4 := Nat.mod_lt _ (by positivity)
+              have hg4_mod16 : g4 % 16 = 0 := by
+                dsimp only [g4]
+                rw [Nat.mod_mod_of_dvd _ hdvd16_w, Nat.mod_eq_zero_of_dvd hdvd16_j]
+              have hh_mod16 : (h64 % 2 ^ w4) % 16 = h64 % 16 := Nat.mod_mod_of_dvd h64 hdvd16_w
+              set x4 := (h64 % 2 ^ w4 + 2 ^ w4 - g4) % 2 ^ w4
+              have hx4_le : x4 ≤ 1 := hbor_mid
+              have hx4_mod16 : x4 % 16 = h64 % 16 := by
+                dsimp only [x4]
+                rw [Nat.mod_mod_of_dvd _ hdvd16_w]
+                obtain ⟨qw, hqw⟩ := hdvd16_w
+                obtain ⟨qg, hqg⟩ : 16 ∣ g4 := Nat.dvd_of_mod_eq_zero hg4_mod16
+                have hqg_lt : qg < qw := by omega
+                rw [show h64 % 2 ^ w4 + 2 ^ w4 - g4 = h64 % 2 ^ w4 + 16 * (qw - qg) by omega,
+                  Nat.add_mul_mod_self_left, hh_mod16]
+              have hh16_le : h64 % 16 ≤ 1 := by
+                rw [← hx4_mod16]; exact le_trans (Nat.mod_le x4 16) hx4_le
+              have hland15 : Nat.land h64 15 = h64 % 16 := by
+                have : (15 : ℕ) = Nat.sub (Nat.shiftLeft 1 4) 1 := by decide
+                rw [this, land_mask_eq_mod]; rfl
+              rw [hland15, Nat.ble_eq_true_of_le hh16_le] at hg15
+              cases hg15
+          · rw [hg15, ite_cond_true] at hmid
+            exact checkMidL_R2_mem' 63 j hj1 hj63 hmid hbor_mid
         exact testCandR2_sound' (l := 0) hn_eq (by simp [hA0, hm1_zero]) htest
       · have hW64 : W = 64 := by dsimp only [W]; omega
         have hdiv_mod0 : ((2 ^ l * c) / 2 ^ A) % 2 ^ 64 = 0 := by
@@ -844,88 +792,6 @@ theorem validTablesRange3_join {N B k_lo mid k_hi : ℕ}
   by_cases hm : j ≤ mid
   · exact h1 j hlo hm hjN
   · exact h2 j (by omega) hhi hjN
-
-def checkHitLargeS28_R3 (ctzFuel N B t twoN maskN vk vaN uk k q_rel : ℕ) : Bool :=
-  bindB (Nat.add (Nat.add k 1) q_rel) fun q =>
-  if Nat.ble (Nat.add q 19) N then
-    bindB (Nat.sub N q) fun l =>
-    bindB (if Nat.ble 64 (Nat.add t l) then 64 else Nat.add t l) fun wz =>
-    bindB (Nat.shiftLeft 1 wz) fun two_wz =>
-    bindB (Nat.sub two_wz 1) fun mwz =>
-    bindB (Nat.land (Nat.shiftRight vk N) mwz) fun va_wz =>
-    bindB (Nat.land (Nat.shiftRight uk q) mwz) fun ua_wz =>
-    if Nat.ble (Nat.land (Nat.sub (Nat.add va_wz two_wz) ua_wz) mwz) 1 then
-      fastReplay ctzFuel 3 B
-        (Nat.land (Nat.sub (Nat.add vaN twoN) (Nat.land (Nat.shiftLeft uk l) maskN)) maskN)
-    else true
-  else true
-
-def checkLargeS_Small18 (ctzFuel N B t twoN maskN vk vaN uk max_l : ℕ) : ℕ → Bool
-  | 0 => true
-  | l2 + 1 =>
-    bindB (Nat.add l2 1) fun l =>
-    (if Nat.ble l max_l then
-       bindB (if Nat.ble 64 (Nat.add t l) then 64 else Nat.add t l) fun wz =>
-       bindB (Nat.shiftLeft 1 wz) fun two_wz =>
-       bindB (Nat.sub two_wz 1) fun mwz =>
-       bindB (Nat.land (Nat.shiftRight vk N) mwz) fun va_wz =>
-       bindB (Nat.shiftLeft uk l) fun ukl =>
-       bindB (Nat.land (Nat.shiftRight ukl N) mwz) fun ua_wz =>
-       if Nat.ble (Nat.land (Nat.sub (Nat.add va_wz two_wz) ua_wz) mwz) 1 then
-         fastReplay ctzFuel 3 B (Nat.land (Nat.sub (Nat.add vaN twoN) (Nat.land ukl maskN)) maskN)
-       else true
-     else true) &&
-    checkLargeS_Small18 ctzFuel N B t twoN maskN vk vaN uk max_l l2
-
-def checkTablesR3Fast28RangeLoop (ctzFuel N B t t1Pow twoN maskP maskN : ℕ) :
-    ℕ → ℕ → ℕ → Bool
-  | 0, _, _ => true
-  | cnt + 1, k, c =>
-    bindB (Nat.land (Nat.shiftLeft c k) maskP) fun uk =>
-    bindB (Nat.land (Nat.mul 3 c) maskP) fun c_next =>
-    bindB (Nat.sub k 1) fun k_next =>
-    (if Nat.ble 1 k && Nat.ble k N then
-       Nat.ble 1 uk &&
-       bindB (Nat.sub uk 1) fun vk =>
-       bindB (Nat.land vk maskN) fun vaN =>
-       fastReplay ctzFuel 3 B vaN &&
-       (if Nat.blt k N && !(Nat.ble k (Nat.add t 1) && Nat.blt (Nat.pow 3 k) t1Pow) then
-          bindB (Nat.sub (Nat.sub N 1) k) fun max_l =>
-          checkLargeS_Small18 ctzFuel N B t twoN maskN vk vaN uk max_l 18 &&
-          (if Nat.ble 19 max_l then
-             bindB (Nat.shiftRight uk (Nat.add k 1)) fun uk_sh =>
-             bindB (Nat.sub (Nat.shiftLeft 1 (Nat.sub max_l 18)) 1) fun mLim =>
-             bindB (Nat.sub (Nat.shiftLeft 1 (Nat.add max_l 32)) 1) fun mWin =>
-             bindB (Nat.land uk_sh mWin) fun uk_win =>
-             bindB (Nat.xor uk_win mWin) fun nuk_sh =>
-             bindB (Nat.land (Nat.shiftRight vk N) 4294967295) fun h32 =>
-             bindB (Nat.land (Nat.add h32 4294967295) 4294967295) fun hm32 =>
-             bindB (Nat.shiftRight h32 4) fun p0 =>
-             bindB (Nat.land (shiftAnd28Flat uk_win nuk_sh p0) mLim) fun z0 =>
-             scanSwarHits ctzFuel 256 z0 (checkHitLargeS28_R3 ctzFuel N B t twoN maskN vk vaN uk k) &&
-             bindB (Nat.shiftRight hm32 4) fun p1 =>
-             (if Nat.beq p1 p0 then true
-              else
-                bindB (Nat.land (shiftAnd28Flat uk_win nuk_sh p1) mLim) fun z1 =>
-                scanSwarHits ctzFuel 256 z1 (checkHitLargeS28_R3 ctzFuel N B t twoN maskN vk vaN uk k))
-           else true)
-        else true)
-     else true) &&
-    checkTablesR3Fast28RangeLoop ctzFuel N B t t1Pow twoN maskP maskN cnt k_next c_next
-
-def checkTablesR3Fast28Range (N B k_lo k_hi : ℕ) : Bool :=
-  Nat.ble 8 N && Nat.ble (Nat.add N 12) B && Nat.ble k_lo k_hi && Nat.ble k_hi B &&
-  bindB (Nat.sub (Nat.add B 1) N) fun t =>
-  bindB (Nat.shiftLeft 1 (Nat.add t 1)) fun t1Pow =>
-  bindB (Nat.add (Nat.mul 2 N) 128) fun P =>
-  bindB (Nat.add B 64) fun ctzFuel =>
-  bindB (Nat.sub (Nat.shiftLeft 1 P) 1) fun maskP =>
-  bindB (Nat.shiftLeft 1 N) fun twoN =>
-  bindB (Nat.sub twoN 1) fun maskN =>
-  bindB (invPow3Oracle k_hi P) fun ck =>
-  bindB (powModAux maskP 24 3 k_hi 1) fun pow3k =>
-    Nat.beq (Nat.land (Nat.mul pow3k ck) maskP) 1 &&
-    checkTablesR3Fast28RangeLoop ctzFuel N B t t1Pow twoN maskP maskN (Nat.sub k_hi k_lo) k_hi ck
 
 private lemma checkLargeS_Small18_mem {ctzFuel N B t twoN maskN vk vaN uk max_l : ℕ}
     (htwoN : twoN = 2 ^ N) (hmaskN : maskN = Nat.sub (Nat.shiftLeft 1 N) 1)
@@ -1174,5 +1040,15 @@ theorem checkTablesR3Fast28Range_sound {N B k_lo k_hi : ℕ}
     htwoN_eq hmaskP_def hmaskN_eq (Nat.sub k_hi k_lo) k_hi ck j
     (by rw [nat_sub_eq]; omega) (by rw [nat_sub_eq]; omega) hj_le hjN hinv hloop
   rwa [hP_eq, ht_eq] at hres
+
+theorem CertRange2.sound {N B lo hi : ℕ} (h : CertRange2 N B lo hi) : ValidRange2 N B lo hi := by
+  induction h with
+  | leaf hc => exact checkR2Fast28Range_sound hc
+  | join _ _ ih1 ih2 => exact validRange2_join ih1 ih2
+
+theorem CertTables3.sound {N B lo hi : ℕ} (h : CertTables3 N B lo hi) : ValidTablesRange3 N B lo hi := by
+  induction h with
+  | leaf hc => exact checkTablesR3Fast28Range_sound hc
+  | join _ _ ih1 ih2 => exact validTablesRange3_join ih1 ih2
 
 end Collatz.RiseCapsFastR2

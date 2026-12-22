@@ -10,7 +10,13 @@ scalar extraction per 16-step chunk and bounded GMP bitmasks `maskL`, `maskR`) a
 
 namespace Collatz.RiseCapsFastR3
 
-open Collatz Collatz.Cycles Collatz.RiseCaps Collatz.RiseCapsFastR2
+open Collatz Collatz.Cycles Collatz.RiseCaps Collatz.RiseCapsFastR2 Collatz.RiseCapsKernel
+
+export Collatz.RiseCapsKernel (setBitGMP hasBitGMP iter1 step16 m48 buildTablesOnlyR3
+  addMaskLKey stepMaskL iterMaskL16 genMaskLOuter16 testRHitAndSet StateR stepFiltR
+  iterFiltR16 genFiltROuter16 StateL pushFiltL stepFiltL iterFiltL16 genFiltLOuter16
+  radixPassesFast forceListL withForcedL forceListR withForcedR twoPtrScanStrict
+  checkR3BitSlice16 checkR3Rect16 CertSlice3 CertRect3)
 
 private lemma nat_land_eq (a b : ℕ) : Nat.land a b = a &&& b := rfl
 private lemma nat_xor_eq (a b : ℕ) : Nat.xor a b = a ^^^ b := rfl
@@ -80,293 +86,6 @@ private lemma land_one_eq_mod_two (x : ℕ) : Nat.land x 1 = x % 2 :=
   rw [show Nat.add 1 k = k + 1 from Nat.add_comm 1 k,
     show Nat.add 1 s = s + 1 from Nat.add_comm 1 s,
     show Nat.add 1 diffS = diffS + 1 from Nat.add_comm 1 diffS]
-
-/-! ## Part 1: Engine Definitions (`checkR3BitSlice16`) -/
-
-def setBitGMP (m bit : ℕ) : ℕ :=
-  let p := Nat.shiftLeft 1 bit
-  Nat.xor m (Nat.xor p (Nat.land m p))
-
-def hasBitGMP (m bit : ℕ) : Bool :=
-  Nat.beq (Nat.land (Nat.shiftRight m bit) 1) 1
-
-def iter1 {α : Type} (step : α → α) : ℕ → α → α
-  | 0, s => s
-  | n + 1, s => iter1 step n (step s)
-
-def step16 {α : Type} (f : α → α) (s : α) : α :=
-  let s := f (f (f (f s)))
-  let s := f (f (f (f s)))
-  let s := f (f (f (f s)))
-  f (f (f (f s)))
-
-def m48 : ℕ := 281474976710655
-
-def buildTablesOnlyR3 (N sMaxPow twoPowT2 maskP maskN : ℕ) :
-    ℕ → ℕ → ℕ → List RowA → List RowS → (List RowA × List RowS)
-  | 0, _, _, rowsA, rowsS => (rowsA, rowsS)
-  | cnt + 1, k, c, rowsA, rowsS =>
-    bindStrict ([], []) (Nat.land (Nat.shiftLeft c k) maskP) fun uk =>
-    bindStrict ([], []) (Nat.land (Nat.mul 3 c) maskP) fun c_next =>
-    bindStrict ([], []) (Nat.sub k 1) fun k_next =>
-    bindStrict ([], []) (Nat.land uk maskN) fun uaN =>
-      let rowsS' :=
-        if Nat.ble 2 k && (Nat.blt sMaxPow k || Nat.ble twoPowT2 (Nat.pow 3 k)) then
-          mkRowS k uk uaN :: rowsS
-        else rowsS
-      if Nat.blt k N && Nat.ble 1 uk then
-        bindStrict ([], []) (Nat.sub uk 1) fun vk =>
-        bindStrict ([], []) (Nat.land vk maskN) fun vaN =>
-          buildTablesOnlyR3 N sMaxPow twoPowT2 maskP maskN cnt k_next c_next
-            (mkRowA k vk uk vaN uaN :: rowsA) rowsS'
-      else
-        buildTablesOnlyR3 N sMaxPow twoPowT2 maskP maskN cnt k_next c_next rowsA rowsS'
-
-def addMaskLKey (W p_lo p_hi bsh kL maskL : ℕ) : ℕ :=
-  let m1 :=
-    if Nat.ble p_lo kL && Nat.blt kL p_hi then
-      setBitGMP maskL (Nat.shiftRight (Nat.sub kL p_lo) bsh)
-    else maskL
-  if Nat.ble kL 1 then
-    let kL2 := Nat.add kL W
-    if Nat.ble p_lo kL2 && Nat.blt kL2 p_hi then
-      setBitGMP m1 (Nat.shiftRight (Nat.sub kL2 p_lo) bsh)
-    else m1
-  else m1
-
-def stepMaskL (W maskW p_lo p_hi bsh ua_s : ℕ) (st : ℕ × ℕ) : ℕ × ℕ :=
-  match st with
-  | (va_cur, maskL) =>
-    let kL := Nat.land (Nat.sub (Nat.add (Nat.land va_cur maskW) W) ua_s) maskW
-    (Nat.shiftRight va_cur 1, addMaskLKey W p_lo p_hi bsh kL maskL)
-
-def iterMaskL16 (W maskW p_lo p_hi bsh ua_s : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ
-  | 0, rem, va_cur, maskL =>
-    bindN (Nat.land va_cur m48) fun w48 =>
-    match iter1 (stepMaskL W maskW p_lo p_hi bsh ua_s) rem (w48, maskL) with
-    | (_, m2) => m2
-  | chunks + 1, rem, va_cur, maskL =>
-    bindN (Nat.land va_cur m48) fun w48 =>
-    bindN (Nat.shiftRight va_cur 16) fun va_next =>
-    match step16 (stepMaskL W maskW p_lo p_hi bsh ua_s) (w48, maskL) with
-    | (_, m2) =>
-      bindN m2 fun m2f =>
-      iterMaskL16 W maskW p_lo p_hi bsh ua_s chunks rem va_next m2f
-
-def genMaskLOuter16 (N start W maskW L_lo L_cap : ℕ) (L_many : Bool) (p_lo p_hi bsh : ℕ) :
-    List RowA → ℕ → ℕ
-  | [], maskL => maskL
-  | row :: rest, maskL =>
-    let max_l := Nat.sub (Nat.sub N 1) row.a
-    let l_hi := if L_many then max_l else if Nat.ble L_cap max_l then L_cap else max_l
-    if Nat.blt l_hi L_lo then
-      genMaskLOuter16 N start W maskW L_lo L_cap L_many p_lo p_hi bsh rest maskL
-    else
-      bindN (Nat.land (Nat.shiftRight row.ua start) maskW) fun ua_s =>
-      bindN (Nat.shiftRight row.va (Nat.add start L_lo)) fun va_init =>
-      bindN (Nat.sub (Nat.add l_hi 1) L_lo) fun cnt =>
-      bindN (iterMaskL16 W maskW p_lo p_hi bsh ua_s
-              (Nat.shiftRight cnt 4) (Nat.land cnt 15) va_init maskL) fun m' =>
-        genMaskLOuter16 N start W maskW L_lo L_cap L_many p_lo p_hi bsh rest m'
-
-def testRHitAndSet (p_lo p_hi bsh maskL tR maskR : ℕ) : Bool × ℕ :=
-  if Nat.ble p_lo (Nat.add tR 2) && Nat.ble tR p_hi then
-    let b1 := Nat.shiftRight (Nat.sub (Nat.sub tR 1) p_lo) bsh
-    let b2 := Nat.shiftRight (Nat.sub (Nat.add tR 2) p_lo) bsh
-    let hit1 := hasBitGMP maskL b1
-    let hit2 := hasBitGMP maskL b2
-    if hit1 || hit2 then
-      let m1 := if hit1 then setBitGMP maskR b1 else maskR
-      let m2 := if hit2 then setBitGMP m1 b2 else m1
-      (true, m2)
-    else (false, maskR)
-  else (false, maskR)
-
-structure StateR where
-  d : ℕ
-  us_cur : ℕ
-  maskR : ℕ
-  acc : List EntryR
-
-def stepFiltR (twoN maskN W maskW p_lo p_hi bsh maskL s us_s usN : ℕ) (st : StateR) : StateR :=
-  match st with
-  | ⟨d, us_cur, maskR, acc⟩ =>
-    let kR := Nat.land (Nat.sub (Nat.add (Nat.land us_cur maskW) W) us_s) maskW
-    let d_next := Nat.sub d 1
-    let us_next := Nat.shiftRight us_cur 1
-    match testRHitAndSet p_lo p_hi bsh maskL kR maskR with
-    | (h1, m1) =>
-      match (if Nat.beq kR 0 then testRHitAndSet p_lo p_hi bsh maskL W m1 else (false, m1)) with
-      | (h2, m2) =>
-        if h1 || h2 then
-          let diffS := Nat.land (Nat.sub (Nat.add usN twoN) (Nat.land (Nat.shiftLeft usN d) maskN)) maskN
-          let acc1 := if h1 then mkEntryR kR s diffS :: acc else acc
-          let acc2 := if h2 then mkEntryR W s diffS :: acc1 else acc1
-          StateR.mk d_next us_next m2 acc2
-        else
-          StateR.mk d_next us_next maskR acc
-
-def iterFiltR16 (twoN maskN W maskW p_lo p_hi bsh maskL s us_s usN : ℕ) :
-    ℕ → ℕ → ℕ → ℕ → ℕ → List EntryR → (ℕ × List EntryR)
-  | 0, rem, d, us_cur, maskR, acc =>
-    bindStrict (0, []) (Nat.land us_cur m48) fun w48 =>
-    match iter1 (stepFiltR twoN maskN W maskW p_lo p_hi bsh maskL s us_s usN) rem
-            (StateR.mk d w48 maskR acc) with
-    | ⟨_, _, m2, acc2⟩ => (m2, acc2)
-  | chunks + 1, rem, d, us_cur, maskR, acc =>
-    bindStrict (0, []) (Nat.land us_cur m48) fun w48 =>
-    bindStrict (0, []) (Nat.shiftRight us_cur 16) fun us_next =>
-    bindStrict (0, []) (Nat.sub d 16) fun d_next =>
-    match step16 (stepFiltR twoN maskN W maskW p_lo p_hi bsh maskL s us_s usN)
-            (StateR.mk d w48 maskR acc) with
-    | ⟨_, _, m2, acc2⟩ =>
-      bindStrict (0, []) m2 fun m2f =>
-      iterFiltR16 twoN maskN W maskW p_lo p_hi bsh maskL s us_s usN chunks rem d_next us_next m2f acc2
-
-def genFiltROuter16 (N t twoN maskN start W maskW D_lo D_cap : ℕ) (D_many : Bool)
-    (p_lo p_hi bsh maskL : ℕ) : List RowS → ℕ → List EntryR → (ℕ × List EntryR)
-  | [], maskR, acc => (maskR, acc)
-  | row :: rest, maskR, acc =>
-    let d_hi :=
-      if D_many then
-        let bound := Nat.sub (Nat.add (Nat.add N D_lo) t) row.s
-        if Nat.ble D_lo bound then bound else D_lo
-      else D_cap
-    if Nat.blt d_hi D_lo then
-      genFiltROuter16 N t twoN maskN start W maskW D_lo D_cap D_many p_lo p_hi bsh maskL rest maskR acc
-    else
-      bindStrict (0, []) (Nat.land (Nat.shiftRight row.us start) maskW) fun us_s =>
-      bindStrict (0, []) (Nat.shiftRight (Nat.shiftLeft row.us d_hi) start) fun us_top =>
-      bindStrict (0, []) (Nat.sub (Nat.add d_hi 1) D_lo) fun cnt =>
-      match iterFiltR16 twoN maskN W maskW p_lo p_hi bsh maskL row.s us_s row.usN
-              (Nat.shiftRight cnt 4) (Nat.land cnt 15) d_hi us_top maskR acc with
-      | (maskR', acc') =>
-        bindStrict (0, []) maskR' fun mR =>
-          genFiltROuter16 N t twoN maskN start W maskW D_lo D_cap D_many p_lo p_hi bsh maskL rest mR acc'
-
-structure StateL where
-  l : ℕ
-  va_cur : ℕ
-  acc : List EntryL
-
-def pushFiltL (W p_lo p_hi bsh maskR kL a l vaN uaN : ℕ) (acc : List EntryL) : List EntryL :=
-  let acc1 :=
-    if Nat.ble p_lo kL && Nat.blt kL p_hi &&
-        hasBitGMP maskR (Nat.shiftRight (Nat.sub kL p_lo) bsh) then
-      mkEntryL kL a l vaN uaN :: acc
-    else acc
-  if Nat.ble kL 1 then
-    let kL2 := Nat.add kL W
-    if Nat.ble p_lo kL2 && Nat.blt kL2 p_hi &&
-        hasBitGMP maskR (Nat.shiftRight (Nat.sub kL2 p_lo) bsh) then
-      mkEntryL kL2 a l vaN uaN :: acc1
-    else acc1
-  else acc1
-
-def stepFiltL (W maskW p_lo p_hi bsh maskR a ua_s vaN uaN : ℕ) (st : StateL) : StateL :=
-  match st with
-  | ⟨l, va_cur, acc⟩ =>
-    let kL := Nat.land (Nat.sub (Nat.add (Nat.land va_cur maskW) W) ua_s) maskW
-    StateL.mk (Nat.add l 1) (Nat.shiftRight va_cur 1)
-      (pushFiltL W p_lo p_hi bsh maskR kL a l vaN uaN acc)
-
-def iterFiltL16 (W maskW p_lo p_hi bsh maskR a ua_s vaN uaN : ℕ) :
-    ℕ → ℕ → ℕ → ℕ → List EntryL → List EntryL
-  | 0, rem, l, va_cur, acc =>
-    bindStrict [] (Nat.land va_cur m48) fun w48 =>
-    match iter1 (stepFiltL W maskW p_lo p_hi bsh maskR a ua_s vaN uaN) rem
-            (StateL.mk l w48 acc) with
-    | ⟨_, _, acc2⟩ => acc2
-  | chunks + 1, rem, l, va_cur, acc =>
-    bindStrict [] (Nat.land va_cur m48) fun w48 =>
-    bindStrict [] (Nat.shiftRight va_cur 16) fun va_next =>
-    bindStrict [] (Nat.add l 16) fun l_next =>
-    match step16 (stepFiltL W maskW p_lo p_hi bsh maskR a ua_s vaN uaN)
-            (StateL.mk l w48 acc) with
-    | ⟨_, _, acc2⟩ =>
-      iterFiltL16 W maskW p_lo p_hi bsh maskR a ua_s vaN uaN chunks rem l_next va_next acc2
-
-def genFiltLOuter16 (N start W maskW L_lo L_cap : ℕ) (L_many : Bool) (p_lo p_hi bsh maskR : ℕ) :
-    List RowA → List EntryL → List EntryL
-  | [], acc => acc
-  | row :: rest, acc =>
-    let max_l := Nat.sub (Nat.sub N 1) row.a
-    let l_hi := if L_many then max_l else if Nat.ble L_cap max_l then L_cap else max_l
-    if Nat.blt l_hi L_lo then
-      genFiltLOuter16 N start W maskW L_lo L_cap L_many p_lo p_hi bsh maskR rest acc
-    else
-      bindStrict [] (Nat.land (Nat.shiftRight row.ua start) maskW) fun ua_s =>
-      bindStrict [] (Nat.shiftRight row.va (Nat.add start L_lo)) fun va_init =>
-      bindStrict [] (Nat.sub (Nat.add l_hi 1) L_lo) fun cnt =>
-      genFiltLOuter16 N start W maskW L_lo L_cap L_many p_lo p_hi bsh maskR rest
-        (iterFiltL16 W maskW p_lo p_hi bsh maskR row.a ua_s row.vaN row.uaN
-          (Nat.shiftRight cnt 4) (Nat.land cnt 15) L_lo va_init acc)
-
-def radixPassesFast {α : Type} (getKey : α → ℕ) : ℕ → ℕ → List α → List α
-  | 0, _, xs => xs
-  | p + 1, sh, xs =>
-    bindStrict [] (Nat.add sh 4) fun sh2 =>
-      radixPassesFast getKey p sh2 (gatherB16 (scatterB16 getKey sh xs (emptyB16 α)))
-  termination_by structural p => p
-
-def forceListL : List EntryL → List EntryL → (List EntryL → Bool) → Bool
-  | [], acc, k => k acc
-  | e :: es, acc, k => forceListL es (e :: acc) k
-
-def withForcedL (xs : List EntryL) (k : List EntryL → Bool) : Bool :=
-  forceListL xs [] fun rev => forceListL rev [] k
-
-def forceListR : List EntryR → List EntryR → (List EntryR → Bool) → Bool
-  | [], acc, k => k acc
-  | e :: es, acc, k => forceListR es (e :: acc) k
-
-def withForcedR (ys : List EntryR) (k : List EntryR → Bool) : Bool :=
-  forceListR ys [] fun rev => forceListR rev [] k
-
-def twoPtrScanStrict (ctzFuel B maskN twoN : ℕ) : List EntryL → List EntryR → Bool
-  | [], _ => true
-  | eL :: xs, ys =>
-    match dropSmallR eL.key ys with
-    | [] => true
-    | y :: ys' =>
-      scanRowR ctzFuel B maskN twoN eL (y :: ys') &&
-      twoPtrScanStrict ctzFuel B maskN twoN xs (y :: ys')
-
-def checkR3BitSlice16 (N B L_lo L_cap : ℕ) (L_many : Bool)
-    (D_lo D_cap : ℕ) (D_many : Bool) (p_lo_in p_hi_in bsh : ℕ) : Bool :=
-  Nat.ble 8 N && Nat.ble N B && Nat.ble 1 L_lo && Nat.ble L_lo N && Nat.ble 1 D_lo &&
-  Nat.ble 2 bsh &&
-  bindB p_lo_in fun p_lo =>
-  bindB p_hi_in fun p_hi =>
-  bindB (Nat.sub (Nat.add B 1) N) fun t =>
-  bindB (Nat.add (Nat.mul 2 N) 128) fun P =>
-  Nat.ble B P && Nat.ble (Nat.add t D_lo) 128 &&
-  bindB (Nat.add B 64) fun ctzFuel =>
-  bindB (Nat.sub N L_lo) fun start =>
-  bindB (Nat.add (Nat.add L_lo D_lo) t) fun width =>
-  Nat.ble width 33 &&
-  bindB (Nat.shiftRight (Nat.add width 4) 2) fun numPasses =>
-  Nat.ble 2 width &&
-  bindB (Nat.sub (Nat.shiftLeft 1 P) 1) fun maskP =>
-  bindB (Nat.shiftLeft 1 N) fun twoN =>
-  bindB (Nat.sub twoN 1) fun maskN =>
-  bindB (Nat.shiftLeft 1 width) fun W =>
-  bindB (Nat.sub W 1) fun maskW =>
-  bindB (Nat.shiftLeft 1 (Nat.add t 2)) fun twoPowT2 =>
-  bindB (invPow3Oracle B P) fun cB =>
-  bindB (powModAux maskP 24 3 B 1) fun pow3B =>
-    Nat.beq (Nat.land (Nat.mul pow3B cB) maskP) 1 &&
-    match buildTablesOnlyR3 N (Nat.add t 2) twoPowT2 maskP maskN B B cB [] [] with
-    | (rowsA, rowsS) =>
-      bindB (genMaskLOuter16 N start W maskW L_lo L_cap L_many p_lo p_hi bsh rowsA 0) fun maskL =>
-      match genFiltROuter16 N t twoN maskN start W maskW D_lo D_cap D_many p_lo p_hi bsh maskL rowsS 0 [] with
-      | (maskR, rawR) =>
-        bindB maskR fun maskR_forced =>
-        withForcedL (radixPassesFast EntryL.key numPasses 0
-          (genFiltLOuter16 N start W maskW L_lo L_cap L_many p_lo p_hi bsh maskR_forced rowsA [])) fun sL =>
-        withForcedR (radixPassesFast EntryR.key numPasses 0 rawR) fun sR =>
-          isSortedL sL && isSortedR sR &&
-          twoPtrScanStrict ctzFuel B maskN twoN sL sR
 
 /-! ## Part 2: Bitmask, 48-Bit Scalar Chunking, and Mutual-Filter Soundness -/
 
@@ -1687,46 +1406,6 @@ theorem validBucketRect3_to_slice {N B L_lo L_cap : ℕ} {L_many : Bool}
     · exact hgt_B (hrect n hn_odd hn_lt hL_in hD_in (Nat.lt_of_not_ge hal)
         (Nat.le_of_not_lt hs_big) hua_pos (by omega) ha_le_N (by omega) (Nat.le_of_not_lt hs_big))
 
-def checkR3Rect16 (N B L_lo L_cap : ℕ) (L_many : Bool)
-    (D_lo D_cap : ℕ) (D_many : Bool) (a_lo a_hi s_lo s_hi bsh : ℕ) : Bool :=
-  Nat.ble 8 N && Nat.ble N B && Nat.ble 1 L_lo && Nat.ble L_lo N && Nat.ble 1 D_lo &&
-  Nat.ble 2 bsh && Nat.ble a_lo a_hi && Nat.ble s_lo s_hi &&
-  bindB (Nat.sub (Nat.add B 1) N) fun t =>
-  bindB (Nat.add (Nat.mul 2 N) 128) fun P =>
-  Nat.ble B P && Nat.ble (Nat.add t D_lo) 128 &&
-  bindB (Nat.add B 64) fun ctzFuel =>
-  bindB (Nat.sub N L_lo) fun start =>
-  bindB (Nat.add (Nat.add L_lo D_lo) t) fun width =>
-  Nat.ble width 33 &&
-  bindB (Nat.shiftRight (Nat.add width 4) 2) fun numPasses =>
-  Nat.ble 2 width &&
-  bindB (Nat.sub (Nat.shiftLeft 1 P) 1) fun maskP =>
-  bindB (Nat.shiftLeft 1 N) fun twoN =>
-  bindB (Nat.sub twoN 1) fun maskN =>
-  bindB (Nat.shiftLeft 1 width) fun W =>
-  bindB (Nat.sub W 1) fun maskW =>
-  bindB (Nat.add W 2) fun topW =>
-  bindB (Nat.shiftLeft 1 (Nat.add t 2)) fun twoPowT2 =>
-  bindB (invPow3Oracle a_hi P) fun ca =>
-  bindB (powModAux maskP 24 3 a_hi 1) fun pow3A =>
-  bindB (invPow3Oracle s_hi P) fun cs =>
-  bindB (powModAux maskP 24 3 s_hi 1) fun pow3S =>
-    Nat.beq (Nat.land (Nat.mul pow3A ca) maskP) 1 &&
-    Nat.beq (Nat.land (Nat.mul pow3S cs) maskP) 1 &&
-    match buildTablesOnlyR3 N (Nat.add t 2) twoPowT2 maskP maskN (Nat.sub a_hi a_lo) a_hi ca [] [] with
-    | (rowsA, _) =>
-    match buildTablesOnlyR3 N (Nat.add t 2) twoPowT2 maskP maskN (Nat.sub s_hi s_lo) s_hi cs [] [] with
-    | (_, rowsS) =>
-      bindB (genMaskLOuter16 N start W maskW L_lo L_cap L_many 0 topW bsh rowsA 0) fun maskL =>
-      match genFiltROuter16 N t twoN maskN start W maskW D_lo D_cap D_many 0 topW bsh maskL rowsS 0 [] with
-      | (maskR, rawR) =>
-        bindB maskR fun maskR_forced =>
-        withForcedL (radixPassesFast EntryL.key numPasses 0
-          (genFiltLOuter16 N start W maskW L_lo L_cap L_many 0 topW bsh maskR_forced rowsA [])) fun sL =>
-        withForcedR (radixPassesFast EntryR.key numPasses 0 rawR) fun sR =>
-          isSortedL sL && isSortedR sR &&
-          twoPtrScanStrict ctzFuel B maskN twoN sL sR
-
 theorem checkR3Rect16_sound {N B L_lo L_cap : ℕ} {L_many : Bool}
     {D_lo D_cap : ℕ} {D_many : Bool} {a_lo a_hi s_lo s_hi bsh : ℕ}
     (h : checkR3Rect16 N B L_lo L_cap L_many D_lo D_cap D_many a_lo a_hi s_lo s_hi bsh = true) :
@@ -1900,5 +1579,25 @@ theorem checkR3Rect16_sound {N B L_lo L_cap : ℕ} {L_many : Bool}
       exact hn_cand.symm
     rw [hcand_eq] at hrep_cand
     exact hgt_B (fastReplay_sound ctzFuel 3 B n hrep_cand)
+
+theorem CertSlice3.sound {N B L_lo L_cap : ℕ} {L_many : Bool}
+    {D_lo D_cap : ℕ} {D_many : Bool} {lo hi : ℕ}
+    (htab : ValidTablesRange3 N B 0 N)
+    (h : CertSlice3 N B L_lo L_cap L_many D_lo D_cap D_many lo hi) :
+    ValidBucketSlice3 N B L_lo L_cap L_many D_lo D_cap D_many lo hi := by
+  induction h with
+  | leaf hc => exact checkR3BitSlice16_sound htab hc
+  | join _ _ ih1 ih2 => exact validBucketSlice3_join ih1 ih2
+
+theorem CertRect3.sound {N B L_lo L_cap : ℕ} {L_many : Bool}
+    {D_lo D_cap : ℕ} {D_many : Bool} {alo ahi slo shi : ℕ}
+    (h : CertRect3 N B L_lo L_cap L_many D_lo D_cap D_many alo ahi slo shi) :
+    ValidBucketRect3 N B L_lo L_cap L_many D_lo D_cap D_many alo ahi slo shi := by
+  induction h with
+  | vacuous hv =>
+    exact validBucketRect3_vacuous (by have := Nat.le_of_ble_eq_true hv; rwa [nat_add_eq] at this)
+  | leaf hc => exact checkR3Rect16_sound hc
+  | joinS _ _ ih1 ih2 => exact validBucketRect3_joinS ih1 ih2
+  | joinA _ _ ih1 ih2 => exact validBucketRect3_joinA ih1 ih2
 
 end Collatz.RiseCapsFastR3
