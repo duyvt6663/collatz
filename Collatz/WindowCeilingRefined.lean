@@ -1,5 +1,5 @@
 import Collatz.OpenPathUnconditional
-
+import Collatz.WindowRefined.Cells10
 /-!
 # Refined Whole-Window + Predecessor-Pruned Period Thresholds & `Claim C08` Impossibility Barrier
 
@@ -65,36 +65,6 @@ open Collatz.Cycles.Window.Packed
 open Collatz.OpenPathUnconditional
 
 /-! ## Part 1: Sound Refined Whole-Window + Entry-Predecessor-Pruned Evaluator -/
-
-/-- Refined Row A level multiplier `L_A = 2151` (`2151 * 2 ^ 60`). -/
-abbrev L_A : ℕ := 2151
-
-/-- Refined Row B level multiplier `L_B = 25505` (`25505 * 2 ^ 60`). -/
-abbrev L_B : ℕ := 25505
-
-/-- Refined Row A verification threshold `2151 * 2 ^ 60`. -/
-abbrev levelA_refined : ℕ := L_A * 2 ^ 60
-
-/-- Refined Row B verification threshold `25505 * 2 ^ 60`. -/
-abbrev levelB_refined : ℕ := L_B * 2 ^ 60
-
-/-- High-resolution whole-window + mod-3 sieved scheme (`S = 1020`, `tip = 637`, `top = 8160 < 8192`,
-    `cut = 18`, `whole = true`, `sieve = true`). -/
-def schemeRefined (G : Row) : Scheme := ⟨1020, 637, 8160, 18, G, true, true⟩
-
-/-- Sound integer upper bound on `A.x i` for any path point in residue prefix `A.r i < w` at height `h`. -/
-def xUpper (G : Row) (B w h : ℕ) : ℕ := (B * 2 ^ h * M) / lo G w
-
-/-- Single-residue-class (`x % 3 = 1`) progression cap `⌈m / 3⌉ = (m + 2) / 3`. -/
-def capCeil3 (G : Row) (B z w f H : ℕ) : ℕ :=
-  let m := (width G B z w + 1) * 2 ^ H / 2 ^ (f + 1) + 1
-  (m + 2) / 3
-
-/-- Complementary residue-class (`x % 3 = 2`) share `(m + 1) / 3`, satisfying
-    `capCeil3 + capFloor3 = m - m / 3 = cap` with zero `+1` rounding inflation. -/
-def capFloor3 (G : Row) (B z w f H : ℕ) : ℕ :=
-  let m := (width G B z w + 1) * 2 ^ H / 2 ^ (f + 1) + 1
-  (m + 1) / 3
 
 lemma capCeil3_add_capFloor3 (G : Row) (B z w f H : ℕ) :
     capCeil3 G B z w f H + capFloor3 G B z w f H = cap G B z w f H := by
@@ -272,21 +242,6 @@ lemma capacity_mod3_one {G : Row} {B z w N : ℕ} (A : Path G B)
     have h := Nat.dvd_of_mod_eq_zero h0
     have : 3 ∣ (2 : ℕ) := Nat.prime_three.dvd_of_dvd_pow h
     omega
-
-/-- Generic terminal-seed backward shortfall recurrence matching `Scheme.walk`. -/
-def walkSeed (seed : ℕ → ℕ) (C : Scheme) (z w : ℕ) : ℕ → ℕ → Bool → ℕ → ℕ
-  | 0, h, _, b => b * seed h
-  | k + 1, h, m, b =>
-    if b = 0 then 0 else
-    let j := C.last - k
-    let n := C.branches z j h
-    sigma (fun H => if C.allowed m h n H then
-      walkSeed seed C z w k H (C.mark m h n H) (b - C.fee z w j h H) else 0) n
-
-/-- Generic terminal-seed 132-bit packed backward evaluator matching `Packed.pk`. -/
-def pkSeed (seed : ℕ → ℕ) (C : Scheme) (z w : ℕ) : ℕ → ℕ → Bool → ℕ
-  | 0, h, _ => seed h
-  | k + 1, h, m => row C z w (C.last - k) (pkSeed seed C z w k) h m
 
 private lemma allowed_mono (C : Scheme) {f₁ f₂ : Bool} (hf : f₁ = true → f₂ = true)
     (h n H : ℕ) (ha : C.allowed f₂ h n H = true) : C.allowed f₁ h n H = true := by
@@ -768,28 +723,6 @@ lemma holds_pkSeed (C : Scheme) (z w : ℕ) {seed : ℕ → ℕ}
       exact ⟨0, by simp [Nat.ModEq, ramp]⟩
     · exact (he.weaken hm).changePoly hr
 
-def polyEntryTerm (C : Scheme) (B z w h : ℕ) : ℕ :=
-  let f := turns C.grid z C.len
-  let pc := pkSeed (capCeil3 C.grid B z w f) C z w C.len
-  let pf := pkSeed (capFloor3 C.grid B z w f) C z w C.len
-  if h = 0 then
-    if 2 * xUpper C.grid B w 0 < 3 * B then pc 0 false else pc 0 false + pf 0 false
-  else if h = 1 then
-    if 2 * xUpper C.grid B w 1 < 6 * B then pc 1 false + pf 1 true else pc 1 false + pf 1 false
-  else
-    pc h false + pf h false
-
-def polyRefined (C : Scheme) (B z w : ℕ) : ℕ :=
-  if C.sieve && decide (2 * xUpper C.grid B w 1 < 6 * B) then
-    sigma (polyEntryTerm C B z w) C.cut
-  else
-    poly C B z w
-
-/-- Packed 132-bit kernel evaluator for `deficitRefined`. -/
-def shortRefined (C : Scheme) (B z w t : ℕ) : ℕ :=
-  let b := t + C.tip
-  ((polyRefined C B z w * ramp b) % D ^ b * D) >>> (bits * b)
-
 lemma shortRefined_correct {C : Scheme} {B z w : ℕ}
     (hs : small C B z w) (ht : C.top < 8192) (hc : C.cut ≤ 20)
     (t : ℕ) (hb : t + C.tip ≤ C.top) :
@@ -945,174 +878,6 @@ section RefinedCellCovers
 set_option Elab.async false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 4000000
-
-private theorem cellARefined41 :
-    shortRefined (schemeRefined .a) levelA_refined 70648708572 72057431991 6962 = 709061143769 := by
-  decide +kernel
-
-private theorem cellARefined40 :
-    shortRefined (schemeRefined .a) levelA_refined 69239985153 70648708572 6956 = 708860105314 := by
-  decide +kernel
-
-private theorem cellARefined39 :
-    shortRefined (schemeRefined .a) levelA_refined 67831261734 69239985153 6949 = 707918895956 := by
-  decide +kernel
-
-private theorem cellARefined38 :
-    shortRefined (schemeRefined .a) levelA_refined 65230890664 67831261734 6907 = 1302408799396 := by
-  decide +kernel
-
-private theorem cellARefined37 :
-    shortRefined (schemeRefined .a) levelA_refined 63822167245 65230890664 6964 = 709995425516 := by
-  decide +kernel
-
-private theorem cellARefined36 :
-    shortRefined (schemeRefined .a) levelA_refined 62413443826 63822167245 6958 = 709605358077 := by
-  decide +kernel
-
-private theorem cellARefined35 :
-    shortRefined (schemeRefined .a) levelA_refined 59813072756 62413443826 6959 = 1309416820441 := by
-  decide +kernel
-
-private theorem cellARefined34 :
-    shortRefined (schemeRefined .a) levelA_refined 58404349337 59813072756 6976 = 709442154246 := by
-  decide +kernel
-
-private theorem cellARefined33 :
-    shortRefined (schemeRefined .a) levelA_refined 56995625918 58404349337 6969 = 708003452085 := by
-  decide +kernel
-
-private theorem cellARefined32 :
-    shortRefined (schemeRefined .a) levelA_refined 55586902499 56995625918 6963 = 707587127097 := by
-  decide +kernel
-
-private theorem cellARefined31 :
-    shortRefined (schemeRefined .a) levelA_refined 52986531429 55586902499 6952 = 1313664010882 := by
-  decide +kernel
-
-private theorem cellARefined30 :
-    shortRefined (schemeRefined .a) levelA_refined 51577808010 52986531429 6935 = 710590716212 := by
-  decide +kernel
-
-private theorem cellARefined29 :
-    shortRefined (schemeRefined .a) levelA_refined 50169084591 51577808010 6957 = 713620102806 := by
-  decide +kernel
-
-private theorem cellARefined28 :
-    shortRefined (schemeRefined .a) levelA_refined 47568713521 50169084591 6992 = 1318749913533 := by
-  decide +kernel
-
-private theorem cellARefined27 :
-    shortRefined (schemeRefined .a) levelA_refined 46159990102 47568713521 6996 = 713714641267 := by
-  decide +kernel
-
-private theorem cellARefined26 :
-    shortRefined (schemeRefined .a) levelA_refined 44751266683 46159990102 6989 = 712572516513 := by
-  decide +kernel
-
-private theorem cellARefined25 :
-    shortRefined (schemeRefined .a) levelA_refined 43342543264 44751266683 6982 = 711396967839 := by
-  decide +kernel
-
-private theorem cellARefined24 :
-    shortRefined (schemeRefined .a) levelA_refined 40742172194 43342543264 6905 = 1327047051590 := by
-  decide +kernel
-
-private theorem cellARefined23 :
-    shortRefined (schemeRefined .a) levelA_refined 39333448775 40742172194 7004 = 721795185331 := by
-  decide +kernel
-
-private theorem cellARefined22 :
-    shortRefined (schemeRefined .a) levelA_refined 37924725356 39333448775 6994 = 720701618988 := by
-  decide +kernel
-
-private theorem cellARefined21 :
-    shortRefined (schemeRefined .a) levelA_refined 35324354286 37924725356 7138 = 1317440857869 := by
-  decide +kernel
-
-private theorem cellARefined20 :
-    shortRefined (schemeRefined .a) levelA_refined 33915630867 35324354286 7023 = 723437206309 := by
-  decide +kernel
-
-private theorem cellARefined19 :
-    shortRefined (schemeRefined .a) levelA_refined 32506907448 33915630867 7014 = 723062550674 := by
-  decide +kernel
-
-private theorem cellARefined18 :
-    shortRefined (schemeRefined .a) levelA_refined 29906536378 32506907448 7197 = 1325803301375 := by
-  decide +kernel
-
-private theorem cellARefined17 :
-    shortRefined (schemeRefined .a) levelA_refined 28497812959 29906536378 7031 = 719114760160 := by
-  decide +kernel
-
-private theorem cellARefined16 :
-    shortRefined (schemeRefined .a) levelA_refined 27089089540 28497812959 7022 = 717751539726 := by
-  decide +kernel
-
-private theorem cellARefined15 :
-    shortRefined (schemeRefined .a) levelA_refined 25680366121 27089089540 7014 = 718027076389 := by
-  decide +kernel
-
-private theorem cellARefined14 :
-    shortRefined (schemeRefined .a) levelA_refined 23079995051 25680366121 7133 = 1317526530858 := by
-  decide +kernel
-
-private theorem cellARefined13 :
-    shortRefined (schemeRefined .a) levelA_refined 21671271632 23079995051 7037 = 720775788819 := by
-  decide +kernel
-
-private theorem cellARefined12 :
-    shortRefined (schemeRefined .a) levelA_refined 20262548213 21671271632 7032 = 721565703663 := by
-  decide +kernel
-
-private theorem cellARefined11 :
-    shortRefined (schemeRefined .a) levelA_refined 17662177143 20262548213 7186 = 1325551795606 := by
-  decide +kernel
-
-private theorem cellARefined10 :
-    shortRefined (schemeRefined .a) levelA_refined 16253453724 17662177143 7072 = 722283759280 := by
-  decide +kernel
-
-private theorem cellARefined9 :
-    shortRefined (schemeRefined .a) levelA_refined 14844730305 16253453724 7063 = 720844416910 := by
-  decide +kernel
-
-private theorem cellARefined8 :
-    shortRefined (schemeRefined .a) levelA_refined 13436006886 14844730305 7055 = 720776779931 := by
-  decide +kernel
-
-private theorem cellARefined7 :
-    shortRefined (schemeRefined .a) levelA_refined 10835635816 13436006886 7181 = 1334542650989 := by
-  decide +kernel
-
-private theorem cellARefined6 :
-    shortRefined (schemeRefined .a) levelA_refined 9426912397 10835635816 7023 = 723394933439 := by
-  decide +kernel
-
-private theorem cellARefined5 :
-    shortRefined (schemeRefined .a) levelA_refined 8018188978 9426912397 7091 = 734313811839 := by
-  decide +kernel
-
-private theorem cellARefined4 :
-    shortRefined (schemeRefined .a) levelA_refined 5417817908 8018188978 7215 = 1338461664252 := by
-  decide +kernel
-
-private theorem cellARefined3 :
-    shortRefined (schemeRefined .a) levelA_refined 4009094489 5417817908 7125 = 735088271301 := by
-  decide +kernel
-
-private theorem cellARefined2 :
-    shortRefined (schemeRefined .a) levelA_refined 2600371070 4009094489 7115 = 733661762124 := by
-  decide +kernel
-
-private theorem cellARefined1 :
-    shortRefined (schemeRefined .a) levelA_refined 1191647651 2600371070 7105 = 732368034096 := by
-  decide +kernel
-
-private theorem cellARefined0 :
-    shortRefined (schemeRefined .a) levelA_refined 0 1191647651 7088 = 624140156857 := by
-  decide +kernel
 
 private lemma coverARefined41 :
     CoverRefined (schemeRefined .a) levelA_refined 70648708572 9995828117212 :=
@@ -1281,186 +1046,6 @@ private lemma coverARefined1 :
 private lemma coverARefined0 :
     CoverRefined (schemeRefined .a) levelA_refined 0 516230351623325 :=
   joinRefined cellARefined0 coverARefined1 (by decide +kernel)
-
-private theorem cellBRefined44 :
-    shortRefined (schemeRefined .b) levelB_refined 134839370836 137528045312 7059 = 1330052106464 := by
-  decide +kernel
-
-private theorem cellBRefined43 :
-    shortRefined (schemeRefined .b) levelB_refined 132150696360 134839370836 7058 = 1329779915600 := by
-  decide +kernel
-
-private theorem cellBRefined42 :
-    shortRefined (schemeRefined .b) levelB_refined 129462021884 132150696360 7057 = 1329393827092 := by
-  decide +kernel
-
-private theorem cellBRefined41 :
-    shortRefined (schemeRefined .b) levelB_refined 124498981425 129462021884 7247 = 2459592484932 := by
-  decide +kernel
-
-private theorem cellBRefined40 :
-    shortRefined (schemeRefined .b) levelB_refined 121810306949 124498981425 7122 = 1337064559639 := by
-  decide +kernel
-
-private theorem cellBRefined39 :
-    shortRefined (schemeRefined .b) levelB_refined 119121632473 121810306949 7121 = 1338241632516 := by
-  decide +kernel
-
-private theorem cellBRefined38 :
-    shortRefined (schemeRefined .b) levelB_refined 116432957997 119121632473 7119 = 1338274427949 := by
-  decide +kernel
-
-private theorem cellBRefined37 :
-    shortRefined (schemeRefined .b) levelB_refined 114158592014 116432957997 6916 = 1130874998355 := by
-  decide +kernel
-
-private theorem cellBRefined36 :
-    shortRefined (schemeRefined .b) levelB_refined 111469917538 114158592014 6940 = 1331338035145 := by
-  decide +kernel
-
-private theorem cellBRefined35 :
-    shortRefined (schemeRefined .b) levelB_refined 108781243062 111469917538 6937 = 1329594783718 := by
-  decide +kernel
-
-private theorem cellBRefined34 :
-    shortRefined (schemeRefined .b) levelB_refined 106092568586 108781243062 6934 = 1328485372620 := by
-  decide +kernel
-
-private theorem cellBRefined33 :
-    shortRefined (schemeRefined .b) levelB_refined 101129528127 106092568586 7044 = 2459041216226 := by
-  decide +kernel
-
-private theorem cellBRefined32 :
-    shortRefined (schemeRefined .b) levelB_refined 98440853651 101129528127 6980 = 1336714881620 := by
-  decide +kernel
-
-private theorem cellBRefined31 :
-    shortRefined (schemeRefined .b) levelB_refined 95752179175 98440853651 6977 = 1335576880185 := by
-  decide +kernel
-
-private theorem cellBRefined30 :
-    shortRefined (schemeRefined .b) levelB_refined 90789138716 95752179175 7116 = 2477407445582 := by
-  decide +kernel
-
-private theorem cellBRefined29 :
-    shortRefined (schemeRefined .b) levelB_refined 88100464240 90789138716 7038 = 1344002723331 := by
-  decide +kernel
-
-private theorem cellBRefined28 :
-    shortRefined (schemeRefined .b) levelB_refined 85411789764 88100464240 7035 = 1343809230989 := by
-  decide +kernel
-
-private theorem cellBRefined27 :
-    shortRefined (schemeRefined .b) levelB_refined 82723115288 85411789764 7031 = 1341935641746 := by
-  decide +kernel
-
-private theorem cellBRefined26 :
-    shortRefined (schemeRefined .b) levelB_refined 77760074829 82723115288 7287 = 2513604691384 := by
-  decide +kernel
-
-private theorem cellBRefined25 :
-    shortRefined (schemeRefined .b) levelB_refined 75071400353 77760074829 7128 = 1368210407415 := by
-  decide +kernel
-
-private theorem cellBRefined24 :
-    shortRefined (schemeRefined .b) levelB_refined 72382725877 75071400353 7122 = 1366464486131 := by
-  decide +kernel
-
-private theorem cellBRefined23 :
-    shortRefined (schemeRefined .b) levelB_refined 67419685418 72382725877 7405 = 2546442806620 := by
-  decide +kernel
-
-private theorem cellBRefined22 :
-    shortRefined (schemeRefined .b) levelB_refined 64731010942 67419685418 7187 = 1377395753951 := by
-  decide +kernel
-
-private theorem cellBRefined21 :
-    shortRefined (schemeRefined .b) levelB_refined 62042336466 64731010942 7181 = 1377133340556 := by
-  decide +kernel
-
-private theorem cellBRefined20 :
-    shortRefined (schemeRefined .b) levelB_refined 59353661990 62042336466 7174 = 1373941005708 := by
-  decide +kernel
-
-private theorem cellBRefined19 :
-    shortRefined (schemeRefined .b) levelB_refined 57079296007 59353661990 7021 = 1154570265787 := by
-  decide +kernel
-
-private theorem cellBRefined18 :
-    shortRefined (schemeRefined .b) levelB_refined 54390621531 57079296007 7092 = 1357413065665 := by
-  decide +kernel
-
-private theorem cellBRefined17 :
-    shortRefined (schemeRefined .b) levelB_refined 51701947055 54390621531 7088 = 1356289441445 := by
-  decide +kernel
-
-private theorem cellBRefined16 :
-    shortRefined (schemeRefined .b) levelB_refined 49013272579 51701947055 7084 = 1355272046560 := by
-  decide +kernel
-
-private theorem cellBRefined15 :
-    shortRefined (schemeRefined .b) levelB_refined 44050232120 49013272579 7324 = 2511792630454 := by
-  decide +kernel
-
-private theorem cellBRefined14 :
-    shortRefined (schemeRefined .b) levelB_refined 41361557644 44050232120 7138 = 1364556498779 := by
-  decide +kernel
-
-private theorem cellBRefined13 :
-    shortRefined (schemeRefined .b) levelB_refined 38672883168 41361557644 7134 = 1363953690771 := by
-  decide +kernel
-
-private theorem cellBRefined12 :
-    shortRefined (schemeRefined .b) levelB_refined 35984208692 38672883168 7128 = 1361030001990 := by
-  decide +kernel
-
-private theorem cellBRefined11 :
-    shortRefined (schemeRefined .b) levelB_refined 33709842709 35984208692 7136 = 1164068147294 := by
-  decide +kernel
-
-private theorem cellBRefined10 :
-    shortRefined (schemeRefined .b) levelB_refined 31021168233 33709842709 7191 = 1375808661619 := by
-  decide +kernel
-
-private theorem cellBRefined9 :
-    shortRefined (schemeRefined .b) levelB_refined 28332493757 31021168233 7184 = 1373885778461 := by
-  decide +kernel
-
-private theorem cellBRefined8 :
-    shortRefined (schemeRefined .b) levelB_refined 25643819281 28332493757 7177 = 1372890976279 := by
-  decide +kernel
-
-private theorem cellBRefined7 :
-    shortRefined (schemeRefined .b) levelB_refined 20680778822 25643819281 7409 = 2552316073489 := by
-  decide +kernel
-
-private theorem cellBRefined6 :
-    shortRefined (schemeRefined .b) levelB_refined 17992104346 20680778822 7215 = 1385376270030 := by
-  decide +kernel
-
-private theorem cellBRefined5 :
-    shortRefined (schemeRefined .b) levelB_refined 15303429870 17992104346 7207 = 1383200913111 := by
-  decide +kernel
-
-private theorem cellBRefined4 :
-    shortRefined (schemeRefined .b) levelB_refined 10340389411 15303429870 7472 = 2569109663239 := by
-  decide +kernel
-
-private theorem cellBRefined3 :
-    shortRefined (schemeRefined .b) levelB_refined 7651714935 10340389411 7271 = 1392963206907 := by
-  decide +kernel
-
-private theorem cellBRefined2 :
-    shortRefined (schemeRefined .b) levelB_refined 4963040459 7651714935 7263 = 1392438620213 := by
-  decide +kernel
-
-private theorem cellBRefined1 :
-    shortRefined (schemeRefined .b) levelB_refined 2274365983 4963040459 7255 = 1390798310725 := by
-  decide +kernel
-
-private theorem cellBRefined0 :
-    shortRefined (schemeRefined .b) levelB_refined 0 2274365983 7114 = 1166452417092 := by
-  decide +kernel
 
 private lemma coverBRefined44 :
     CoverRefined (schemeRefined .b) levelB_refined 134839370836 19361986660832 :=
@@ -1763,17 +1348,6 @@ theorem period_ge_of_verified_25505
 
 /-! ## Part 2: Claim `C08` Entry-Deletion Counterfactual Barrier Theorem -/
 
-/-- Bařina's recorded project threshold `2075 * 2 ^ 60`. -/
-abbrev level2075 : ℕ := 2075 * 2 ^ 60
-
-/-- Exact integer scaling denominator `3 * 2 ^ 66` clearing all `2 / (3 * 2^(f + 1))`
-    continuous-density denominators on Row A (`turns .a z 41 ≤ 65` across all 42 cells). -/
-abbrev densityScale : ℕ := 3 * 2 ^ 66
-
-def bitsCF : ℕ := 192
-def DCF : ℕ := 2 ^ bitsCF
-def rampCF (b : ℕ) : ℕ := (b * (DCF - 1) * DCF ^ b + 1 - DCF ^ b) / ((DCF - 1) ^ 2)
-
 lemma DCF_pos : 0 < DCF := by decide +kernel
 
 private def seriesCF (n : ℕ) := ∑ i ∈ range n, (i + 1) * DCF ^ i
@@ -1926,24 +1500,6 @@ end HoldsExact
 
 /-! ### 192-bit Packed Row Evaluator `rowCF` for Exact Continuous-Density Extraction -/
 
-def shiftCF (C : Scheme) (a e : ℕ) : ℕ :=
-  (a <<< (bitsCF * e)) % (1 <<< (bitsCF * C.top))
-
-def directCF (C : Scheme) (z w j : ℕ) (prev : ℕ → Bool → ℕ) (h : ℕ) (m : Bool) : ℕ :=
-  let n := C.branches z j h
-  sigma (fun H => if C.allowed m h n H then
-    shiftCF C (if C.mark m h n H then prev H true else prev H false) (C.fee z w j h H) else 0) n
-
-def rowCF (C : Scheme) (z w j : ℕ) (prev : ℕ → Bool → ℕ) : ℕ → Bool → ℕ
-  | 0, m => directCF C z w j prev 0 m
-  | h + 1, m =>
-    if m || h < 2 || (C.whole && (h < 6 || j == 0 || j == C.last)) then
-      directCF C z w j prev (h + 1) m
-    else
-      let H := C.branches z j h
-      shiftCF C (rowCF C z w j prev h false) (C.phi (h + 1) - C.phi h) +
-        shiftCF C (prev H false) (C.fee z w j (h + 1) H)
-
 def termCF (C : Scheme) (z w j : ℕ) (prev : ℕ → Bool → ℕ) (h : ℕ) (m : Bool) (H : ℕ) : ℕ :=
   let n := C.branches z j h
   if C.allowed m h n H then prev H (C.mark m h n H) * DCF ^ (C.fee z w j h H) else 0
@@ -2001,10 +1557,6 @@ private lemma rowCF_mod (C : Scheme) (z w j : ℕ) (prev : ℕ → Bool → ℕ)
       intro H hH
       rw [fee_step C z w j h H hH ⟨hh, by intro hw; simp [hw] at he; exact ⟨he.1.2, he.2⟩⟩,
         pow_add, mul_assoc]
-
-def pkCFSeed (seed : ℕ → ℕ) (C : Scheme) (z w : ℕ) : ℕ → ℕ → Bool → ℕ
-  | 0, h, _ => seed h
-  | k + 1, h, m => rowCF C z w (C.last - k) (pkCFSeed seed C z w k) h m
 
 private lemma walkSeed_eq_zero_of_zero (seed : ℕ → ℕ) (C : Scheme) (z w k h : ℕ) (m : Bool) :
     walkSeed seed C z w k h m 0 = 0 := by
@@ -2078,26 +1630,9 @@ lemma holdsExact_pkCFSeed (C : Scheme) (z w : ℕ) {seed : ℕ → ℕ}
       exact ⟨⟨0, by simp [Nat.ModEq, rampCF]⟩, Nat.zero_le _⟩
     · exact ⟨(he.weaken hm).changePoly hr, hval_sum⟩
 
-/-- Scaled integer continuous capacity `2 * 2^(65 - f) * (width + 1) * 2^H`
-    equal to `densityScale * (2 / 3) * ((width + 1) * 2^H / 2^(f + 1))`. -/
-def capCF (B z w H : ℕ) : ℕ :=
-  let f := turns .a z 41
-  2 * 2 ^ (65 - f) * (width .a B z w + 1) * 2 ^ H
-
 def walkCFZeroH01 (B z w b : ℕ) : ℕ :=
   sigma (fun h => if h ≤ 1 then 0 else
     walkSeed (capCF B z w) (Whole.scheme .a) z w 41 h false b) 18
-
-def polyCFZeroH01 (B z w : ℕ) : ℕ :=
-  sigma (fun h => if h ≤ 1 then 0 else
-    pkCFSeed (capCF B z w) (Whole.scheme .a) z w 41 h false) 18
-
-def extractCF (p b : ℕ) : ℕ :=
-  ((p * rampCF b) % DCF ^ b * DCF) >>> (bitsCF * b)
-
-def pairCF (B z w : ℕ) : ℕ × ℕ :=
-  let p := polyCFZeroH01 B z w
-  (extractCF p 4608, extractCF p 4607)
 
 private lemma capCF_bound {B z w : ℕ}
     (hf : turns .a z 41 ≤ 65)
@@ -2575,174 +2110,6 @@ section CounterfactualCellBounds
 set_option Elab.async false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 4000000
-
-private theorem cellCF41 :
-    pairCF level2075 70648708572 72057431991 = (40637882020887103124753000766528, 40483710575779681846808385957744) := by
-  decide +kernel
-
-private theorem cellCF40 :
-    pairCF level2075 69239985153 70648708572 = (39497731967592338001605889469976, 39347704883163076940789594736640) := by
-  decide +kernel
-
-private theorem cellCF39 :
-    pairCF level2075 67831261734 69239985153 = (38406630589493898862723690794072, 38260543117982069890353864025824) := by
-  decide +kernel
-
-private theorem cellCF38 :
-    pairCF level2075 65230890664 67831261734 = (77112977211550533590239292545712, 76817578919865610603077073152422) := by
-  decide +kernel
-
-private theorem cellCF37 :
-    pairCF level2075 63822167245 65230890664 = (34024739515518759458633116616264, 33894584946077391288647753573492) := by
-  decide +kernel
-
-private theorem cellCF36 :
-    pairCF level2075 62413443826 63822167245 = (32946017013310598647194515136188, 32819805218279225791311769194038) := by
-  decide +kernel
-
-private theorem cellCF35 :
-    pairCF level2075 59813072756 62413443826 = (59206404362967054489960300023900, 58978856849183391887741627762980) := by
-  decide +kernel
-
-private theorem cellCF34 :
-    pairCF level2075 58404349337 59813072756 = (34706891782686625080164720940414, 34574359924269867817916202203838) := by
-  decide +kernel
-
-private theorem cellCF33 :
-    pairCF level2075 56995625918 58404349337 = (33472478146828207820164647637210, 33344479335593134948644470854690) := by
-  decide +kernel
-
-private theorem cellCF32 :
-    pairCF level2075 55586902499 56995625918 = (32472137998141825049287986342264, 32347808459596578735064855531662) := by
-  decide +kernel
-
-private theorem cellCF31 :
-    pairCF level2075 52986531429 55586902499 = (72596794505097338198009401022268, 72317636566632019075623861883284) := by
-  decide +kernel
-
-private theorem cellCF30 :
-    pairCF level2075 51577808010 52986531429 = (31747484306330366640229037091456, 31625681496693614945329420490496) := by
-  decide +kernel
-
-private theorem cellCF29 :
-    pairCF level2075 50169084591 51577808010 = (30572165650366059975866615814216, 30454623422061798618989782926012) := by
-  decide +kernel
-
-private theorem cellCF28 :
-    pairCF level2075 47568713521 50169084591 = (55923073493536215284156921156550, 55706635102408679229688010468494) := by
-  decide +kernel
-
-private theorem cellCF27 :
-    pairCF level2075 46159990102 47568713521 = (26568199697253155823751282482472, 26465310489116450862718577038336) := by
-  decide +kernel
-
-private theorem cellCF26 :
-    pairCF level2075 44751266683 46159990102 = (25490032246977242158642075165056, 25391183769703846505110848175440) := by
-  decide +kernel
-
-private theorem cellCF25 :
-    pairCF level2075 43342543264 44751266683 = (24589934780857784293476584207572, 24494444733253103854129584999724) := by
-  decide +kernel
-
-private theorem cellCF24 :
-    pairCF level2075 40742172194 43342543264 = (70816665993309528936669695016000, 70545917695391901187622932356330) := by
-  decide +kernel
-
-private theorem cellCF23 :
-    pairCF level2075 39333448775 40742172194 = (31005447074758162401125558027892, 30887234217372749738515736854758) := by
-  decide +kernel
-
-private theorem cellCF22 :
-    pairCF level2075 37924725356 39333448775 = (29993528856563538243694602519240, 29878962842331834451123617129750) := by
-  decide +kernel
-
-private theorem cellCF21 :
-    pairCF level2075 35324354286 37924725356 = (58290201778492773817085736393322, 58065450620490206047380316382898) := by
-  decide +kernel
-
-private theorem cellCF20 :
-    pairCF level2075 33915630867 35324354286 = (25707335958482364472932834133920, 25608257590692801072425372301150) := by
-  decide +kernel
-
-private theorem cellCF19 :
-    pairCF level2075 32506907448 33915630867 = (24741699989849725977520329096162, 24646181777874817301865797448356) := by
-  decide +kernel
-
-private theorem cellCF18 :
-    pairCF level2075 29906536378 32506907448 = (44081960345390692691182509250716, 43911279497446570397634862713264) := by
-  decide +kernel
-
-private theorem cellCF17 :
-    pairCF level2075 28497812959 29906536378 = (29985357422316636391086541899382, 29871407356191469272403781681506) := by
-  decide +kernel
-
-private theorem cellCF16 :
-    pairCF level2075 27089089540 28497812959 = (28950893860170349066884928285912, 28840695567203462055454595278884) := by
-  decide +kernel
-
-private theorem cellCF15 :
-    pairCF level2075 25680366121 27089089540 = (28065485337284727027446612769270, 27958486641210584440600987873080) := by
-  decide +kernel
-
-private theorem cellCF14 :
-    pairCF level2075 23079995051 25680366121 = (58797687737628098504143059863772, 58571786316273537512859640667820) := by
-  decide +kernel
-
-private theorem cellCF13 :
-    pairCF level2075 21671271632 23079995051 = (25589953059084883210304515799958, 25491854136105104590259295618288) := by
-  decide +kernel
-
-private theorem cellCF12 :
-    pairCF level2075 20262548213 21671271632 = (24605692775959797298260851230226, 24511179739204948290436190635406) := by
-  decide +kernel
-
-private theorem cellCF11 :
-    pairCF level2075 17662177143 20262548213 = (44350654658383054147223862860338, 44179276849136847779264329966736) := by
-  decide +kernel
-
-private theorem cellCF10 :
-    pairCF level2075 16253453724 17662177143 = (22442588371881561241903953287904, 22356194420080998338687952835296) := by
-  decide +kernel
-
-private theorem cellCF9 :
-    pairCF level2075 14844730305 16253453724 = (21507647248311914800662498259456, 21424715218550341371052735607680) := by
-  decide +kernel
-
-private theorem cellCF8 :
-    pairCF level2075 13436006886 14844730305 = (20717041066039881354865953756900, 20637039204975930450812155455264) := by
-  decide +kernel
-
-private theorem cellCF7 :
-    pairCF level2075 10835635816 13436006886 = (53173786832536867600329079201134, 52968793274623080453544237137186) := by
-  decide +kernel
-
-private theorem cellCF6 :
-    pairCF level2075 9426912397 10835635816 = (22912364975356976338028720577540, 22824184144229153472165052780164) := by
-  decide +kernel
-
-private theorem cellCF5 :
-    pairCF level2075 8018188978 9426912397 = (21959253160347256092431982569736, 21874526818126577371566628064316) := by
-  decide +kernel
-
-private theorem cellCF4 :
-    pairCF level2075 5417817908 8018188978 = (41349752607955965898098361790616, 41188615542293776479514926185672) := by
-  decide +kernel
-
-private theorem cellCF3 :
-    pairCF level2075 4009094489 5417817908 = (18334944587842141611460659955836, 18263474937019170448940220293112) := by
-  decide +kernel
-
-private theorem cellCF2 :
-    pairCF level2075 2600371070 4009094489 = (17477189014488455437861800038000, 17408923134359618806625260172900) := by
-  decide +kernel
-
-private theorem cellCF1 :
-    pairCF level2075 1191647651 2600371070 = (16679715184224846563847373561088, 16614392118817502161123232847292) := by
-  decide +kernel
-
-private theorem cellCF0 :
-    pairCF level2075 0 1191647651 = (16157645169313111408204045312032, 16095762827161320588167518870176) := by
-  decide +kernel
 
 private lemma upperCF41 :
     UpperCF 70648708572 [72057431991] 1396303901603245308814286984504256 :=

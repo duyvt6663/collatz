@@ -92,6 +92,30 @@ theorem height_slack_23_le :
     norm_num
   linarith
 
+/-- Outward slack per leg above `2^25`: `log₂(1 + (2/3) / 2^25) ≤ 28663775144 / 10^18`. -/
+theorem height_slack_25_le :
+    Real.log (1 + (2 / 3 : ℝ) / 2 ^ 25) / Real.log 2 ≤ 28663775144 / 10 ^ 18 := by
+  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  rw [div_le_div_iff₀ hl2 (by positivity)]
+  have h1 := Real.log_le_sub_one_of_pos (by positivity : (0 : ℝ) < 1 + (2 / 3 : ℝ) / 2 ^ 25)
+  have h2 := Collatz.Cycles.log_two_gt
+  have h3 : ((2 / 3 : ℝ) / 2 ^ 25) * 10 ^ 18 ≤
+      28663775144 * ((69314718055994530941723212145817 : ℝ) / 10 ^ 32) := by
+    norm_num
+  linarith
+
+/-- Outward slack per leg above `2^26`: `log₂(1 + (2/3) / 2^26) ≤ 14331887572 / 10^18`. -/
+theorem height_slack_26_le :
+    Real.log (1 + (2 / 3 : ℝ) / 2 ^ 26) / Real.log 2 ≤ 14331887572 / 10 ^ 18 := by
+  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  rw [div_le_div_iff₀ hl2 (by positivity)]
+  have h1 := Real.log_le_sub_one_of_pos (by positivity : (0 : ℝ) < 1 + (2 / 3 : ℝ) / 2 ^ 26)
+  have h2 := Collatz.Cycles.log_two_gt
+  have h3 : ((2 / 3 : ℝ) / 2 ^ 26) * 10 ^ 18 ≤
+      14331887572 * ((69314718055994530941723212145817 : ℝ) / 10 ^ 32) := by
+    norm_num
+  linarith
+
 /-- Unimodular Farey neighbors `p/q < log₂ 3 < r/s` (`r*q = p*s + 1`) bound
 `P * log 2 - K * log 3` from below by `r * log 2 - s * log 3` for all `0 < K < q + s`. -/
 theorem farey_lower_bound {p q r s K P : ℕ}

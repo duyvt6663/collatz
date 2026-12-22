@@ -23,7 +23,9 @@ import Collatz.KorecDensity
 import Collatz.LogTimePredecessors
 import Collatz.LongLagSignReversal
 import Collatz.MCycles
+import Collatz.MCyclesUnconditional
 import Collatz.MeanCriterion
+import Collatz.MultiLagKernel
 import Collatz.MultiLagOrderedCoverage
 import Collatz.NoReturnPacking
 import Collatz.OneBitTernaryFlip
@@ -38,6 +40,10 @@ import Collatz.PrefixMultiplicityBlowup
 import Collatz.Records
 import Collatz.ResidueSieve
 import Collatz.RiseCaps
+import Collatz.RiseCapsFastR2
+import Collatz.RiseCapsFastR3
+import Collatz.RiseCapsKernel
+import Collatz.RiseCapsShort
 import Collatz.SeparatedFourThirds
 import Collatz.SharedBinomialInfluences
 import Collatz.ShortenedDeadlineEnclosure

@@ -1,17 +1,19 @@
 import Collatz.MCycles.ManyTail
 import Collatz.MCycles.FourValleys
 import Collatz.MCycles.Certificate
+import Collatz.MCyclesUnconditional
 
 /-!
 # Multi-minimum shortcut cycles (`IsMCycle` / `NoMCyclesUpTo`)
 
 Root module for `Collatz.MCycles`, unifying:
-- **Unconditional Rhin + Hanson + ResidueSieve exclusion through `m ≤ 18`**
-  (`Collatz.MCycles.noMCyclesUpTo_18`, plus `ManyRise.up_to_thirteen` as
-  `Collatz.MCycles.noMCyclesUpTo_13`), together with `m ≤ 37` modulo `shortCaps`
-  (`Collatz.MCycles.noMCyclesUpTo_37_of_shortCaps`), the exact finite-test
-  characterizations (`ManyFinite`), and individual trajectory consequences
-  (`ManyTail`, `FourValleys`).
+- **Unconditional Rhin + Hanson + ResidueSieve (`2 ^ 26`) exclusion through `m ≤ 42`**
+  (`Collatz.MCycles.noMCyclesUpTo_42` and `Collatz.MCycles.noMCyclesUpTo_39` using
+  kernel-certified multi-rise caps, and zero-table `Collatz.MCycles.noMCyclesUpTo_21`,
+  `Collatz.MCycles.noMCyclesUpTo_20`, `Collatz.MCycles.noMCyclesUpTo_18`, plus
+  `ManyRise.up_to_thirteen` as `Collatz.MCycles.noMCyclesUpTo_13`), together with the
+  exact finite-test characterizations (`ManyFinite`) and individual trajectory
+  consequences (`ManyTail`, `FourValleys`).
 - **Reusable single-floor and parameterized rank-cut bridges**
   (`Collatz.MCycles.noMCyclesUpTo_of_verifiedBelow` and
   `Collatz.MCycles.noMCyclesUpTo_of_verified_gen`), instantiated at `M = 17`
@@ -21,8 +23,10 @@ Root module for `Collatz.MCycles`, unifying:
   `Collatz.MCycles.noMCyclesUpTo_91_of_verified_2075`), proved via run-grouped
   logarithmic bounds, single-rise log-height growth, and the rank-cut arc-splitting
   lemma across 6 Farey intervals on `[1, 10^32)` plus the unconditional Rhin ceiling.
-- **Modular multi-rise capacity hooks (`m ≤ 111`, Claim C07; `m ≤ 133`, `r ≤ 4`)**
-  (`Collatz.MCycles.noMCyclesUpTo_of_verified_2pow71_caps`,
+- **Claim C07 (`m ≤ 111`) with zero cap hypotheses, plus modular `r ≤ 4` hooks (`m ≤ 133`)**
+  (`Collatz.MCycles.noMCyclesUpTo_111_of_verified`,
+  `Collatz.MCycles.noMCyclesUpTo_111_of_verified_2075`,
+  `Collatz.MCycles.noMCyclesUpTo_of_verified_2pow71_caps`,
   `Collatz.MCycles.noMCyclesUpTo_111_of_shortCaps`,
   `Collatz.MCycles.noMCyclesUpTo_133_of_extendedCaps26`, and
   `Collatz.MCycles.noMCyclesUpTo_133_of_extendedCaps31`).
