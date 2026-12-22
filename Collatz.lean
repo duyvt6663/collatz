@@ -1,8 +1,7 @@
-import Collatz.Tao
-import Collatz.MeanCriterion
-import Collatz.Dense
-import Collatz.Parity
+import Collatz.Statements
 import Collatz.Cycles
+import Collatz.CyclesGrid
+import Collatz.CyclesWindow
 import Collatz.CyclesSieve
 import Collatz.CyclesWhole
 import Collatz.OpenPath
@@ -11,3 +10,4 @@ import Collatz.ResidueSieve
 import Collatz.MCycles
 import Collatz.UniversalPredecessors
 import Collatz.LogTimePredecessors
+import Collatz.PolylogDescent
