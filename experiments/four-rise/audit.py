@@ -50,6 +50,36 @@ def sizes(n: int, b: int) -> tuple[int, int, int]:
     return entries, edge, joins
 
 
+def check_prefix333() -> None:
+    """Reconstruct each early residue and test it by ordinary forward iteration."""
+    n = 333
+    bound = 1 << n
+    step = 2 * pow(3, -1, bound)
+    u = 1
+    peak = tested = 0
+    winners = set()
+    for a in range(1, n+1):
+        u = u * step % bound
+        for ell in range(max(1, n-a)):
+            # ell == 0 is the cutoff during the first rise or fall.
+            x = (u - 1 - (u << ell if ell else 0)) % bound
+            assert x % 2 == 1
+            path = runs(x)
+            total = sum(path[::2])
+            tested += 1
+            if total > peak:
+                peak = total
+                winners.clear()
+            if total == peak:
+                winners.add((x, path))
+    assert tested == n + comb(n-1, 2) == 55279
+    source = (HERE.parents[1] / "Collatz/FourRise/Size333/Boundary.lean").read_text()
+    match = re.search(r"def firstWinner : ℕ :=\s+([0-9]+)", source)
+    assert match and peak == 348
+    assert winners == {(int(match[1]), (252, 3, 83, 1, 12, 2, 1))}
+    print(f"Checked {tested} early residues at N={n}. Maximum {peak}.")
+
+
 def main(filename: str, dyadic: bool) -> None:
     if not __debug__:
         raise SystemExit("Run with assertions enabled.")
@@ -107,9 +137,13 @@ def main(filename: str, dyadic: bool) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 2:
+    if sys.argv[1:] == ["--prefix333"]:
+        if not __debug__:
+            raise SystemExit("Run with assertions enabled.")
+        check_prefix333()
+    elif len(sys.argv) == 2:
         main(sys.argv[1], False)
     elif len(sys.argv) == 3 and sys.argv[1] == "--dyadic":
         main(sys.argv[2], True)
     else:
-        raise SystemExit("Usage: python3 audit.py [--dyadic] FILE")
+        raise SystemExit("Usage: python3 audit.py --prefix333 or audit.py [--dyadic] FILE")

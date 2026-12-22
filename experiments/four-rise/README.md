@@ -107,6 +107,22 @@ There are at most $2N/W$ choices for $A$, at most $N$ for $s'$, fewer than $4W$ 
 
 The reduced C++ run used $k=B+1$ and recovered the same 19 maximizing inputs. [The counts](dyadic-counts.txt) include repeated visits from different scales. [audit.py](audit.py) recounts the rectangular ranges in a different order. This computation does not establish the three remaining upper bounds in Lean. The `entries` column sums all directory sizes across a row’s scales.
 
+## The first 333-bit checks
+
+At $N=333$, write $a,c$ for the first two odd runs and $\ell,d$ for the following even runs, respectively. [Prefix333.lean](../../Collatz/FourRise/Size333/Prefix333.lean) proves the exact maximum **348** under $a+\ell+c\ge333$. If $a+\ell\ge333$, only $a$ is needed to determine the input. Otherwise $a,\ell$ determine it. This gives $333+\binom{332}{2}=55{,}279$ replay checks. The explicit [witness](../../Collatz/FourRise/Size333/Boundary.lean) has runs $252,3,83,1,12,2,1$, alternating odd and even. Only the odd runs count towards the maximum.
+
+[FirstWindow.lean](../../Collatz/FourRise/Size333/FirstWindow.lean) uses the $W=1$ band and this prefix result to show that a violation of the 354 bound must satisfy **all three** inequalities
+
+$a+\ell+c\le332,\qquad a+c\le329,\qquad \ell+d\ge4.$
+
+Indeed, outside the prefix case $a+c\le331$. If $a+c\ge330$ or $\ell+d<4$, then $2\le\min(\ell+d,333-a-c)<4$, which puts the start in the first band. At $W=1$ the first rise is unchanged. A sufficiently long second fall fixes the start modulo $2^{333}$. Otherwise the tail directory covers the remaining candidates. This removes 162,197 interior tuples and 988 additional cutoff tests. The example with score 354 has $a=88$, $\ell=3$, $c=53$ and $d=3$, so it lies outside the completed region.
+
+[Aligned.lean](../../Collatz/FourRise/Size333/Aligned.lean) moves rows crossing the end of a 16,384-bit read to fresh 8192-bit boundaries. [Controls.lean](../../Collatz/FourRise/Size333/Controls.lean) checks that the original table fails already on the row for $b=3$ and the replacement passes. It also tests a missing interval index. The directory must contain every required key in both possible bins. [Pieces.lean](../../Collatz/FourRise/Size333/Pieces.lean) proves that the individual intervals reassemble into the full band. The split locations affect the cost of verification only.
+
+The checked files for the first band are reproducible with `python3 -I -B experiments/four-rise/generate333.py 1`. The generator can also write the pending files with `--all`. Only the generated statements that pass Lean count as proofs.
+
+The seven remaining widths are 2, 4, 8, 16, 32, 64 and 128. This partial result leaves the full 333-bit upper bound open in Lean. It does not change either cycle exclusion above.
+
 ## What the implementations check
 
 - [Verify.lean](../../Collatz/FourRise/Verify.lean) proves `search_sound`. [Batch.lean](../../Collatz/FourRise/Batch.lean) generates separate closed proofs for adjacent intervals of an $N\times N$ square indexed by $a,\ell$. The zero column handles the first cutoff. The intervals must join exactly. A bit table skips groups of eight impossible lengths. The kernel validates the inverse table, coverage of all required bins, exact splitting into powers of two and odd factors, and the individual search results.
@@ -124,9 +140,10 @@ From the repository root, use the pinned Lean toolchain and the project's depend
 ```sh
 bash tools/ci-check.sh
 lake env lean experiments/four-rise/Controls.lean
+python3 -I -B experiments/four-rise/audit.py --prefix333
 ```
 
-The second command checks a small positive case, a cap one below the true maximum, a missing directory and a broken inverse table. The full library check includes every file under `Collatz/FourRise/`. The optional experiments below run separately.
+The second command checks a small positive case, a cap one below the true maximum, a missing directory and a broken inverse table. The third command independently replays the early 333-bit cases by direct shortcut iteration. The full library check includes every file under `Collatz/FourRise/`. The optional experiments below run separately.
 
 ```sh
 python3 -I -B experiments/four-rise/stream.py 74 78
