@@ -69,8 +69,14 @@ noncomputable def table := {{ (codeData% {N+t} {m-2} {WIDTH} 6) with inv := top.
     for i,(start,stop) in enumerate(spans):
         module = name+f"Part{i+1:02d}"
         parts.append(module)
+        # Limit simultaneous reductions in the denser early rows of wide windows.
+        budget = 3600
+        if lo >= 53 and i == 0:
+            budget = 1450
+        elif lo >= 107:
+            budget = 2600
         save(module,[name],ns,
-             f"windowPart table {N} {B} {args} {r} from {start} to {stop} budget 3600 as part{i+1}")
+             f"windowPart table {N} {B} {args} {r} from {start} to {stop} budget {budget} as part{i+1}")
     lines = ["  have h := part1"] + [f"  have h := h.append part{i+1}" for i in range(1,len(parts))]
     lines.append("  exact h")
     join = "\n".join(lines)
