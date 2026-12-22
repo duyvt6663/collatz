@@ -136,6 +136,32 @@ Indeed, outside the prefix case $a+c\le331$. If $a+c\ge330$ or $\ell+d<4$, then 
 
 The generated modules are included in the repository. To reproduce them, run `python3 -I -B experiments/four-rise/generate333.py --all`. The generator chooses interval boundaries. Lean verifies the cover and the proof for each interval.
 
+## The 532-bit calculation
+
+[Prefix532.lean](../../Collatz/FourRise/Size532/Prefix532.lean) proves the sharp maximum **548** for $a+\ell+c\ge532$. The [witness](../../Collatz/FourRise/Size532/Boundary.lean) has alternating run lengths $370,4,171,4,2,2,5$. The two early cutoff rules require $532+\binom{531}{2}=141{,}247$ tests. The seven known examples scoring 554 are outside this subfamily.
+
+[Windows.lean](../../Collatz/FourRise/Size532/Windows.lean) splits the remaining cases by $f=\ell+d$ alone. In a window $[L,U)$ let $T$ be the maximum shift and choose $G$ with $3^T\le2^{T+G}$. Set $t=(a-1)\bmod(T+1)$, $A=a-t$ and $s'=A+c$. The shifted input $z$ satisfies $2^t(z+1)=3^t(x+1)$. Since $s'+t+\ell<532$, put
+
+$M=532+\min\big(G,\lceil 3(531-s'-\ell)/5\rceil\big),\qquad m=556-T.$
+
+Then $z<2^M$ by $3^5\le2^8$ and the growth bound on $T$. A violation would still have enough odd steps for precision $m$. Every window satisfies $532+G\le m-23+L$. This leaves 23 high bits for the directory even at the lowest fall total. For $s'+f\ge M$ one cutoff residue suffices. Otherwise the interior ends at $\min(U,M-s')$ exclusively. The last window has $U>532+G$, so even an arbitrarily long fall is covered by the cutoff.
+
+[Codes.lean](../../Collatz/FourRise/Size532/Codes.lean) stores a pair of indices in 20 bits in place of each full tail value, with code zero for the zero key. [Grid.lean](../../Collatz/FourRise/Size532/Grid.lean) checks reconstruction at full precision and both carry bins for every required key, starting at $b=3$. The interval endpoints are checked independently of [the generator](generate532.py).
+
+| First two falls | Maximum shift | Growth bound | Interior tuples |
+|---|---:|---:|---:|
+| 2–6 | 1 | 1 | 1,041,487 |
+| 7–22 | 5 | 3 | 4,852,216 |
+| 23–52 | 15 | 9 | 8,716,286 |
+| 53–106 | 34 | 20 | 13,860,657 |
+| 107–187 | 68 | 40 | 16,557,879 |
+| 188–319 | 119 | 70 | 19,604,143 |
+| 320 and above | 202 | 119 | 19,052,615 |
+
+The full grid has 83,685,283 interior tuples and 646,639 cutoff checks including the prefix. The earlier dyadic search used 126,698,513 interior tuples at this size.
+
+The first three windows are checked in Lean. Regenerate those modules with `python3 -I -B experiments/four-rise/generate532.py --through 23`. The four remaining windows and the full upper bound are still open in this revision.
+
 ## What the implementations check
 
 - [Verify.lean](../../Collatz/FourRise/Verify.lean) proves `search_sound`. [Batch.lean](../../Collatz/FourRise/Batch.lean) generates separate closed proofs for adjacent intervals of an $N\times N$ square indexed by $a,\ell$. The zero column handles the first cutoff. The intervals must join exactly. A bit table skips groups of eight impossible lengths. The kernel validates the inverse table, coverage of all required bins, exact splitting into powers of two and odd factors, and the individual search results.
