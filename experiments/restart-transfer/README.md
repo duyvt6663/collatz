@@ -332,6 +332,12 @@ Finite checks cover [boundary counts](check_boundary_law.py), [the corner ratio]
 
 [PositiveSample](PositiveSample.md) evaluates a different square at one distinguished positive representative per word. With an exponentially varying coefficient of the affine correction, its first moment converges to the squared reciprocal mass of **all** permanent failures. The largest weighted contribution recovers the least failure. Every fixed positive moment below one tends to zero regardless of that mass. The sharp upper at one is open. [Lean](Relaunch/PositiveSample.lean) checks the integer separation and its equivalent simultaneous test. The [replay](check_positive_sample.py) includes genuine cycles for the other sign.
 
+## How much mass arrives near slope two?
+
+[SlopeTwo](SlopeTwo.md) gives the second term of the inverse mass uniformly over every root, conditional on W3188 and the inputs in N2989. The proof keeps the fractional remainder of the first crossing. At the critical boundary the expected extra contribution from the following independent gaps is zero. [Lean](Relaunch/MovingBoundary.lean) checks the crossing and delay rules on rational grids. The [replay](check_moving_boundary.py) includes exact equality at the boundary.
+
+[SlopeTwoArrivals](SlopeTwoArrivals.md) transfers both terms to actual first arrivals, including at $4$, keeping up to $d^{-1/8}$ inverse gaps when the boundary slope is $2-d$. The density counts paths satisfying the restriction at every suffix. It leaves open the size of the full basin.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -356,7 +362,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 97 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 119 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 98 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 120 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 

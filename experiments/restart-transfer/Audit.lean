@@ -44,6 +44,7 @@ import Relaunch.SignedEnergy
 import Relaunch.IncomingWindow
 import Relaunch.ReturnSlots
 import Relaunch.PositiveSample
+import Relaunch.MovingBoundary
 
 open Collatz.RestartStudy
 
@@ -355,3 +356,9 @@ open Collatz.RestartStudy
 #print axioms PositiveSample.eventually_large
 #print axioms PositiveSample.eventually_test
 #print axioms PositiveSample.test_iff
+#print axioms MovingBoundary.early
+#print axioms MovingBoundary.order
+#print axioms MovingBoundary.exact_date
+#print axioms MovingBoundary.critical_date
+#print axioms MovingBoundary.delay
+#print axioms MovingBoundary.boundary
