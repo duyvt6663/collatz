@@ -1,0 +1,20 @@
+import Collatz.FourRise.Cap74
+import Collatz.FourRise.Cap78
+import Collatz.FourRise.Cap125
+import Collatz.FourRise.StreamSound
+import Collatz.FourRise.Witnesses
+
+/-!
+# Exact four-rise maxima
+
+The upper and lower bounds are independent. Each upper bound quantifies
+over all odd inputs in the given range. Each lower bound exhibits a
+specific input. Neither uses a conjecture about convergence or cycles.
+-/
+namespace Collatz.FourRise
+
+theorem sharp74 : Cap 74 89 ∧ Attained 74 89 := ⟨cap74, attained74⟩
+theorem sharp78 : Cap 78 91 ∧ Attained 78 91 := ⟨cap78, attained78⟩
+theorem sharp125 : Cap 125 144 ∧ Attained 125 144 := ⟨cap125, attained125⟩
+
+end Collatz.FourRise
