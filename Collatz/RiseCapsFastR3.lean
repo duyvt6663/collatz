@@ -1539,4 +1539,366 @@ theorem checkR3BitSlice16_sound {N B L_lo L_cap : ℕ} {L_many : Bool}
         rw [hcand_eq] at hrep_cand
         exact hgt_B (fastReplay_sound ctzFuel 3 B n hrep_cand)
 
+/-! ## Part 4: Low-Memory Sub-Rectangle 3-Rise Engine (`checkR3Rect16`) -/
+
+private lemma buildTablesOnlyR3_sub_spec {N P t sMaxPow twoPowT2 maskP maskN : ℕ}
+    (h1P : 1 ≤ P) (htwoPowT2 : twoPowT2 = 2 ^ (t + 2))
+    (hmaskP : maskP = Nat.sub (Nat.shiftLeft 1 P) 1)
+    (hmaskN : maskN = Nat.sub (Nat.shiftLeft 1 N) 1) :
+    ∀ (cnt k c : ℕ) (rA0 : List RowA) (rS0 : List RowS),
+      cnt ≤ k → (3 ^ k * c) % 2 ^ P = 1 →
+      let res := buildTablesOnlyR3 N sMaxPow twoPowT2 maskP maskN cnt k c rA0 rS0
+      ∀ j, 1 ≤ j → k - cnt < j → j ≤ k →
+        let uj := (2 ^ j * pureInvOdd (3 ^ j) P) % 2 ^ P
+        (2 ≤ j → 2 ^ (t + 2) ≤ 3 ^ j → ⟨j, uj, uj % 2 ^ N⟩ ∈ res.2) ∧
+        (j < N → 1 ≤ uj → ⟨j, uj - 1, uj, (uj - 1) % 2 ^ N, uj % 2 ^ N⟩ ∈ res.1)
+  | 0, _, _, _, _, _, _, _, _, hlo, hhi => by omega
+  | cnt + 1, k, c, rA0, rS0, hle, hinv, j, hj1, hlo, hjk => by
+    dsimp only [buildTablesOnlyR3]
+    rw [bindStrict_eq, bindStrict_eq, bindStrict_eq, bindStrict_eq]
+    set uk := Nat.land (Nat.shiftLeft c k) maskP
+    set c_next := Nat.land (Nat.mul 3 c) maskP
+    set k_next := Nat.sub k 1
+    set uaN := Nat.land uk maskN
+    have hk_next : k_next = k - 1 := nat_sub_eq k 1
+    have hinv_next : (3 ^ k_next * c_next) % 2 ^ P = 1 := by
+      have hc_eq : c_next = (3 * c) % 2 ^ P := by
+        dsimp only [c_next]; rw [hmaskP, land_mask_eq_mod, nat_mul_eq]
+      rw [hc_eq, Nat.mul_mod, Nat.mod_mod, ← Nat.mul_mod,
+        show 3 ^ k_next * (3 * c) = 3 ^ k * c by
+          (conv_rhs => rw [show k = k_next + 1 by omega, pow_succ]); ring, hinv]
+    rcases (by omega : j ≤ k_next ∨ j = k) with hj_lt | rfl
+    · cases Nat.blt k N && Nat.ble 1 uk
+      · rw [ite_cond_false]
+        exact buildTablesOnlyR3_sub_spec h1P htwoPowT2 hmaskP hmaskN cnt k_next c_next _ _
+          (by omega) hinv_next j hj1 (by omega) hj_lt
+      · rw [ite_cond_true, bindStrict_eq, bindStrict_eq]
+        exact buildTablesOnlyR3_sub_spec h1P htwoPowT2 hmaskP hmaskN cnt k_next c_next _ _
+          (by omega) hinv_next j hj1 (by omega) hj_lt
+    · have hc_eq : c % 2 ^ P = pureInvOdd (3 ^ j) P % 2 ^ P :=
+        inv_odd_unique hinv (pureInvOdd_spec (three_pow_odd j) P h1P).1
+      have huk_eq : uk = (2 ^ j * pureInvOdd (3 ^ j) P) % 2 ^ P := by
+        dsimp only [uk]; rw [hmaskP, land_mask_eq_mod, nat_shl_eq, Nat.shiftLeft_eq, mul_comm c,
+          Nat.mul_mod (2 ^ j) c, hc_eq, ← Nat.mul_mod]
+      have huaN_eq : uaN = uk % 2 ^ N := by dsimp only [uaN]; rw [hmaskN, land_mask_eq_mod]
+      rw [← huk_eq]
+      refine ⟨fun hj2 h3j => ?_, fun hjlt huk1 => ?_⟩
+      · have hS_cond : (Nat.ble 2 j && (Nat.blt sMaxPow j || Nat.ble twoPowT2 (Nat.pow 3 j))) = true := by
+          rw [Bool.and_eq_true_iff]
+          refine ⟨Nat.ble_eq_true_of_le hj2, ?_⟩
+          rw [Bool.or_eq_true, htwoPowT2, nat_pow_eq]
+          exact Or.inr (Nat.ble_eq_true_of_le h3j)
+        cases Nat.blt j N && Nat.ble 1 uk
+        · rw [ite_cond_false]
+          refine (buildTablesOnlyR3_mono cnt k_next c_next _ _).2 _ ?_
+          rw [hS_cond, ite_cond_true, mkRowS_eq', huaN_eq]; exact List.mem_cons_self
+        · rw [ite_cond_true, bindStrict_eq, bindStrict_eq]
+          refine (buildTablesOnlyR3_mono cnt k_next c_next _ _).2 _ ?_
+          rw [hS_cond, ite_cond_true, mkRowS_eq', huaN_eq]; exact List.mem_cons_self
+      · have hA_cond : (Nat.blt j N && Nat.ble 1 uk) = true := by
+          have hjlt_b : Nat.blt j N = true := Nat.ble_eq_true_of_le hjlt
+          rw [hjlt_b, Nat.ble_eq_true_of_le huk1]; rfl
+        rw [hA_cond, ite_cond_true, bindStrict_eq, bindStrict_eq]
+        refine (buildTablesOnlyR3_mono cnt k_next c_next _ _).1 _ ?_
+        rw [mkRowA_eq', nat_sub_eq, hmaskN, land_mask_eq_mod, huaN_eq]
+        exact List.mem_cons_self
+
+/-- Sub-rectangle predicate covering `(a_lo, a_hi] × (s_lo, s_hi]` in interior regime `a + l < N`, `s ≤ B`. -/
+def ValidBucketRect3 (N B L_lo L_cap : ℕ) (L_many : Bool)
+    (D_lo D_cap : ℕ) (D_many : Bool) (a_lo a_hi s_lo s_hi : ℕ) : Prop :=
+  ∀ n : ℕ, n % 2 = 1 → n < 2 ^ N →
+    InBucketRange L_lo L_cap L_many (fallExp n) →
+    InBucketRange D_lo D_cap D_many (fallExp (riseStep n).2) →
+    (riseStep n).1 + fallExp n < N →
+    (riseStep n).1 + (riseStep (riseStep n).2).1 ≤ B →
+    1 ≤ (2 ^ (riseStep n).1 * pureInvOdd (3 ^ (riseStep n).1) (2 * N + 128)) % 2 ^ (2 * N + 128) →
+    a_lo < (riseStep n).1 → (riseStep n).1 ≤ a_hi →
+    s_lo < (riseStep n).1 + (riseStep (riseStep n).2).1 →
+    (riseStep n).1 + (riseStep (riseStep n).2).1 ≤ s_hi →
+    riseSum 3 n ≤ B
+
+theorem validBucketRect3_vacuous {N B L_lo L_cap : ℕ} {L_many : Bool}
+    {D_lo D_cap : ℕ} {D_many : Bool} {a_lo a_hi s_lo s_hi : ℕ}
+    (hvac : s_hi ≤ a_lo + 1) :
+    ValidBucketRect3 N B L_lo L_cap L_many D_lo D_cap D_many a_lo a_hi s_lo s_hi := by
+  intro n hn_odd _ _ _ _ _ _ ha_lo _ _ hs_hi
+  obtain ⟨_, _, _, hn1_odd, _, _⟩ := riseStep_algebra hn_odd
+  obtain ⟨hb1, _, _, _, _, _⟩ := riseStep_algebra hn1_odd
+  omega
+
+theorem validBucketRect3_joinS {N B L_lo L_cap : ℕ} {L_many : Bool}
+    {D_lo D_cap : ℕ} {D_many : Bool} {a_lo a_hi s_lo s_mid s_hi : ℕ}
+    (h1 : ValidBucketRect3 N B L_lo L_cap L_many D_lo D_cap D_many a_lo a_hi s_lo s_mid)
+    (h2 : ValidBucketRect3 N B L_lo L_cap L_many D_lo D_cap D_many a_lo a_hi s_mid s_hi) :
+    ValidBucketRect3 N B L_lo L_cap L_many D_lo D_cap D_many a_lo a_hi s_lo s_hi := by
+  intro n ho hlt hL hD hal hsB hua halo hahi hslo hshi
+  by_cases hsm : (riseStep n).1 + (riseStep (riseStep n).2).1 ≤ s_mid
+  · exact h1 n ho hlt hL hD hal hsB hua halo hahi hslo hsm
+  · exact h2 n ho hlt hL hD hal hsB hua halo hahi (Nat.lt_of_not_ge hsm) hshi
+
+theorem validBucketRect3_joinA {N B L_lo L_cap : ℕ} {L_many : Bool}
+    {D_lo D_cap : ℕ} {D_many : Bool} {a_lo a_mid a_hi s_lo s_hi : ℕ}
+    (h1 : ValidBucketRect3 N B L_lo L_cap L_many D_lo D_cap D_many a_lo a_mid s_lo s_hi)
+    (h2 : ValidBucketRect3 N B L_lo L_cap L_many D_lo D_cap D_many a_mid a_hi s_lo s_hi) :
+    ValidBucketRect3 N B L_lo L_cap L_many D_lo D_cap D_many a_lo a_hi s_lo s_hi := by
+  intro n ho hlt hL hD hal hsB hua halo hahi hslo hshi
+  by_cases ham : (riseStep n).1 ≤ a_mid
+  · exact h1 n ho hlt hL hD hal hsB hua halo ham hslo hshi
+  · exact h2 n ho hlt hL hD hal hsB hua (Nat.lt_of_not_ge ham) hahi hslo hshi
+
+theorem validBucketRect3_to_slice {N B L_lo L_cap : ℕ} {L_many : Bool}
+    {D_lo D_cap : ℕ} {D_many : Bool} {top : ℕ}
+    (hNB : N ≤ B) (htab : ValidTablesRange3 N B 0 N)
+    (hrect : ValidBucketRect3 N B L_lo L_cap L_many D_lo D_cap D_many 0 N 0 B) :
+    ValidBucketSlice3 N B L_lo L_cap L_many D_lo D_cap D_many 0 top := by
+  intro n hn_odd hn_lt hL_in hD_in _ _
+  by_contra hgt_B
+  have hgeB1 : B + 1 ≤ riseSum 3 n := Nat.lt_of_not_ge hgt_B
+  obtain ⟨ha1, hl1, _, hn1_odd, hn_eq, _⟩ := riseStep_algebra hn_odd
+  obtain ⟨hb1, _, _, _, _, _⟩ := riseStep_algebra hn1_odd
+  set a := (riseStep n).1
+  set l := fallExp n
+  set b := (riseStep (riseStep n).2).1
+  set s := a + b
+  set P := 2 * N + 128
+  set t := B + 1 - N
+  have ha_le_N : a ≤ N := by
+    have hpow_le : 2 ^ a ≤ n + 1 := Nat.le_of_dvd (by omega) ⟨(n + 1) / 2 ^ a, hn_eq⟩
+    have hpow_lt : 2 ^ a < 2 ^ (N + 1) := by rw [pow_succ]; omega
+    have := (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp hpow_lt; omega
+  set c_a := pureInvOdd (3 ^ a) P
+  have hca : (3 ^ a * c_a) % 2 ^ P = 1 := (pureInvOdd_spec (three_pow_odd a) P (by omega)).1
+  obtain ⟨hua_pos, hrs_vaN, hlargeS⟩ := htab a (by omega) ha_le_N ha_le_N
+  by_cases hal : N ≤ a + l
+  · have hn_va := r3_large_al hNB hn_odd hn_lt hgeB1 (by omega) (by omega) hal hca
+    rw [← hn_va] at hrs_vaN; exact hgt_B hrs_vaN
+  · have ha_lt_N : a < N := by omega
+    by_cases hs_big : B + 1 ≤ s
+    · have hnot_small_a : ¬ (a ≤ t + 1 ∧ 3 ^ a < 2 ^ (t + 1)) := by
+        rintro ⟨_, h3a⟩
+        rw [show t + 1 = B + 2 - N by omega] at h3a
+        have hrs2 := small_a_bound_r2' hNB ha1 ha_lt_N h3a hn_lt rfl
+        have hs_eq : riseSum 2 n = s := by change a + (b + 0) = a + b; omega
+        omega
+      obtain ⟨hn_cand, hborrow_s⟩ :=
+        r3_large_s hNB hn_odd hn_lt hgeB1 ha_lt_N (by omega) hs_big hca
+      have hrs_s := hlargeS ha_lt_N hnot_small_a l hl1 (by omega) hborrow_s
+      rw [← hn_cand] at hrs_s; exact hgt_B hrs_s
+    · exact hgt_B (hrect n hn_odd hn_lt hL_in hD_in (Nat.lt_of_not_ge hal)
+        (Nat.le_of_not_lt hs_big) hua_pos (by omega) ha_le_N (by omega) (Nat.le_of_not_lt hs_big))
+
+def checkR3Rect16 (N B L_lo L_cap : ℕ) (L_many : Bool)
+    (D_lo D_cap : ℕ) (D_many : Bool) (a_lo a_hi s_lo s_hi bsh : ℕ) : Bool :=
+  Nat.ble 8 N && Nat.ble N B && Nat.ble 1 L_lo && Nat.ble L_lo N && Nat.ble 1 D_lo &&
+  Nat.ble 2 bsh && Nat.ble a_lo a_hi && Nat.ble s_lo s_hi &&
+  bindB (Nat.sub (Nat.add B 1) N) fun t =>
+  bindB (Nat.add (Nat.mul 2 N) 128) fun P =>
+  Nat.ble B P && Nat.ble (Nat.add t D_lo) 128 &&
+  bindB (Nat.add B 64) fun ctzFuel =>
+  bindB (Nat.sub N L_lo) fun start =>
+  bindB (Nat.add (Nat.add L_lo D_lo) t) fun width =>
+  Nat.ble width 33 &&
+  bindB (Nat.shiftRight (Nat.add width 4) 2) fun numPasses =>
+  Nat.ble 2 width &&
+  bindB (Nat.sub (Nat.shiftLeft 1 P) 1) fun maskP =>
+  bindB (Nat.shiftLeft 1 N) fun twoN =>
+  bindB (Nat.sub twoN 1) fun maskN =>
+  bindB (Nat.shiftLeft 1 width) fun W =>
+  bindB (Nat.sub W 1) fun maskW =>
+  bindB (Nat.add W 2) fun topW =>
+  bindB (Nat.shiftLeft 1 (Nat.add t 2)) fun twoPowT2 =>
+  bindB (invPow3Oracle a_hi P) fun ca =>
+  bindB (powModAux maskP 24 3 a_hi 1) fun pow3A =>
+  bindB (invPow3Oracle s_hi P) fun cs =>
+  bindB (powModAux maskP 24 3 s_hi 1) fun pow3S =>
+    Nat.beq (Nat.land (Nat.mul pow3A ca) maskP) 1 &&
+    Nat.beq (Nat.land (Nat.mul pow3S cs) maskP) 1 &&
+    match buildTablesOnlyR3 N (Nat.add t 2) twoPowT2 maskP maskN (Nat.sub a_hi a_lo) a_hi ca [] [] with
+    | (rowsA, _) =>
+    match buildTablesOnlyR3 N (Nat.add t 2) twoPowT2 maskP maskN (Nat.sub s_hi s_lo) s_hi cs [] [] with
+    | (_, rowsS) =>
+      bindB (genMaskLOuter16 N start W maskW L_lo L_cap L_many 0 topW bsh rowsA 0) fun maskL =>
+      match genFiltROuter16 N t twoN maskN start W maskW D_lo D_cap D_many 0 topW bsh maskL rowsS 0 [] with
+      | (maskR, rawR) =>
+        bindB maskR fun maskR_forced =>
+        withForcedL (radixPassesFast EntryL.key numPasses 0
+          (genFiltLOuter16 N start W maskW L_lo L_cap L_many 0 topW bsh maskR_forced rowsA [])) fun sL =>
+        withForcedR (radixPassesFast EntryR.key numPasses 0 rawR) fun sR =>
+          isSortedL sL && isSortedR sR &&
+          twoPtrScanStrict ctzFuel B maskN twoN sL sR
+
+theorem checkR3Rect16_sound {N B L_lo L_cap : ℕ} {L_many : Bool}
+    {D_lo D_cap : ℕ} {D_many : Bool} {a_lo a_hi s_lo s_hi bsh : ℕ}
+    (h : checkR3Rect16 N B L_lo L_cap L_many D_lo D_cap D_many a_lo a_hi s_lo s_hi bsh = true) :
+    ValidBucketRect3 N B L_lo L_cap L_many D_lo D_cap D_many a_lo a_hi s_lo s_hi := by
+  dsimp only [checkR3Rect16] at h
+  obtain ⟨hb0, h⟩ := Bool.and_eq_true_iff.mp h
+  obtain ⟨hb0, hs_le⟩ := Bool.and_eq_true_iff.mp hb0
+  obtain ⟨hb0, ha_le⟩ := Bool.and_eq_true_iff.mp hb0
+  obtain ⟨hb1, hbsh2⟩ := Bool.and_eq_true_iff.mp hb0
+  obtain ⟨hb1, hD1⟩ := Bool.and_eq_true_iff.mp hb1
+  obtain ⟨hb1, hLN⟩ := Bool.and_eq_true_iff.mp hb1
+  obtain ⟨hb1, hL1⟩ := Bool.and_eq_true_iff.mp hb1
+  obtain ⟨h8N, hNB⟩ := Bool.and_eq_true_iff.mp hb1
+  have h8N' : 8 ≤ N := Nat.le_of_ble_eq_true h8N
+  have hNB' : N ≤ B := Nat.le_of_ble_eq_true hNB
+  have hL1' : 1 ≤ L_lo := Nat.le_of_ble_eq_true hL1
+  have hLN' : L_lo ≤ N := Nat.le_of_ble_eq_true hLN
+  have hD1' : 1 ≤ D_lo := Nat.le_of_ble_eq_true hD1
+  have hbsh2' : 2 ≤ bsh := Nat.le_of_ble_eq_true hbsh2
+  have ha_le' : a_lo ≤ a_hi := Nat.le_of_ble_eq_true ha_le
+  have hs_le' : s_lo ≤ s_hi := Nat.le_of_ble_eq_true hs_le
+  obtain ⟨t, ht_def, h⟩ := bindB_true_iff.mp h
+  obtain ⟨P, hP_def, h⟩ := bindB_true_iff.mp h
+  obtain ⟨hbP, h⟩ := Bool.and_eq_true_iff.mp h
+  obtain ⟨hBP, htD128⟩ := Bool.and_eq_true_iff.mp hbP
+  have hBP' : B ≤ P := Nat.le_of_ble_eq_true hBP
+  have htD128' : t + D_lo ≤ 128 := by have := Nat.le_of_ble_eq_true htD128; rwa [nat_add_eq] at this
+  obtain ⟨ctzFuel, _, h⟩ := bindB_true_iff.mp h
+  obtain ⟨start, hstart_def, h⟩ := bindB_true_iff.mp h
+  obtain ⟨width, hwidth_def, h⟩ := bindB_true_iff.mp h
+  obtain ⟨hw33, h⟩ := Bool.and_eq_true_iff.mp h
+  have hw33' : width ≤ 33 := Nat.le_of_ble_eq_true hw33
+  obtain ⟨numPasses, _, h⟩ := bindB_true_iff.mp h
+  obtain ⟨hw2, h⟩ := Bool.and_eq_true_iff.mp h
+  have hw2' : 2 ≤ width := Nat.le_of_ble_eq_true hw2
+  obtain ⟨maskP, hmaskP_def, h⟩ := bindB_true_iff.mp h
+  obtain ⟨twoN, htwoN_def, h⟩ := bindB_true_iff.mp h
+  obtain ⟨maskN, hmaskN_def, h⟩ := bindB_true_iff.mp h
+  obtain ⟨W, hW_def, h⟩ := bindB_true_iff.mp h
+  obtain ⟨maskW, hmaskW_def, h⟩ := bindB_true_iff.mp h
+  obtain ⟨topW, htopW_def, h⟩ := bindB_true_iff.mp h
+  obtain ⟨twoPowT2, htwoPowT2_def, h⟩ := bindB_true_iff.mp h
+  obtain ⟨ca, _, h⟩ := bindB_true_iff.mp h
+  obtain ⟨pow3A, hpow3A_def, h⟩ := bindB_true_iff.mp h
+  obtain ⟨cs, _, h⟩ := bindB_true_iff.mp h
+  obtain ⟨pow3S, hpow3S_def, h⟩ := bindB_true_iff.mp h
+  obtain ⟨hinvAS_beq, h⟩ := Bool.and_eq_true_iff.mp h
+  obtain ⟨hinvA_beq, hinvS_beq⟩ := Bool.and_eq_true_iff.mp hinvAS_beq
+  have ht_eq : t = B + 1 - N := by rw [ht_def, nat_sub_eq, nat_add_eq]
+  have hP_eq : P = 2 * N + 128 := by rw [hP_def, nat_add_eq, nat_mul_eq]
+  have hstart_eq : start = N - L_lo := by rw [hstart_def, nat_sub_eq]
+  have hwidth_eq : width = L_lo + D_lo + t := by rw [hwidth_def, nat_add_eq, nat_add_eq]
+  have htwoN_eq : twoN = 2 ^ N := by rw [htwoN_def, nat_shl_eq, Nat.shiftLeft_eq, one_mul]
+  have hmaskN_eq : maskN = Nat.sub (Nat.shiftLeft 1 N) 1 := by rw [hmaskN_def, htwoN_def]
+  have hW_eq : W = 2 ^ width := by rw [hW_def, nat_shl_eq, Nat.shiftLeft_eq, one_mul]
+  have hmaskW_eq : maskW = Nat.sub (Nat.shiftLeft 1 width) 1 := by rw [hmaskW_def, hW_def]
+  have htopW_eq : topW = W + 2 := by rw [htopW_def, nat_add_eq]
+  have htwoPowT2_eq : twoPowT2 = 2 ^ (t + 2) := by
+    rw [htwoPowT2_def, nat_shl_eq, Nat.shiftLeft_eq, one_mul, nat_add_eq]
+  have hSW_eq : start + width = N + D_lo + t := by omega
+  have hSW_le_P : start + width ≤ P := by omega
+  have hN_le_SW : N ≤ start + width := by omega
+  rw [hpow3A_def] at hinvA_beq
+  rw [hpow3S_def] at hinvS_beq
+  have hinvA := powModAux_inv_cert hmaskP_def hinvA_beq
+  have hinvS := powModAux_inv_cert hmaskP_def hinvS_beq
+  have hspecA := buildTablesOnlyR3_sub_spec (N := N) (P := P) (t := t)
+    (sMaxPow := Nat.add t 2) (twoPowT2 := twoPowT2) (maskP := maskP) (maskN := maskN)
+    (by omega) htwoPowT2_eq hmaskP_def hmaskN_eq (Nat.sub a_hi a_lo) a_hi ca [] []
+    (by rw [nat_sub_eq]; omega) hinvA
+  have hspecS := buildTablesOnlyR3_sub_spec (N := N) (P := P) (t := t)
+    (sMaxPow := Nat.add t 2) (twoPowT2 := twoPowT2) (maskP := maskP) (maskN := maskN)
+    (by omega) htwoPowT2_eq hmaskP_def hmaskN_eq (Nat.sub s_hi s_lo) s_hi cs [] []
+    (by rw [nat_sub_eq]; omega) hinvS
+  dsimp only at hspecA hspecS
+  rcases hbtA : buildTablesOnlyR3 N (Nat.add t 2) twoPowT2 maskP maskN (Nat.sub a_hi a_lo) a_hi ca [] []
+    with ⟨rowsA, _⟩
+  rcases hbtS : buildTablesOnlyR3 N (Nat.add t 2) twoPowT2 maskP maskN (Nat.sub s_hi s_lo) s_hi cs [] []
+    with ⟨_, rowsS⟩
+  rw [hbtA] at h hspecA
+  rw [hbtS] at h hspecS
+  simp only [bindB_eq] at h
+  set maskL := genMaskLOuter16 N start W maskW L_lo L_cap L_many 0 topW bsh rowsA 0
+  rcases hfiltR : genFiltROuter16 N t twoN maskN start W maskW D_lo D_cap D_many 0 topW bsh maskL rowsS 0 []
+    with ⟨maskR, rawR⟩
+  rw [hfiltR] at h
+  simp only [withForcedL_eq, withForcedR_eq, radixPassesFast_eq, twoPtrScanStrict_eq] at h
+  obtain ⟨hsortLR, hscan⟩ := Bool.and_eq_true_iff.mp h
+  obtain ⟨hsortL, hsortR⟩ := Bool.and_eq_true_iff.mp hsortLR
+  intro n hn_odd hn_lt hL_in hD_in hal_lt_N hs_le_B hua_pos0 ha_lo ha_hi hs_lo hs_hi
+  by_contra hgt_B
+  have hgeB1 : B + 1 ≤ riseSum 3 n := Nat.lt_of_not_ge hgt_B
+  obtain ⟨ha1, hl1, _, hn1_odd, _, _⟩ := riseStep_algebra hn_odd
+  obtain ⟨hb1, hd1, _, hn2_odd, _, _⟩ := riseStep_algebra hn1_odd
+  obtain ⟨hg1, _, _, _, _, _⟩ := riseStep_algebra hn2_odd
+  set a := (riseStep n).1
+  set l := fallExp n
+  set b := (riseStep (riseStep n).2).1
+  set d := fallExp (riseStep n).2
+  set g := (riseStep (riseStep (riseStep n).2).2).1
+  set s := a + b
+  have ha_lt_N : a < N := by omega
+  have hua_pos : 1 ≤ (2 ^ a * pureInvOdd (3 ^ a) P) % 2 ^ P := by
+    rw [← hP_eq] at hua_pos0; exact hua_pos0
+  by_cases h3s_small : 3 ^ s < 2 ^ (t + 2)
+  · rw [show t + 2 = B + 3 - N by omega] at h3s_small
+    exact hgt_B (small_s_bound_r3 hNB' hn_odd hn_lt ha_lt_N h3s_small)
+  · have h3s_ge : 2 ^ (t + 2) ≤ 3 ^ s := Nat.le_of_not_lt h3s_small
+    set c_a := pureInvOdd (3 ^ a) P
+    have hca : (3 ^ a * c_a) % 2 ^ P = 1 := (pureInvOdd_spec (three_pow_odd a) P (by omega)).1
+    have hrowA_mem : ⟨a, (2 ^ a * c_a) % 2 ^ P - 1, (2 ^ a * c_a) % 2 ^ P,
+        ((2 ^ a * c_a) % 2 ^ P - 1) % 2 ^ N, ((2 ^ a * c_a) % 2 ^ P) % 2 ^ N⟩ ∈ rowsA :=
+      (hspecA a ha1 (by rw [nat_sub_eq]; omega) ha_hi).2 ha_lt_N hua_pos
+    set c_s := pureInvOdd (3 ^ s) P
+    have hrowS_in : ⟨s, (2 ^ s * c_s) % 2 ^ P, ((2 ^ s * c_s) % 2 ^ P) % 2 ^ N⟩ ∈ rowsS :=
+      (hspecS s (by omega) (by rw [nat_sub_eq]; omega) hs_hi).1 (by omega) h3s_ge
+    have hcs : (3 ^ s * c_s) % 2 ^ P = 1 := (pureInvOdd_spec (three_pow_odd s) P (by omega)).1
+    have hl_lo : L_lo ≤ l := hL_in.1
+    have hd_lo : D_lo ≤ d := hD_in.1
+    have hrs_eq : riseSum 3 n = a + b + g := by change a + (b + (g + 0)) = a + b + g; omega
+    have hcong := r3_extract_cong hn_odd (M := start + l + width) (by omega) (by omega)
+      hca hcs hua_pos
+    obtain ⟨hn_cand, hborrow4⟩ := window_borrow_r3 hn_lt (by omega) hcong
+    rw [← hW_eq] at hborrow4
+    set ua := (2 ^ a * c_a) % 2 ^ P
+    set va := ua - 1
+    set us := (2 ^ s * c_s) % 2 ^ P
+    set keyL := ((va / 2 ^ (start + l)) % W + W - (ua / 2 ^ start) % W) % W
+    set keyR := (((2 ^ d * us) / 2 ^ start) % W + W - (us / 2 ^ start) % W) % W
+    have hW4 : 4 ≤ W := by
+      rw [hW_eq]; calc 4 = 2 ^ 2 := rfl
+        _ ≤ 2 ^ width := Nat.pow_le_pow_right (by decide) hw2'
+    obtain ⟨htL_cases, htR_cases, hle1, hle2⟩ :=
+      emit_keys_cover hW4 (Nat.mod_lt _ (by omega)) (Nat.mod_lt _ (by omega)) hborrow4
+    set tL := targetKeyL W keyL keyR
+    set tR := targetKeyR W keyL keyR
+    have hp_lo : 0 ≤ tL := Nat.zero_le tL
+    have hp_hi : tL < topW := by
+      rw [htopW_eq]; exact targetKeyL_lt_of_lt (Nat.mod_lt _ (by omega))
+    have hbitL : hasBitGMP maskL (Nat.shiftRight (Nat.sub tL 0) bsh) = true :=
+      @genMaskLOuter16_mem N start width W maskW L_lo L_cap L_many 0 topW bsh tL l
+        ⟨a, va, ua, va % 2 ^ N, ua % 2 ^ N⟩ hw33' hW_eq hmaskW_eq
+        hal_lt_N hL_in ⟨htL_cases, hp_lo, hp_hi⟩ rowsA 0 hrowA_mem
+    have hR_res :=
+      @genFiltROuter16_mem N P t start width twoN maskN W maskW D_lo D_cap D_many
+        0 topW bsh maskL tL tR d c_s ⟨s, us, us % 2 ^ N⟩
+        hw33' hbsh2' htwoN_eq hmaskN_eq hW_eq hmaskW_eq hSW_eq hSW_le_P hN_le_SW
+        rfl rfl hD_in hp_lo hp_hi hle1 hle2 hbitL htR_cases rowsS 0 [] hrowS_in
+    dsimp only at hR_res
+    rw [hfiltR] at hR_res
+    obtain ⟨hbitR, heR_raw⟩ := hR_res
+    have heL_raw : ⟨tL, a, l, va % 2 ^ N, ua % 2 ^ N⟩ ∈
+        genFiltLOuter16 N start W maskW L_lo L_cap L_many 0 topW bsh maskR rowsA [] :=
+      @genFiltLOuter16_mem N start width W maskW L_lo L_cap L_many 0 topW bsh maskR tL l
+        ⟨a, va, ua, va % 2 ^ N, ua % 2 ^ N⟩ hw33' hW_eq hmaskW_eq hbitR
+        hal_lt_N hL_in ⟨htL_cases, hp_lo, hp_hi⟩ rowsA [] hrowA_mem
+    have heL_sorted := mem_radixPasses EntryL.key numPasses 0 _ heL_raw
+    have heR_sorted := mem_radixPasses EntryR.key numPasses 0 _ heR_raw
+    have hrep_cand := twoPtrScan_sound
+      (eL := ⟨tL, a, l, va % 2 ^ N, ua % 2 ^ N⟩)
+      (eR := ⟨tR, s, (us % 2 ^ N + 2 ^ N - (2 ^ d * (us % 2 ^ N)) % 2 ^ N) % 2 ^ N⟩)
+      hle1 hle2 (Nat.add_le_add_left hb1 a)
+      hsortL hsortR hscan heL_sorted heR_sorted
+    dsimp only at hrep_cand
+    have hcand_eq : Nat.land (Nat.add (va % 2 ^ N)
+        (Nat.shiftLeft (Nat.sub (Nat.add
+          ((us % 2 ^ N + 2 ^ N - (2 ^ d * (us % 2 ^ N)) % 2 ^ N) % 2 ^ N) twoN)
+          (ua % 2 ^ N)) l)) maskN = n := by
+      rw [hmaskN_eq, land_mask_eq_mod, htwoN_eq, nat_add_eq, nat_shl_eq, Nat.shiftLeft_eq,
+        mul_comm _ (2 ^ l), nat_sub_eq, nat_add_eq]
+      exact hn_cand.symm
+    rw [hcand_eq] at hrep_cand
+    exact hgt_B (fastReplay_sound ctzFuel 3 B n hrep_cand)
+
 end Collatz.RiseCapsFastR3
