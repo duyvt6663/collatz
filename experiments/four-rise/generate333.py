@@ -65,8 +65,15 @@ def band(w):
     for i,(start,stop) in enumerate(spans):
         module = name+f"Part{i+1:02d}"
         parts.append(module)
+        # The first rows of wide bands have more live candidates per query.
+        # Split these reductions more finely to limit peak memory.
+        budget = 5100
+        if w>=16 and i==0:
+            budget = 2400
+        elif w>=32:
+            budget = 3200
         save(module,[name],ns,
-             f"gridPart table {N} {B} {r} {w} from {start} to {stop} budget 5100 as part{i+1}")
+             f"gridPart table {N} {B} {r} {w} from {start} to {stop} budget {budget} as part{i+1}")
     lines = ["  have h := part1"] + [f"  have h := h.append part{i+1}" for i in range(1,len(parts))]
     lines.append("  exact h")
     join = "\n".join(lines)

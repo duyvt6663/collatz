@@ -84,12 +84,12 @@ theorem noMCyclesUpTo_43 : NoMCyclesUpTo 43 :=
     (combined localCaps_valid) (by decide +kernel)
 
 /-- Only verification below 2^71 is assumed. -/
-theorem noMCyclesUpTo_106 (hV : VerifiedBelow (2^71)) : NoMCyclesUpTo 106 :=
-  noMCyclesUpTo_of_verified_gen 71 1 (10^32) 106 [74,75,81,190] fareyRows
+theorem noMCyclesUpTo_108 (hV : VerifiedBelow (2^71)) : NoMCyclesUpTo 108 :=
+  noMCyclesUpTo_of_verified_gen 71 1 (10^32) 108 [74,94,122] fareyRows
     (pairs ++ discharged) (by decide) hV (by simpa using height_slack_71_le)
     (combined discharged_valid) (by decide +kernel)
 
 #print axioms noMCyclesUpTo_43
-#print axioms noMCyclesUpTo_106
+#print axioms noMCyclesUpTo_108
 
 end Collatz.MCycles.FourRiseBridge

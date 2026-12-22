@@ -10,16 +10,16 @@ GRID = {74: 89, 78: 91, 125: 144, 203: 223, 333: 354, 532: 554, 852: 879}
 HERE = Path(__file__).resolve().parent
 
 
-def runs(x: int) -> tuple[int, ...]:
+def runs(x: int, blocks: int = 4) -> tuple[int, ...]:
     """Direct shortcut iteration, separate from the inverse search."""
     out = []
-    for i in range(4):
+    for i in range(blocks):
         a = 0
         while x % 2:
             x = (3 * x + 1) // 2
             a += 1
         out.append(a)
-        if i == 3:
+        if i == blocks-1:
             break
         d = 0
         while x % 2 == 0:
@@ -27,6 +27,26 @@ def runs(x: int) -> tuple[int, ...]:
             d += 1
         out.append(d)
     return tuple(out)
+
+
+def check_six() -> None:
+    """Reconstruct the long-prefix classes and iterate every lift directly."""
+    assert sum(runs(245444180127)[::2]) == 51
+    assert sum(runs(28803820609710675932523601546820190207, 2)[::2]) == 130
+    n = 1 << 29
+    candidates = list(range((1 << 19) - 1, n, 1 << 19))
+    for a in range(1, 19):
+        u = pow(3, -a, n) << a
+        candidates.append((u-1) % n)
+        for ell in range(1, 29-a):
+            period = min(1 << (19+ell), n)
+            first = (u*(1-(1 << ell))-1) % period
+            candidates.extend(range(first, n, period))
+    assert len(candidates) == 19609
+    assert all(x % 2 and 0 < x < n for x in candidates)
+    peak = max(sum(runs(x, 6)[::2]) for x in candidates)
+    assert peak == 49
+    print(f"Six rises, {len(candidates)} exceptional replays, largest score {peak}.")
 
 
 def sizes(n: int, b: int) -> tuple[int, int, int]:
@@ -137,13 +157,16 @@ def main(filename: str, dyadic: bool) -> None:
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--prefix333"]:
+    if sys.argv[1:] in (["--prefix333"], ["--six"]):
         if not __debug__:
             raise SystemExit("Run with assertions enabled.")
-        check_prefix333()
+        if sys.argv[1] == "--six":
+            check_six()
+        else:
+            check_prefix333()
     elif len(sys.argv) == 2:
         main(sys.argv[1], False)
     elif len(sys.argv) == 3 and sys.argv[1] == "--dyadic":
         main(sys.argv[2], True)
     else:
-        raise SystemExit("Usage: python3 audit.py --prefix333 or audit.py [--dyadic] FILE")
+        raise SystemExit("Usage: python3 audit.py [--prefix333 | --six] or audit.py [--dyadic] FILE")

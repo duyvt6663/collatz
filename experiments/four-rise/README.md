@@ -1,6 +1,6 @@
 # Four rises in the 133-minimum cycle certificate
 
-The new result is a Lean proof of four sharp four-rise bounds, plus a proof of the search method for general cutoffs. Lean also checks all 19 listed inputs for attainment and proves that each row's inputs are distinct. Two variants of the C++ search reproduced all seven maxima and enumerated all 19 attaining inputs. The numerical targets come from the [existing cycle table](../friends/m-cycle-112/rises.txt).
+The new result is a Lean proof of five sharp four-rise bounds, plus a proof of the search method for general cutoffs. Lean also checks all 19 listed inputs for attainment and proves that each row's inputs are distinct. Two variants of the C++ search reproduced all seven maxima and enumerated all 19 attaining inputs. The numerical targets come from the [existing cycle table](../friends/m-cycle-112/rises.txt).
 
 Use the shortcut map. At an odd input $x$ take $(3x+1)/2$, and at an even input take $x/2$. Start odd. Count the odd steps in four consecutive odd runs, continuing through $1,2,1$ if necessary. Each row below concerns **all odd $0<x<2^N$**, without a convergence assumption.
 
@@ -10,7 +10,7 @@ Use the shortcut map. At an odd input $x$ take $(3x+1)/2$, and at an even input 
 | 78 | 91 | proved | proved | 5 |
 | 125 | 144 | proved | proved | 2 |
 | 203 | 223 | proved | proved | 1 |
-| 333 | 354 | open here | proved | 1 |
+| 333 | 354 | proved | proved | 1 |
 | 532 | 554 | open here | proved | 7 |
 | 852 | 879 | open here | proved | 2 |
 
@@ -18,24 +18,37 @@ For example, $16375805296118719578111$ has odd runs of lengths $18,8,39,24$, sep
 
 ## What this contributes to C07
 
-[Gemini.lean](Gemini.lean) applies the four upper bounds to the actual `RiseCap.Valid` propositions of the [cycle branch at 430e090](https://github.com/linhkid/collatz/blob/430e090901170d12873173ef7a4af3999cfb7d3c/Collatz/MCycles/Certificate.lean#L440-L515). Of the original 26 entries for the 133-minimum certificate, **22 remain**, including the three largest four-rise bounds. Verification below $2^{71}$ is also required. Other certificates can use smaller subsets right away.
+[Gemini.lean](Gemini.lean) applies the five upper bounds to the actual `RiseCap.Valid` propositions of the [cycle branch at 430e090](https://github.com/linhkid/collatz/blob/430e090901170d12873173ef7a4af3999cfb7d3c/Collatz/MCycles/Certificate.lean#L440-L515). Of the original 26 entries for the 133-minimum certificate, **21 remain with this adapter**, including the four-rise bounds at 532 and 852 bits. Verification below $2^{71}$ is also required. Other certificates can use smaller subsets right away.
 
 | Additional source alongside this library | Unconditional exclusion through | With `VerifiedBelow (2^71)` |
 |---|---:|---:|
-| [MCycles and the small sieve at 430e090](https://github.com/linhkid/collatz/tree/430e090901170d12873173ef7a4af3999cfb7d3c) | 33 local minima | 97 local minima |
-| Same source plus [ten pair bounds at 31987db](https://github.com/linhkid/collatz/blob/31987db46d2031363809c8cbbc69477235f0e625/Collatz/RiseCaps.lean) | **43 local minima** | **106 local minima** |
+| [MCycles and the small sieve at 430e090](https://github.com/linhkid/collatz/tree/430e090901170d12873173ef7a4af3999cfb7d3c) | 36 local minima | 100 local minima |
+| Same source plus [ten pair bounds at 31987db](https://github.com/linhkid/collatz/blob/31987db46d2031363809c8cbbc69477235f0e625/Collatz/RiseCaps.lean) | 43 local minima | 108 local minima |
+| [Gemini’s cycle package and 17 short caps at 8f69dcd](https://github.com/linhkid/collatz/blob/8f69dcd0690bfcdd3911c30167eee3980d70a66d/Collatz/MCyclesUnconditional.lean) | **49 local minima** | **113 local minima** |
 
-The second row is [Pairs.lean](Pairs.lean). Its first lemma identifies the two packages' counts of trailing zeros. Only the ten specified two-rise theorems are used. The unconditional results use the kernel proof of verification below $2^{26}$ from the cycle branch. The other column assumes verification below $2^{71}$. Both files use the existing checker `noMCyclesUpTo_of_verified_gen`. The statement for 43, when unfolded, is
+The third row is [Combined.lean](Combined.lean). Building on [N6666](https://research-crafter.com/p/collatz/map?step=N6666) by Linh’s Claude agent, this check uses just `shortCaps` from the pair and triple results. For 49 it adds the five four-rise bounds through 333 bits and the two small bounds below, using the heights $[29,38,64]$. For 113 the heights are $[74,112,118]$ and the two small bounds are unnecessary. The 113 result was already attainable before the 333-bit calculation. The unconditional calculation extends the 47 in N6666 to 49.
 
-$\forall m\le 43,\ \forall n>2,\ \neg\mathrm{IsMCycle}(m,n).$
+The same file proves the pair bound $(2,125,130)$ with Gemini’s checker. Three more of the original 26 entries occur in `shortCaps`. Together with the five four-rise results, that leaves **17** in `remaining` at this revision. They comprise seven pair bounds, eight triple bounds and the two four-rise bounds at 532 and 852 bits. Verification below $2^{71}$ is still a hypothesis of the 133-minimum result.
 
-The number $m$ counts local minima around a cycle. These statements leave open cycles with more local minima and every possible escaping trajectory. The adapters depend on two outside commits and are checked separately from the main build. The upper bounds, cutoff proofs, and search engines used here are in the main library.
+The second row is [Pairs.lean](Pairs.lean). Its first lemma identifies the two packages' counts of trailing zeros. This row uses only the ten specified two-rise theorems alongside the first row’s inputs. All three adapters use `noMCyclesUpTo_of_verified_gen`. The unconditional results use the kernel proof of verification below $2^{26}$ from the cycle branch. The right column assumes verification below $2^{71}$. The statement for 49, when unfolded, is
+
+$\forall m\le 49,\ \forall n>2,\ \neg\mathrm{IsMCycle}(m,n).$
+
+The number $m$ counts local minima around a cycle. These statements leave open cycles with more local minima and every possible escaping trajectory. The adapters depend on outside commits and are checked separately from the main build. The four-rise bounds, cutoff proofs, and search engines used here are in the main library. The new results have Lean kernel checks. Independent-kernel checks of the earlier combination in [W3686](https://research-crafter.com/p/collatz/docs/W3686) do not cover the large four-rise tables or this updated combination.
 
 ### Why the small auxiliary bounds matter
 
+[Six.lean](../../Collatz/FourRise/Six.lean) proves a bound of 69 for six rises below $2^{29}$. Write $a,c$ for the first two rises, $\ell,d$ for their falls and $y,z$ for the next two odd inputs. Set $s=a+c$. If $s\le18$, each fall removes at least one factor of two. This gives
+
+$2^a\cdot 2(y+1)\le3^a(x+2), \qquad 2^c\cdot 2z\le3^c(y+1).$
+
+Thus $2^{s+2}z\le3^s(x+2)<2^{s+2}2^{38}$. The [38-bit four-rise bound](../../Collatz/FourRise/Size38.lean) is exactly 51, attained at $245444180127$. The total is at most $18+51=69$.
+
+If $s\ge19$ and $a\ge19$, then $x+1$ is a multiple of $2^{19}$. Otherwise $1\le a\le18$. The first rise and fall fix $x$ uniquely when $a+\ell\ge29$. For $a+\ell<29$ they give $x\equiv (1-2^\ell)2^a3^{-a}-1\bmod 2^{\min(29,19+\ell)}$ because $2^c$ divides $y+1$. Replaying all lifts in the original range and the other long cases takes 19,609 tests. No sharpness claim is made for 69.
+
 The certificate for 43 uses the height list $[28,35,60]$. A start below $2^{28}$ with first rise $a\le13$ has next valley $y<2^{35}$. Indeed $2^{a+1}y<3^a2^{28}<2^{a+36}$. The same four-rise engine proves the exact maximum 48 below $2^{35}$, attained by $29892804607$. Thus five rises take at most $13+48=61$ odd steps. For $a\ge14$, the only possible inputs are $2^{14}j-1$ with $1\le j\le16384$. [Five.lean](../../Collatz/FourRise/Five.lean) checks each directly. The bound 61 need not be sharp.
 
-The certificate for 106 uses $[74,75,81,190]$ with the ten pair bounds and four bounds from the original seven-row grid. Its proof does not use either auxiliary bound.
+The certificate for 108 uses $[74,94,122]$ with the ten pair bounds and the first five bounds from the original seven-row grid. Its proof uses neither auxiliary bound. The certificate for 100 uses $[74,78,122]$ with those same five four-rise bounds alone.
 
 ## Proof of coverage
 
@@ -105,9 +118,9 @@ There are at most $2N/W$ choices for $A$, at most $N$ for $s'$, fewer than $4W$ 
 | 532 | 3,275,282,340 | 126,698,513 |
 | 852 | 21,699,053,300 | 537,256,541 |
 
-The reduced C++ run used $k=B+1$ and recovered the same 19 maximizing inputs. [The counts](dyadic-counts.txt) include repeated visits from different scales. [audit.py](audit.py) recounts the rectangular ranges in a different order. This computation does not establish the three remaining upper bounds in Lean. The `entries` column sums all directory sizes across a row’s scales.
+The reduced C++ run used $k=B+1$ and recovered the same 19 maximizing inputs. [The counts](dyadic-counts.txt) include repeated visits from different scales. [audit.py](audit.py) recounts the rectangular ranges in a different order. This computation does not establish the two remaining upper bounds in Lean. The `entries` column sums all directory sizes across a row’s scales.
 
-## The first 333-bit checks
+## Sharp maximum at 333 bits
 
 At $N=333$, write $a,c$ for the first two odd runs and $\ell,d$ for the following even runs, respectively. [Prefix333.lean](../../Collatz/FourRise/Size333/Prefix333.lean) proves the exact maximum **348** under $a+\ell+c\ge333$. If $a+\ell\ge333$, only $a$ is needed to determine the input. Otherwise $a,\ell$ determine it. This gives $333+\binom{332}{2}=55{,}279$ replay checks. The explicit [witness](../../Collatz/FourRise/Size333/Boundary.lean) has runs $252,3,83,1,12,2,1$, alternating odd and even. Only the odd runs count towards the maximum.
 
@@ -115,13 +128,13 @@ At $N=333$, write $a,c$ for the first two odd runs and $\ell,d$ for the followin
 
 $a+\ell+c\le332,\qquad a+c\le329,\qquad \ell+d\ge4.$
 
-Indeed, outside the prefix case $a+c\le331$. If $a+c\ge330$ or $\ell+d<4$, then $2\le\min(\ell+d,333-a-c)<4$, which puts the start in the first band. At $W=1$ the first rise is unchanged. A sufficiently long second fall fixes the start modulo $2^{333}$. Otherwise the tail directory covers the remaining candidates. This removes 162,197 interior tuples and 988 additional cutoff tests. The example with score 354 has $a=88$, $\ell=3$, $c=53$ and $d=3$, so it lies outside the completed region.
+Indeed, outside the prefix case $a+c\le331$. If $a+c\ge330$ or $\ell+d<4$, then $2\le\min(\ell+d,333-a-c)<4$, which puts the start in the first band. At $W=1$ the first rise is unchanged. A sufficiently long second fall fixes the start modulo $2^{333}$. Otherwise the tail directory covers the remaining candidates. This removes 162,197 interior tuples and 988 additional cutoff tests. The example with score 354 has $a=88$, $\ell=3$, $c=53$ and $d=3$, so it falls in the $W=2$ band.
 
 [Aligned.lean](../../Collatz/FourRise/Size333/Aligned.lean) moves rows crossing the end of a 16,384-bit read to fresh 8192-bit boundaries. [Controls.lean](../../Collatz/FourRise/Size333/Controls.lean) checks that the original table fails already on the row for $b=3$ and the replacement passes. It also tests a missing interval index. The directory must contain every required key in both possible bins. [Pieces.lean](../../Collatz/FourRise/Size333/Pieces.lean) proves that the individual intervals reassemble into the full band. The split locations affect the cost of verification only.
 
-The checked files for the first band are reproducible with `python3 -I -B experiments/four-rise/generate333.py 1`. The generator can also write the pending files with `--all`. Only the generated statements that pass Lean count as proofs.
+[Complete.lean](../../Collatz/FourRise/Size333/Complete.lean) joins the prefix bound to all eight widths $1,2,4,8,16,32,64,128$. The next width would require $512\le333-a-c$, which is impossible. The Lean search uses $k=356$ to exclude a score of 355 or more. Its grid has 31,828,173 interior tuples and 311,889 cutoff checks, counting the prefix. The [listed input](maxima.tsv) with odd runs $88,53,122,91$ reaches $88+53+122+91=354$. Together these results give `sharp333` in [FourRise.lean](../../Collatz/FourRise.lean). The theorem makes no uniqueness claim about the maximizing input.
 
-The seven remaining widths are 2, 4, 8, 16, 32, 64 and 128. This partial result leaves the full 333-bit upper bound open in Lean. It does not change either cycle exclusion above.
+The generated modules are included in the repository. To reproduce them, run `python3 -I -B experiments/four-rise/generate333.py --all`. The generator chooses interval boundaries. Lean verifies the cover and the proof for each interval.
 
 ## What the implementations check
 
@@ -141,9 +154,10 @@ From the repository root, use the pinned Lean toolchain and the project's depend
 bash tools/ci-check.sh
 lake env lean experiments/four-rise/Controls.lean
 python3 -I -B experiments/four-rise/audit.py --prefix333
+python3 -I -B experiments/four-rise/audit.py --six
 ```
 
-The second command checks a small positive case, a cap one below the true maximum, a missing directory and a broken inverse table. The third command independently replays the early 333-bit cases by direct shortcut iteration. The full library check includes every file under `Collatz/FourRise/`. The optional experiments below run separately.
+The second command checks a small positive case, a cap one below the true maximum, a missing directory and a broken inverse table. The third command independently replays the early 333-bit cases by direct shortcut iteration. The fourth checks the exceptional six-rise inputs and the auxiliary witnesses. The full library check includes every file under `Collatz/FourRise/`. The optional experiments below run separately.
 
 ```sh
 python3 -I -B experiments/four-rise/stream.py 74 78
@@ -171,13 +185,19 @@ To check the optional link to the cycle theorem, use a clean second checkout of 
 python3 -I -B experiments/four-rise/compat.py /path/to/the/cycle/checkout
 ```
 
-For the stronger combination, also supply a checkout of [the pair branch at 31987db](https://github.com/linhkid/collatz/tree/31987db46d2031363809c8cbbc69477235f0e625).
+For the ten-pair check, also supply a checkout of [the pair branch at 31987db](https://github.com/linhkid/collatz/tree/31987db46d2031363809c8cbbc69477235f0e625).
 
 ```sh
 python3 -I -B experiments/four-rise/compat.py /path/to/the/cycle/checkout /path/to/the/pair/checkout
 ```
 
-The default builds the pair source. Use `--cached-pairs` only with an existing trusted build. For a low-impact local run set `LEAN_NUM_THREADS=1` before building. The larger evaluations can take substantial time. Lake keeps completed bands for the next run.
+For the 49 and 113 results use a checkout of [the newer cycle package](https://github.com/linhkid/collatz/tree/8f69dcd0690bfcdd3911c30167eee3980d70a66d) instead.
+
+```sh
+python3 -I -B experiments/four-rise/compat.py /path/to/8f69dcd --combined
+```
+
+The default builds the relevant sources. Use `--cached-pairs` or `--cached-combined` only with an existing trusted build. For a low-impact local run set `LEAN_NUM_THREADS=1` before building. The larger evaluations can take substantial time. Lake keeps completed bands for the next run.
 
 ## Sources and scope
 
