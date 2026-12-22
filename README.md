@@ -17,6 +17,7 @@ not yet independently checked.
 
 | Path | What |
 |---|---|
+| [Working papers](paper/README.md) | [Synchronized pairs](paper/synchronized-pairs/README.md) with replayable examples and open questions, and [cycle-length bounds](paper/cycle-bounds/SUMMARY.md) |
 | `research/` | The research record ([ARA format](https://github.com/ARA-Labs/Agent-Native-Research-Artifact)): problem, routes, claims, about 100 sourced works, experiments |
 | `Collatz/Statements.lean` | Lean 4 + Mathlib target statements: the conjecture, its two halves, Terras–Everett, Tao, positive density, $m$-cycles. Do not edit; prove things in other files |
 | `tools/collatz.c` | Delay and peak records up to a bound (`cc -O2 -o collatz tools/collatz.c && ./collatz 10000000`) |

@@ -1,0 +1,445 @@
+"""Finite audit for Synchronized pairs in the Collatz map. Python 3.9+.
+Run with python3 -B verify.py. No third-party packages or output files.
+All counts use exact arithmetic. Entropies are also checked in floating point.
+"""
+from collections import Counter, defaultdict
+from fractions import Fraction as F
+from itertools import combinations
+from math import isqrt, log, fsum, exp
+
+import pairs as model
+
+
+def advance(v):
+    return (3 * v + 1) // 2 if v % 2 else v // 2
+
+
+def label(v, t):
+    j = 0
+    for _ in range(t):
+        j += v % 2
+        v = advance(v)
+    return v, j
+
+
+def row_norm(counts):
+    return sum(z * z for z in counts.values())
+
+
+def constants():
+    def sqrt_hi(q):
+        m = 10**15
+        return F(1 + isqrt(q.numerator * m * m // q.denominator), m)
+    q, c = F(17, 50), F(501, 500)
+    assert q*q*c**3 < F(1, 5)
+    u = sqrt_hi(F(1, 8)) + q*sqrt_hi((3*c/2)**3)
+    assert (u + (1-q)*F(3, 100))**2 + F(17, 1000)**2 < 1
+    assert u < F(980049,10**6)
+    assert 4*q**2*(c/2)**3 > F(24,100)**2
+    assert F(99985,10**5)**2 + F(17,1000)**2 < 1
+    assert F(980049,10**6)**2-F(24,1000) < F(968,1000)**2
+    assert ((F(99985,10**5)-F(968,1000))/(1-q))**2 > F(23,10000)
+    assert 2/F(6,5)-F(9,8)-F(167,100)**3/9 > F(24,1000)
+    assert (5*c/3)**3 < 5
+    assert F(24,1000)*F(16,33)**2 > F(564,100000)
+    assert F(9, 10000) - 5*F(1, 100000) - 2*F(1, 10000) == F(13, 20000)
+
+
+def peak(t, trial):
+    # A positive trial value gives a rigorous finite search range.
+    ct = Counter(label(x, t) for x in range(1, trial+1))
+    trial_c = sum(n*n for (v, j), n in ct.items() if v > 2)
+    assert trial_c
+    stop = trial**3 // trial_c
+    counts = Counter()
+    c = best = 0
+    at = 1
+    for x in range(1, stop+1):
+        y, j = label(x, t)
+        if y <= 2:
+            continue
+        c += 2 * counts[y, j] + 1
+        counts[y, j] += 1
+        if c * at**3 > best * x**3:
+            at, best = x, c
+    assert (stop+1)*best > at**3
+    return at, best, stop
+
+
+def parity_lists(paths, a, Y, horizon):
+    """Compare the affine construction against full integer paths."""
+    def code(indices):
+        return sum((2**i)*(3**(len(indices)-1-m))
+                   for m, i in enumerate(indices))
+
+    observed = {}
+    for b in range(a+3, Y+1, 3):
+        for s in range(1, horizon+1):
+            if paths[b][s] == paths[a][s]:
+                observed[(b-a)//3] = s
+                break
+    generated = {}
+    details = []
+    for s in range(1, horizon+1):
+        endpoint, j = paths[a][s]
+        original = tuple(i for i in range(s) if paths[a][i][0] % 2)
+        assert len(original) == j
+        numerator = code(original)
+        assert (2**s)*endpoint == (3**j)*a + numerator
+        for other in combinations(range(s), j):
+            if ((s-1) in other) == ((s-1) in original):
+                continue
+            d, remainder = divmod(numerator-code(other), 3**(j+1))
+            if remainder or d <= 0 or a+3*d > Y:
+                continue
+            assert d not in generated
+            assert other == tuple(i for i in range(s) if paths[a+3*d][i][0] % 2)
+            generated[d] = s
+            details.append((s, j, numerator, code(other), d))
+    assert observed == generated
+    return details
+
+
+def audit(t, trial):
+    X, C, stop = peak(t, trial)
+    Y = (3*X + 1)//2
+    Z = 501*Y//500
+    paths = {}
+    for x in range(1, Z+1):
+        v, j = x, 0
+        paths[x] = [(v, j)]
+        for _ in range(t):
+            j += v % 2
+            v = advance(v)
+            paths[x].append((v, j))
+    marks = [v for v in paths if paths[v][-1][0] > 2]
+    orig = [v for v in marks if v <= X]
+    N = len(orig)
+    A = sum(paths[v][-1][0] == 4 for v in orig)
+    assert C == row_norm(Counter(paths[v][-1] for v in orig))
+    good = {v for v in paths if v <= Y and v % 3 == 2}
+    f = {v: F(int(v in good)) for v in paths}
+    for i in range(t+1):
+        groups = defaultdict(list)
+        for v in paths:
+            groups[paths[v][i]].append(v)
+        for members in groups.values():
+            amount = sum(f[v] for v in members)
+            quota = max(0, 50*sum(v in good for v in members)-17*len(members))
+            quota = F(quota, 33)
+            assert quota <= amount
+            if amount:
+                for v in members:
+                    f[v] *= quota / amount
+            assert sum(f[v] for v in members) == quota
+        if t == 72:
+            if i == 3:
+                assert f[293] == F(16,33)
+            if i == 4:
+                assert f[290] == F(16,33)
+            if i == 5:
+                assert groups[83,2] == [292,293,294] and not f[293]
+            if i == 9:
+                assert f[290] == F(5,11)
+            if i == 15:
+                assert f[299] == 1 and f[290] == F(5,11)
+    active = sorted(v for v in marks if f[v])
+    assert all((2*v-1)//3 in orig for v in active)
+    pairs = {(x, y): f[x]*f[y] for x in active for y in active
+             if paths[x][-1] == paths[y][-1]}
+    R = sum(pairs.values(), F(0))
+    diag = sum(f[x]**2 for x in active)
+    direct = sum(F(max(0, 50*sum(v in good for v in vs)-17*len(vs)), 33)**2
+                 for (value, j), vs in groups.items() if value > 2)
+    assert R == direct
+    pop = model.Population(t, Y, Z)
+    assert f == pop.f and paths == pop.paths
+    assert model.peak(t, trial) == (X,C,stop)
+    assert check_ledger(pop)["R"] == R
+    check_peak(pop, X, C, N, A)
+    assert R > F(9, 10000)*C or A*A > F(17, 1000)**2*C
+    # Each pair is read at its first synchronized meeting.
+    meetings = {}
+    reciprocals = {}
+    occupied = defaultdict(set)
+    for x, y in pairs:
+        a, b = sorted((x, y))
+        h = next(i for i in range(t+1) if paths[x][i] == paths[y][i])
+        meetings[x,y] = h
+        occupied[a,h].add((b-a)//3)
+        reciprocals[x,y] = sum((F(1,u) for u, _ in paths[a][:h] if u%2), F(0))
+        assert reciprocals[x,y] >= F(3*(b-a), b)
+        value, j = paths[a][h]
+        centre = F((2**h)*value, 3**j)
+        assert centre >= b and (b-a) % 3 == 0
+        for v in (a, b):
+            product = F(v)
+            for u, _ in paths[v][:h]:
+                if u % 2:
+                    product *= F(3*u+1, 3*u)
+            assert product == centre
+    for off in (False, True):
+        e = {(x, y): w for (x, y), w in pairs.items() if x != y or not off}
+        mass = sum(e.values(), F(0))
+        if not mass:
+            continue
+        anchors = Counter()
+        for (x, y), w in e.items():
+            anchors[min(x, y)] += w/mass
+        H = -fsum(float(w/mass)*log(float(w/mass/anchors[min(x,y)]))
+                  for (x, y), w in e.items())
+        D = fsum(float(p)*log(float(N*p)) for p in anchors.values())
+        L = -fsum(float(w/mass)*log(float(w)) for w in e.values())
+        assert abs(H-log(float(mass/N))-D-L) < 1e-11
+        if off:
+            h_mass = Counter()
+            for (x, y), w in e.items():
+                h_mass[min(x,y), meetings[x,y]] += w/mass
+            time_entropy = -fsum(float(p)*log(float(p/anchors[a]))
+                                 for (a, h), p in h_mass.items())
+            mean_log_lists = fsum(float(p)*log(len(occupied[a,h]))
+                                   for (a,h), p in h_mass.items())
+            S = sum(w*reciprocals[x,y] for (x,y), w in e.items()) / mass
+            lhs = float(mass/N)*exp(D+L)
+            rhs = min(2*exp(1)*Y*float(S)/9, 2*exp(time_entropy+mean_log_lists))
+            assert lhs <= rhs + 1e-11
+            if t == 72:
+                assert abs(lhs-2) < 1e-11 and abs(rhs-2) < 1e-11
+                assert occupied[290,15] == {3} and len(h_mass) == 1
+    big = sum(w for (x, y), w in pairs.items()
+              if w >= F(1, 100000) and (x == y or abs(x-y)*N*10000 > 3*C))
+    if A*A <= F(17, 1000)**2*C:
+        assert big > F(13, 20000)*C
+    if t == 14:
+        assert (X, N, C, A, R, diag) == (81, 29, 69, 6, F(8231,1089), F(14125,2178))
+    if t == 72:
+        assert (X, N, C, A, R, diag) == (199, 10, 28, 3, F(256,121), F(146,121))
+        assert active == [290, 299] and f[290] == F(5,11) and f[299] == 1
+        assert groups[8,42] == [290,291,292,293,294,299]
+        assert paths[290][15] == paths[299][15] == (182,9)
+        assert paths[290][14] != paths[299][14]
+        assert min(Y-290, F(182*2**15,3**9)-290)//3 == 3
+        detail = parity_lists(paths, 290, Y, 15)
+        assert detail == [(9,4,574,331,1), (15,9,255706,78559,3)]
+        print("Word checks (age, odd count, first numerator, second numerator, displacement)", detail)
+    if t == 14:
+        for a in sorted(good.intersection(marks)):
+            parity_lists(paths, a, Y, t)
+    print(f"t={t:2d}  checked through {stop:6d}  X={X:3d} N={N:2d} C={C:3d} "
+          f"A={A:2d} R={R} diagonal={diag} distinct={R-diag}")
+
+
+def check_powers():
+    # Rational log enclosure from the atanh series with a geometric tail.
+    def ln(x):
+        z = (x-1)/(x+1)
+        assert F(0) <= z < 1
+        k = 24
+        lo = 2*sum(z**(2*i+1)/(2*i+1) for i in range(k))
+        return lo, lo+2*z**(2*k+1)/((2*k+1)*(1-z*z))
+
+    l2, u2 = ln(F(2))
+    l3, u3 = ln(F(3))
+    low, high = F(63092975357, 10**11), F(63092975358, 10**11)
+    assert low < l2/u3 <= u2/l3 < high
+    # Binary entropy is decreasing above 1/2.
+    def entropy(p, side):
+        return (p*ln(1/p)[side]+(1-p)*ln(1/(1-p))[side]) / (l2 if side else u2)
+    floor, ceil = F(949955527, 10**9), F(949955528, 10**9)
+    assert floor < entropy(high, 0) < entropy(low, 1) < ceil < F(95, 100)
+    for power, raw, improved in [(1150, 85750, 90754), (1185, 82425, 87429),
+                                 (1228, 78340, 83344)]:
+        s, xi = F(95, 100), F(power, 1000)
+        assert 1-s*(xi-1) == F(raw, 100000)
+        assert 1+s/ceil-s*xi > F(improved, 100000)
+
+
+def check_ledger(pop):
+    counted = pop.ledger()
+    assert counted["R"] == len(pop.S)+counted["positive"]-counted["cancelled"]
+    direct = {(a,b): w for a in pop.S for b in pop.S if a < b
+              if (w := pop.f[a]*pop.f[b]) and pop.paths[a][-1] == pop.paths[b][-1]}
+    assert counted["increasing"] == sum(direct.values())
+    by_row = defaultdict(list)
+    for a, b, h, w in pop.increasing():
+        assert direct.pop((a,b)) == w
+        assert h and pop.paths[a][h-1] != pop.paths[b][h-1]
+        assert pop.paths[a][h] == pop.paths[b][h]
+        assert (b-a) % 3 == 0
+        by_row[b].append((a, h, w))
+    assert not direct
+    # A terminal rectangle attains the cost on all pairs. Each earlier
+    # group must still dominate the final allocation on its own members.
+    terminal_cost = F(0)
+    for age, groups in enumerate(pop.groups):
+        for vs in groups.values():
+            if vs[0] not in pop.marks:
+                continue
+            cost = max(0, model.signed(vs, pop.good))
+            assert sum(pop.f[v] for v in vs) <= cost
+            if age == pop.t:
+                terminal_cost += cost**2
+    assert terminal_cost == counted["R"]
+    for b, entries in by_row.items():
+        row = pop.incoming(b)
+        assert row["mass"] == sum(w for _,_,w in entries)
+        for candidate in row["candidate_dates"]:
+            h = candidate["h"]
+            others = [a for a in pop.groups[h][pop.paths[b][h]]
+                      if pop.paths[a][h-1] != pop.paths[b][h-1]]
+            assert candidate["starts"] == [a for a in others if a < b and a in pop.S]
+            assert candidate["mass"] == sum(w for _,k,w in entries if k == h)
+            raw = max(0, model.signed(others,pop.good))
+            assert candidate["mass"] <= candidate["pre_contact_upper"] <= pop.weights[h-1][b]*raw
+        # Re-test the rank argument after changing both support and weights.
+        for family in (entries, entries[::2], [(a,h,F(1)) for a,h,_ in entries]):
+            at, gaps = Counter(), Counter()
+            for a, h, w in family:
+                at[h] += w
+                gaps[h] = max(gaps[h], (b-a)//3)
+            total = F(0)
+            for h in sorted(at, key=gaps.get):
+                total += at[h]
+                assert total <= gaps[h]
+            assert total**2 <= 2*max(at.values())*sum(gaps.values())
+    return counted
+
+
+def check_peak(pop, X, C, N, A):
+    t, Z = pop.t, pop.Z
+    metrics = pop.successor(X)
+    next_labels = {x: label(x,t+1) for x in range(1,X+1) if label(x,t+1)[0] > 2}
+    assert metrics["next_C"] == row_norm(Counter(next_labels.values()))
+    new_pairs = sum(z == w and pop.paths[x][-1] != pop.paths[y][-1]
+                    for x,z in next_labels.items() for y,w in next_labels.items())
+    assert new_pairs == metrics["B_plus"]
+    assert metrics["next_C"] == C-metrics["D4"]+new_pairs
+    assert metrics["D4"] <= A*A and 0 <= metrics["theta_squared"] <= 1
+    if A*A <= F(17,1000)**2*C and metrics["theta_squared"] <= F(81,100):
+        assert pop.ledger()["R"] > F(23,10000)*C
+    boundary = sum(x != y and pop.meeting(x,y) == t for x in pop.S for y in pop.S)
+    assert boundary == pop.boundary()
+    for j in range(t+1):
+        singles = pop.singles(j)
+        e = boundary if j == t else 0
+        assert singles[1]+singles[2] >= 2*N-F(9,8)*C-F(Z,X)**3*C/9-A-e
+    diag = sum(pop.f[v]**2 for v in pop.S
+               if len(pop.good.intersection(pop.groups[-1][pop.paths[v][-1]])) == 1)
+    assert diag == singles[1]+F(16,33)**2*singles[2]
+    if t == 14:
+        assert metrics == dict(e_squared=5, n_squared=143, cross=18,
+                              theta_squared=F(324,715), D4=26, next_C=43, B_plus=0)
+    # Follow past t if needed. Check first crossings against brute-force pairs.
+    for n, Q in ((4,2), (8,3), ((3*pop.Y-1).bit_length(), 4)):
+        costs = pop.crossings(n,Q)
+        removed, hit = {}, {}
+        for x in pop.marks:
+            k = next((i for i in range(1,n+1) if 2**i >= Q*3**label(x,i)[1]), None)
+            if k is not None:
+                removed[x] = k
+            hit[x] = label(x, t+n)[0] <= 2
+        assert dict(Counter(removed.values())) == costs["first_by_age"]
+        same = [(x,y) for x in pop.marks for y in pop.marks if label(x,t) == label(y,t)]
+        assert sum(x in removed or y in removed for x,y in same) == costs["pairs_touching_removed"]
+        assert sum(hit[x] and hit[y] for x,y in same) == costs["boundary_energy"]
+        if (t,n,Q) == (14,4,2):
+            assert costs["pairs_touching_removed"] == 99 and costs["boundary_energy"] == 70
+        for i in range(1,n+1):
+            selected = [x for x in removed if removed[x] == i and not hit[x]]
+            targets = [label(x,i) for x in selected]
+            assert len({j for _, j in targets}) <= 1
+            assert max(Counter(targets).values(), default=0) <= 1+i*Q
+            assert all(y <= F(Z,Q)+F(i,3) and label(y,t)[0] > 2 for y,_ in targets)
+            sources = Counter(pop.paths[x][-1] for x in selected)
+            assert row_norm(sources) <= (1+i*Q)**2*C*((F(Z,Q)+F(i,3))/X)**3
+
+
+def check_window():
+    pop = model.Population(32,2017,2017)
+    assert 182*2**32//3**18 == 2017
+    assert check_ledger(pop)["R"] == F(138295,1089)
+    left, right = (1931,1934), (1979,2003)
+
+    def score(x,k):
+        group = pop.groups[k][pop.paths[x][k]]
+        return max(0, 50*sum(y % 3 == 2 for y in group)-17*len(group))
+
+    assert len({pop.paths[x][4] for x in left+right}) == 4
+    for x in left+right:
+        assert [score(x,k) for k in (2,3,4)] == [33,33,16 if x == 2003 else 33]
+        assert pop.paths[x][26] == ((47,13) if x in left else (143,14))
+        assert score(x,26) == (30 if x in left else 32)
+        assert pop.paths[x][32] == (182,18)
+    assert all(pop.meeting(x,y) == 32 for x in left for y in right)
+    assert F(66*49,30*32) == F(539,160)
+    assert pop.boundary() == 56
+    assert label(1814,32)[0] == 20 and label(20,6)[0] == 1
+    row = pop.incoming(1814)
+    caps = [r["pre_contact_upper"] for r in row["candidate_dates"]]
+    assert caps == [F(80,363),F(160,363),F(144,121)]
+    assert row["candidate_dates"][-1]["starts"] == [1709,1721,1727,1739]
+    assert not pop.f[1709]
+    assert row["mass"] == F(641144,609961)
+    assert [(r["h"], r["starts"], r["max_gap"]) for r in row["dates"]] == [
+        (16,[1802,1805],4), (25,[1754,1757,1769],20), (28,[1721,1727,1739],31)]
+    caps = row["interval_uppers_by_age"]
+    assert all(a >= b >= row["mass_squared"] for a,b in zip(caps,caps[1:]))
+    assert [round(1000*v) for v in caps[::8]] == [52372,11126,6676,5268,2597]
+    assert round(1000*row["rank_upper_on_square"]) == 74329
+    assert round(1000*row["mass_squared"]) == 1105
+    assert not pop.incoming(1)["mass"]
+    print("t=32  fixed Y=Z=2017  cover ratio 539/160  three incoming dates at 1814")
+
+
+def check_boundaries():
+    # No peak claim. The extension contains a marked residue-two integer.
+    pop = model.Population(8,1002,1004)
+    assert 1004 in pop.marks and 1004 not in pop.good and not pop.f[1004]
+    assert check_ledger(pop)["R"] == F(40115,363)
+    assert pop.boundary() == 30
+    metrics = pop.successor(668)
+    direct = Counter(label(x,9) for x in range(1,669))
+    assert metrics["next_C"] == sum(n*n for (v,_),n in direct.items() if v > 2)
+    assert (metrics["B_plus"],metrics["D4"]) == (256,37)
+    for trial, limit in [(1,500), (81,100)]:
+        try:
+            model.peak(14,trial,limit)
+        except ValueError:
+            continue
+        raise AssertionError("A missing mark or an insufficient scan must prevent certification.")
+
+
+def check_offsets():
+    # Include true two-cycle endpoints here, even though these are unmarked.
+    pop = model.Population(22,150,150)
+    seen_periodic = seen_unique = False
+    for (z,_), vs in pop.groups[-1].items():
+        if len(vs) < 2:
+            continue
+        b = max(vs)
+        reps = {pop.meeting(a,b): a for a in vs if a != b}
+        positions = defaultdict(list)
+        for v,h in [(b, pop.t+1)] + [(v,h) for h,v in reps.items()]:
+            for i, (x,j) in enumerate(pop.paths[v][:h]):
+                positions[x].append((i,j))
+        period = next((d for d in range(1,pop.t+1) if label(z,d)[0] == z), None)
+        for occurrences in positions.values():
+            assert len(occurrences) <= (1+pop.t//period if period else 1)
+            for (i,j), (k,m) in combinations(sorted(occurrences),2):
+                assert i < k and label(z,k-i) == (z,m-j)
+                seen_periodic = True
+        seen_unique |= period is None
+    assert seen_periodic and seen_unique
+
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O so that assertions are enabled.")
+    constants()
+    check_powers()
+    check_window()
+    check_boundaries()
+    check_offsets()
+    for deadline, candidate in [(0, 4), (14, 81), (72, 199)]:
+        audit(deadline, candidate)

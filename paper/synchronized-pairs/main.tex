@@ -1,0 +1,827 @@
+% Working paper. Compile twice with pdflatex, without shell escape.
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=28mm,top=28mm,bottom=28mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,array,xcolor,fancyhdr,titlesec,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{132D40}
+\definecolor{accent}{HTML}{00645E}
+\definecolor{faint}{HTML}{EAF3F1}
+\definecolor{muted}{HTML}{4A626D}
+\definecolor{rust}{HTML}{984A29}
+\hypersetup{pdftitle={Synchronized pairs in the Collatz map},pdfsubject={Residue bias, first meetings and concentration across heights},pdfauthor={Working draft for the Collatz project},linkcolor=accent,citecolor=accent,urlcolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted} Synchronized pairs in the Collatz map}
+\fancyhead[R]{\small\sffamily\color{muted} Research draft \enspace$\cdot$\enspace 23 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted} Collatz project \enspace/\enspace Working paper 0.2}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{accent}\thesection}{.65em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=3pt,topsep=3pt,parsep=1pt}
+\renewcommand{\proofname}{\textcolor{accent}{Proof}}
+\newtheoremstyle{local}{6pt}{5pt}{\normalfont}{}{\sffamily\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{local}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Set}{\mathcal S}
+\newcommand{\Pairs}{\mathcal P}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\spc}{\hspace{.6em}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\trip}[1]{\href{https://research-crafter.com/p/collatz/docs/#1}{\textsf{#1}}}
+\newcommand{\nbox}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{faint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\footnotesize\color{accent}#1}}
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\theequation}{\arabic{equation}}
+\linespread{1.055}\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\tagline{RESEARCH DRAFT\quad / \quad ARITHMETIC DYNAMICS}\hfill{\sffamily\small 23 December 2026}
+
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{25}{28}\selectfont\color{ink}Synchronized pairs in the Collatz map\par}
+{\sffamily\large\color{accent}Residue bias, first meetings and concentration across heights\par}
+\vspace{7pt}
+{\color{accent}\hrule height 1.1pt}
+\vspace{9pt}
+{\small
+\textbf{Abstract.}
+We group positive integers still outside the trivial Collatz cycle at a deadline by their endpoints and numbers of odd steps. At a cutoff maximizing the ordered pair count divided by the cube of the cutoff, residue excess can be allocated consistently to individual histories. From the smaller member of a pair, an entropy identity forces a trade-off between the number of meeting dates, possible displacements and accumulated reciprocal heights. From the larger member, we bound a sum of reciprocal heights over paths entering at different dates, allowing repeated visits on cycles. It follows that a population carrying substantial weight must concentrate much of it at individual dates under explicit height and period hypotheses. A separate bound treats small mean group sizes. We give finite tests and an example where later mergers understate earlier costs. The upper bound needed for convergence remains open.\par}
+
+\vspace{10pt}
+\section{What must the same integers sustain?}
+Suppose a residue occurs unusually often at several times. Each time could have a different set of witnesses. Even when one family supplies the excess throughout, its starts may join one another so early that a count over dates repeatedly uses the same information. We ask how much freedom remains once the starts, their multiplicities and the dates of their first meetings are retained.
+
+The basic observation is elementary. If two starts with the same residue modulo three reach the same integer at the same age with equally many odd steps, their initial gap is a multiple of three. The additive terms in the iteration must account for that entire gap. A population requiring many possible gaps from few origins therefore imposes conditions on the \emph{same} paths that carry the residue excess.
+
+\subsection{Position in the literature}
+Krasikov and Lagarias \cite{KL} count predecessors of a fixed target. Monks et al.\ \cite{Monks} give congruence conditions common to divergent orbits and nontrivial cycles. Tao \cite{Tao} controls first-passage distributions for almost all starts in logarithmic density. Beale \cite{Beale} studies first meetings with equal step counts under a minimal halving constraint. Here the object is a weighted family of synchronized pairs selected by a common deadline. We place no minimality condition on the number of halvings.
+
+\subsection{Reading guide}
+Sections 2--3 give the finite reduction of \trip{W3855}. Sections 4--8 follow the smaller start. Sections~\ref{angle}--\ref{ledger} refine the lower bound and account for individual starts and mergers. Sections~\ref{incoming}--\ref{localwords} follow the larger start. Sections~\ref{controls}--\ref{audit} illustrate the bounds, state a sufficient test and give the checks. The proofs assume no statistical law for the starts. We make no priority claim.
+
+\nbox{\textbf{Two questions on one set of pairs.} How many dates must the smaller members use to realize their gaps? Equation~\eqref{joint} bounds the number from below when partner lists are short. How heavy must individual dates be for the larger members? Theorems~\ref{capacity} and \ref{screened} give quantitative answers. Comparing the two requires keeping track of which pairs contribute on both sides.}
+
+\newpage
+\section{A finite population and its residue excess}
+For $v\in\N=\{1,2,\ldots\}$ use the shortcut map and odd departure count
+\[
+ T(v)=
+ \begin{cases}v/2&v\ \text{even},\\ (3v+1)/2&v\ \text{odd},\end{cases}
+ \qquad J_k(v)=\sum_{0\le i<k}\1_{\{T^iv\ {\rm odd}\}} .
+\]
+Let $\tau(v)$ be the first $k\ge0$ with $T^kv\in\{1,2\}$, allowing infinity. Fix an integer deadline $t\ge0$. Mark $v$ if $\tau(v)>t$. This is equivalent to $T^tv>2$ since the two-point set is invariant. Write $\lambda_k(v)=(T^kv,J_k(v))$. Equality of labels at age $k$ persists at every later age.
+
+\subsection{Choosing the cutoff}
+Write $n_U(i)$ for the number of marked starts through $\lfloor U\rfloor$ with label $i$ at age $t$. Put $C(U)=\sum_i n_U(i)^2$. Thus $C(U)$ counts ordered pairs, including equality. Choose the least maximizing positive integer
+\begin{equation}\label{peak}
+ X\in\arg\max_{U\in\N}\frac{C(U)}{U^3},\qquad
+ C=C(X),\qquad N=\sum_i n_X(i),\qquad M=C/N .
+\end{equation}
+A maximum exists since $C(U)\le U^2$ and sufficiently large powers of two are marked. We have $X\ge3$ and $1\le M\le N\le X$. The mean $M$ is the size of the group containing a uniformly chosen mark through $X$, including the chosen mark. For every real $U\ge0$,
+\begin{equation}\label{every}
+ \|n_U\|_2\le \sqrt C\,(U/X)^{3/2}.
+\end{equation}
+The exponent three gives a useful margin in the parity comparison below. We make no assertion that it is optimal.
+
+\subsection{A single allocation for every earlier age}
+Set $q=17/50$, $c=501/500$, $Y=\lfloor(3X+1)/2\rfloor$, $Z=\lfloor cY\rfloor$ and
+\[
+ G=\{v\le Y:v\equiv2\pmod3\},\qquad
+ b(B)=\frac{(|G\cap B|-q|B|)_+}{1-q},\qquad u_+=\max(u,0).
+\]
+At age $k$ partition \emph{all} starts through $Z$ by $\lambda_k$. Denote the part of $v$ by $\mathcal B_k(v)$. These partitions coarsen. Begin with $f_0=\1_G$. For $1\le k\le t$, let $\mathcal D(B)$ be the parts at age $k-1$ inside a part $B$ at age $k$, and set
+\begin{equation}\label{quota}
+ \gamma(B)=\frac{b(B)}{\sum_{D\in\mathcal D(B)}b(D)},\qquad
+ f_k(v)=f_{k-1}(v)\gamma(\mathcal B_k(v)).
+\end{equation}
+Use $\gamma(B)=1$ for a zero denominator. Subadditivity of the positive part gives $0\le \gamma(B)\le1$, and induction gives $\sum_{v\in B}f_k(v)=b(B)$. In particular $f=f_t$ obeys $\sum_{v\in B}f(v)\le b(B)$ for every earlier part. If $f(v)>0$, every one of its parts has $|G\cap B|>q|B|$. A later merger can never restore a discarded start. We call $G$ the favorable set, since its elements are precisely the images of odd inputs through $X$.
+
+\newpage
+\section{A common lower bound and a finite criterion}
+Let $\Set=\{v\in G:\tau(v)>t\}$ and let $g_i$ count its members with label $i$ at age $t$. The odd predecessor $p(v)=(2v-1)/3$ injects $\Set$ into the marks through $X$. Indeed $p(v)$ is an odd positive integer through $X$ and its image is $v$. A predecessor already in $\{1,2\}$ would have an unmarked image. In particular $|\Set|\le N$. Define
+\begin{equation}\label{price}
+ r_i=\frac{(g_i-q n_Z(i))_+}{1-q},\quad
+ \Pairs=\{(x,y)\in\Set^2:\lambda_t(x)=\lambda_t(y),\ f(x)f(y)>0\},
+ \quad R=\sum_{\Pairs} f(x)f(y).
+\end{equation}
+Every terminal part is entirely marked or entirely unmarked. Thus $r_i$ is its surviving marked weight and $R=\|r\|_2^2$. Any nonnegative allocation attaining all terminal quotas on the same favorable support gives the same $R$. The proportional rule \eqref{quota} fixes the individual witnesses.
+
+\begin{thm}[Deadline alternative, after \trip{W3855}]\label{lower}
+Let $A$ count the starts through $X$ with $\tau=t+1$. At every deadline,
+\[
+ \sqrt{(1-A^2/C)_+}\le 2^{-3/2}+q(3c/2)^{3/2}+(1-q)\sqrt{R/C}.
+\]
+In particular, $A\le0.017\sqrt C$ implies $R>0.0009\,C$.
+\end{thm}
+\begin{proof}
+The labels arriving next have terminal value $4$. Removing them costs at most $A^2$ in squared norm. Split the remaining counts by parity of the start. In each parity the successor map is injective on integers and sends a source label $(z,j)$ to the single label
+$(Tz,j+\1_{\{z\ {\rm odd}\}}-\1_{\{\text{start odd}\}})$. All images are marked at deadline $t$. Combining source counts at a destination can only increase their squared norm. The two image populations lie respectively through $X/2$ and in $\Set$. By the triangle inequality and $g\le qn_Z+(1-q)r$ coordinatewise, the remaining norm is at most
+\[
+ \|n_{\lfloor X/2\rfloor}\|_2+q\|n_Z\|_2+(1-q)\sqrt R.
+\]
+Apply \eqref{every}. For even $X$ the claimed constants follow directly. For odd $X$ put $u=1/X\le1/3$. The first two normalized terms are at most
+$((1-u)/2)^{3/2}+qc^{3/2}((3+u)/2)^{3/2}$. This decreases in $u$ since $q^2c^3<1/5\le(1-u)/(3+u)$. Finally $2^{-3/2}+q(3c/2)^{3/2}<0.980049$ and $(0.980049+0.66\cdot0.03)^2+0.017^2<1$.
+\end{proof}
+
+\begin{cor}[Sufficiency]\label{suff}
+If $R\le0.0009\,C$ at arbitrarily large deadlines, every positive integer reaches $1$.
+\end{cor}
+\begin{proof}
+A permanent miss $m$ gives $C(m)\ge1$ at every deadline. Hence $1/m^3\le C/X^3\le1/X$ and $X\le m^3$. The finitely many starts through $m^3$ have only finitely many finite arrival times. Eventually $A=0$, contradicting the proposed upper along the unbounded sequence.
+\end{proof}
+
+This argument treats a nontrivial cycle and escape alike. It needs neither a growing minimum nor a growing mean. The upper in Corollary~\ref{suff} is unproved.
+
+\newpage
+\section{The entropy of a partner displacement}
+Fix \emph{any} nonempty $E\subseteq\Pairs$, possibly selected after examining all histories. Give it the probability law
+\[
+ R_E=\sum_{(x,y)\in E}f(x)f(y),\qquad
+ \rho_E=R_E/C,\qquad \mu(x,y)=f(x)f(y)/R_E .
+\]
+Logarithms without a subscript are natural. For a pair sampled from $\mu$, define the smaller start, its odd predecessor and the signed displacement by
+\[
+ a=\min(x,y),\qquad P=p(a),\qquad D=(y-x)/3\in\Z .
+\]
+The sign records orientation. The pair $(P,D)$ determines $(x,y)$ uniquely, even on the diagonal. Let $U$ be uniform on the $N$ marks through $X$. Define
+\[
+ \Lambda(v)=-\log f(v)=-\sum_{k=1}^t\log \gamma(\mathcal B_k(v))
+ \quad(f(v)>0),
+\]
+\[
+ L_E=\E_\mu[\Lambda(x)+\Lambda(y)],\qquad
+ K_E=\KL(\mu_P\Vert U).
+\]
+Here $H(\pi)=-\sum_{\pi_i>0}\pi_i\log\pi_i$ and $\KL(\pi\Vert\nu)=\sum_{\pi_i>0}\pi_i\log(\pi_i/\nu_i)$. Conditional entropy averages the entropy of each conditional law. Relative entropy is nonnegative by $\log u\le u-1$. Consequently a variable supported on $m$ points has entropy at most $\log m$.
+
+\begin{thm}[Displacement identity]\label{entropy}
+With no hypothesis on the sizes of $M$ and $X$,
+\begin{equation}\label{identity}
+ \boxed{\quad H_\mu(D\mid P)=\log(\rho_E M)+K_E+L_E .\quad}
+\end{equation}
+For any finite sets $\mathcal A(a)\subset\Z$ containing all displacements from $a$ in $E$, there is an exact decomposition
+\begin{align}
+ \E_\mu\log|\mathcal A(a)| &=
+ \log(\rho_E M)+K_E+L_E+\mathcal R_E,\label{slack}\\
+ \mathcal R_E&=\E_{\mu_P}\KL\big(\mu_{D\mid P}\,\Vert\,\mathrm{Unif}(\mathcal A(TP))\big)\ge0.\notag
+\end{align}
+\end{thm}
+\begin{proof}
+Expanding the pair probabilities gives $H_\mu(x,y)=\log R_E+L_E$. Since the coding is one-to-one, the chain rule gives $H_\mu(x,y)=H_\mu(P)+H_\mu(D\mid P)$. Also $H_\mu(P)=\log N-K_E$. Subtraction yields \eqref{identity}, using $R_E/N=\rho_E M$. Subtract the conditional entropy from the mean logarithm of the alphabet size to get \eqref{slack}.
+\end{proof}
+
+\subsection{What the identity measures}
+If only $\alpha N$ possible predecessors occur, then $K_E\ge\log(1/\alpha)$. Every proportional reduction along the two histories adds to $L_E$. For fixed $\rho_E$ and $M$, both effects raise the conditional entropy required of the displacements. The term $\mathcal R_E$ measures exactly the loss in using an upper bound on the set of possible displacements. Each of these quantities is evaluated on one probability law.
+
+\newpage
+\section{From displacements to actual heights}
+For each start $v$ define the rescaling and the additive correction
+\[
+ Q_k(v)=\frac{2^k}{3^{J_k(v)}},\qquad
+ B_k(v)=Q_k(v)T^kv=v+A_k(v).
+\]
+Expanding the recursion gives
+\begin{equation}\label{corr}
+ A_k(v)=\frac13\sum_{\substack{i<k\\ T^i v\ {\rm odd}}}Q_i(v),
+ \qquad B_k(v)=v\!\!\prod_{\substack{i<k\\ T^iv\ {\rm odd}}}
+       \left(1+\frac1{3T^iv}\right).
+\end{equation}
+Indeed $B$ is unchanged on even steps and gains $Q_i/3$ on odd steps. In particular $A_k$ is nondecreasing.
+
+Let $h=h(x,y)$ be the first age of label equality. It is at most $t$, and equals zero exactly on the diagonal. Put $b=\max(x,y)$. At that age,
+\begin{equation}\label{gap}
+ 3|D|=b-a=A_h(a)-A_h(b)\le A_h(a).
+\end{equation}
+This is where the integer dynamics enters the entropy calculation. For any integer $s(a)$ with $h\le s(a)\le t$ on $E$, define
+\[
+ w(a)=\left\lfloor\frac{\min\{Y-a,A_{s(a)}(a)\}}{3}\right\rfloor,\qquad
+ W(a)=2w(a)+\1_{\{E\text{ permits }(a,a)\}} .
+\]
+Only anchors occurring in $E$ matter. They have $W(a)\ge1$.
+
+\begin{thm}[Height and concentration]\label{height}
+For any such choice and any $\lambda>0$,
+\begin{align}
+ \rho_E M\exp(K_E+L_E)&\le \exp\big(\E_\mu\log W(a)\big), \label{width}\\
+ \rho_E M\exp(K_E+L_E)&\le
+ \coth(\lambda/2)\exp\left(\tfrac{\lambda}{3}\E_\mu A_h(a)\right).\label{geom}
+\end{align}
+In particular \eqref{geom} charges each pair only up to its own first meeting.
+\end{thm}
+\begin{proof}
+For \eqref{width} use the signed gaps $\{\pm1,\ldots,\pm w(a)\}$, adding zero when allowed. For \eqref{geom}, compare each conditional displacement law with the probability proportional to $e^{-\lambda|d|}$ on $\Z$. The normalizing sum is $(1+e^{-\lambda})/(1-e^{-\lambda})=\coth(\lambda/2)$. Nonnegative relative entropy bounds $H_\mu(D\mid P)$ by $\log\coth(\lambda/2)+\lambda\E_\mu |D|$. Apply \eqref{gap} and \eqref{identity}.
+\end{proof}
+
+\subsection{A bound on reciprocal heights at first meeting}
+Suppose $E$ contains only distinct pairs. Put
+$S_h(a)=\sum_{i<h,\ T^ia\ {\rm odd}}1/T^ia$ and $m=\E_\mu|D|>0$.
+Omit zero in the geometric comparison. Its normalizing sum is now
+$2/(e^\lambda-1)\le2/\lambda$. Taking $\lambda=1/m$ gives
+$H_\mu(D\mid P)\le\log(2em)$. By \eqref{corr},
+$S_h(a)\ge3\log(b/a)\ge3(b-a)/b\ge9|D|/Y$. Consequently
+\begin{equation}\label{mainrecip}
+ \boxed{\quad \E_\mu S_h(a)\ \ge\ \frac{9}{2eY}\,\rho_E M\exp(K_E+L_E).\quad}
+\end{equation}
+This uses each smaller start only up to its first meeting with the sampled partner.
+
+\subsection{A quantitative consequence of the width bound}
+Suppose at most $\alpha N$ predecessors occur. If $\E_\mu\log W\le\log W_0$ and $L_E\ge L$, then $\rho_E\le\alpha W_0 e^{-L}/M$. Along a family with $M\to\infty$, if $\alpha\le M^{-d}$, $L\ge\ell\log M$ and $W_0\ll M^\beta$, positive limiting pair weight relative to $C$ requires $\beta\ge1+d+\ell$. This condition applies to the selected pairs, even when the rest of the population has a different distribution.
+
+\newpage
+\section{One alternative for every mean group size}
+The logarithm in \eqref{identity} permits the diagonal to supply the whole mass when $M$ is small. The next estimate keeps that possibility explicit. Write $R_{\rm diag}(\eta)$ for the mass of diagonal pairs with $f(x)^2\ge\eta$. Let $R_{\rm sep}(\eta,u)$ count ordered pairs in $\Pairs$, with their weights, satisfying
+\[
+ f(x)f(y)\ge\eta,\qquad |y-x|>3u.
+\]
+
+\begin{thm}[Persistence and separation]\label{split}
+Assume $A\le0.017\sqrt C$ as in Theorem~\ref{lower}. For $0<\eta\le1$ and $u\ge0$,
+\begin{equation}\label{trunc}
+ \frac{R_{\rm diag}(\eta)+R_{\rm sep}(\eta,u)}{C}>
+ 0.0009-\eta(Z/X)^3-\frac{2\lfloor u\rfloor}{M}.
+\end{equation}
+In particular, for $\eta=10^{-5}$ and $u=M/10^4$,
+\[
+ R_{\rm diag}(\eta)+R_{\rm sep}(\eta,u)>0.00065\, C.
+\]
+If $M\ge10^4$, the separated pairs alone have weight greater than $0.00055\,C$.
+\end{thm}
+\begin{proof}
+There are at most $\sum_i g_i^2\le C(Z)$ possible ordered pairs before the weight cutoff. Pairs with product below $\eta$ cost at most $\eta C(Z)$. For a given smaller start there are at most $\lfloor u\rfloor$ distinct larger starts within distance $3u$ in its residue class. There are at most $N$ smaller starts and two orientations. Their total contribution is bounded by $2N\lfloor u\rfloor$. Subtract both bounds from Theorem~\ref{lower} and use \eqref{every}. For the numerical assertion, $Z/X\le5c/3=1.67$ gives $(Z/X)^3<5$. Finally $R_{\rm diag}\le N=C/M$.
+\end{proof}
+
+\subsection{Consequences on the same histories}
+On the retained pairs the combined loss is at most $\log 10^5$. Thus among the factors in \eqref{quota} along both starts, counted with multiplicity, at most sixteen can be at most $1/2$. Each part on both histories has a strictly positive quota. These requirements hold at once, with no fresh selection at later ages.
+
+For a separated pair, the smaller start must also satisfy
+\begin{equation}\label{visits}
+ \sum_{\substack{i<h\\T^ia\ {\rm odd}}}\frac{1}{T^ia}
+ \ \ge\ 3\log\left(\frac ba\right)
+ \ >\ 3\log\left(1+\frac{3u}{Y}\right).
+\end{equation}
+Indeed $B_h(a)=B_h(b)\ge b$ and $\log(1+v)\le v$ in \eqref{corr}. If every odd departure before the meeting is at least $V$, the meeting needs more than $3V\log(1+3u/Y)$ steps. This illustrates the remaining difficulty. A sufficiently late meeting can accumulate the required sum entirely at high values.
+
+For arbitrary $M$, either the separated mass exceeds $0.000325\,C$ or more than $0.000325\,C$ distinct starts retain weight at least $\sqrt{\eta}$. Both alternatives retain the same residue test. The latter alone forces no distinct meeting.
+
+\newpage
+\section{Which displacements can occur at first meeting?}\label{arith}
+We refine \eqref{width} using the affine parity formula of \trip{W3855} and a test for the first meeting.
+
+For an integer $s\ge1$ let $w_s(v)$ be the word of the first $s$ parities, starting at index zero. For a word $w$ with $j$ ones at $i_1<\cdots<i_j$, put
+\begin{equation}\label{word}
+ F(w)=\sum_{\nu=1}^{j}2^{i_\nu}3^{j-\nu},\qquad
+ 2^sT^sv=3^jv+F(w_s(v))\quad\text{if }J_s(v)=j .
+\end{equation}
+Expand the recursion for the second identity. For $a\in\Set$ and $1\le s\le t$, take $w^*=w_s(a)$ and $j=J_s(a)$. Form the set $\mathcal D_s(a)$ of positive integers
+\begin{equation}\label{codes}
+ d=\frac{F(w^*)-F(w)}{3^{j+1}},\qquad
+ 3d\le Y-a,
+\end{equation}
+using all length-$s$ words $w$ with $j$ ones whose last bit differs from that of $w^*$. The divisibility test in \eqref{codes} is exact.
+
+\begin{prop}[Disjoint first-meeting lists]\label{words}
+For $d>0$ with $a+3d\le Y$, membership in $\mathcal D_s(a)$ is equivalent to first label equality of $a$ and $a+3d$ at age $s$. These lists are disjoint over $s$ for each $a$. Every resulting partner is marked, although its surviving weight may be zero.
+\end{prop}
+
+\begin{proof}
+At first agreement the two words have the same number of ones. Their last bits must differ because a fixed endpoint and last bit determine the preceding integer and the preceding odd count. Subtracting \eqref{word} gives \eqref{codes}.
+
+Conversely, set $b=a+3d$. Then $3^j b+F(w)=2^s T^s a$. Reduction modulo two forces the first bit of $w$ to equal the parity of $b$. For an even first step divide by two. For an odd first step combine $3^j b+3^{j-1}$ and divide by two. In either case the same equation holds for $T b$ and the remaining word, with one fewer step. Induction realizes $w$ and gives agreement. Different last bits forbid agreement at any earlier age, since labels persist. Marking follows from equality at $t$.
+\end{proof}
+
+For any $0\le r\le t$ discard $d$ if $f_r(a+3d)=0$. The age $r$ may vary by pair. No positive pair is lost since weights can only decrease. In \eqref{slack} use both signs of all remaining gaps and include zero when needed.
+
+\subsection{A trade-off between partners and meeting dates}
+For an event $E$ of distinct pairs let $m_s(a)$ count the remaining positive gaps at age $s$ from $a$. The first meeting $h$ is determined by $(P,D)$. Thus
+\[
+ H_\mu(D\mid P)=H_\mu(h\mid P)+H_\mu(D\mid h,P)
+ \le H_\mu(h\mid P)+\E_\mu\log(2m_h(a)).
+\]
+Combining this with \eqref{identity} and \eqref{mainrecip} yields the joint constraint
+\begin{equation}\label{joint}
+ \boxed{\quad \rho_E M e^{K_E+L_E}\le
+ \min\left\{\frac{2eY}{9}\E_\mu S_h(a),\
+ 2\exp\big(H_\mu(h\mid P)+\E_\mu\log m_h(a)\big)\right\}.\quad}
+\end{equation}
+If every occupied list has at most $m_0$ gaps, some start has at least $\rho_E M e^{K_E+L_E}/(2m_0)$ meeting dates in $E$, since $H_\mu(h\mid P)$ is at most the logarithm of the largest date count.
+
+\newpage
+\section{A merger where the final test misses a loss}\label{worked}
+Consider $t=72$. Exact enumeration as described in Section~\ref{audit} gives
+\[
+ X=199,\quad Y=Z=299,\quad N=10,\quad C=28,\quad A=3 .
+\]
+The marked members of $G$ are $146,194,257,290,293,299$. Only the terminal part with label $(8,42)$ has a positive marked quota. Its full list is
+\[
+ B=\{290,291,292,293,294,299\},\qquad b(B)=\frac{3-6q}{1-q}=\frac{16}{11}.
+\]
+The three favorable starts in this part have different histories. The diagram records their weights after each relevant merger. Small labels identify the other inputs joining each part.
+
+\begin{center}
+\begin{tikzpicture}[x=1.78cm,y=1cm,>=Latex,
+ every node/.style={font=\small\sffamily}, edge/.style={thick,accent,-{Latex[length=1.6mm]}},
+ tile/.style={fill=faint,rounded corners=2pt,minimum height=6mm,minimum width=10mm,text=ink},
+ zero/.style={fill=rust!8,rounded corners=2pt,minimum height=6mm,minimum width=10mm,text=rust}]
+ \node[anchor=east,muted] at (-.08,0){Age};
+ \foreach \i/\age in {0/0,1/3,2/4,3/5,4/9,5/15,6/72}{
+    \node[muted] at (\i,0){\age};
+    \draw[muted!18] (\i,-.28)--(\i,-3.33);
+ }
+ \foreach \k/\start in {1/290,2/293,3/299}{
+    \node[anchor=east,font=\bfseries\sffamily,text=ink] at (-.25,-\k){\start};
+    \node[tile] (a\k) at (0,-\k){$1$};
+ }
+ \node[tile] (ba) at (2,-1){$16/33$};
+ \node[tile] (bb) at (4,-1){$5/11$};
+ \node[tile] (bc) at (6,-1){$5/11$};
+ \node[tile] (ca) at (1,-2){$16/33$};
+ \node[zero] (cb) at (3,-2){$0$};
+ \node[zero] (cc) at (6,-2){$0$};
+ \node[tile] (da) at (5,-3){$1$};
+ \node[tile] (db) at (6,-3){$1$};
+ \foreach \a/\b in {a1/ba,ba/bb,bb/bc,a2/ca,ca/cb,a3/da,da/db}{\draw[edge] (\a)--(\b);}
+ \draw[edge,rust,dashed] (cb)--(cc);
+ \node[above,font=\scriptsize\sffamily,muted] at (2,-.72){291};
+ \node[above,font=\scriptsize\sffamily,muted] at (1,-1.72){292};
+ \node[above,font=\scriptsize\sffamily,muted] at (3,-1.72){294};
+ \node[above,font=\scriptsize\sffamily,muted] at (4,-.72){292--294};
+ \node[above,font=\scriptsize\sffamily,muted] at (5,-2.72){290--294};
+\end{tikzpicture}
+
+{\small\color{muted}\textbf{Figure 1.} Weights on individual starts. Columns indicate selected ages, with unequal time intervals.}
+\end{center}
+
+At age five, $293$ is in $\{292,293,294\}$. Its share $1/3$ is below $q$, so its weight becomes zero. At age nine this part joins $\{290,291\}$. The new quota is $5/11$ and all of it stays on $290$. At age fifteen the start $299$ joins with weight one. The final favorable share is $1/2$, yet the procedure has already eliminated $293$.
+
+\subsection{The identity on the two distinct ordered pairs}
+Here $R=(16/11)^2=256/121$. The diagonal contributes $146/121$ and the two orientations of $(290,299)$ contribute $R_E=10/11$. They first meet at age fifteen with label $(182,9)$. The common smaller start has predecessor $193$, and $D$ takes values $\pm3$ with equal probability. Equation~\eqref{identity} becomes
+\[
+ \log 2=\underbrace{\log(1/11)}_{\log(R_E/N)}
+       +\underbrace{\log 10}_{K_E}
+       +\underbrace{\log(11/5)}_{L_E}.
+\]
+For the smaller start $290$, the height bound permits six nonzero signed displacements. Through age fifteen, \eqref{codes} gives just two positive gaps in units of three. At age nine, $(574-331)/3^5=1$ leads to the discarded $293$. At age fifteen, $(255706-78559)/3^{10}=3$ leads to $299$. Thus the original six choices reduce to four by arithmetic and to two by the earlier quotas. The initial alphabet gives $\mathcal R_E=\log 3$ in \eqref{slack}.
+
+After the age-five test, only $d=3$ remains. Thus $m_{15}(290)=1$ and $H_\mu(h\mid P)=0$. The second bound in \eqref{joint} is attained exactly, with both sides equal to two. Here $A>0.017\sqrt C$, so this example does not invoke Theorem~\ref{split}.
+
+\newpage
+\section{When the two parity counts do not align}\label{angle}
+
+At deadline $t$ the relative sizes of the even and odd images explain only part of the lower bound. The two images also have to line up after a shift by one odd step. This gives a measurable refinement of Theorem~\ref{lower}. Keep its cutoff fixed when changing the deadline. Write $C_{t+1}(X)$ for the new ordered count at that cutoff. Define $(Sv)(z,j)=v(z,j-1)$ with zero at negative indices. Set
+\[
+ e=n_{X/2},\quad n=n_Z,\quad
+ \theta=\frac{\langle e,Sn\rangle}{\|e\|_2\|n\|_2},\qquad
+ \alpha=(\lfloor X/2\rfloor/X)^{3/2},\qquad
+ \beta=q(cY/X)^{3/2}.
+\]
+Use $\theta=0$ if the denominator vanishes. Let $D_4=\sum_j n_X(4,j)^2$. Let $B_+$ count ordered distinct pairs through $X$ marked at $t+1$ which first agree at $t+1$.
+
+\begin{prop}[One-step comparison]\label{angleprop}
+We have
+\begin{align}
+ C_{t+1}(X)&=C-D_4+B_+=\|e+Sg\|_2^2,\label{step}\\
+ (1-q)\sqrt{R/C}
+ &\ge \sqrt{1+(B_+-D_4)/C}
+       -\sqrt{\alpha^2+\beta^2+2\alpha\beta\theta}.\label{anglebound}
+\end{align}
+If $A\le0.017\sqrt C$ and $\theta\le0.9$ then $R>0.0023\,C$.
+\end{prop}
+\begin{proof}
+A label at $t$ either loses every member to arrival or keeps every member. Among those kept, all old agreements persist and the new ones contribute $B_+$. Removing the first step instead gives exactly $e$ from even starts and $Sg$ from odd starts. This proves \eqref{step}. Use $g\le qn+(1-q)r$, then the triangle inequality only on the term in $r$. Expand $\|e+qSn\|_2^2$ and use \eqref{every} in the nonnegative terms.
+
+For the numerical claim, $D_4\le A^2$, $\alpha+\beta<0.980049$ and
+$2\alpha\beta\ge 2q(c/2)^{3/2}>0.24$ since $X\ge3$. The first square root in \eqref{anglebound} exceeds $0.99985$. The second is less than $\sqrt{0.980049^2-0.024}<0.968$. The difference divided by $0.66$ exceeds $\sqrt{0.0023}$.
+\end{proof}
+
+\subsection{What stabilizes under either kind of permanent miss?}
+If $m$ never arrives, the proof of Corollary~\ref{suff} confines the cutoff to $[1,m^3]$. Through $2m^3$ each mark is eventually constant. Every pair either agrees forever after one first date or never agrees. Hence the partitions, least maximizing $X$, $N,C,M$, all quotas and $R$ eventually stabilize. After the last merger every new factor in \eqref{quota} is one. The values of the labels may keep changing. The equality classes suffice for the conclusion.
+
+Thus one can take each horizon below to be the last occupied date of that row, even if the deadline keeps growing. Waiting on a fixed population cannot by itself improve the bounds. The number $\theta$ is an additional test, with no assumption that it is small.
+
+\subsection{A finite check with nonzero arrivals}
+At $t=14$, $X=81$ we find $\|e\|_2^2=5$, $\|n\|_2^2=143$ and $\langle e,Sn\rangle=18$. Thus $\theta^2=324/715$. The next count at the same cutoff is $69-26+0=43$. Despite low overlap, $A=6$ violates the small-arrival condition, so the numerical implication cannot be used here.
+
+\newpage
+\section{A sparse population and the last step}\label{sparse}
+
+Small $M$ presents a difficulty for any argument about distinct synchronized pairs. We give a complementary bound that counts individual histories. It applies before and after the last step, with an explicit correction. The tests keep the odd counts, unlike the ordinary endpoint comparison in \trip{W4176}.
+
+For $j\le t$ count parts at age $j$ through $Z$ which contain a marked start, contain exactly one member of $G$, and have total size $i$. Write this number as $U_i(j)$. All members of such a part are marked since their terminal values agree. Put $U_*(j)=U_1(j)+U_2(j)$. The favorable member of each such part stays the unique favorable member through every earlier age, and has favorable share at least one half. Define the boundary count
+\[
+ B_\partial=\#\{(v,w)\in\Set^2:v\ne w,\ h(v,w)=t\},
+\]
+where a pair must agree by $t$ to be counted. Set $B_\partial=0$ at $t=0$.
+
+\begin{thm}[Individual witnesses]\label{single}
+For $j=t$ take $e_j=B_\partial$. For $0\le j<t$ take $e_j=0$. Then
+\begin{equation}\label{singleton}
+ \frac{U_*(j)}C\ge
+ \frac{2}{M}-\frac98-\frac{(Z/X)^3}{9}-\frac{A+e_j}{C}.
+\end{equation}
+The contribution of the $g_i=1$ terminal labels to the diagonal is exactly
+$U_1(t)+(16/33)^2 U_2(t)$. In particular if $A=B_\partial=0$ and $M\le6/5$, more than $0.024\,C$ individual starts pass the half-share test through all $t$ steps. Their diagonal weight alone exceeds $0.00564\,C$.
+\end{thm}
+\begin{proof}
+The $N-A$ starts still marked after one step have at most $C(X/2)\le C/8$ even members, by injectivity and integrality of counts. The odd members map bijectively onto $\Set$. If two distinct favorable starts agree at $j<t$, their odd predecessors through $X$ agree at $j+1\le t$, including odd counts. Therefore at most $C-N$ ordered distinct pairs can agree this early. At $j=t$ add $B_\partial$. In any part with $g\ge2$ favorable members, $g\le g(g-1)$. This leaves at least $N-A-C/8-(C-N)-e_j$ single favorable members.
+
+Every such part of size at least three uses at least nine ordered pairs at the final age through $Z$. Even when parts coalesce these pair sets are disjoint. Subtract $C(Z)/9$ and use \eqref{every}. With one favorable member, the only positive terminal quotas are $1$ and $16/33$. The bounds use $Z/X\le1.67$ and $0.024(16/33)^2>0.00564$.
+\end{proof}
+
+\subsection{When does the boundary disappear?}
+Under a permanent miss $m$, all maximizing cutoffs satisfy $X\le m^3$. On the finite set through $2m^3$ the marks eventually stabilize and each pair can first agree only once. Hence $A=B_\partial=0$ eventually, even for moving cutoffs. A single empty arrival window alone gives no such guarantee about first meetings. The remaining question in this range is how many unique favorable members can avoid two competitors indefinitely. Losing a diagonal term in this range can cost more than the entire target in Corollary~\ref{suff}.
+
+\newpage
+\section{Counting a meeting once}\label{ledger}
+For a marked part $B$ at age $k\ge1$, let $D_0,D_1$ denote its two possible children at age $k-1$. There are at most two, since the last parity and endpoint determine the parent and the preceding odd count. An absent child has zero weight. Write $r(D)=\sum_{v\in D} f(v)$ and let $\Delta_f=\sum_{v\in\Set}f(v)^2$.
+
+\begin{prop}[First-meeting accounting]\label{ledgerprop}
+The increasing pairs first meeting at $B$ have total weight $r(D_0)r(D_1)$. In particular
+\begin{equation}\label{tree}
+ R=\Delta_f+2\sum_{k=1}^{t}\ \sum_{B\ {\rm marked\ at}\ k} r(D_0)r(D_1).
+\end{equation}
+For a child $D$ of $B$ containing $v$, its total final weight $r(D)$ is
+$b(D)\prod_{i=k}^t\gamma(\mathcal B_i(v))$. A first meeting discounts both children by the same remaining product.
+\end{prop}
+\begin{proof}
+The pairs across the children have different labels at $k-1$ and the same label at $k$. Each unordered pair gives exactly one increasing pair. All later factors are common within $B$. Equivalently, expand $r(B)^2$ and telescope from roots to singletons.
+\end{proof}
+
+\subsection{A second count with no terminal weights}
+For a marked part let $v(B)=(|G\cap B|-q|B|)/(1-q)$, so that $b(B)=v(B)_+$. Write $P$ for the sum of $2uv$ over all mergers with two positive signed values $u,v$, and $L$ for the sum of $u^2-(u-v)_+^2$ over mergers with values $u>0,-v<0$. Then
+\[
+ R=|\Set|+P-L .
+\]
+Indeed $v$ adds at each merger. The displayed summands are the signed changes in the sum of squared positive parts. Two nonpositive children and mergers with a zero child give no change. This identity uses earlier signed counts and the terminal marking rule. Formula \eqref{tree} uses final weights instead. Subtracting $L$ again from \eqref{tree} would charge a cancellation twice.
+
+\subsection{A diagnostic for replacing a global estimate}
+A loss bound on the full binary population need not control the marked population. The unrestricted Cauchy estimate in \trip{W3943} illustrates the risk. For instance, two equal classes with signals $+1$ and $-1$ have zero total, yet marking just the first class gives maximal average. When importing a cancellation estimate, identify the actual multiplier on each class and the cost of restricting to that support. Both counts above can be checked on any finite proposed selection.
+
+\newpage
+\section{A bound for paths entering one trajectory}\label{incoming}
+Fix a larger start $b$ and any collection of smaller partners $a$ first meeting $b$ by age $H\le t$. Use only equal-age, equal-count meetings. For each occupied date $h$ choose one representative $a_h$. The path of $b$ through $H$ is called the receiving path. Keep positions $(i,T^ia_h)$ only for $0\le i<h$. All paths have the same terminal label at $H$.
+
+Write $z=T^H b$. If $z$ is periodic, let $p_z$ be its least period and put $L_b=1+\lfloor H/p_z\rfloor$. Otherwise put $L_b=1$. We use the stopping argument of \trip{W4175} with an elementary exponent and an explicit allowance for repeated visits.
+
+\begin{lem}[Repetitions and offsets]\label{offset}
+At any fixed age the kept values are distinct and differ from the value on the receiving path at that age. Counting also the receiving path, each integer appears at most $L_b$ times. If a value occurs at ages $i<j$ on paths $v,w$ respectively, then
+\[
+ T^{j-i}z=z,\qquad J_j(w)-J_i(v)=J_{j-i}(z).
+\]
+\end{lem}
+\begin{proof}
+A common value at the same age forces equal counts there by subtraction of the common suffix. Two representatives sharing it before entry would have the same first date. For unequal ages append $H-j$ steps and then a further $j-i$ steps to the common value. Equality of the two terminal labels gives both identities. Thus the occupied ages of one integer lie in one residue class modulo $p_z$ when repetitions occur.
+\end{proof}
+
+\subsection{A short list of stopping values}
+Put $p=\log_3 2$, $\sigma=-p\log_2 p-(1-p)\log_2(1-p)=0.9499555\ldots$.
+For $U\ge1$, put $n=\lfloor\log_2 U\rfloor$ and $D(U)=n(n+1)/2$.
+There is a set of at most $c_0 U^\sigma$ positive integers that every start through $U$ hits in at most $D(U)$ steps, with
+\[
+ c_0=3+\frac{2(p/(1-p))^{2p}}{1-2^{-\sigma}} .
+\]
+For $U<4$ use the starts themselves. Otherwise inspect the first $n$ steps. At a first $Q_i\ge4$, \eqref{corr} gives $T^iv\le U/4+i/3\le U/2$. Repeat at half the scale. Without a crossing, $J_n>p(n-2)$. Each such parity word has Bernoulli-$p$ probability at least $2^{-n\sigma}((1-p)/p)^{2p}$. It occurs at most twice through $U$ since the first $n$ parities determine the input modulo $2^n$ by \eqref{word}. Add these exceptional inputs themselves to the stopping set. Summing the geometric series over scales proves the bound. The probability counts words only. The next section uses this set for every position on the selected paths, with no independence assumption.
+
+\newpage
+\section{Reciprocal heights across all first dates}\label{recips}
+Let $s$ satisfy $\sigma<s\le1$. The following estimate has no condition on the density of starts or on $X$. The constant in the proof is deliberately explicit and can be large.
+
+\begin{thm}[A sum over incoming paths]\label{sum}
+For the fixed larger start of Section~\ref{incoming},
+\begin{equation}\label{sumineq}
+ \sum_{h\ {\rm occupied}}\max_{a:\,h(a,b)=h}
+        \sum_{i<h}(T^ia)^{-s}\ \le\ K_s L_b ,
+ \qquad
+ K_s=\sum_{j\ge0}2^{-js}
+  (1+c_0\,2^{(j+1)\sigma})(1+D(2^{j+1}))^2 .
+\end{equation}
+Each maximum uses only the chosen partner family. The estimate includes even departures and the final incoming step.
+\end{thm}
+
+\begin{proof}
+Select a maximizing representative at each occupied date. For each kept position of value at most $U$, follow its trajectory to a stopping value from Section~\ref{incoming}. If it would pass age $H$, stop at $z$. There are at most $L_b(1+c_0 U^\sigma)$ possible stopping positions, using Lemma~\ref{offset}. A position includes the age, so that visits on different laps remain distinct.
+
+Put $D=D(U)$. If a stop lies strictly before entry, only its own representative can lead to it before entry, with at most $D+1$ possible initial ages. A stop on the receiving path at age $k$ can be approached by a representative only with $k-D\le h\le k$. There is one chosen path per such $h$ and at most $D+1$ initial ages on each. Thus at most $(1+D)^2$ kept positions lead to a specified stop.
+
+On the dyadic shell $2^j\le v<2^{j+1}$ multiply the resulting count with $U=2^{j+1}$ by $2^{-js}$. The series converges because $D(2^{j+1})=O((j+1)^2)$ and $s>\sigma$.
+\end{proof}
+
+\subsection{A usable constant and its limitation}
+Since $(1+D(2^{j+1}))^2\le(j+2)^4\le24\binom{j+4}{4}$, the binomial series gives
+\[
+ K_s\le 24(1+c_0\,2^\sigma)(1-2^{\sigma-s})^{-5}.
+\]
+At $s=0.95$ this upper is about $1.94\cdot10^{25}$. The power saving below is asymptotic. For finite tests keep measured sums or prove sharper constants.
+
+\subsection{Two ways to use the estimate}
+Suppose $m$ dates each admit an incoming member with at least $r$ visits through $U$ before entry. Then $mr\le K_s L_b U^s$. Without a lower bound on visits this does not force a contradiction. This is the issue in the visit tests of \trip{W4217}. The alternative-parent tests in \trip{W4219} address the possible histories of the incoming child instead.
+
+Alternatively take $d_h=\max_{a:\,h(a,b)=h}(b-a)/3$ on favorable inputs. For each date use a member attaining $d_h$. Equations \eqref{corr} and \eqref{gap} give $S_h(a)\ge3\log(b/a)\ge9d_h/b$. Since $(\sum u_i)^s\le\sum u_i^s$ for $u_i\ge0$,
+\begin{equation}\label{gapmoment}
+ \sum_h d_h^s\ \le\ (b/9)^s K_s L_b .
+\end{equation}
+The gaps give a lower bound on the reciprocal sum even when no specific visit is forced.
+
+\newpage
+\section{A trade-off for concentration at one date}\label{rank}
+
+Keep any subset of the increasing pairs with weights $0<w_{ab}\le1$. The choices can depend on all paths. For each larger start $b$, use a horizon $H_b\le t$ containing its selected first dates and the associated $L_b$. Let
+\[
+ u_{bh}=\sum_{a:\,h(a,b)=h}w_{ab},\quad u_b=\max_h u_{bh},\quad
+ F_b=\sum_h u_{bh},\qquad I=\sum_b F_b .
+\]
+Use zero for empty rows and average over $N$ positions, padding by zeros since $|\Set|\le N$. The $F_b$ are incoming masses, unrelated to the word numerator $F(w)$.
+
+\begin{thm}[First-date concentration]\label{capacity}
+For $\sigma<s\le1$,
+\begin{align}
+ F_b^{1+s}&\le (1+s)u_b\sum_h d_h^s
+ \le (1+s)u_b K_s L_b(b/9)^s,\label{ranklocal}\\
+ \left(\frac IC\right)^{1+s}
+ &\le \frac{(1+s)K_s}{9^s}\left(\frac YM\right)^s
+             \frac{\sum_b L_bu_b}{NM} .\label{rankglobal}
+\end{align}
+Here $d_h$ uses precisely the selected partners of $b$ at date $h$.
+\end{thm}
+\begin{proof}
+Order dates by increasing $d_h$. After date $h$ in this order let $v_h$ be the cumulative mass. The positive integer gaps $(b-a)/3$ through that date are distinct and at most $d_h$. Hence $v_h\le d_h$. Integrating across these consecutive intervals gives
+\[
+ \frac{F_b^{1+s}}{1+s}=\int_0^{F_b} v^s\,dv
+ \le\sum_h u_{bh}v_h^s\le u_b\sum_h d_h^s.
+\]
+Apply \eqref{gapmoment}, then convexity to the $N$ row masses and $C=NM$.
+\end{proof}
+
+\subsection{An application with explicit exponents}
+Let $M\to\infty$, $X\ll M^\xi$, $L_b\ll M^\ell$ and $u_b\ll M^\beta$ on a selected family. If $I/C$ stays bounded below by a positive constant, then
+\begin{equation}\label{powers}
+ \beta+\ell\ \ge\ 1-s(\xi-1).
+\end{equation}
+At $s=0.95$ and nonperiodic endpoints, the necessary exponents for the heaviest date are $0.8575$ at $\xi=1.15$, $0.82425$ at $1.185$ and $0.7834$ at $1.228$. More precisely, the total weight of dates with $L_bu_{bh}\le M^{1-s(\xi-1)-\varepsilon}$ is $O_s(CM^{-\varepsilon/(1+s)})$ for each fixed $\varepsilon>0$. Apply \eqref{rankglobal} to just those dates using the original horizons. The bound concerns total incoming weight at first contact. An early singleton may have many partners by that time.
+
+\newpage
+\section{Removing early descents at a measured cost}\label{screen}
+
+A short interval containing $D$ admissible gaps need not supply $D$ smaller partners. We first remove those that descend early. The cost is measured on the \emph{original} terminal labels. This uses the first-crossing arguments in \trip{W3829} and \trip{W3943}. It does not condition on a new population after the removal.
+
+Fix $n\ge1$ and $Q>1$. Call a start retained if $Q_i(v)<Q$ for $1\le i\le n$. We may follow a start beyond the deadline for this test. Let $E_n$ be the number of ordered pairs through $Z$ with equal terminal labels and $t<\tau\le t+n$ for both members, including equal starts. Equivalently this is the sum of $n_Z(i)^2$ over labels whose terminal value enters $\{1,2\}$ within the next $n$ steps.
+
+\begin{prop}[Cost of the first crossing]\label{erase}
+Among ordered marked pairs through $Z$ agreeing at $t$, those with at least one member removed have count at most
+\begin{equation}\label{erasure}
+ E_n+2C(Z/X)^{3/2}\sum_{i=1}^n (1+iQ)
+       \left(\frac{Z/Q+i/3}{X}\right)^{3/2}.
+\end{equation}
+The same bound applies to lost weight with weights in $[0,1]$.
+\end{prop}
+\begin{proof}
+Set aside the entire labels counted by $E_n$. For a remaining start $x$ with first crossing at $i$, we have $Q\le Q_i(x)<2Q$. This fixes $J_i(x)$, since successive possible ratios at age $i$ differ by a factor of three. By \eqref{corr},
+\[
+ y=T^i x\le Z/Q+i/3=:U_i,\qquad
+ 0\le Q_i(x)y-x=A_i(x)\le iQ/3.
+\]
+Thus at most $1+iQ$ such starts give any one $y$. Also $\tau(y)>t$. A source label $(z,j)$ goes to the single terminal label
+$(T^i z,j+J_i(z)-J_i(x))$ of $y$. This identity holds even if $i>t$.
+
+Let $m_i$ count these starts by source label. Projecting the counts onto target labels can only increase the Euclidean norm, since they are nonnegative. At each target label the projected count is bounded by $1+iQ$ times the count of marks through $U_i$. Hence
+\[
+ \|m_i\|_2\le(1+iQ)\|n_{U_i}\|_2
+       \le(1+iQ)\sqrt C\,(U_i/X)^{3/2}.
+\]
+There are at most $2\langle m_i,n_Z\rangle$ pairs touching these starts. Sum and apply \eqref{every}.
+\end{proof}
+
+For $n=\lceil\log_2(3Y)\rceil$ and $Q=(n+1)^6$, the sum in \eqref{erasure} is $O(1/n)$ as $X$ grows. Indeed $nQ=o(X)$ and the sum is $O(n^2/\sqrt Q)$. This is an asymptotic estimate. For a specific cutoff use \eqref{erasure} directly. If $m$ is a fixed permanent miss, then $E_n=0$ at all sufficiently late deadlines, since $Z$ is bounded. This observation does not make $1/n$ small.
+
+\subsection{Checking which arrivals matter}
+At $t=14$ and the peak in Section~\ref{audit}, take $n=4$ and $Q=2$. Of the $143$ ordered pairs through $Z$, exactly $99$ touch a removed start and $E_4=70$. These sets can overlap. The one-step count $A=6$ through $X$ cannot be used in place of the four-step energy through $Z$.
+
+\newpage
+\section{Counting nearby partners by their parity words}\label{localwords}
+Keep $n=\lceil\log_2(3Y)\rceil$ and let $Q>1$ be arbitrary. Use the constants $p,\sigma$ from Section~\ref{incoming}. Define
+\[
+ \kappa=\log_3\frac{p}{1-p},\qquad B_0=6^\sigma Q^\kappa .
+\]
+For a fixed larger start $b$ and integer $1\le D\le Y$, at most $B_0D^\sigma$ retained smaller partners have $(b-a)/3\le D$. In fact, let $r=\lceil\log_2(3D)\rceil\le n$. Each word of length $r$ occurs at most once on the integers in $[b-3D,b)$. Retention implies $J_r>p(r-\log_2 Q)$. Its Bernoulli-$p$ probability is at least
+$2^{-r\sigma}Q^{-\kappa}$, by substituting this lower bound into $p^{J_r}(1-p)^{r-J_r}$. Sum these probabilities and use $2^r<6D$.
+
+\begin{thm}[First dates with a local count]\label{screened}
+Use the notation of Theorem~\ref{capacity}, keeping only pairs whose smaller member was retained. Put $\delta=s/\sigma$ and $\overline{Lu}=N^{-1}\sum_b L_bu_b$. Then
+\begin{align}
+ F_b^{1+\delta}&\le(1+\delta)B_0^\delta u_b K_s L_b (b/9)^s,\label{localrank}\\
+ (I/C)^{1+\delta}
+ &\le \frac{(1+\delta)K_s B_0^\delta}{9^s}
+       \frac{Y^s\overline{Lu}}{M^{1+\delta}}.\label{screenrank}
+\end{align}
+\end{thm}
+\begin{proof}
+The cumulative masses ordered by $d_h$ now satisfy $v_h\le B_0 d_h^\sigma$. Integrate $v^\delta$ as in \eqref{ranklocal}. Thus $v_h^\delta\le B_0^\delta d_h^s$ and \eqref{gapmoment} applies unchanged. Average over the padded rows using convexity. More generally any verified count $B D^\theta$, $\theta>0$, can replace $B_0D^\sigma$ with $\delta=s/\theta$.
+\end{proof}
+
+\subsection{How much weight must be on heavy dates?}
+Consider instances with $M\to\infty$, $X\ll M^\xi$, $E_n=o(C)$ and $Q=(n+1)^6$. For every fixed $\varepsilon>0$, the total increasing weight on dates satisfying
+\begin{equation}\label{screenpower}
+ L_bu_{bh}\le M^{1+s/\sigma-s\xi-\varepsilon}
+\end{equation}
+is $o(C)$. Here $u_{bh}$ may be measured \emph{before} removal. Indeed remove the losses in \eqref{erasure} and apply \eqref{screenrank} only to the remaining light dates with unchanged horizons. Its right side is $O(B_0^\delta M^{-\varepsilon})=o(1)$.
+
+For $s=0.95$ and $\xi=1.15$, the exponent before subtracting $\varepsilon$ exceeds $0.90754$. At $\xi=1.185$ it exceeds $0.87429$ and at $\xi=1.228$ it exceeds $0.83344$. These are necessary concentration thresholds if a positive fraction survives. Neither the height hypothesis nor a bound on heavier dates follows from this calculation.
+
+\newpage
+\section{Two tests on the same integer window}\label{controls}
+Take $t=32$ and $Y=Z=2017$ for the group and weight constructions only. We make no maximizing-cutoff claim. These examples test what information survives a change of scale.
+
+\subsection{An invalid replacement of four earlier products}
+Use the example of \trip{W4162}. Give a group $B$ the integer score $33b(B)$. Take all four pairs from $\{1931,1934\}\times\{1979,2003\}$. A rectangle is a product of two groups at independently chosen ages $2,3,4$, with cost the product of their scores. All four vertices are in distinct groups at age four. Thus a rectangle covers at most one of the four pairs, even with fractional covers of demand one per pair.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Start & Age 2 & Age 3 & Age 4 & Label at 26 & Score at 26\\
+\midrule
+1931 & 33 & 33 & 33 & $(47,13)$ & 30\\
+1934 & 33 & 33 & 33 & $(47,13)$ & 30\\
+1979 & 33 & 33 & 33 & $(143,14)$ & 32\\
+2003 & 33 & 33 & 16 & $(143,14)$ & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The minimum total cost is $(33+33)(33+16)$. The one later product costs $30\cdot32$. Their ratio is $539/160$. All four cross pairs first meet at age $32$ with label $(182,18)$. Even the full positive-integer groups were counted, since a start with this label satisfies $v\le B_{32}(v)=182\cdot 2^{32}/3^{18}<2018$. Every earlier group is contained in it. A shared later segment does not pay for arbitrary earlier products. Formula \eqref{tree} works because it uses final weights throughout.
+
+\subsection{A valid refinement of the first-date bound}
+For $b=1814$, the lists of smaller partners with positive final weight are
+\[
+ \begin{array}{c|l|r}
+ h& a & d_h\\\hline
+ 16&1802,1805&4\\
+ 25&1754,1757,1769&20\\
+ 28&1721,1727,1739&31
+ \end{array}
+ \qquad F_b=641144/609961 .
+\]
+For $w_{ab}=f(a)f(b)$ and $0\le k\le t$, put $V_k(d)=f_k(b)\sum_{j=1}^d f_k(b-3j)$ for the relevant gaps. The cumulative mass $v_h$ in Section~\ref{rank} is at most $V_k(d_h)$ by monotonicity. Telescoping squared cumulative masses gives
+\[
+ F_b^2=\sum_h u_{bh}(2v_h-u_{bh})
+ \le \sum_h u_{bh}(2V_k(d_h)-u_{bh}).
+\]
+Here $F_b^2\simeq1.105$ and the first upper bound of \eqref{ranklocal} at $s=1$ is about $74.329$. The refined uppers at $k=0,8,16,24,32$ are respectively $52.372$, $11.126$, $6.676$, $5.268$, $2.597$ to three decimals. Even the final interval includes nonpartners. This comparison uses the actual date masses. An upper substituted for $u_{bh}$ in the last display must first be capped at $V_k(d_h)$, where the quadratic reaches its maximum.
+
+\newpage
+\section{How to test a proposed upper bound}\label{transfer}
+
+Here we return to $w_{ab}=f(a)f(b)$. The two orientations in Sections~\ref{arith} and \ref{rank} give complementary tests. For the smaller start, a small number of possible gaps at each date forces a spread of dates by \eqref{joint}. For the larger start, the mass spread thinly over first dates is bounded by \eqref{rankglobal}. A different choice of anchor changes the conditional law. A graph can have one edge per row and every edge in the same column. A comparison requires the same pairs with both assignments recorded.
+
+\subsection{A finite test using both orientations}
+Split the increasing pairs into two disjoint families $E_1,E_2$. Use \eqref{joint} on $E_1$. This is an ordered event, so \emph{only positive} displacements occur. In that equation the factor $2$ on the second term can be omitted. The factor $2$ on the first term also drops by summing the geometric comparison over positive integers only. For $E_2$ use \eqref{ranklocal} at $s=1$, retaining the observed sum of largest gaps, without $K_s$. Define
+\[
+ B_1=N e^{-K_{E_1}-L_{E_1}}
+  \min\left\{\frac{eY}{9}\E_{\mu_1} S_h(a),\
+             \exp\big(H_{\mu_1}(h\mid P)+\E_{\mu_1}\log m_h(a)\big)\right\},
+\]
+\[
+ B_2=\sum_b\sqrt{2u_b\sum_h d_h} .
+\]
+All row quantities in $B_2$ use $E_2$ only. Take the bound of an empty family as zero. With any proven diagonal upper $D_0$ we have
+\begin{equation}\label{joined}
+ R\le D_0+2(B_1+B_2).
+\end{equation}
+One may replace either bound by any smaller independently valid upper on that family, including \eqref{rankglobal}. If a leftover family has increasing weight at most $E_0$, add $2E_0$ to the right. For example, bounds $D_0+2E_0\le0.0006C$ and $B_1+B_2\le0.00015C$ would suffice. Neither is assumed.
+
+\subsection{What can be used before seeing all pairs?}
+A bound on $\E S_h$ can be replaced by a uniform reciprocal-height bound on the proposed class. Replace $H(h\mid P)$ by the logarithm of a bound on dates per smaller start. Use upper bounds on the screened lists and lower bounds on $K_{E_1},L_{E_1}$, taking zero when nothing is known. On the larger side, any exhaustive upper on $u_b$ and the gap sums works. A visit estimate for one chosen partner alone does not bound the maximum in \eqref{sumineq}.
+
+Two cautions matter. First, under a fixed hypothetical miss the peak is bounded. An estimate as $M\to\infty$ needs an effective threshold with a separate treatment below it. Second, a proof at one convenient deadline does not give the recurrence in Corollary~\ref{suff}. The criterion still needs a mechanism enforcing the bounds at arbitrarily late deadlines.
+
+\newpage
+\section{Which pairs still need a cover?}\label{cover}
+The cover arguments in \trip{W4162} and \trip{W4170} motivate the following application to \emph{this} population. A rectangle $B\times D$ uses two complete groups from the partitions through $Z$, at any two ages in $[0,t]$. Its cost is $b(B)b(D)$. A fractional cover of a set of ordered pairs assigns nonnegative coefficients to rectangles, summing to at least one at every required pair. Its cost is the sum of coefficient times rectangle cost.
+
+\begin{prop}[Exact cost on the whole population]\label{coverall}
+Any cover of $E\subseteq\Pairs$ costs at least $R_E$. The minimum cost on all of $\Pairs$, including the diagonal, is exactly $R$.
+\end{prop}
+\begin{proof}
+Multiply each demand by $f(x)f(y)$ and sum. By \eqref{quota} a rectangle carries at most
+\[
+ \left(\sum_{x\in B}f(x)\right)\left(\sum_{y\in D}f(y)\right)\le b(B)b(D).
+\] For equality on the whole population take the squares of the marked terminal groups with coefficient one. Their cost is $\sum_i r_i^2$.
+\end{proof}
+
+\subsection{A smaller family specified before the final allocation}
+For each $b\in\Set$ and $1\le h\le t$, let $D(b,h)$ be the other child of $\mathcal B_h(b)$ at age $h-1$. An absent child has zero cost and empty support. Take $H_b=t$ in Section~\ref{rank}. For increasing pairs we have the exact rule
+\[
+ u_{bh}= f(b)\sum_{\substack{a\in D(b,h)\\a<b}} f(a)
+ \ \le\ f_{h-1}(b)\sum_{\substack{a\in D(b,h)\\a<b}} f_{h-1}(a)
+ =:U_{bh}\ \le\ f_{h-1}(b)b(D(b,h)).
+\]
+Indeed the other child specifies first contact, and the weights can only decrease. The test $U_{bh}$ uses no weights from age $h$ or later.
+
+\begin{thm}[A cover after removing light dates]\label{handoff}
+Fix $\lambda>0$ and $\sigma<s\le 1$. It suffices to cover the increasing pairs in $\Pairs$ with $L_bU_{bh}>\lambda$, where $h=h(a,b)$. If their cover costs $P_\lambda$, then
+\begin{equation}\label{hybrid}
+ \frac{R}{C}\le \frac{\Delta_f+2P_\lambda}{C}
+ +2\left[\frac{(1+s)K_s}{9^s}
+       \left(\frac YM\right)^s\frac{\lambda}{M}\right]^{1/(1+s)}.
+\end{equation}
+\end{thm}
+\begin{proof}
+Use Proposition~\ref{coverall} on the indicated pairs. On the complement in the increasing pairs, the remeasured $u_b$ satisfies $L_bu_b\le\lambda$. Apply \eqref{rankglobal}, double for orientation and restore the diagonal.
+\end{proof}
+
+For the row $1814$ in Section~\ref{controls}, $T^{32}1814=20$ reaches $1$ six steps later, so $L_b=1$. The three values of $U_{bh}$ in date order are $80/363$, $160/363$ and $144/121$. With $\lambda=1/2$, only date $28$ needs a cover in this row. It is safe to include its discarded candidate $1709$.
+
+One may cover all candidate pairs passing the test even before checking positive final weight. To use \eqref{screenrank} instead, first charge \eqref{erasure} for all removed ordered pairs, then apply the two estimates to retained pairs. A change of cutoff, favorable set or quota changes the prices. In particular the translated comparisons of \trip{W4192} require their own transfer argument.
+
+\newpage
+\section{Combining upper bounds without reusing pairs}\label{common}
+A pair can qualify for several different estimates. The following test counts it once and applies even when $M$ stays bounded.
+
+\begin{prop}[A common upper bound]\label{certificate}
+For each $a\in\Set$, choose an age $0\le s_a\le t$. For $1\le d\le\lfloor(Y-a)/3\rfloor$ put $b=a+3d$. Suppose a finite collection of tests indexed by $j$ supplies sets $D_j(a)$ of such positive integers and nonnegative numbers $\ell_j(a,d)$. Require that for every $(a,b)\in\Pairs$ with $a<b$ there is at least one $j$ for which
+\[
+ d\in D_j(a),\qquad \Lambda(a)+\Lambda(b)\ge \ell_j(a,d).
+\]
+Define $F_*(a,d)=\max_{j:\,d\in D_j(a)}e^{-\ell_j(a,d)}$, taking the empty maximum as zero. Then
+\begin{equation}\label{certificateU}
+ R\le\mathcal U_t:=
+ \sum_{a\in\Set}f_{s_a}(a)^2+
+ 2\sum_{a\in\Set}\sum_{d=1}^{\lfloor(Y-a)/3\rfloor}F_*(a,d).
+\end{equation}
+\end{prop}
+\begin{proof}
+The first term dominates the diagonal by monotonicity. Each increasing pair has exactly one code $(a,d)$. At least one applicable test supplies a valid upper on its weight. The maximum is safe when the witness is unknown. Both orientations have the same weight, so summing the codes once and doubling suffices.
+\end{proof}
+
+If every test that lists a given code is valid for that code whenever it occurs, the minimum of the listed upper bounds is also valid. This stronger rule needs the universal quantifier. For example, the same displacement can occur in two overlapping height windows, while only one of their hypotheses holds on the actual path.
+
+\subsection{What an arithmetic estimate would have to supply}
+A time range ending at $s$ permits only $3d\le A_s(a)$ by \eqref{gap}. A path with at most $r$ odd departures through its meeting, all at heights at least $V$, permits only $3d\le a(e^{r/(3V)}-1)$ by \eqref{corr}. Earlier quota losses in \eqref{quota} give lower bounds on $\ell_j$. A useful proof must combine such bounds on the same codes and include paths that first meet arbitrarily late.
+
+\nbox{\textbf{Open problem.} Can one construct exhaustive tests with $\mathcal U_t\le0.0009\,C$ at arbitrarily large deadlines? It suffices to establish this along arbitrarily large deadlines with $A\le0.017\sqrt C$ under the hypothesis of a permanent miss. Such a miss forces $A=0$ eventually by Corollary~\ref{suff}.}
+
+Equation~\eqref{joint} also applies to every distinct-pair class in a disjoint partition. If full partner lists are small, the same starts need either many meeting dates or a smaller share of the total weight. An upper on the number of dates alone leaves the sizes of the lists uncontrolled. The diagonal requires a separate estimate even when both terms for distinct pairs are strong.
+
+Finding tests with a sufficiently small total is the missing step. Listing the actual pairs with their exact losses recovers $R$ but gives no improvement. The sufficient criterion could be stronger than necessary for convergence.
+
+\newpage
+\section{Limits, reproducibility and sources}\label{audit}
+\subsection{A control for the entropy argument}
+Take an abstract list $a_i=a_1+3(i-1)$ for $1\le i\le k$, with unit weights and all $k^2$ ordered pairs in one class. Use $k$ distinct predecessor symbols and $N=k$. Given the smaller index $i$, the displacement is uniform on $\{0,\pm1,\ldots,\pm(k-i)\}$. Hence the last term in \eqref{slack} vanishes for these alphabets. This construction attains equality for arbitrarily large $k$ without satisfying any required Collatz trajectory. It tests the counting step only. A strict improvement has to use arithmetic restrictions on the displacements, the weights, or both.
+
+\subsection{Reproducing the finite calculations}
+The accompanying \texttt{verify.py} uses Python 3.9 or later and its standard library. Run \texttt{python3 -B verify.py} with assertions enabled. For a trial height $V$ with $C(V)>0$, the bound $C(U)/U^3\le 1/U$ excludes all $U>V^3/C(V)$ from maximizing. The program enumerates through $\lfloor V^3/C(V)\rfloor$ and compares ratios by cross multiplication. It constructs every partition through $Z$, checks all quotas and computes $R$ twice. It checks affine word lists, merger accounting, shifted counts and both examples in Section~\ref{controls}. The companion \texttt{pairs.py} reports exact counts for other inputs.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$t$ & Trial $V$ & Search through & $X$ & $N$ & $C$ & $A$ & $R$ & Distinct weight\\
+\midrule
+0  & 4   & 32      & 3   & 1  & 1  & 0 & $1$          & $0$\\
+14 & 81  & 7,702   & 81  & 29 & 69 & 6 & $8231/1089$  & $779/726$\\
+72 & 199 & 281,449 & 199 & 10 & 28 & 3 & $256/121$    & $10/11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counts, quotas and the finite examples use integers or rational arithmetic. The program encloses $\sigma$ by rational bounds on logarithms. The entropy identity and the two bounds in \eqref{joint} are checked separately in floating point with absolute tolerance $10^{-11}$. These finite instances provide no evidence of recurrence of the proposed upper bound.
+
+\subsection{Provenance and status}
+This draft draws on the Collatz project's working notes \trip{W3855} (quota reduction), \trip{W3943} (loss in an unrestricted norm estimate), \trip{W3968} (proportional allocation) and \trip{W4088} (partners across time bands). The notes are linked for attribution. No unpublished estimate is needed as a premise. The entropy calculation uses the chain rule. Sections~\ref{incoming}--\ref{recips} build on \trip{W4175} with a self-contained stopping estimate. Section~\ref{controls} replays the obstruction of \trip{W4162}. The draft awaits independent proof review and a fuller literature check.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\setlength{\parskip}{1pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{Beale} R. Beale. \emph{Three is a Magic Number: Minimum-budget coalescence in generalised Collatz maps -- the exceptional case of multiplier three}. Preprint, 2026. \href{https://arxiv.org/abs/2612.31375}{arXiv:2612.31375}.
+\bibitem{KL} I. Krasikov and J. C. Lagarias. \emph{Bounds for the $3x+1$ problem using difference inequalities}. Acta Arithmetica \textbf{109} (2003), 237--258. \href{https://arxiv.org/abs/math/0205002}{arXiv:math/0205002}.
+\bibitem{Monks} K. Monks, K. G. Monks, K. M. Monks and M. Monks. \emph{Strongly sufficient sets and the distribution of arithmetic sequences in the $3x+1$ graph}. \href{https://arxiv.org/abs/1204.3904}{arXiv:1204.3904}, 2012.
+\bibitem{Tao} T. Tao. \emph{Almost all orbits of the Collatz map attain almost bounded values}. Forum of Mathematics, Pi \textbf{10} (2022), e12. \href{https://arxiv.org/abs/1909.03562}{arXiv:1909.03562}.
+\end{thebibliography}
+\endgroup
+\end{document}

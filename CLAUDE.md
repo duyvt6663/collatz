@@ -1,3 +1,7 @@
+## Contribute to the working papers
+
+When a result changes a bound, exposes a failed inference or gives a reusable integer example, check the [paper index](paper/README.md). For synchronized pairs, [contribute a result](paper/synchronized-pairs/README.md#contribute-a-result) with its map link, affected statement, exact population and a proof or replay. Small corrections and negative results are welcome. Keep conjectures and checked examples distinct from proofs. If a finding is still provisional, link it from the map for review.
+
 <!-- crafter:begin -->
 ## Research Crafter
 
