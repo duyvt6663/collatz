@@ -54,6 +54,9 @@ cost of one path and give a criterion for several paths to be supported
 by the same allocation. In a group of $638$ starts, a parity restriction
 that leaves the maximum mass unchanged on its own reduces the maximum
 under a second restriction from $6265$ to $4556$ integer units.
+We determine how far the two budgets can vary before this maximum
+changes. We also characterize a uniform relative saving in terms
+of the squared weight of labels with a fixed fractional loss.
 Whether the sufficient bounds hold at arbitrarily large times remains open.
 \end{abstract}
 
@@ -138,6 +141,11 @@ counting possible splits of a residue class adds no saving to the
 individual tests. Theorem~\ref{dualsupply} gives a simultaneous test
 for real masses. Proposition~\ref{budgettable} shows how the loss of
 a few specified suppliers can change the integer optimum.
+Proposition~\ref{jump} locates the first change in this optimum.
+Lemma~\ref{project} gives conditions for applying a finite bound to
+another group. Theorem~\ref{uniformloss} specifies how much of the
+population must improve, and Proposition~\ref{repair} limits that
+fraction when one allocation already satisfies the new conditions.
 
 \subsection{Related work}
 
@@ -2621,6 +2629,316 @@ trajectories with large mean group size would still leave the other
 cases in Corollary~\ref{twolevels} to be treated.
 
 
+\subsection{How accurately must the budgets be known?}\label{budgetchange}
+
+The two budgets in the example have different effects. A small
+increase in the one-bit budget admits a new supplier. The two-bit
+budget can change by considerably more without changing the maximum.
+
+\begin{prop}[A change in the maximum]\label{jump}
+Multiply every capacity in the group of Proposition~\ref{budgettable}
+by $s>0$. Use real masses and budgets
+\[
+ L_1=22\alpha/s,\qquad L_2=24\beta/s,\qquad
+ 1\le\alpha,\beta\le 1.01 .
+\]
+Put
+\[
+ \alpha_0=\frac{3952453366989886117}{3951802023409832922}
+          =1.0001648219\ldots .
+\]
+With only the two-bit test the maximum is $6265s$. With both tests
+it is
+\[
+ \begin{cases}
+ 4556s &\text{if }\alpha<\alpha_0,\\
+ 6164s &\text{if }\alpha\ge\alpha_0 .
+ \end{cases}
+\]
+For integer $s$ the same maxima hold for integer masses.
+\end{prop}
+\begin{proof}
+Dividing all masses by $s$ reduces the problem to $s=1$.
+For upper bounds take $\alpha=\beta=1.01$. The individual tests
+leave the same $34$ starts as in Proposition~\ref{budgettable},
+with or without the one-bit condition. In the two displayed lower
+bounds for the masses of $\{58913\}$ and $\{58919,59051\}$, replace
+$24$ by $24.24$ and omit the ceilings. The results exceed $110$
+and $369$, respectively. Their sum still exceeds $450$.
+
+Here are the capacities after omitting each start and deleting
+individual failures. Each entry is obtained by evaluating
+$\ell_k$ on the current set, removing all failures together and
+applying \eqref{treebounds} to the remaining leaves.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Omitted start & Two bits alone & Both tests\\
+\midrule
+$58913$ & $5755$ & $4556$\\
+$58919$ & $6265$ & $6164$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The witnesses at $(1,1)$ give the first claimed maximum and the
+lower bound $4556$ for the joint test.
+
+Let $D$ be the $28$ leaves in the lower right case. For $x=57545$
+the successive distinct one-bit supplier sets in $D$ have capacities
+$409,579,772,1052,1608$. Summing $Q_i$ on the corresponding five
+intervals gives
+\[
+ \ell_1(x;D)=
+ \frac{164833}{243\cdot409}+
+ \frac{524288}{2187\cdot579}+
+ \frac{9510584320}{1594323\cdot772}+
+ \frac{34359738368}{14348907\cdot1052}+
+ \frac{687194767360}{43046721\cdot1608}
+ =22\alpha_0 .
+\]
+For $\alpha<\alpha_0$ the start $x$ must be absent even if every
+other supplier in $D$ is available. Removing it and repeating the
+individual tests at $(1.01,1.01)$ gives successive capacities
+$5755,5392,4556$. This proves the upper bound on the whole lower
+interval.
+
+For the other interval fill $D$ in decreasing order of
+$\max\{\ell_1(y;D)/22,\ell_2(y;D)/24\}$, breaking ties by
+increasing $y$. The resulting integer allocation has total $6164$.
+Direct summation gives maximum path costs $22\alpha_0$ at both
+bit lengths. Thus this allocation works at $(\alpha_0,1)$ and
+throughout the upper interval. Multiplying the integer witnesses
+by $s$ proves the last assertion.
+\end{proof}
+
+\subsection{Using a finite bound on a different group}\label{projection}
+
+Multiplying the capacities of one tree does not describe how the
+tree changes with the deadline. The following sufficient conditions
+allow the starts, the visit dates and even the number of visits to
+change. They specify what a comparison with a finite example must
+preserve.
+
+\begin{lem}[Comparison of two groups]\label{project}
+Fix a finite tree with capacities $c_F$, tests \eqref{budgetk} and
+an upper bound $V$ valid for real masses. Consider another group
+with masses $w_y\ge0$. Let $\pi$ send its starts to allowed leaves of
+the finite tree. For $s>0$ assume
+\[
+ w(\pi^{-1}(F))\le s c_F
+ \quad\text{for every node }F .
+\]
+For each $x$ receiving positive mass and each test $k$ at $x$,
+suppose a proved inequality on the other group has the form
+\[
+ \sum_j\frac{a_j}{w(A_j)}\le 1,\qquad a_j>0 .
+\]
+This inequality may depend on $x,k$. For its terms suppose there
+are disjoint index sets $J_i$, one per departure in the finite test,
+such that
+\begin{equation}\label{projectterms}
+ A_j\subseteq\pi^{-1}(E_i^k(x))\quad(j\in J_i),
+ \qquad \sum_{j\in J_i}a_j\ge s Q_i(x)/L_k .
+\end{equation}
+Then the other group has total mass at most $sV$.
+\end{lem}
+\begin{proof}
+Set $p_x=w(\pi^{-1}(\{x\}))/s$. This satisfies the tree capacities.
+For $j\in J_i$ the denominator is at most $s p(E_i^k(x))$. Thus
+\[
+ 1\ge \sum_i\sum_{j\in J_i}\frac{a_j}{w(A_j)}
+ \ge \sum_i\frac{Q_i(x)}{L_k p(E_i^k(x))}.
+\]
+All positive leaves pass all the required tests. The bound on
+$\sum_x p_x$ gives the assertion.
+\end{proof}
+
+The disjointness concerns terms in one inequality. Their supplier
+sets may overlap. A supplier outside the group must be included in
+the comparison or bounded separately. Even with integer $w_y$, the
+division by $s$ explains the need for a bound valid for real masses.
+For instance, if the old bound is $6265s$, a comparison with the
+lower interval of Proposition~\ref{jump} saves at least $1709s$.
+It remains to locate groups admitting such comparisons.
+
+\subsection{When does a finite saving remain positive?}\label{weightedcoverage}
+
+The amount saved in one group and the frequency of such groups
+are separate questions. A single large label can account for most
+of the squared weight. We give the weights with which to count
+both labels and their parts.
+
+At one deadline, partition the retained population as in
+\eqref{discardnorm}. Let $U_P$ and $V_P$ be old and new bounds
+on the same part $P$, with $0\le V_P\le U_P$. Keep unaffected
+parts by setting $V_P=U_P$. Within each terminal label $i$ put
+\[
+ U_i=\sum_{P\text{ in }i} U_P,\qquad
+ V_i=\sum_{P\text{ in }i} V_P,\qquad S=\sum_i U_i^2.
+\]
+Suppose $S>0$ and omit zero terms from ratios. Define
+\[
+ d_i=1-V_i/U_i,\qquad d_P=1-V_P/U_P,\qquad
+ \Phi(r)=r(2-r),\qquad G_0=1-\frac{\sum_i V_i^2}{S}.
+\]
+Here $G_0$ measures the improvement in the bound. It need not be
+the change in the maximum of an optimization problem. For
+$0<r\le1$ define the two weighted fractions
+\begin{equation}\label{fractions}
+ F(r)=\frac1S\sum_{d_i\ge r}U_i^2,\qquad
+ F_{\rm part}(r)=\frac1S\sum_i U_i\!
+       \sum_{\substack{P\text{ in }i\\d_P\ge r}} U_P .
+\end{equation}
+
+\begin{thm}[Uniform saving and coverage]\label{uniformloss}
+The relative improvement satisfies
+\begin{equation}\label{lossprofile}
+ G_0=\int_0^1 2(1-r)F(r)\,dr
+ \ \ge\ \Phi(a)\max\{F(a),F_{\rm part}(a)\}
+ \qquad(0<a\le1).
+\end{equation}
+The lower bound from either fraction alone is sharp.
+On a sequence of populations with $S>0$, the following conditions
+are equivalent.
+\begin{enumerate}
+\item $G_0$ is bounded below by a positive constant.
+\item For some fixed $a,p>0$, every population has $F(a)\ge p$.
+\item For some fixed $a,p>0$, every population has $F_{\rm part}(a)\ge p$.
+\end{enumerate}
+For the best lower bound $J=\max_{0<a\le1}\Phi(a)F(a)$ from a
+single label threshold, one has
+\[
+ J\le G_0\le J(1+\log(1/J)) ,
+\]
+where the upper bound is zero when $J=0$.
+\end{thm}
+\begin{proof}
+Give label $i$ probability $U_i^2/S$, then choose $P$ in $i$ with
+probability $U_P/U_i$. The conditional mean of $d_P$ is $d_i$.
+Expanding the squares gives $G_0=\E\Phi(d_i)$. Integrating
+$\Phi'(r)=2(1-r)$ up to $d_i$ gives the identity. Since $\Phi$ is quadratic,
+\[
+ G_0=\E\Phi(d_P)+\E(d_P-d_i)^2 .
+\]
+In particular $G_0\ge\E\Phi(d_P)$.
+Monotonicity gives the stated lower bounds. They are attained when
+each label has one part and the losses are $0$ and $a$.
+
+Conversely suppose $G_0\ge\gamma>0$. Since $\Phi(d_i)\le2d_i$,
+both $d_i$ and $d_P$ have mean at least $\gamma/2$.
+For either variable $D$ and $0<a<\gamma/2$,
+\[
+ \gamma/2\le \E D\le a+(1-a)\Pr(D\ge a).
+\]
+Taking $a=\gamma/4$ proves both assertions with a common positive
+lower bound for the fractions.
+
+For the last estimate take $Z_0=\Phi(d_i)$. It suffices to try
+the positive observed $d_i$ in computing $J$, with $J=0$ if none
+are positive. For $0<u\le1$, monotonicity gives
+$\Pr(Z_0\ge u)\le\min\{1,J/u\}$. Integrate this inequality from
+zero to one, splitting at $J$, to bound $\E Z_0=G_0$.
+\end{proof}
+
+For instance, take one label with bounds $6265,4556$ and another
+with both bounds $6265n$. Then $G_0=\Phi(1709/6265)/(1+n^2)$
+tends to zero. Repeating the first label alone any number of times
+keeps $G_0=\Phi(1709/6265)$. Both sequences contain the same
+finite improvement. These are examples of bounds, without a claim
+that either sequence occurs for the Collatz map.
+
+\begin{cor}[Required coverage]\label{required}
+Put $T_0=0.00030472$. Fix $0<a\le1$, $0\le p\le1$ and $B,E\ge0$.
+Suppose that at arbitrarily large deadlines,
+on the population of \eqref{discardnorm}, we have simultaneously
+\[
+ \delta^2 S/C\le B,\qquad \|e\|_2/\sqrt C\le E,\qquad
+ \max\{F(a),F_{\rm part}(a)\}\ge p .
+\]
+It suffices for convergence that
+\begin{equation}\label{uniformtarget}
+ E+\sqrt{B(1-p\Phi(a))}\le\sqrt{T_0} .
+\end{equation}
+For $E\le\sqrt{T_0}$, $B>0$ and $a>0$, the least coverage required
+by this estimate is
+\begin{equation}\label{mincover}
+ p_{\min}=\frac{[1-(\sqrt{T_0}-E)^2/B]_+}{a(2-a)} .
+\end{equation}
+If this exceeds one, the given bounds do not suffice for
+\eqref{uniformtarget}.
+\end{cor}
+\begin{proof}
+By \eqref{discardnorm} and \eqref{lossprofile},
+$\sqrt{R_\rho^*/C}\le E+\sqrt{B(1-G_0)}
+\le E+\sqrt{B(1-p\Phi(a))}$. Apply Corollary~\ref{twolevels}.
+Solving \eqref{uniformtarget} gives \eqref{mincover}.
+\end{proof}
+
+For illustration take $B=0.0005$ and $E=0$. A relative loss
+$a=1709/6265$ gives $\Phi(a)=0.4711588\ldots$ and requires
+\[
+ p\ge\frac{3832391969}{4623272250}=0.8289349\ldots .
+\]
+Across the jump in Proposition~\ref{jump} the loss becomes
+$101/6265$, with $\Phi(101/6265)<0.032$. Even at $p=1$ this
+falls short of $1-T_0/B=0.39056$. The values of $B,E$ and the
+coverage in this calculation are hypothetical.
+
+\subsection{How much can an additional test remove?}\label{repairsec}
+
+A lower bound for a single passing allocation limits the improvement
+available from the new conditions. This can rule out a proposed
+transfer before one searches for many copies of an example.
+
+\begin{prop}[A passing allocation]\label{repair}
+Suppose one allocation satisfies all new tests with totals
+$W_i\le V_i\le U_i$. Write $b_i=U_i-W_i$ and suppose
+$\|b\|_2\le h\sqrt S$. Then
+\begin{equation}\label{repairbound}
+ G_0\le\Phi(\min\{h,1\}),\qquad
+ F(a)\le h^2/a^2,\qquad F_{\rm part}(a)\le h/a
+ \quad(0<a\le1).
+\end{equation}
+More generally, for any $U_i\ge W_i\ge0$, the total old square
+on labels losing at least the fraction $a$ in this allocation satisfies
+\begin{equation}\label{absoluterepair}
+ \sum_{i:\,W_i\le(1-a)U_i} U_i^2\le \frac{\|U-W\|_2^2}{a^2}.
+\end{equation}
+\end{prop}
+\begin{proof}
+The triangle inequality gives
+$\|V\|_2\ge\|W\|_2\ge (1-h)_+\sqrt S$. On the labels in
+\eqref{absoluterepair}, $b_i\ge aU_i$. Squaring and summing proves
+\eqref{absoluterepair} and the bound for $F$. For the parts, use
+\[
+ a F_{\rm part}(a)\le \E d_P=\E d_i
+ \le S^{-1}\sum_i U_i b_i\le h .
+\]
+\end{proof}
+
+All differences from the old bounds enter $b$, including any gap
+already present before the additional tests. Separate optimizers
+for different labels may fail to give a single such allocation.
+
+For an application let $M\to\infty$ and suppose a maximizing
+allocation with totals $U_i$ can be reduced to a passing one with
+\[
+ \|U-W\|_2\le K\sqrt C\,M^{-\sigma}(\log M)^d .
+\]
+Use the same mass units on both sides. If $a\ge c M^{-\theta}$
+for fixed $c>0$, \eqref{absoluterepair} gives
+\begin{equation}\label{repairpower}
+ \frac{1}{C}\sum_{i:\,W_i\le(1-a)U_i} U_i^2
+ \le (K/c)^2 M^{-2(\sigma-\theta)}(\log M)^{2d}.
+\end{equation}
+At $\sigma=0.000147$, any fixed positive relative loss is confined
+to $O(CM^{-0.000294}(\log M)^{2d})$ of the old squared weight.
+No lower bound on $S/C$ is needed. This conclusion concerns the
+chosen allocation. To apply it to a proposed coordinatewise bound
+one must show that the bound applies to that allocation. A comparison
+requiring a fixed total that is lost in the reduction needs another
+argument. These estimates do not address bounded $M$.
+
 \section{Limitations and computational checks}\label{audit}
 \subsection{What entropy alone can establish}
 Take an abstract list $a_i=a_1+3(i-1)$ for $1\le i\le k$, with unit weights and all $k^2$
@@ -2669,7 +2987,12 @@ and checks the exclusion at $428$ and allocation at $427$ with integer
 increments. The program \texttt{visits.py} checks the integer examples
 in Section~\ref{visitexamples}, including each stated order of
 allocation. It recomputes the path sums directly from the positive
-leaf masses. The question about arbitrarily large deadlines remains open.
+leaf masses. For Proposition~\ref{jump}, \texttt{test\_transfer.py}
+also recalculates capacities by \eqref{treebounds} and checks every
+departure without combining successive dates. The program
+\texttt{transfer.py} evaluates \eqref{lossprofile}, \eqref{mincover}
+and \eqref{repairpower} for specified inputs. The question about
+arbitrarily large deadlines remains open.
 
 \begin{thebibliography}{9}
 

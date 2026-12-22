@@ -8,6 +8,7 @@ check:
 	$(PYTHON) -B verify.py
 	$(PYTHON) -B mergers.py
 	$(PYTHON) -B visits.py --check
+	$(PYTHON) -B -m unittest -q test_transfer
 
 pdf:
 	mkdir -p .build

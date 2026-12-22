@@ -3,26 +3,33 @@
 Examples:
     python3 -B visits.py --test 2 24
     python3 -B visits.py --compare --test 1 22 --test 2 24
+    python3 -B visits.py --compare --relax 1.01 --json
     python3 -B visits.py --check
 
 A test gives the number of low bits and the budget for the sum of Q_i/s_i.
-Mass is measured in integer units. All group capacities keep their original
-members. The search reports an upper bound and checks a proposed allocation.
-They need not coincide for arbitrary tests.
+The default tests use integer masses. With --relax, upper bounds allow real
+masses and witnesses still use integers. The bounds can differ. All tests
+are finite and preserve the original group capacities.
 """
 import argparse
+import json
 from collections import defaultdict
 from fractions import Fraction as F
 from functools import lru_cache
 from itertools import combinations, product
 from math import ceil
+from operator import le, lt
 
-from mergers import Row
+if __package__:
+    from .mergers import Row
+else:
+    from mergers import Row
 
 
 class Supply:
-    def __init__(self, row):
+    def __init__(self, row, *, integral=True):
         self.row = row
+        self.integral = integral
         self.paths = {x: tuple(enumerate(row.paths[x])) for x in row.eligible}
         self.q = {x: tuple(F(2**i, 3**j) for i, (_, j) in path[:-1])
                   for x, path in self.paths.items()}
@@ -73,20 +80,21 @@ class Supply:
     def minimum(self, x, bits, allowed):
         return sum(q/cap for _, q, cap in self.chain(x, bits, allowed))
 
-    def prune(self, allowed, tests):
+    def prune(self, allowed, tests, *, strict_bits=()):
         """Simultaneous deletions by the individual path minima."""
+        rules = [(k, limit, lt if k in strict_bits else le) for k, limit in tests]
         allowed = frozenset(allowed)
         trace = []
         while True:
             trace.append((len(allowed), self.rank(allowed)))
             keep = frozenset(x for x in allowed if all(
-                self.minimum(x, k, allowed) <= limit for k, limit in tests))
+                passes(self.minimum(x, k, allowed), limit) for k, limit, passes in rules))
             if keep == allowed:
                 return allowed, trace
             allowed = keep
 
     def demands(self, x, allowed, tests):
-        """Least integer mass forced at each visited set by one path at a time."""
+        """Lower bounds from (14.3), rounded only for integral allocations."""
         result = {}
         for k, limit in tests:
             path = self.chain(x, k, allowed)
@@ -98,8 +106,9 @@ class Supply:
                 for _, q, cap in reversed(path[:j+1]):
                     used += q
                     remaining += q/cap
-                    need = max(need, ceil(used/remaining))
-                result[group] = max(need, result.get(group, 0))
+                    need = max(need, used/remaining)
+                result[group] = max(ceil(need) if self.integral else need,
+                                    result.get(group, 0))
         return result
 
     def sibling(self, x, bits, limit, allowed, h):
@@ -186,18 +195,23 @@ class Supply:
                 costs[k, x] = cost
         return costs
 
-    def search(self, tests):
-        """Use the best one-pair split. The witness is a separate lower bound."""
-        allowed, trace = self.prune(self.paths, tests)
+    def upper_bound(self, tests, *, strict_bits=()):
+        """A weak conflict is also valid when path budgets are strict."""
+        allowed, trace = self.prune(self.paths, tests, strict_bits=strict_bits)
         upper, best, branches = trace[-1][1], None, [allowed]
         for x, y, failure in self.conflicts(allowed, tests):
-            left, lt = self.prune(allowed - {x}, tests)
-            right, rt = self.prune(allowed - {y}, tests)
+            left, lt = self.prune(allowed - {x}, tests, strict_bits=strict_bits)
+            right, rt = self.prune(allowed - {y}, tests, strict_bits=strict_bits)
             value = max(lt[-1][1], rt[-1][1])
             if best is None or (value, -failure[0]) < (upper, -best[2][0]):
                 upper, best, branches = value, (x, y, failure, lt, rt), [left, right]
+        return trace, best, upper, branches + ([allowed] if best else [])
+
+    def search(self, tests):
+        """Use the best one-pair split. The witness is a separate lower bound."""
+        trace, best, upper, branches = self.upper_bound(tests)
         witness = {}
-        for branch in branches + [allowed]:
+        for branch in branches:
             if sum(witness.values()) == upper:
                 break
             def priority(x):
@@ -237,25 +251,100 @@ def missing_suppliers(supply, tests, excluded):
                 yield x, bits, group, need, left
 
 
-def compare(supply, tests):
-    """Compare individual optima and the joint bound without assuming equality."""
-    results = []
-    for conditions in [[test] for test in tests] + [tests]:
-        trace, best, upper, w = supply.search(conditions)
-        label = ", ".join(f"k={k} with budget {v}" for k, v in conditions)
-        print(label, "individual path bound", trace[-1][1],
-              "joint upper", upper, "attained", sum(w.values()))
-        results.append((upper, sum(w.values())))
-    delta = min(lo for _,lo in results[:-1]) - results[-1][0]
-    if delta > 0:
-        print("Combining conditions forces at least", delta,
-              "units of loss relative to the strongest single condition.")
+def bounds(supply, tests):
+    trace, best, upper, w = supply.search(tests)
+    result = dict(tests=tests, trace=trace, upper=upper, lower=sum(w.values()), witness=w)
     if best:
-        for excluded in best[:2]:
-            for x, bits, group, need, left in missing_suppliers(supply, tests, [excluded]):
-                print("Excluding", excluded, "leaves", left, "units for", x,
-                      "which requires at least", need, "from", sorted(group),
-                      "with the opposite bit at position", bits)
+        x, y, (_, g, d, h, e, cap), left, right = best
+        result["conflict"] = dict(starts=[x, y], sets=[sorted(g), sorted(h)],
+                                  demands=[d, e], capacity=cap, traces=[left, right])
+    return result
+
+
+def sensitivity(supply, tests, original, factor):
+    """Certify the first change using strict inequalities at a witness cost."""
+    if supply.integral or factor <= 1:
+        raise ValueError("use a factor above one and real upper bounds")
+    larger = [(k, b*factor) for k, b in tests]
+    end = bounds(supply, larger)
+    result = dict(factor=factor, relaxed=end, status="undecided")
+    if end["upper"] == original["lower"]:
+        result["status"] = "constant"
+    elif end["lower"] > original["upper"] and original["upper"] == original["lower"]:
+        costs = supply.check_allocation(end["witness"], larger)
+        peak, k, x = max((costs[k, x]/b, k, x) for k, b in tests for x in end["witness"])
+        # First try the more useful statement with every other budget
+        # independently anywhere in [1, factor] times its original value.
+        box = all(i == k or costs[i, y] <= b for i, b in tests for y in end["witness"])
+        if box:
+            limits = [(i, b*(peak if i == k else factor)) for i, b in tests]
+            before = supply.upper_bound(limits, strict_bits={k})[2]
+            box = before == original["lower"]
+        if not box:
+            limits = [(i, b*peak) for i, b in tests]
+            before = supply.upper_bound(limits, strict_bits={i for i, _ in tests})[2]
+        if before == original["lower"] and peak > 1:
+            result.update(status="first_jump", first_factor=peak, bits=k, start=x,
+                          independent_factors=box, strict_upper=before, jump_lower=end["lower"],
+                          jump_upper=end["upper"])
+    return result
+
+
+def comparison(supply, tests, *, compare=False, relax=None):
+    """Use attained single-test totals against a joint upper bound."""
+    joint = bounds(supply, tests)
+    result = dict(scope="finite_group", mass="integer" if supply.integral else "real",
+                  group=[supply.row.t, *supply.row.root[1]], starts=len(supply.row.paths),
+                  joint=joint)
+    if compare:
+        singles = [bounds(supply, [test]) for test in tests]
+        base = min(item["lower"] for item in singles)
+        loss = max(0, base-joint["upper"])
+        result.update(singles=singles, single_lower=base,
+                      single_upper=min(item["upper"] for item in singles),
+                      loss_lower=loss, relative_loss_lower=F(loss, base) if base else None)
+        if "conflict" in joint and supply.integral:
+            result["lost_suppliers"] = [
+                dict(excluded=y, start=x, bits=k, suppliers=sorted(g), need=d, left=r)
+                for y in joint["conflict"]["starts"]
+                for x, k, g, d, r in missing_suppliers(supply, tests, [y])]
+    if relax is not None:
+        result["sensitivity"] = sensitivity(supply, tests, joint, relax)
+        if compare and base:
+            # Every single-test optimum can only rise. The relaxed joint
+            # upper covers every independent choice inside this box.
+            worst = result["sensitivity"]["relaxed"]["upper"]
+            result["box_loss_lower"] = F(max(0, base-worst), base)
+    return result
+
+
+def print_comparison(result):
+    print("Finite group", *result["group"], "with", result["mass"], "masses")
+    for item in result.get("singles", []) + [result["joint"]]:
+        label = ", ".join(f"k={k} with budget {v}" for k, v in item["tests"])
+        print(label, "individual path bound", item["trace"][-1][1],
+              "joint upper", item["upper"], "attained", item["lower"])
+    if result.get("loss_lower"):
+        print("Loss relative to the strongest single condition is at least",
+              result["loss_lower"], "units. Relative loss at least", result["relative_loss_lower"])
+    for r in result.get("lost_suppliers", []):
+        print("Excluding", r["excluded"], "leaves", r["left"], "units for", r["start"],
+              "which requires at least", r["need"], "from", r["suppliers"],
+              "with the opposite bit at position", r["bits"])
+    if "sensitivity" in result:
+        s = result["sensitivity"]
+        print("At factor", s["factor"], "upper", s["relaxed"]["upper"],
+              "attained", s["relaxed"]["lower"], "status", s["status"])
+        if "box_loss_lower" in result:
+            print("Guaranteed relative loss across the budget range", result["box_loss_lower"])
+        if s["status"] == "first_jump":
+            print("First jump at", s["first_factor"], "on start", s["start"],
+                  "with bit count", s["bits"], "and strict upper", s["strict_upper"],
+                  "then bounds", s["jump_lower"], s["jump_upper"])
+            if s["independent_factors"]:
+                print("The other budgets may vary independently from their original",
+                      "values up to the stated factor.")
+    print("To use a finite loss at other scales, prove the budgets and weighted coverage.")
 
 
 
@@ -450,14 +539,25 @@ def check_examples(s):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--test", nargs=2, action="append", metavar=("BITS", "BUDGET"))
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--compare", action="store_true",
                         help="compare each budget alone and look for lost suppliers")
+    parser.add_argument("--json", action="store_true", help="include exact bounds and witnesses")
+    parser.add_argument("--relax", metavar="FACTOR",
+                        help="allow real masses and test for the first jump when all budgets grow")
     parser.add_argument("--group", nargs=3, type=int, metavar=("TIME", "VALUE", "ODDS"),
                         help="small complete positive inverse group, default 41 11 18")
     args = parser.parse_args()
+    if args.check and (args.json or args.relax is not None):
+        parser.error("--check cannot be combined with --json or --relax")
+    try:
+        relax = F(args.relax) if args.relax is not None else None
+        if relax is not None and relax <= 1:
+            raise ValueError("relaxation factor must exceed one")
+    except (ValueError, ZeroDivisionError) as error:
+        parser.error(str(error))
     if args.group:
         h, v, j = args.group
         if h <= 0 or v <= 0 or not 0 <= j <= h:
@@ -470,7 +570,7 @@ if __name__ == "__main__":
             parser.error("no positive inverse starts found for the specified group")
     else:
         row = Row(coefficients=())
-    supply = Supply(row)
+    supply = Supply(row, integral=relax is None)
     if args.check:
         if not __debug__:
             parser.error("Run without -O for the checks")
@@ -483,7 +583,11 @@ if __name__ == "__main__":
                 raise ValueError("bits must be nonnegative and budgets positive")
         except (ValueError, ZeroDivisionError) as error:
             parser.error(str(error))
-        if args.compare:
-            compare(supply, cases)
+        if args.compare or args.json or relax is not None:
+            result = comparison(supply, cases, compare=args.compare, relax=relax)
+            if args.json:
+                print(json.dumps(result, default=str, indent=2))
+            else:
+                print_comparison(result)
         else:
             report(supply, cases)

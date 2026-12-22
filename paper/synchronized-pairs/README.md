@@ -1,10 +1,10 @@
 # Synchronized pairs in the Collatz map
 
-[Paper](main.pdf) · [TeX source](main.tex) · [Example program](pairs.py) · [Verification](verify.py) · [Inverse group example](mergers.py) · [Visit tests](visits.py)
+[Paper](main.pdf) · [TeX source](main.tex) · [Example program](pairs.py) · [Verification](verify.py) · [Inverse group example](mergers.py) · [Visit tests](visits.py) · [Uniform loss](transfer.py)
 
 Duy Khanh Le (corresponding author, [duyvt6663@gmail.com](mailto:duyvt6663@gmail.com)), Khanh Linh Nguyen and Tu Phan Manh Nguyen.
 
-Working draft 0.5, 23 December 2026. The manuscript contains its own definitions, proofs and examples. The research history below is for contributors. The mathematical arguments await independent review.
+Working draft 0.6, 23 December 2026. The manuscript contains its own definitions, proofs and examples. The research history below is for contributors. The mathematical arguments await independent review.
 
 ## What has been proved in the draft?
 
@@ -36,6 +36,28 @@ Theorem 14.3 shows why counting all possible splits of the residues misses the l
 4. When two starts cannot coexist, remove each in turn and recompute both budgets until nothing changes. Keep the larger upper bound. Report the surviving sets, the loss in each alternative and an allocation if the upper bound is attained.
 5. For the convergence question, sum the remaining masses within each label before squaring. Include discarded mass in (11.5). Equation (16.1) states the required saving. Problem 16.2 remains open.
 
+
+## When does a finite loss give a uniform saving?
+
+First check whether the example still works at the budgets you can prove. In Proposition 16.3, allowing real weights leaves the maximum at 4,556. Increasing the parity budget by about 0.01648% admits start 57545 and raises the maximum to 6,164. The two-bit budget can independently increase by up to 1%. Lemma 16.4 explains how to compare a different group with the finite calculation. Check the capacity of each preimage, which starts can supply each visit and the sum of its normalized costs.
+
+Then measure **how much of the squared weight** improves. For each terminal label, sum the old bounds on its disjoint parts to obtain $U_i$. Do the same for the new bounds $V_i$. Include the parts whose bounds stay unchanged. Set $S=\sum_i U_i^2$. A label with $V_i\le (1-a)U_i$ loses at least the fraction $a(2-a)$ of its square. If all such labels account for a fraction $p$ of $S$, the total saving is at least $p a(2-a)$. Theorem 16.5 proves a converse. A uniform relative saving requires a fixed positive loss on a fixed positive share, even if the affected labels change with the deadline. For individual parts, weight each old bound by its label total as in (16.3).
+
+Run the following from this directory. The installed Collatz constraint checker also accepts `visits` and `transfer` with the same arguments.
+
+```sh
+python3 -B visits.py --compare --relax 1.01
+python3 -B transfer.py --group A 6265 4556 --group B 752 752
+python3 -B transfer.py --loss 1709/6265 --baseline .0005 --discard 0
+python3 -B transfer.py --loss 101/6265 --baseline .0005 --discard 0
+python3 -B transfer.py --powers .000147 0
+```
+
+The two groups in the second command are a numerical illustration. Each `--group LABEL OLD NEW` adds a disjoint part. Repeat a label for several parts. The program reports the exact fractional reduction in the sum of squares and the strongest lower bound from one threshold. Use `--loss` to fix a particular threshold. Add `--json` for exact fractions and, in the visit test, the allocation and branches. With `--relax`, `relative_loss_lower` refers to the original budgets and `box_loss_lower` covers the full range of budget increases. An undecided search leaves the location of the first change open.
+
+In Corollary 16.6 the baseline $B$ bounds $\delta^2 S/C$, and the discarded norm $E$ bounds $\|e\|_2/\sqrt C$. The default target for $R^*_\rho/C$ is $0.00030472$. **With the hypothetical inputs** $B=0.0005$ and $E=0$, a loss of $1709/6265$ requires at least 82.89% of the squared weight (exactly $3832391969/4623272250$ as a fraction). A loss of $101/6265$ would be insufficient even at full coverage. To check a proposed share supply `--coverage` as a fraction. The flag `needs_transfer` leaves the actual budgets, common population and unbounded sequence of deadlines to be proved.
+
+Finally, look for one allocation that passes all the new tests. If its shortfall from the old bounds has norm at most $h\sqrt S$, Proposition 16.7 limits label coverage to $(h/a)^2$. Use `--repair h`, including any slack before deletions. For an estimate relative to $\sqrt C$ instead, the last command applies (16.9) to [W4286 §2](https://research-crafter.com/p/collatz/docs/W4286). Under those hypotheses, the old square on labels losing any fixed positive fraction is at most $C M^{-0.000294}$ up to logarithms. This concerns a fixed screened population and one maximizing allocation as $M$ grows. It does not bound the initial capacities or treat bounded $M$.
 
 ## What else can this framework decide?
 
@@ -83,6 +105,8 @@ Theorem 4.5 uses a cumulative distance restriction. One initial gap can supply a
 | What can one residue class provide at a visit? | §14 | The exact path minimum allows a different allocation for each path. |
 | Can the same allocation support all the visits? | §15 | For general integer data the test for real masses is necessary. Additional restrictions may apply. |
 | When do two bit lengths interact? | §16 | The finite budgets are examples. Prove the budgets separately on the intended support. |
+| Can a finite loss persist? | Theorem 16.5 and Corollary 16.6 | Prove coverage in squared weight and include the discarded norm. |
+| Can a nearly unchanged allocation pass? | Proposition 16.7 | The deficit must include any gap between the old bounds and that allocation. |
 | How are the examples obtained? | §17 | Finite computations cannot settle Problem 10.4. |
 
 ### Incoming weights at a fixed larger start
@@ -105,6 +129,7 @@ Use Python 3.9 or newer with its standard library. Run these commands in this di
 python3 -B verify.py
 python3 -B mergers.py
 python3 -B visits.py --check
+python3 -B -m unittest -q test_transfer
 python3 -B visits.py --compare --test 1 22 --test 2 24
 python3 -B visits.py --test 2 24
 python3 -B visits.py --group 13 5318 6 --test 1 1 --test 2 1
@@ -151,6 +176,7 @@ The following project documents give the origins of the arguments and the proble
 | Integer allocations on complete groups | [W4239](https://research-crafter.com/p/collatz/docs/W4239), [W4241](https://research-crafter.com/p/collatz/docs/W4241), [W4248](https://research-crafter.com/p/collatz/docs/W4248) | Extend the calculation of §13.4 to the actual spacing and signed comparisons. The coefficients 7 and 13 and the original local test come from W4248 §6. |
 | Separate or shared supplies | [W4256](https://research-crafter.com/p/collatz/docs/W4256), [W4257](https://research-crafter.com/p/collatz/docs/W4257) | Freely chosen disjoint residues can still supply enough weight. Specify which residues each request can use and which portions can be reused. |
 | Residues fixed by the start | [W4263](https://research-crafter.com/p/collatz/docs/W4263), [W4264](https://research-crafter.com/p/collatz/docs/W4264), [W4265](https://research-crafter.com/p/collatz/docs/W4265) | Apply (14.3) and (14.5) on the original branches and the specified intervals. Distinct final choices do not imply disjoint earlier groups. The team results have additional hypotheses, including large mean and pure escape. |
+| Removal at small cost | [W4282](https://research-crafter.com/p/collatz/docs/W4282), [W4286](https://research-crafter.com/p/collatz/docs/W4286) | Test an optimizer before pursuing a uniform saving. Keep both the norm lost to deletion and the slack in the original bound. |
 | Changing the weights or cutoff | [W4192](https://research-crafter.com/p/collatz/docs/W4192) | Compare both measures on common labels, including omitted pairs and arrivals. |
 
 ## Contribute a result
@@ -163,4 +189,4 @@ A corrected inequality, a failed inference or a small integer example can be use
 4. Supply a proof or replay command with the expected output and the strongest counterexample tested.
 5. Link the map evidence and state which cases and reviews remain open.
 
-For an example, add an assertion to [verify.py](verify.py), [mergers.py](mergers.py) or [visits.py](visits.py). For a proof change, include all assumptions and arguments in [main.tex](main.tex), rebuild the PDF and update any affected references in this guide. Keep internal project links in this guide. Open a focused PR linking the map record. If the argument is incomplete, record the gap as a question on the map.
+For an example, add an assertion to [verify.py](verify.py), [mergers.py](mergers.py), [visits.py](visits.py) or [test_transfer.py](test_transfer.py). When proposing a uniform saving, include a budget range, the coverage from (16.3), and the best passing allocation tested. For a proof change, include all assumptions and arguments in [main.tex](main.tex), rebuild the PDF and update any affected references in this guide. Keep internal project links in this guide. Open a focused PR linking the map record. If the argument is incomplete, record the gap as a question on the map.
