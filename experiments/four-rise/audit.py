@@ -29,7 +29,28 @@ def runs(x: int) -> tuple[int, ...]:
     return tuple(out)
 
 
-def main(filename: str) -> None:
+def sizes(n: int, b: int) -> tuple[int, int, int]:
+    """Count the independent rectangular ranges in the dyadic proof."""
+    edge = n + comb(n - 1, 2)
+    entries = joins = 0
+    w = 1
+    while 2*w + 2 <= n:
+        limit = b + 1 - (w - 1)
+        entries += 1 + comb(limit - 2, 2)
+        for s in range(2, n - 2*w + 1):
+            rises = (s - 2) // w + 1
+            falls = min(n - s, 4*w) - 1
+            stop = 4*w
+            if n - s < 5*w - 1:
+                edge += rises * falls
+                stop = n + w - 1 - s
+            # For each f the first fall can be 1 through min(f-1, falls).
+            joins += rises * sum(min(f - 1, falls) for f in range(2*w, stop))
+        w *= 2
+    return entries, edge, joins
+
+
+def main(filename: str, dyadic: bool) -> None:
     if not __debug__:
         raise SystemExit("Run with assertions enabled.")
     listed = {n: set() for n in GRID}
@@ -55,19 +76,24 @@ def main(filename: str) -> None:
     assert compared == set(GRID)
 
     output = Path(filename).read_text().splitlines()
+    counts = "dyadic-counts.txt" if dyadic else "counts.txt"
     assert [line for line in output if line.startswith("N=")] == (
-        HERE / "counts.txt").read_text().splitlines()
+        HERE / counts).read_text().splitlines()
     seen = {}
     for line in output:
         if line.startswith("N="):
             t = {k: int(v) for k, v in (item.split("=") for item in line.split())}
             n, b = t["N"], t["max"]
             assert n not in seen and GRID[n] == b
-            assert t["entries"] == 1 + comb(b - 1, 2)
-            assert t["edge"] == n + comb(n - 1, 2) + comb(n - 1, 3)
-            assert t["joins"] == comb(n - 1, 4)
             assert 0 <= t["matches"] <= t["filtered"]
-            assert t["replayed"] == t["edge"] + t["matches"]
+            if dyadic:
+                assert (t["entries"], t["edge"], t["joins"]) == sizes(n, b)
+                assert t["replayed"] >= t["maximizers"]
+            else:
+                assert t["entries"] == 1 + comb(b - 1, 2)
+                assert t["edge"] == n + comb(n - 1, 2) + comb(n - 1, 3)
+                assert t["joins"] == comb(n - 1, 4)
+                assert t["replayed"] == t["edge"] + t["matches"]
             assert t["maximizers"] == len(listed[n]) > 0
             seen[n] = set()
         elif (m := re.fullmatch(r"  n=(\d+)", line)):
@@ -81,4 +107,9 @@ def main(filename: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if len(sys.argv) == 2:
+        main(sys.argv[1], False)
+    elif len(sys.argv) == 3 and sys.argv[1] == "--dyadic":
+        main(sys.argv[2], True)
+    else:
+        raise SystemExit("Usage: python3 audit.py [--dyadic] FILE")

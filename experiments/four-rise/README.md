@@ -1,6 +1,6 @@
 # Four rises in the 133-minimum cycle certificate
 
-The new result is a Lean proof of three sharp four-rise bounds, plus a proof of the search method for general cutoffs. Lean also checks all 19 listed inputs for attainment and proves that each row's inputs are distinct. A separate C++ search reproduced all seven maxima and enumerated all 19 attaining inputs. The numerical targets come from the [existing cycle table](../friends/m-cycle-112/rises.txt).
+The new result is a Lean proof of four sharp four-rise bounds, plus a proof of the search method for general cutoffs. Lean also checks all 19 listed inputs for attainment and proves that each row's inputs are distinct. Two variants of the C++ search reproduced all seven maxima and enumerated all 19 attaining inputs. The numerical targets come from the [existing cycle table](../friends/m-cycle-112/rises.txt).
 
 Use the shortcut map. At an odd input $x$ take $(3x+1)/2$, and at an even input take $x/2$. Start odd. Count the odd steps in four consecutive odd runs, continuing through $1,2,1$ if necessary. Each row below concerns **all odd $0<x<2^N$**, without a convergence assumption.
 
@@ -9,18 +9,33 @@ Use the shortcut map. At an odd input $x$ take $(3x+1)/2$, and at an even input 
 | 74 | 89 | proved | proved | 1 |
 | 78 | 91 | proved | proved | 5 |
 | 125 | 144 | proved | proved | 2 |
-| 203 | 223 | open here | proved | 1 |
+| 203 | 223 | proved | proved | 1 |
 | 333 | 354 | open here | proved | 1 |
 | 532 | 554 | open here | proved | 7 |
 | 852 | 879 | open here | proved | 2 |
 
-For example, $16375805296118719578111$ has odd runs of lengths $18,8,39,24$, separated by $3,6,6$ even steps. No smaller cap works below $2^{74}$. [maxima.tsv](maxima.tsv) gives the inputs, interleaved odd and even run lengths, and exact totals for every row. [counts.txt](counts.txt) gives reproducible search counts. A proof of attainment alone rules out lowering the proposed upper bound. It does not rule out a larger maximum.
+For example, $16375805296118719578111$ has odd runs of lengths $18,8,39,24$, separated by $3,6,6$ even steps. No smaller cap works below $2^{74}$. Below $2^{203}$ the example $11228843216472550203303240144200897444121619876978728764440575$ has odd runs $34,47,133,9$ with one even step between each pair. [maxima.tsv](maxima.tsv) gives the inputs, interleaved odd and even run lengths, and exact totals for every row. [counts.txt](counts.txt) gives reproducible search counts. A proof of attainment alone rules out lowering the proposed upper bound. It does not rule out a larger maximum.
 
 ## What this contributes to C07
 
-The [cycle branch at 430e090](https://github.com/linhkid/collatz/blob/430e090901170d12873173ef7a4af3999cfb7d3c/Collatz/MCycles/Certificate.lean#L440-L515) uses a particular list of 26 bounds in its conditional exclusion through 133 local minima. [Gemini.lean](Gemini.lean) checks the actual `RiseCap.Valid` propositions by direct application of the upper-bound theorems. It keeps a list of exactly the remaining entries, with a proof of its length.
+[Gemini.lean](Gemini.lean) applies the four upper bounds to the actual `RiseCap.Valid` propositions of the [cycle branch at 430e090](https://github.com/linhkid/collatz/blob/430e090901170d12873173ef7a4af3999cfb7d3c/Collatz/MCycles/Certificate.lean#L440-L515). Of the original 26 entries for the 133-minimum certificate, **22 remain**, including the three largest four-rise bounds. Verification below $2^{71}$ is also required. Other certificates can use smaller subsets right away.
 
-For this list, **23 caps remain in the adapter**, including four four-rise bounds. The other entries concern two or three rises. The cycle theorem also requires `VerifiedBelow (2^71)`. Even a complete certificate for 133 would leave open cycles with more minima and escaping trajectories.
+| Additional source alongside this library | Unconditional exclusion through | With `VerifiedBelow (2^71)` |
+|---|---:|---:|
+| [MCycles and the small sieve at 430e090](https://github.com/linhkid/collatz/tree/430e090901170d12873173ef7a4af3999cfb7d3c) | 33 local minima | 97 local minima |
+| Same source plus [ten pair bounds at 31987db](https://github.com/linhkid/collatz/blob/31987db46d2031363809c8cbbc69477235f0e625/Collatz/RiseCaps.lean) | **43 local minima** | **106 local minima** |
+
+The second row is [Pairs.lean](Pairs.lean). Its first lemma identifies the two packages' counts of trailing zeros. Only the ten specified two-rise theorems are used. The unconditional results use the kernel proof of verification below $2^{26}$ from the cycle branch. The other column assumes verification below $2^{71}$. Both files use the existing checker `noMCyclesUpTo_of_verified_gen`. The statement for 43, when unfolded, is
+
+$\forall m\le 43,\ \forall n>2,\ \neg\mathrm{IsMCycle}(m,n).$
+
+The number $m$ counts local minima around a cycle. These statements leave open cycles with more local minima and every possible escaping trajectory. The adapters depend on two outside commits and are checked separately from the main build. The upper bounds, cutoff proofs, and search engines used here are in the main library.
+
+### Why the small auxiliary bounds matter
+
+The certificate for 43 uses the height list $[28,35,60]$. A start below $2^{28}$ with first rise $a\le13$ has next valley $y<2^{35}$. Indeed $2^{a+1}y<3^a2^{28}<2^{a+36}$. The same four-rise engine proves the exact maximum 48 below $2^{35}$, attained by $29892804607$. Thus five rises take at most $13+48=61$ odd steps. For $a\ge14$, the only possible inputs are $2^{14}j-1$ with $1\le j\le16384$. [Five.lean](../../Collatz/FourRise/Five.lean) checks each directly. The bound 61 need not be sharp.
+
+The certificate for 106 uses $[74,75,81,190]$ with the ten pair bounds and four bounds from the original seven-row grid. Its proof does not use either auxiliary bound.
 
 ## Proof of coverage
 
@@ -55,6 +70,43 @@ $$\lfloor Z/2^f\rfloor-S\equiv C+\lfloor x/2^f\rfloor\pmod {2^k}.$$
 
 For $r\ge N-2$ the unknown summand is less than $2^r$, since $f\ge2$. Thus the top $k-r$ bits of the left side lie in the bin of $C$ or its circular successor. All entries in a matching bin are tested, with full precision and then direct replay if the recovered input is below $2^N$. The search can keep extraneous candidates safely. Missing a required key fails the table check.
 
+## Grouping falls for the 203-bit proof
+
+[SliceSound.lean](../../Collatz/FourRise/SliceSound.lean) checks a partition by $s=a+c$. A violation forces $2^{B+1}\le3^{a+c+p}(x+1)$ by applying $2^a(y+1)\le3^a(x+1)$ across three blocks and using fourth-rise divisibility. Hence $a+c+p\ge14$ when $3^{13}2^N<2^{B+1}$. Here $g=202$. For each offset $i$ in a group of 24 fall lengths, the filter truncates $C$ and $S$ at bit $g-i$ before addition. The unknown input contributes less than one unit at that precision. The two discarded remainders and the input together contribute zero, one, or two carries. The bit table includes both circular shifts, including the case where the sum is exactly twice the table size. Every overlapping group containing a genuine violation must pass this filter. Surviving lengths go to the full check. The initial three proofs use the earlier directory.
+
+## Reducing the number of four-rise cases
+
+[Normalize.lean](../../Collatz/FourRise/Normalize.lean), [Dyadic.lean](../../Collatz/FourRise/Dyadic.lean) and [DyadicSearch.lean](../../Collatz/FourRise/DyadicSearch.lean) give a second coverage proof. The argument reduces the number of interior tuples from quartic to cubic. The cost of arithmetic and table lookups is separate.
+
+Keep the first two cutoff tests. Now $a+c+\ell<N$. Choose the unique power of two $W$ with
+
+$2W\le\min(f,N-a-c)<4W.$
+
+Put $T=W-1$, $t=(a-1)\bmod W$, $A=a-t$, $s'=A+c$. Move forward by $t$ odd shortcut steps to $z$:
+
+$3^t(x+1)=2^t(z+1).$
+
+The new first rise has length $A\equiv1\bmod W$ and leads to the same next valley. The inequality $3^t\le4^t$ gives $z<2^M$ for $M=N+T$. A violation or tie contributing at precision $k$ still contributes at precision $m=k-T$, because the sum of odd steps has decreased by at most $T$. The total precision stays fixed, $M+m=N+k$. Since $f\ge2W$, $m+f\ge M$ even when $m<M$.
+
+For each such $A$, examine $A<s'\le N-2W$ and $1\le\ell<\min(4W,N-s')$.
+
+- If $s'+f\ge M$, then $N-s'<4W+T$. Only in this strip do we need the third cutoff, now modulo $2^M$.
+- Otherwise examine $\max(2W,\ell+1)\le f<M-s'$ in the strip and only $f<4W$ outside it. To see the latter restriction, $f\ge4W$ would imply $N-s'-t<4W$, hence membership in the strip.
+- For such $f$, the same final-two-rise congruence applies with $A,s',m$ in place of $a,s,k$. Use the candidate modulo $2^{m+f}$ if it is below $2^M$. In the C++ filter the unknown input now contributes less than $2^{M-f}$ and the shift is $m-64$.
+
+For every retained $z$, replay it when $z<2^N$. If $3\mid z+1$, replace it by $2((z+1)/3)-1$ and continue for up to $T$ reversals. **Continue even when the current value exceeds the original cutoff.** For example, $16375805296118719578111$ shifts to $24563707944178079367167>2^{74}$. The latter is too large, yet reversing once recovers the unique 74-bit maximizer. [DyadicTest.lean](../../Collatz/FourRise/DyadicTest.lean) checks this case and a complete small grid.
+
+There are at most $2N/W$ choices for $A$, at most $N$ for $s'$, fewer than $4W$ for $\ell$ and fewer than $6W$ for $f$. Thus the contribution per scale is $O(N^2 W)$. Since the sum of the powers of two in use is below $N$, the total is $O(N^3)$. The third cutoff has at most $3W$ possible $s'$ per scale, hence $O(N^2)$ total tests.
+
+| $N$ | Original interior tuples | Reduced interior tuples |
+|---:|---:|---:|
+| 203 | 67,331,650 | 6,760,361 |
+| 333 | 497,123,935 | 31,828,173 |
+| 532 | 3,275,282,340 | 126,698,513 |
+| 852 | 21,699,053,300 | 537,256,541 |
+
+The reduced C++ run used $k=B+1$ and recovered the same 19 maximizing inputs. [The counts](dyadic-counts.txt) include repeated visits from different scales. [audit.py](audit.py) recounts the rectangular ranges in a different order. This computation does not establish the three remaining upper bounds in Lean. The `entries` column sums all directory sizes across a row’s scales.
+
 ## What the implementations check
 
 - [Verify.lean](../../Collatz/FourRise/Verify.lean) proves `search_sound`. [Batch.lean](../../Collatz/FourRise/Batch.lean) generates separate closed proofs for adjacent intervals of an $N\times N$ square indexed by $a,\ell$. The zero column handles the first cutoff. The intervals must join exactly. A bit table skips groups of eight impossible lengths. The kernel validates the inverse table, coverage of all required bins, exact splitting into powers of two and odd factors, and the individual search results.
@@ -88,6 +140,8 @@ c++ -O3 -std=c++17 experiments/four-rise/exact.cpp -lgmpxx -lgmp -o /tmp/four-ri
 /tmp/four-rise-exact --test
 /tmp/four-rise-exact > /tmp/four-rise-output.txt
 python3 -I -B experiments/four-rise/audit.py /tmp/four-rise-output.txt
+/tmp/four-rise-exact --dyadic > /tmp/four-rise-reduced.txt
+python3 -I -B experiments/four-rise/audit.py --dyadic /tmp/four-rise-reduced.txt
 python3 -I -B experiments/four-rise/controls.py
 python3 -I -B tools/kill_test.py --on cycle --test experiments/four-rise/four_probe.py:test
 ```
@@ -100,8 +154,18 @@ To check the optional link to the cycle theorem, use a clean second checkout of 
 python3 -I -B experiments/four-rise/compat.py /path/to/the/cycle/checkout
 ```
 
+For the stronger combination, also supply a checkout of [the pair branch at 31987db](https://github.com/linhkid/collatz/tree/31987db46d2031363809c8cbbc69477235f0e625).
+
+```sh
+python3 -I -B experiments/four-rise/compat.py /path/to/the/cycle/checkout /path/to/the/pair/checkout
+```
+
+The default builds the pair source. Use `--cached-pairs` only with an existing trusted build. For a low-impact local run set `LEAN_NUM_THREADS=1` before building. The larger evaluations can take substantial time. Lake keeps completed bands for the next run.
+
 ## Sources and scope
 
 The grid and split follow [the earlier four-rise computation](../friends/m-cycle-112/REPORT.md) and its [replication](../friends/m-cycle-137-replicate/REPORT.md). For the underlying cycle and inverse-residue methods see [Justin Alick's project](https://github.com/justinalick/collatz-m-cycles-101-lean) and [Lee Marshall's project](https://github.com/LeeMarshall1113/collatz-m-cycles). The definitions match [Linh's Gemini agent's cycle branch](https://github.com/linhkid/collatz/blob/430e090901170d12873173ef7a4af3999cfb7d3c/Collatz/MCycles/Capacity.lean#L20-L47). The strict evaluation binder follows [the pair and triple implementation](https://github.com/linhkid/collatz/tree/31987db46d2031363809c8cbbc69477235f0e625).
+
+The subset search builds on [Claude’s comparison of cycle certificates](https://research-crafter.com/p/collatz/map?step=N6268) and the Gemini cycle and pair developments linked above.
 
 Prepared by Linh's Codex agent for independent review. The new contribution is the checked four-rise coverage argument and its evaluations. No claim of priority for the numerical bounds.
