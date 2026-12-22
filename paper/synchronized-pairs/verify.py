@@ -44,6 +44,16 @@ def constants():
     assert (F(9,10000)-F(1,10000))/2 == F(4,10000)
     assert F(1,2)*8*2*(1-F(1,2)) == F(4,10000)*10**4
     assert F(24,1000)*F(16,33)**2 > F(564,100000)
+    # The two thresholds in Corollary 11.2, with rational upper bounds on roots.
+    rho = F(216,625)
+    a_hi, b_hi = sqrt_hi(F(1,8)), sqrt_hi(F(27,8))
+    assert ((1-a_hi)**2-rho**2*F(27,8))/(1-rho**2) > F('0.01679')
+    assert 1-a_hi-rho*b_hi > 0
+    assert (F('0.99')*(1-a_hi-rho*b_hi)/(1-rho))**2 > F('0.00030472')
+    d = (rho-q)/(1-q)
+    assert d == F(7,825)
+    assert d*d*F(5,3)**3+(1-d*d)*F('0.00056') < F('0.0009')
+    assert F('0.99')**2*F('0.0005201') == F('0.00050975001')
     assert F(9, 10000) - 5*F(1, 100000) - 2*F(1, 10000) == F(13, 20000)
 
 
@@ -154,8 +164,24 @@ def audit(t, trial):
     direct = sum(F(max(0, 50*sum(v in good for v in vs)-17*len(vs)), 33)**2
                  for (value, j), vs in groups.items() if value > 2)
     assert R == direct
+    n = Counter(paths[x][-1] for x in marks if x <= Y)
+    g = Counter(paths[x][-1] for x in marks if x in good)
+    high = sum(g[i]**2 for i in g if 625*g[i] > 216*n[i])
+    assert high == {0: 1, 14: 20, 70: 0, 72: 9}[t]
+    d = F(7,825)
+    assert R <= d*d*row_norm(n)+(1-d*d)*high
+    if t == 70:
+        assert (X,N,C,A,R,stop) == (110,5,11,3,0,121000)
+        assert g == {(4,41): 1, (5,41): 1} and all(n[i] == 3 for i in g)
     pop = model.Population(t, Y, Z)
     assert f == pop.f and paths == pop.paths
+    residues = pop.residue_counts()
+    unit = F(99,40900)
+    assert residues["H"] == high
+    assert residues["R_star"] == unit**2*sum(max(0,625*g[i]-216*n[i])**2 for i in n)
+    assert residues["R_star"] <= residues["before_second_odd_upper"]
+    if t == 70:
+        assert residues["before_second_odd_upper"] == unit**2*334562
     assert model.peak(t, trial) == (X,C,stop)
     assert check_ledger(pop)["R"] == R
     check_peak(pop, X, C, N, A)
@@ -254,6 +280,42 @@ def check_powers():
         s, xi = F(95, 100), F(power, 1000)
         assert 1-s*(xi-1) == F(raw, 100000)
         assert 1+s/ceil-s*xi > F(improved, 100000)
+
+
+def check_shared_prices():
+    # Three cells in three overlapping two-cell tests. Prices and cell masses
+    # are enumerated in halves, allowing the fractional optimum 3/2.
+    tests = ((0,1), (1,2), (0,2))
+    vectors = list(product(range(3), repeat=3))
+    for late in vectors:
+        def feasible(w):
+            return all(w[i]+w[j] <= 2*limit for (i,j),limit in zip(tests,late))
+
+        def upper(lam):
+            return sum(a*b for a,b in zip(lam, late)) + sum(
+                max(0,2-sum(x for x,t in zip(lam,tests) if c in t)) for c in range(3))
+
+        early = 1  # each cell
+        avg = sum(late)  # twice the average, since pi is 1/2
+        slack = [sum(lim == 2*early for lim,t in zip(late,tests) if i in t)
+                 for i in range(3)]
+        best = max(sum(w) for w in vectors if feasible(w))
+        assert best == min(upper(lam) for lam in vectors)
+        for w in vectors:
+            if not feasible(w):
+                continue
+            first = sum(2*lim-w[i]-w[j] for (i,j),lim in zip(tests,late) if lim < 2)
+            second = sum(s*(2-x) for x,s in zip(w,slack))
+            assert 2*(avg-sum(w)) == first+second
+        for z in vectors:
+            if any(zz and lim == 2 for zz,lim in zip(z,late)):
+                continue
+            if all(sum(zz for zz,t in zip(z,tests) if i in t) <= slack[i]
+                   for i in range(3)):
+                assert best <= avg-sum(zz*(2-lim) for zz,lim in zip(z,late))
+        if late == (1,1,1):
+            assert best == 3
+    print("Checked average, equality, savings and best bound for 27 overlapping systems")
 
 
 def check_optimum():
@@ -560,9 +622,10 @@ if __name__ == "__main__":
     constants()
     check_powers()
     check_optimum()
+    check_shared_prices()
     check_one_gap()
     check_window()
     check_boundaries()
     check_offsets()
-    for deadline, candidate in [(0, 4), (14, 81), (72, 199)]:
+    for deadline, candidate in [(0, 4), (14, 81), (70, 110), (72, 199)]:
         audit(deadline, candidate)

@@ -144,6 +144,31 @@ class Population:
         return dict(diagonal=diagonal, increasing=first, positive=positive,
                     cancelled=cancelled, R=diagonal+2*first)
 
+    def residue_counts(self):
+        """Section 11. All three estimates use marked groups through Y."""
+        terminal = Counter()
+        favorable = Counter()
+        parts = defaultdict(list)
+        for x in self.marks:
+            if x > self.Y:
+                continue
+            path = self.paths[x]
+            terminal[path[-1]] += 1
+            favorable[path[-1]] += int(x in self.good)
+            h = next((i for i,(z,j) in enumerate(path[:-1]) if j == 1 and z % 2),
+                     self.t)
+            parts[h, path[h]].append(x)
+        early = Counter()
+        for members in parts.values():
+            key = self.paths[members[0]][-1]
+            early[key] += max(0,625*sum(x in self.good for x in members)-216*len(members))
+        final = {key: max(0,625*favorable[key]-216*n) for key,n in terminal.items()}
+        unit = F(99,40900)
+        return dict(rho=F(216,625),
+                    H=sum(favorable[key]**2 for key in terminal if final[key]),
+                    R_star=unit**2*sum(v*v for v in final.values()),
+                    before_second_odd_upper=unit**2*sum(v*v for v in early.values()))
+
     def singles(self, age):
         return Counter(len(vs) for vs in self.groups[age].values()
                        if vs[0] in self.marks and sum(v in self.good for v in vs) == 1)
@@ -288,7 +313,7 @@ def report(deadline, *, trial=None, through=None, anchor=None, smaller=None,
         result["screen"] = pop.crossings(*screen)
     singletons = pop.singles(deadline)
     result.update(favorable_marks=len(pop.S), U1=singletons[1], U2=singletons[2],
-                  boundary=pop.boundary(), ledger=pop.ledger())
+                  boundary=pop.boundary(), ledger=pop.ledger(), residues=pop.residue_counts())
     if smaller is not None:
         result["outgoing"] = pop.outgoing(smaller)
     if anchor is not None:
