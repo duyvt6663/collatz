@@ -6,3 +6,4 @@ import Collatz.CyclesSieve
 import Collatz.CyclesWhole
 import Collatz.OpenPath
 import Collatz.E04Equivalence
+import Collatz.PolylogDescent
