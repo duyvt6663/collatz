@@ -42,6 +42,8 @@ import Relaunch.LateEntries
 import Relaunch.PhaseChanges
 import Relaunch.SignedEnergy
 import Relaunch.IncomingWindow
+import Relaunch.ReturnSlots
+import Relaunch.PositiveSample
 
 open Collatz.RestartStudy
 
@@ -342,3 +344,14 @@ open Collatz.RestartStudy
 #print axioms IncomingWindow.constants
 #print axioms IncomingWindow.unique
 #print axioms IncomingWindow.replace_last
+#print axioms ReturnSlots.floor_lt
+#print axioms ReturnSlots.through
+#print axioms ReturnSlots.Slots.account
+#print axioms ReturnSlots.select
+#print axioms ReturnSlots.forty_seven
+#print axioms PositiveSample.one_step
+#print axioms PositiveSample.contracts
+#print axioms PositiveSample.after
+#print axioms PositiveSample.eventually_large
+#print axioms PositiveSample.eventually_test
+#print axioms PositiveSample.test_iff

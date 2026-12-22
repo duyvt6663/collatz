@@ -324,6 +324,14 @@ Finite checks cover [boundary counts](check_boundary_law.py), [the corner ratio]
 
 [Lean](Relaunch/IncomingWindow.lean) verifies the score budgets, the rational deadline, and a disjointness argument after changing the last gap. The finite checks cover [incoming paths](check_incoming_window.py), [reverse words and returns](check_incoming_words.py) and [the short labels](check_post_landing.py).
 
+## How far is the square average from an individual integer?
+
+[ReturnPowers](ReturnPowers.md) proves a uniform $L^2$ operator bound for the inverse returns of W3136. The terminal input can change at every depth. The proof uses the separation theorem of W2877. [ReturnClocks](ReturnClocks.md) retains both the odd count and elapsed time in each arm of the square. It gives a joint local estimate with a summable error over all clock pairs. The [replay](check_return_powers.py) checks every root at the indicated precision for both signs.
+
+[LongTriggerSupport](LongTriggerSupport.md) reduces the exponent for the unchanged long test from $.934351$ to $.926516$ on the specified project inputs. A projection can have several preimages. The extra odd departures in the 47 selected pieces pay for this multiplicity. [Lean](Relaunch/ReturnSlots.lean) checks the selection and accounting. The [rational checks](check_long_trigger.py) cover the constants.
+
+[PositiveSample](PositiveSample.md) evaluates a different square at one distinguished positive representative per word. With an exponentially varying coefficient of the affine correction, its first moment converges to the squared reciprocal mass of **all** permanent failures. The largest weighted contribution recovers the least failure. Every fixed positive moment below one tends to zero regardless of that mass. The sharp upper at one is open. [Lean](Relaunch/PositiveSample.lean) checks the integer separation and its equivalent simultaneous test. The [replay](check_positive_sample.py) includes genuine cycles for the other sign.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -348,7 +356,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 95 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 116 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 97 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 119 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
