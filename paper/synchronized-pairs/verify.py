@@ -4,7 +4,7 @@ All counts use exact arithmetic. Entropies are also checked in floating point.
 """
 from collections import Counter, defaultdict
 from fractions import Fraction as F
-from itertools import combinations
+from itertools import combinations, combinations_with_replacement, product
 from math import isqrt, log, fsum, exp
 
 import pairs as model
@@ -41,6 +41,8 @@ def constants():
     assert ((F(99985,10**5)-F(968,1000))/(1-q))**2 > F(23,10000)
     assert 2/F(6,5)-F(9,8)-F(167,100)**3/9 > F(24,1000)
     assert (5*c/3)**3 < 5
+    assert (F(9,10000)-F(1,10000))/2 == F(4,10000)
+    assert F(1,2)*8*2*(1-F(1,2)) == F(4,10000)*10**4
     assert F(24,1000)*F(16,33)**2 > F(564,100000)
     assert F(9, 10000) - 5*F(1, 100000) - 2*F(1, 10000) == F(13, 20000)
 
@@ -254,7 +256,126 @@ def check_powers():
         assert 1+s/ceil-s*xi > F(improved, 100000)
 
 
+def check_optimum():
+    # With integer caps the proposed maximizing vector is integral.
+    # Compare it with exhaustive enumeration, including ties and zero caps.
+    checked = 0
+    for limits in product(range(3), repeat=3):
+        for widths in combinations_with_replacement(range(4),3):
+            for costs in ((0,1,1), (1,2,4), (0,0,0)):
+                caps = list(zip(limits, widths, costs))
+                value, sol = model.optimal_prefix(caps)
+                feasible = [z for z in product(*(range(u+1) for u in limits))
+                            if all(sum(z[:i+1]) <= d for i,d in enumerate(widths))]
+                assert tuple(sol) in feasible
+                assert value == max(sum(c*x for c,x in zip(costs,z)) for z in feasible)
+                checked += 1
+    assert checked == 1620
+    try:
+        model.optimal_prefix([(2,2,2), (2,2,1)])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("The theorem assumes nondecreasing coefficients.")
+    print(f"Checked {checked} cumulative optimization problems by enumeration")
+
+
+def check_trade(pop):
+    # Work with actual starts, including discarded candidates and tied times.
+    pairs = list(pop.increasing())
+    hist = {}
+    for a in pop.S:
+        stats = pop.outgoing(a)
+        assert stats["active"] == bool(pop.f[a])
+        assert stats["mass"] == sum(w for x,b,h,w in pairs if x == a)
+        assert stats["mass"] <= stats["cumulative_bound"] <= stats["separate_bound"]
+        if not stats["active"]:
+            continue
+        neg = pos = F(1)
+        seen = assigned = F(0)
+        history = hist[a] = {}
+        for row in stats["mergers"]:
+            h = row["time"]
+            history[h] = row
+            x = row["relative_excess"]
+            assert x > -1
+            neg *= 1+min(0,x)
+            pos *= 1+max(0,x)
+            assert neg == pop.weights[h][a] == row["weight"]
+            group = pop.groups[h][pop.paths[a][h]]
+            assert pos*neg == model.signed(group, pop.good)
+            assert row["mass"] == sum(w for v,b,i,w in pairs if v == a and i == h)
+            seen += row["partner_weight"]
+            assigned += row["maximizing_weight"]
+            assert max(seen,assigned) <= row["gap_bound"]
+            assert max(row["partner_weight"],row["maximizing_weight"]) <= max(0,row["signed_excess"])
+        assert neg == pop.f[a]
+        for eps in (F(1,100), F(1,5), F(1,2)):
+            n = sum(abs(row["relative_excess"]) >= eps for row in history.values())
+            m = len(pop.groups[-1][pop.paths[a][-1]])
+            cap = log(m/neg)/log(1+eps) + log(1/neg)/(-log(1-eps))
+            assert n <= cap+1e-11
+
+    # The entropy identity holds for any cardinality used for the uniform
+    # reference. Here we use the size of S, including in fixed windows.
+    for selected in (pairs, pairs[::2], [e for e in pairs if e[2] % 2]):
+        if not selected:
+            continue
+        I = sum(w for a,b,h,w in selected)
+        at, smaller, z = Counter(), Counter(), Counter()
+        for a,b,h,w in selected:
+            at[a,h] += w/I
+            smaller[a] += w/I
+            z[a,h] += pop.weights[h-1][b]
+        N = len(pop.S)
+        K = fsum(float(p)*log(N*p) for p in smaller.values())
+        H = -fsum(float(p)*log(p/smaller[a]) for (a,h),p in at.items())
+        loss = mean_log_z = cap = 0.0
+        for (a,h),p in at.items():
+            row = hist[a][h]
+            assert z[a,h]*row["coefficient"] == I*p
+            loss -= float(p)*log(row["coefficient"])
+            mean_log_z += float(p)*log(z[a,h])
+            cap += float(p)*log(min(row["signed_excess"],row["gap_bound"]))
+        assert abs(log(I/N)+K+loss-H-mean_log_z) < 1e-11
+        assert mean_log_z <= cap+1e-11
+        # Restrict to the same sampled pairs when counting losses at each time.
+        # This checks the upper bound on each term in Corollary 4.4.
+        for eps in (F(1,100), F(1,5), F(1,2)):
+            mean_count = sum(p * sum(1 if i < h else 2
+                                     for i,row in hist[a].items()
+                                     if row["relative_excess"] <= -eps)
+                             for (a,h),p in at.items())
+            loss_bound = -float(mean_count)*log(1-eps)
+            assert loss + 1e-11 >= loss_bound
+            assert log(I/N) <= -K+H+cap-loss_bound+1e-11
+
+
+def check_one_gap():
+    pop = model.Population(26,1268,1268)
+    check_trade(pop)
+    result = pop.outgoing(1265)
+    assert pop.meeting(1265,1268) == 10
+    assert pop.f[1268] == F(47,99)
+    assert result["mass"] == F(4418,9801)
+    assert result["cumulative_bound"] == F(94,99)
+    assert result["separate_bound"] == F(13724,9801)
+    events = result["mergers"]
+    assert [(e["time"], e["size"], e["favorable"], e["signed_excess"], e["weight"])
+            for e in events] == [(7,3,1,F(-1,33),F(32,33)), (10,2,1,F(16,33),F(32,33)),
+                                 (13,3,1,F(-1,33),F(94,99)), (18,9,4,F(47,33),F(94,99))]
+    assert [e["relative_excess"] for e in events] == [F(-1,33),F(1,2),F(-1,48),F(1)]
+    assert events[1]["coefficient"] == F(2209,2376)
+    assert events[3]["coefficient"] == F(94,99)
+    assert [e["maximizing_weight"] for e in events] == [0,0,0,1]
+    assert max(v for v in pop.groups[18][pop.paths[1265][18]]
+               if pop.paths[v][17] != pop.paths[1265][17]) < 1265
+    print("t=26  start 1265  separate 13724/9801  cumulative 94/99  observed 4418/9801")
+
+
+
 def check_ledger(pop):
+    check_trade(pop)
     counted = pop.ledger()
     assert counted["R"] == len(pop.S)+counted["positive"]-counted["cancelled"]
     direct = {(a,b): w for a in pop.S for b in pop.S if a < b
@@ -438,6 +559,8 @@ if __name__ == "__main__":
         raise SystemExit("Run without -O so that assertions are enabled.")
     constants()
     check_powers()
+    check_optimum()
+    check_one_gap()
     check_window()
     check_boundaries()
     check_offsets()

@@ -1,88 +1,105 @@
 # Synchronized pairs in the Collatz map
 
-[Read the paper](main.pdf) · [TeX source](main.tex) · [Run an example](pairs.py) · [Check the calculations](verify.py) · [Project guide](https://research-crafter.com/p/collatz/docs/W1244#block-42b2532ffd8d)
+[Paper](main.pdf) · [TeX source](main.tex) · [Example program](pairs.py) · [Verification](verify.py)
 
-**Working draft 0.2, 23 December 2026.** The arguments await independent proof review. The upper bound for convergence is open. A finite computation checks examples. It cannot certify the general theorems.
+Working draft 0.3, 23 December 2026. The manuscript contains its own definitions, proofs and examples. The research history below is for contributors. The mathematical arguments await independent review.
 
-## The question
+## What has been proved in the draft?
 
-A residue bias at several ages might come from different integers each time. How much of the bias survives if the same integers have to pay for every merger along their histories?
+Corollary 2.2 gives a sufficient condition for convergence. At a deadline $t$, count ordered pairs of starts that have the same endpoint and odd count and are still outside the trivial cycle. Include equal starts. Choose the least cutoff $X$ maximizing this count divided by $X^3$. Write $C$ for the count at $X$, $N$ for the number of marked starts there, and $M=C/N$.
 
-We mark starts still outside the trivial cycle at a deadline $t$. Two starts synchronize when they reach the same value at the same age with the same number of odd departures. We count ordered synchronized pairs, including equal starts. For the least height $X$ maximizing $C(X)/X^3$, write $C=C(X)$, let $N$ be the number of marks through $X$, and put $M=C/N$. The maximum controls counts both below and above $X$.
+Section 2 assigns weights to starts in a slightly larger interval. A group has positive quota only if more than 34% of its members belong to the specified residue class within the cutoff. A start that loses all its weight cannot regain it. Let $R$ be the total final weight of the synchronized ordered pairs.
 
-Through $Y=\lfloor(3X+1)/2\rfloor$, starts congruent to two modulo three have odd predecessors through $X$. Charge their excess above a share of $17/50$ against **all** starts through $Z=\lfloor501Y/500\rfloor$. The proportional rule in §2 assigns a decreasing weight to each start. The final pair weight $R$ includes the diagonal. The 34% parameter sets the price of a group. It has no interpretation as a probability of convergence.
+If $R\le 0.0009C$ at arbitrarily large deadlines, every positive start reaches $1$. A counterexample would force $R>0.0009C$ at every sufficiently large deadline. **Problem 10.4 asks whether the upper bound holds often enough.** That remains open. The same argument covers nontrivial cycles and escape.
 
-A permanent miss would confine $X$ to a finite interval and eventually freeze the whole partition. Then the number of next-step arrivals through $X$ is zero and §3 gives $R>0.0009C$. A matching upper at arbitrarily late deadlines would exclude both nontrivial cycles and escape. **The paper does not establish that upper.**
+## Where the four constraints meet
 
-## Find the relevant estimate
+For a first meeting at time $h$ between $a<b$, the two histories share all changes in weight from time $h$ onwards. Theorem 4.2 counts those changes twice in the pair weight. It uses the smaller start's correction and the joining group's residue excess at the same meeting.
 
-Each section occupies its own numbered page. The two directions in the middle rows of the table use the same increasing pair $(a,b)$ with $a<b$.
-
-| If the obstacle is… | Use | Check before applying |
+| Constraint | Quantity to control | Result |
 |---|---|---|
-| Choosing the population or transferring a 34% result | §§2–3, 9 | Keep the cutoff fixed in the one-step identity. Low shifted overlap strengthens the lower bound only with the stated arrival control. |
-| Too few partners from a smaller start | §§4–8, equation (16) | Count displacements at **first** agreement. Retain the loss in allocation on both paths under the same probability law. |
-| A bounded mean or mainly diagonal mass | §§6, 10 | Last-step first meetings cost a boundary term. With both boundaries zero and $M\le6/5$, individual histories alone contribute more than $0.00564C$. |
-| Counting cancellations twice | §11 | Choose either the signed changes or the final child products. Each gives the same $R$. |
-| Many dates entering the same larger start | §§12–14 | Choose one representative per date for the reciprocal sum. A periodic endpoint incurs the explicit repetition factor $L_b$. |
-| Needing a sharper estimate on nearby starts | §§15–16 | Charge first crossings and the full arrival energy $E_n$ through $Z$ before using the parity count. |
-| Reusing a later merger to pay for earlier pairs | §§17–19 | Replay the four-start failure. Theorem 16 leaves an explicit family of dates for an earlier cover. |
-| Overlapping windows or alternative tests | §20 | Charge each code once. A minimum requires all listed bounds to apply to that code. |
-| Checking inputs, constants and provenance | §21 | The project write-ups are credited where used. The proof drafts and finite data have different review needs. |
+| Synchronization and dispersion | Number and distribution of first meeting times for each smaller start | Theorem 4.2 and equation (5.3) |
+| Height and accumulated correction | Sum of reciprocal heights at odd departures before meeting | Equations (3.3)–(3.7) and Corollary 4.3 |
+| Residue bias and merger frequency | Signed excess of each joining group relative to the previous quota | Lemma 4.1 bounds mergers of both signs above a specified relative size |
+| Concentration and persistence | Fraction of smaller starts carrying the weight and how much they lose over time | Corollary 4.4 retains the diagonal and allows several families of pairs |
 
-### How to read the exponents
+Equation (4.9) gives a necessary inequality for the entire population. When arrivals are small and $M\ge10^4$, the sum of the contributions from the increasing-pair families must exceed $0.0004M$. The example after Corollary 4.4 gives four simultaneous bounds that violate this requirement. Proving such bounds on the actual population is a separate problem.
 
-In a family with $M$ growing, $X\ll M^\xi$ and nonperiodic receiving endpoints, fix $s=0.95$. Write $u_{bh}$ for the incoming weight at larger start $b$ at first meeting date $h$. For any fixed $\varepsilon>0$, dates with $u_{bh}\le M^{p-\varepsilon}$ carry $o(C)$ **in total** for the exponents below. The second column uses §14. The third also needs the boundary energy $E_n=o(C)$ of §15. The last column is rounded down.
+Theorem 4.5 uses a cumulative distance restriction. One initial gap can supply a partner only once, even if it fits the distance limit at several times. The formula is optimal for the stated inequalities on real variables. Section 4.5 gives a case where the ordering of actual integers improves the bound further.
 
-| Assumed $\xi$ | Direct $p$ | With early descents charged |
+## Guide to the other results
+
+| Research question | Read | Main limitation |
+|---|---|---|
+| How does next-step overlap affect the lower bound? | §§2 and 6.1–6.3 | Keep the cutoff fixed when changing the deadline. |
+| What if the mean stays small? | §§6.4–6.6 | Equal starts can carry all the weight. The last meeting time contributes a boundary term. |
+| How do signed losses enter the count? | §6.7 | The signed changes and the products of final weights give two ways to compute the same quantity. |
+| How many partners can enter one larger start? | §7 | Periodic endpoints require the repetition factor $L_b$. |
+| How many nearby starts can contribute? | §8 | Charge early descents and the arrival count $E_n$ before applying the parity estimate. |
+| Can a later merger replace many earlier products? | §9 | Four starts give a counterexample with ratio $539/160$. |
+| How can different bounds be combined? | §10 | Theorem 10.2 identifies which pairs still need a cover. Overlapping tests need the correct quantifiers. |
+| How are the examples obtained? | §11 | Finite computations cannot settle Problem 10.4. |
+
+### Incoming weights at a fixed larger start
+
+Suppose $M$ grows, $X\ll M^\xi$ and the endpoints in §7 are nonperiodic. Fix $s=0.95$. For every fixed $\varepsilon>0$, the pairs with incoming weight $u_{bh}\le M^{p-\varepsilon}$ at their time $h$ and larger start $b$ have total weight $o(C)$ for the exponents in the table. The last column also requires $E_n=o(C)$ and is rounded down.
+
+| Assumed $\xi$ | Direct $p$ in §7 | After removing early descents in §8 |
 |---|---:|---:|
 | 1.150 | 0.85750 | 0.90754 |
 | 1.185 | 0.82425 | 0.87429 |
 | 1.228 | 0.78340 | 0.83344 |
 
-For periodic endpoints test $L_bu_{bh}$ instead. These are thresholds for **incoming weight per date**. They leave heavy dates uncontrolled. The crude bound for $K_s$ in §13 is about $1.94\times10^{25}$ at this $s$. For a fixed finite population, use measured sums and the explicit errors. A fixed permanent miss cannot be assumed to furnish a sequence with $M$ growing.
+For periodic endpoints test $L_bu_{bh}$ instead. The estimates leave larger weights uncontrolled. The explicit bound on $K_s$ is about $1.94\times10^{25}$ at $s=0.95$. A single counterexample would keep $M$ bounded, so the asymptotic argument needs a separate finite estimate.
 
-## Reproduce and explore
+## Reproduce the examples
 
-Use Python 3.9 or newer with its standard library. From this directory run
+Use Python 3.9 or newer with its standard library. Run these commands in this directory.
 
 ```sh
 python3 -B verify.py
+python3 -B pairs.py --deadline 26 --through 1268 --smaller 1265
 python3 -B pairs.py --deadline 14 --trial 81 --screen 4 2
 python3 -B pairs.py --deadline 72 --trial 199 --anchor 299
 python3 -B pairs.py --deadline 32 --through 2017 --anchor 1814
 ```
 
-- `--trial` chooses a starting point for the exhaustive peak search. It does not fix the answer. The search uses an exact bound on the remaining tail and stops with an error if the required scan exceeds `--limit` (default 500,000). A trial must include at least one mark.
-- `--through` sets $Y=Z$ to the supplied window. It gives no maximizing claim. Use this mode for local tests of group prices or chronological arguments.
-- `--screen N Q` counts starts whose rescaling first reaches $Q$ in the first $N$ steps. It reports the ordered pair loss and boundary energy separately. They may overlap.
-- `--anchor` gives a larger start. Compare `candidate_dates` and their `pre_contact_upper` with `dates` carrying final weight. `interval_uppers_by_age` bounds the square of the total incoming weight using the actual date masses as in §17.
-- JSON rationals are strings. The tool retains histories and all age partitions in memory. Keep windows small. For the certified search only the final peak window needs these partitions.
+| Example | Expected result |
+|---|---|
+| Smaller start 1265 | Separate upper bound $13724/9801$, cumulative upper bound $94/99$, actual weight $4418/9801$ |
+| Deadline 14 | $X=81$, $C=69$. Of 143 ordered pairs in the larger interval, 99 touch a removed start. |
+| Deadline 72 | $X=199$, $C=28$, $R=256/121$. Start 293 has lost all its weight by time five. |
+| Larger start 1814 | The first meetings with surviving smaller partners occur at times 16, 25 and 28. Only time 28 has an earlier upper bound above one half. |
 
-The first peak example has $X=81$, $C=69$, and 99 pairs touching removed starts through $Z$, out of 143 there. The second has $X=199$, $C=28$ and $R=256/121$. In the third, the final dates at 1814 are 16, 25 and 28. Only 28 has a pre-contact upper above one half. Test output also covers a false rectangle replacement with ratio $539/160$.
+`--trial` supplies a starting point for the exhaustive search. A trial must include at least one mark. The search refuses to certify a cutoff if the required scan exceeds `--limit` (default 500,000). `--through` fixes $Y=Z$ with no maximizing claim.
 
-`make check` runs the calculations. `make pdf` builds twice with pdfLaTeX, checks the log and refreshes [main.pdf](main.pdf). Use a TeX Live installation with NewTX, TikZ and the packages listed in [main.tex](main.tex). `make` runs both targets. The repository's Lean check covers the Lean library. This paper is written in ordinary mathematics.
+`--smaller` shows the relative excess, partner weight and optimizing allocation at each merger. `--anchor` fixes the larger start and lists the smaller partners. `--screen N Q` counts the pairs affected by the first crossing of $Q$ by time $N$ and the separate arrival count. The two sets may overlap.
 
-## Open work with a concrete deliverable
+JSON rationals are strings. The program keeps all partitions and paths in memory for the selected window. Use small windows.
 
-| Problem | A useful contribution | Earlier obstacle |
+`make check` runs the finite tests, including 1,620 small optimization problems compared with exhaustive enumeration. `make pdf` builds [main.tex](main.tex) twice with pdfLaTeX and checks the log. `make` runs both. The paper uses the standard article class, AMS mathematics packages, geometry, booktabs, microtype and hyperref. The repository's Lean check covers the Lean library. It does not verify these proofs.
+
+## Research history and open work
+
+The following project documents give the origins of the arguments and the problems that motivated them. The paper can be read without access to the project map.
+
+| Topic | Project record | A useful contribution |
 |---|---|---|
-| Heavy dates | Bound the total cost of the groups left by (31) on the original starts. A counterexample to a proposed charge is equally useful. | [W4162](https://research-crafter.com/p/collatz/docs/W4162) shows why a later group price can be too small. [W4170](https://research-crafter.com/p/collatz/docs/W4170) handles a particular cover across grids. |
-| Same integer across windows | Prove that a lower bound on reciprocal height or a restriction on incoming parents persists on a specified set of weighted pairs. | [W4217](https://research-crafter.com/p/collatz/docs/W4217) and [W4219](https://research-crafter.com/p/collatz/docs/W4219) make visit and parent restrictions explicit. Their use still needs a quantitative exclusion. |
-| Sparse and periodic cases | Improve the count of unique favorable members, or bound the multiplicity of appearances before first contact on a cyclic path. | [W4176](https://research-crafter.com/p/collatz/docs/W4176) uses different grouping. Dropping odd counts changes the population. |
-| Transferring a stronger lower bound | Compare both measures on common labels, including omissions, arrivals and differences of weights. | [W4192](https://research-crafter.com/p/collatz/docs/W4192) uses translated tests. Its numerical lower bound cannot simply replace §3. |
-| Signed cancellation | Control the restricted sum with its actual multiplier or quantify the price of passing to a larger support. | [W3943](https://research-crafter.com/p/collatz/docs/W3943) identifies an exponential loss even with actual continuation. |
+| Quota construction and common weight loss | [W3855](https://research-crafter.com/p/collatz/docs/W3855), [W3968](https://research-crafter.com/p/collatz/docs/W3968), [W4137](https://research-crafter.com/p/collatz/docs/W4137) | Bound the frequency of substantial relative deficits on the same weighted histories used in (4.9). |
+| Actual partners and signed cancellation | [W4088](https://research-crafter.com/p/collatz/docs/W4088), [W3943](https://research-crafter.com/p/collatz/docs/W3943) | Control the restricted signed sum. The unrestricted estimate loses an exponential factor. |
+| Early crossings and repeated visits | [W3829](https://research-crafter.com/p/collatz/docs/W3829), [W4175](https://research-crafter.com/p/collatz/docs/W4175), [W4217](https://research-crafter.com/p/collatz/docs/W4217), [W4219](https://research-crafter.com/p/collatz/docs/W4219) | Improve the explicit constant or bound repeated visits at periodic endpoints. |
+| Sparse populations | [W4176](https://research-crafter.com/p/collatz/docs/W4176) | Compare estimates that keep odd counts with those based on endpoints alone. |
+| Earlier products and later mergers | [W4162](https://research-crafter.com/p/collatz/docs/W4162), [W4170](https://research-crafter.com/p/collatz/docs/W4170) | Bound the cost of the remaining cover in (10.2) or give a counterexample to a proposed charge. |
+| Changing the weights or cutoff | [W4192](https://research-crafter.com/p/collatz/docs/W4192) | Compare both measures on common labels, including omitted pairs and arrivals. |
 
 ## Contribute a result
 
-A single corrected inequality, failed test or reproducible example is useful. Start from the [project convention](https://research-crafter.com/p/collatz/docs/W1244#block-42b2532ffd8d) and link the closest earlier work. A short contribution can use these five lines.
+A corrected inequality, a failed inference or a small integer example can be useful. Follow the [project convention](https://research-crafter.com/p/collatz/docs/W1244#block-7c3b32da9acc). Include these details in a contribution.
 
-```text
-Statement or page affected
-Exact starts, weights, deadline, first meeting and cutoff
-What improves or fails, by how much, and under which assumptions
-Proof or replay command, expected output and strongest counterexample tested
-Map link, remaining cases and review status
-```
+1. Identify the affected result or equation.
+2. Specify the starts, weights, cutoff, deadline and first meeting times.
+3. State what improves or fails, by how much, and under which assumptions.
+4. Supply a proof or replay command with the expected output and the strongest counterexample tested.
+5. Link the map evidence and state which cases and reviews remain open.
 
-For an example add an assertion to [verify.py](verify.py). For a proof change update [main.tex](main.tex), rerun the checks, rebuild the PDF and update the guide if a hypothesis or section number changed. Open a focused PR linking the map record. If the argument is incomplete, record the gap as a question on the map. Keep the original evidence visible when a proposed bound fails.
+For an example, add an assertion to [verify.py](verify.py). For a proof change, include all assumptions and arguments in [main.tex](main.tex), rebuild the PDF and update any affected references in this guide. Keep internal project links in this guide. Open a focused PR linking the map record. If the argument is incomplete, record the gap as a question on the map.

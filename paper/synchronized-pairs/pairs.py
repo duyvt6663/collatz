@@ -52,6 +52,30 @@ def signed(members, good):
     return F(50*sum(v in good for v in members)-17*len(members), 33)
 
 
+def optimal_prefix(caps):
+    """Maximize sum(c_i*z_i) subject to individual and cumulative upper bounds.
+
+    Each input triple is (u_i, d_i, c_i) in time order. The coefficients c_i
+    must be nonnegative and nondecreasing. A fixed start with final weight
+    zero contributes no pairs and needs no optimization.
+    """
+    total = previous = F(0)
+    for u, d, c in caps:
+        if u < 0 or d < 0 or c < previous:
+            raise ValueError("require nonnegative bounds and nondecreasing coefficients")
+        total = min(total+u, d)
+        previous = c
+    solution = []
+    value = F(0)
+    for u, _, c in reversed(caps):
+        take = min(u, total)
+        value += c*take
+        solution.append(take)
+        total -= take
+    return value, solution[::-1]
+
+
+
 class Population:
     """All groups through Z, retaining starts in residue 2 through Y."""
     def __init__(self, t, Y, Z):
@@ -170,6 +194,42 @@ class Population:
         return dict(horizon=n, threshold=Q, first_by_age=dict(sorted(first.items())),
                     pairs_touching_removed=lost, boundary_energy=boundary)
 
+    def outgoing(self, a):
+        """Report the joint bound for all positive partners larger than a."""
+        if not 1 <= a <= self.Z:
+            raise ValueError("smaller start must be in the window")
+        if a not in self.S or not self.f[a]:
+            return dict(start=a, active=False, mergers=[], mass=F(0),
+                        separate_bound=F(0), cumulative_bound=F(0))
+        mergers, caps = [], []
+        path = self.paths[a]
+        for i in range(1, self.t+1):
+            group = self.groups[i][path[i]]
+            child = self.groups[i-1][path[i-1]]
+            if len(child) == len(group):
+                continue
+            other = [v for v in group if self.paths[v][i-1] != path[i-1]]
+            excess = signed(other, self.good)
+            previous = self.weights[i-1]
+            y, j = path[i]
+            correction = F(y*2**i, 3**j)-a
+            gaps = min(correction, self.Y-a)//3
+            c = self.f[a]**2/previous[a]
+            z = sum((previous[v] for v in other if v > a), F(0))
+            # Between mergers u_i=0 and the distance bound cannot decrease.
+            caps.append((max(F(0), excess), gaps, c))
+            mergers.append(dict(time=i, size=len(other), favorable=sum(v in self.good for v in other),
+                                signed_excess=excess, relative_excess=excess/signed(child, self.good),
+                                weight=self.weights[i][a], gap_bound=gaps,
+                                coefficient=c, partner_weight=z, mass=c*z))
+        optimum, solution = optimal_prefix(caps)
+        for event, z_star in zip(mergers, solution):
+            event["maximizing_weight"] = z_star
+        return dict(start=a, active=True, mergers=mergers,
+                    mass=sum((event["mass"] for event in mergers), F(0)),
+                    separate_bound=sum((c*min(u,d) for u,d,c in caps), F(0)),
+                    cumulative_bound=optimum)
+
 
     def incoming(self, b):
         """Report the rank inequality at s=1 on a fixed larger start."""
@@ -206,7 +266,8 @@ class Population:
                     rank_upper_on_square=bound, interval_uppers_by_age=caps)
 
 
-def report(deadline, *, trial=None, through=None, anchor=None, limit=500_000, screen=None):
+def report(deadline, *, trial=None, through=None, anchor=None, smaller=None,
+           limit=500_000, screen=None):
     if (trial is None) == (through is None):
         raise ValueError("choose one of trial or through")
     result = dict(deadline=deadline)
@@ -228,6 +289,8 @@ def report(deadline, *, trial=None, through=None, anchor=None, limit=500_000, sc
     singletons = pop.singles(deadline)
     result.update(favorable_marks=len(pop.S), U1=singletons[1], U2=singletons[2],
                   boundary=pop.boundary(), ledger=pop.ledger())
+    if smaller is not None:
+        result["outgoing"] = pop.outgoing(smaller)
     if anchor is not None:
         result["incoming"] = pop.incoming(anchor)
     return result
@@ -239,6 +302,7 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--trial", type=int, help="trial height for the cubic maximum")
     mode.add_argument("--through", type=int, help="fixed Y=Z, no peak claim")
+    parser.add_argument("--smaller", type=int, help="smaller start for cumulative partner bounds")
     parser.add_argument("--anchor", type=int, help="larger start for a first-contact table")
     parser.add_argument("--limit", type=int, default=500_000, help="peak scan limit")
     parser.add_argument("--screen", nargs=2, type=int, metavar=("N", "Q"),
