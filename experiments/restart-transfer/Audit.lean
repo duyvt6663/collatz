@@ -41,6 +41,7 @@ import Relaunch.LossThreshold
 import Relaunch.LateEntries
 import Relaunch.PhaseChanges
 import Relaunch.SignedEnergy
+import Relaunch.IncomingWindow
 
 open Collatz.RestartStudy
 
@@ -330,3 +331,14 @@ open Collatz.RestartStudy
 #print axioms SignedEnergy.noChange
 #print axioms SignedEnergy.eliminate
 #print axioms SignedEnergy.spacing
+#print axioms IncomingWindow.budget
+#print axioms IncomingWindow.earlier
+#print axioms IncomingWindow.multiplier
+#print axioms IncomingWindow.FirstLow.last
+#print axioms IncomingWindow.FirstLow.noSkip
+#print axioms IncomingWindow.combine
+#print axioms IncomingWindow.remaining
+#print axioms IncomingWindow.skip_impossible
+#print axioms IncomingWindow.constants
+#print axioms IncomingWindow.unique
+#print axioms IncomingWindow.replace_last

@@ -30,7 +30,7 @@ for mod in Basic DigitLift Restart TransferLink ChainLink BackJump Trits \
     Counts Anchor Phases \
     Blocks Grid ChainCap Past Cutoff Lifts Arrival Landings Neighbors Lead Tripling Endpoint Interval ShortReversal \
     RankFloor MinimumRecord VisitCost VisitSites VisitTransfer VisitCharge FirstCancellation \
-    VerifiedFloor StrictLabel FirstLoss PhaseCode LossThreshold LateEntries PhaseChanges SignedEnergy
+    VerifiedFloor StrictLabel FirstLoss PhaseCode LossThreshold LateEntries PhaseChanges SignedEnergy IncomingWindow
 do
     echo "Checking Relaunch/$mod"
     lean -DwarningAsError=true -o "$out/Relaunch/$mod.olean" "Relaunch/$mod.lean"

@@ -312,6 +312,18 @@ Finite checks cover [boundary counts](check_boundary_law.py), [the corner ratio]
 
 [OlderLoss](OlderLoss.md) uses those estimates to strengthen the current-row test. It is enough to force arbitrarily late departures of age above a fixed positive power of the depth that pass the size comparison in (1). Conversely full convergence would force such events, even allowing the exceptional depths. The proof chooses a last crossing of a level whose nearby depths are all good. The displayed power is extremely small. The [integer checks](check_older_loss.py) cover the cutoff, the numerical margins and 1,661 finite last crossings. **Forcing the events remains open.**
 
+## Which part of a hit can still carry a failure?
+
+[LateImages](LateImages.md) bounds the number of exceptional targets in $[Y,2Y)$ by $O(Y^{.973})$ at the original one-bit-length deadline of W3041. For the remaining targets it controls every incoming path. A longer deadline gives a smaller exceptional set.
+
+[EarlierVisits](EarlierVisits.md) bounds the probability of arriving before a strict $.60$ landing by $O(v^{-.12255})$ at **every** destination $v$, even with periodic returns. It also controls a moment above one. Such a moment for **all** first hits would exclude a single escaping orbit. The [short test](LandingWindow.md) gains a larger exponent, $.7402$, by admitting more labels. Its finite-list approximation uses the mark on the first visit to each target even if a return is possible.
+
+[IncomingWords](IncomingWords.md) uses the stationary law on ternary residues to give a tail $O(K^{-2})$ for the normalized incoming counts before the short landing, uniformly over all cutoffs. [PostLanding](PostLanding.md) determines the order of the remaining mass on odd shells outside a sparse exceptional set. It also improves the error for the original landing on those shells. These written proofs use the project inputs specified there. A path from one small seed can stay entirely in the exceptional sets at large heights.
+
+[SparseEncounters](SparseEncounters.md) applies the same count to starts reaching 4 at one prescribed date. It gives the square-root dependence on the fraction of marked targets and removes a logarithmic loss for encounters far from arrival.
+
+[Lean](Relaunch/IncomingWindow.lean) verifies the score budgets, the rational deadline, and a disjointness argument after changing the last gap. The finite checks cover [incoming paths](check_incoming_window.py), [reverse words and returns](check_incoming_words.py) and [the short labels](check_post_landing.py).
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -336,7 +348,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 94 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 113 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 95 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 116 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
