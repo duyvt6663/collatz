@@ -304,6 +304,14 @@ Finite checks cover [boundary counts](check_boundary_law.py), [the corner ratio]
 
 [LinearRecords](LinearRecords.md) combines N2710 with a single cut to bound the number of distinct full minimum records for **all** starts in one octave. The exponent falls below the critical entropy and the observation time is linear in the number of bits. [UniformLoss](UniformLoss.md) gives a test on the original rows with exact rational cutoffs using the current total. For either the height test or the growing partner list, arbitrarily late accepted departures would rule out a single missed component. [The row replay](check_uniform_rows.py) includes six early examples and 15,250 retained minimum records. The limiting claim on departures is open.
 
+### Adding Fourier errors and testing older departures
+
+[SignedEnergy](SignedEnergy.md) bounds the number of frequencies with small total squared distance from the integers. Independent signs in a list of samples let us pay for the hidden contributions using their second moment. Fixing the count in each block and applying Hölder combines those bounds across blocks. [Lean](Relaunch/SignedEnergy.lean) checks the square and distance identities and a spacing lemma. The [replay](check_signed_energy.py) also tests the probability and conditioning steps.
+
+[WideParity](WideParity.md) gives a two-sided comparison at every length. At the critical probability $1/\log_2 3$ it allows $2^{c\log n/\log\log n}$ extra bits, exceeding every fixed power of $\log n$. With fair bits and the pairs near the beginning we get $n^c$ extra bits for some $c>0$. [SparseCounts](SparseCounts.md) obtains a power at critical probability with a sparse exception in the **final odd count**. [LinearEnergy](LinearEnergy.md) gives a one-sided estimate with explicit length proportional to the input length, using the Subspace Theorem.
+
+[OlderLoss](OlderLoss.md) uses those estimates to strengthen the current-row test. It is enough to force arbitrarily late departures of age above a fixed positive power of the depth that pass the size comparison in (1). Conversely full convergence would force such events, even allowing the exceptional depths. The proof chooses a last crossing of a level whose nearby depths are all good. The displayed power is extremely small. The [integer checks](check_older_loss.py) cover the cutoff, the numerical margins and 1,661 finite last crossings. **Forcing the events remains open.**
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -328,7 +336,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 93 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 111 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 94 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 113 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 

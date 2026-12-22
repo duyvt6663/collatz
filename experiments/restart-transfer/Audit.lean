@@ -40,6 +40,7 @@ import Relaunch.PhaseCode
 import Relaunch.LossThreshold
 import Relaunch.LateEntries
 import Relaunch.PhaseChanges
+import Relaunch.SignedEnergy
 
 open Collatz.RestartStudy
 
@@ -323,3 +324,9 @@ open Collatz.RestartStudy
 #print axioms PhaseChanges.move
 #print axioms PhaseChanges.positions
 #print axioms PhaseChanges.distance
+#print axioms SignedEnergy.variance
+#print axioms SignedEnergy.hidden
+#print axioms SignedEnergy.flip
+#print axioms SignedEnergy.noChange
+#print axioms SignedEnergy.eliminate
+#print axioms SignedEnergy.spacing
