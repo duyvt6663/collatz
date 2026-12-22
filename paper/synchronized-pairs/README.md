@@ -37,6 +37,30 @@ Theorem 14.3 shows why counting all possible splits of the residues misses the l
 5. For the convergence question, sum the remaining masses within each label before squaring. Include discarded mass in (11.5). Equation (16.1) states the required saving. Problem 16.2 remains open.
 
 
+## Review a proposed saving
+
+Before relying on a finite improvement, run [saving.py](saving.py) or the constraint engine's `saving` command. Include the replay and its three results in the handoff.
+
+1. **Budget sensitivity.** Report the loss at the trial budgets and the loss guaranteed over the range the argument permits. State why those budgets hold for the intended starts.
+2. **Coverage.** Include the unchanged groups. Report the fraction of the old squared weight that improves and compare it with the required fraction at the same threshold.
+3. **One common allocation.** Test how much mass can still pass at the largest budgets. Supply the allocation or state which check is missing. Include the slack in the old bound.
+
+```sh
+python3 -B saving.py --example
+python3 -B saving.py --group 41 11 18 --group 41 23 18 \
+  --test 1 22 --test 2 24 --relax 1.01 --baseline .0005 --discard 0 --json
+python3 -B saving.py --part A 6265 4556 6164 6164 --part B 752 752 752 752 \
+  --baseline .0005 --discard 0
+```
+
+These examples use two labels and hypothetical scale bounds. Including the second label leaves 46.45% of the old square saved at the trial budgets. Over independent increases of up to 1%, the guaranteed saving falls to 3.15%. A checked allocation attains the new upper bound at the largest budgets, so a larger saving cannot hold throughout this range. The assumed inputs require 39.056%. Try `--example --relax 1.0001` to see a range that stays below the first jump.
+
+Use `--group TIME VALUE ODDS` for small, distinct complete inverse groups at one date, with real upper bounds and integer witnesses. Earlier groups in different terminal labels are disjoint, so the tested witnesses combine. Each budget can grow independently from the value in `--test` up to that value times `--relax`. Use factor 1 for a single point. The old maximum for a label is the least of the individual maxima. If its value is uncertain, the program uses a lower bound to count absolute losses and an upper bound to normalize them. This can understate the improvement. The JSON includes each checked witness and the interval for the original sum of squares.
+
+For other methods use `--part LABEL OLD TRIAL LIMIT PASSING` for each disjoint part. Supply a fixed old upper bound, a trial upper bound, an upper bound valid across the justified range, and the mass assigned at the largest budgets by one common feasible allocation. Use `'?'` for a missing mass. Repeat the label for parts that must be added before squaring. The program checks the arithmetic of supplied totals. Their feasibility, the range of budgets and the disjointness of the parts need separate evidence.
+
+The report keeps `needs_transfer` even when the arithmetic succeeds. The required comparison has to hold on the intended population at arbitrarily large deadlines. The `allocation_blocks_target` result concerns the stated bounds and this particular calculation. A result of `unresolved` means the lower and upper estimates leave room for either outcome.
+
 ## When does a finite loss give a uniform saving?
 
 First check whether the example still works at the budgets you can prove. In Proposition 16.3, allowing real weights leaves the maximum at 4,556. Increasing the parity budget by about 0.01648% admits start 57545 and raises the maximum to 6,164. The two-bit budget can independently increase by up to 1%. Lemma 16.4 explains how to compare a different group with the finite calculation. Check the capacity of each preimage, which starts can supply each visit and the sum of its normalized costs.
@@ -129,6 +153,7 @@ Use Python 3.9 or newer with its standard library. Run these commands in this di
 python3 -B verify.py
 python3 -B mergers.py
 python3 -B visits.py --check
+python3 -B -m unittest -q test_saving
 python3 -B -m unittest -q test_transfer
 python3 -B visits.py --compare --test 1 22 --test 2 24
 python3 -B visits.py --test 2 24
@@ -180,6 +205,8 @@ The following project documents give the origins of the arguments and the proble
 | Changing the weights or cutoff | [W4192](https://research-crafter.com/p/collatz/docs/W4192) | Compare both measures on common labels, including omitted pairs and arrivals. |
 
 ## Contribute a result
+
+For a proposed finite saving, include the [three checks](#review-a-proposed-saving) and the source of each input. A failed comparison is useful when it identifies which assumption would need to improve.
 
 A corrected inequality, a failed inference or a small integer example can be useful. Follow the [project convention](https://research-crafter.com/p/collatz/docs/W1244#block-7c3b32da9acc). Include these details in a contribution.
 

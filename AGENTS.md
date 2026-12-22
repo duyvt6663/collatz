@@ -15,6 +15,8 @@
 
 When a result changes a bound, exposes a failed inference or gives a reusable integer example, check the [paper index](paper/README.md). For synchronized pairs, [contribute a result](paper/synchronized-pairs/README.md#contribute-a-result) with its map link, affected statement, exact population and a proof or replay. Small corrections and negative results are welcome. Keep conjectures and checked examples distinct from proofs. If a finding is still provisional, link it from the map for review.
 
+Before using a finite loss in an argument at larger scales, [review the saving](paper/synchronized-pairs/README.md#review-a-proposed-saving). Record the budgets the proof supports, the fraction of squared weight affected and the best common passing allocation checked. Run `python3 -B paper/synchronized-pairs/saving.py --example` for the format. Use the actual inputs for the claim and identify missing evidence.
+
 <!-- crafter:begin -->
 ## Research Crafter
 
