@@ -1,10 +1,10 @@
 # Synchronized pairs in the Collatz map
 
-[Paper](main.pdf) · [TeX source](main.tex) · [Example program](pairs.py) · [Verification](verify.py) · [Inverse group example](mergers.py)
+[Paper](main.pdf) · [TeX source](main.tex) · [Example program](pairs.py) · [Verification](verify.py) · [Inverse group example](mergers.py) · [Visit tests](visits.py)
 
 Duy Khanh Le (corresponding author, [duyvt6663@gmail.com](mailto:duyvt6663@gmail.com)), Khanh Linh Nguyen and Tu Phan Manh Nguyen.
 
-Working draft 0.4, 23 December 2026. The manuscript contains its own definitions, proofs and examples. The research history below is for contributors. The mathematical arguments await independent review.
+Working draft 0.5, 23 December 2026. The manuscript contains its own definitions, proofs and examples. The research history below is for contributors. The mathematical arguments await independent review.
 
 ## What has been proved in the draft?
 
@@ -14,7 +14,30 @@ Section 2 assigns weights to starts in a slightly larger interval. A group has p
 
 If $R\le 0.0009C$ at arbitrarily large deadlines, every positive start reaches $1$. A counterexample would force $R>0.0009C$ at every sufficiently large deadline. **Problem 10.4 asks whether the upper bound holds often enough.** That remains open. The same argument covers nontrivial cycles and escape.
 
-## What can this framework decide?
+## Which starts can supply several visits?
+
+Sections 14–16 use the complete inverse group of 638 starts in §12.2. A visit by $x$ at date $i$ can require mass from starts with its exact state, odd count and low $k$ binary digits. Denote that mass by $s_i^k(x)$. A budget $L_k$ limits the sum of $Q_i(x)/s_i^k(x)$ over all departures, where $Q_i=2^i/3^{J_i}$. The maxima below use integer units and illustrative budgets. The endpoint reaches 1.
+
+| Required budgets | After testing paths separately | Exact maximum with one allocation |
+|---|---:|---:|
+| One bit, 22 | 7,817 | 7,817 |
+| Two bits, 24 | 7,138 | 6,265 |
+| Both | 7,138 | 4,556 |
+
+**A test that looks redundant can become decisive after exclusions.** The last two rows leave exactly the same 34 starts at first. At time 33, starts 58913 and 58919 would need 113 and 381 units from disjoint residue classes in a group with only 450. One must go. Removing either one initially leaves 7,138 units possible. Repeat the path tests on each alternative. In the alternative omitting 58919, all five possible suppliers of at least 178 units needed by 57485 from the opposite next bit disappear. This is where the one-bit restriction takes effect.
+
+Theorem 14.3 shows why counting all possible splits of the residues misses the loss. On these same 34 starts those count inequalities permit 7,138 units. The upper bound in §16 uses the identities of the excluded starts. Neither the percentage saved nor the budgets transfer to the full population without further proof.
+
+### How to test a proposed restriction
+
+1. Record the original group, the allowed starts, the date, the initial digits and any interval of starting values. Keep the capacity of each original group unchanged when removing leaves.
+2. State what must be shared. If a unit can be used again, two requests can count their intersection twice. For separate portions assigned within one family, count that intersection once. A different date alone gives no disjointness. Theorem 15.1 gives the exact test for fixed requests and real masses.
+3. Evaluate each condition by itself and together with the others. For a start under pressure, use (14.3) for its own residue and (14.5) for the opposite next bit. Test the resulting demands against the capacity of the same starts using (15.2).
+4. When two starts cannot coexist, remove each in turn and recompute both budgets until nothing changes. Keep the larger upper bound. Report the surviving sets, the loss in each alternative and an allocation if the upper bound is attained.
+5. For the convergence question, sum the remaining masses within each label before squaring. Include discarded mass in (11.5). Equation (16.1) states the required saving. Problem 16.2 remains open.
+
+
+## What else can this framework decide?
 
 **A second sufficient condition uses ordinary counts.** In §11 count groups through $Y$ alone. In marked group $i$ let $n_i$ count all members and $g_i$ the members congruent to $2$ modulo three. Count $g_i^2$ ordered pairs whenever $625g_i>216n_i$. Let $H$ be their sum. Corollary 11.2 proves that $H\le 0.01679C$ at arbitrarily large deadlines implies convergence. Conjecture 11.3 asks whether this happens. The number 0.01679 applies to a different count from the 0.0009 in Problem 10.4. Converting to that problem via (11.3) requires a stronger estimate, for example $H\le 0.00056C$.
 
@@ -57,7 +80,10 @@ Theorem 4.5 uses a cumulative distance restriction. One initial gap can supply a
 | When is the large favorable fraction rare enough? | §11 | A single successful deadline is insufficient. |
 | When is the average exact? | §12 | An optimum over pair weights need not come from weights on individual starts. |
 | Can the same starts support all comparisons? | §13 | Only required leaves can be included in the lower bound on path costs. |
-| How are the examples obtained? | §14 | Finite computations cannot settle Problem 10.4. |
+| What can one residue class provide at a visit? | §14 | The exact path minimum allows a different allocation for each path. |
+| Can the same allocation support all the visits? | §15 | For general integer data the test for real masses is necessary. Additional restrictions may apply. |
+| When do two bit lengths interact? | §16 | The finite budgets are examples. Prove the budgets separately on the intended support. |
+| How are the examples obtained? | §17 | Finite computations cannot settle Problem 10.4. |
 
 ### Incoming weights at a fixed larger start
 
@@ -78,6 +104,10 @@ Use Python 3.9 or newer with its standard library. Run these commands in this di
 ```sh
 python3 -B verify.py
 python3 -B mergers.py
+python3 -B visits.py --check
+python3 -B visits.py --compare --test 1 22 --test 2 24
+python3 -B visits.py --test 2 24
+python3 -B visits.py --group 13 5318 6 --test 1 1 --test 2 1
 python3 -B pairs.py --deadline 70 --trial 110
 python3 -B pairs.py --deadline 26 --through 1268 --smaller 1265
 python3 -B pairs.py --deadline 14 --trial 81 --screen 4 2
@@ -87,6 +117,8 @@ python3 -B pairs.py --deadline 32 --through 2017 --anchor 1814
 
 | Example | Expected result |
 |---|---|
+| Comparing 1 and 2 bits | The individual maxima are 7,817 and 6,265. The joint maximum is 4,556. The output lists the suppliers lost in each alternative. |
+| Small standalone group | Age 13, state 5318, odd count 6. Both budgets equal 1 and the maximum is 1,204. Later capacities outside the chosen group are absent. |
 | Smaller start 1265 | Separate upper bound $13724/9801$, cumulative upper bound $94/99$, actual weight $4418/9801$ |
 | Deadline 14 | $X=81$, $C=69$. Of 143 ordered pairs in the larger interval, 99 touch a removed start. |
 | Deadline 70 | $X=110$, $C=11$, $H=R=0$ despite two favorable marks. The upper bound before the second odd departure is positive. |
@@ -94,13 +126,15 @@ python3 -B pairs.py --deadline 32 --through 2017 --anchor 1814
 | Deadline 72 | $X=199$, $C=28$, $R=256/121$. Start 293 has lost all its weight by time five. |
 | Larger start 1814 | The first meetings with surviving smaller partners occur at times 16, 25 and 28. Only time 28 has an earlier upper bound above one half. |
 
+`visits.py` takes `--group TIME VALUE ODDS` and repeated `--test BITS BUDGET` options. It enumerates all positive inverse starts, so use small groups. It always uses the integer capacity (11.4), the full time range and one common allocation. The search computes individual minima and examines pairs of incompatible starts. It tries several greedy orders and checks each proposed witness directly. When the two bounds differ, the output is an interval. `--compare` reports how exclusions affect the supply of the other value of the next bit. The program does not solve the full optimization in Theorem 15.1 or impose all the comparison rules of §13.
+
 `--trial` supplies a starting point for the exhaustive search. A trial must include at least one mark. The search refuses to certify a cutoff if the required scan exceeds `--limit` (default 500,000). `--through` fixes $Y=Z$ with no maximizing claim.
 
 `--smaller` shows the relative excess, partner weight and optimizing allocation at each merger. `--anchor` fixes the larger start and lists the smaller partners. `--screen N Q` counts the pairs affected by the first crossing of $Q$ by time $N$ and the separate arrival count. The two sets may overlap.
 
 The JSON field `residues` reports $H$, $R^*$ and the earlier upper bound in §11, all at $216/625$. JSON rationals are strings. The program keeps all partitions and paths in memory for the selected window. Use small windows.
 
-`make check` runs the finite tests, including 1,620 small optimization problems, 27 systems with overlapping tests and two enumerations of the comparison example. `make pdf` builds [main.tex](main.tex) twice with pdfLaTeX and checks the log. `make` runs both. The paper uses the standard article class, AMS mathematics packages, geometry, booktabs, microtype and hyperref. The repository's Lean check covers the Lean library. It does not verify these proofs.
+`make check` runs the finite tests, including 1,620 small optimization problems, 27 systems with overlapping tests and two enumerations of the comparison example. The visit tests check 512 prices and 25 pairs of budgets by exhaustive enumeration on a small tree with reduced capacities. `make pdf` builds [main.tex](main.tex) twice with pdfLaTeX and checks the log. `make` runs both. The paper uses the standard article class, AMS mathematics packages, geometry, booktabs, microtype and hyperref. The repository's Lean check covers the Lean library. It does not verify these proofs.
 
 ## Research history and open work
 
@@ -115,6 +149,8 @@ The following project documents give the origins of the arguments and the proble
 | Earlier products and later mergers | [W4162](https://research-crafter.com/p/collatz/docs/W4162), [W4170](https://research-crafter.com/p/collatz/docs/W4170) | Bound the cost of the remaining cover in (10.2) or give a counterexample to a proposed charge. |
 | Comparison of early and late bounds | [W4007](https://research-crafter.com/p/collatz/docs/W4007), [W4165](https://research-crafter.com/p/collatz/docs/W4165) | Find a saving for the selected cells in their actual later groups. |
 | Integer allocations on complete groups | [W4239](https://research-crafter.com/p/collatz/docs/W4239), [W4241](https://research-crafter.com/p/collatz/docs/W4241), [W4248](https://research-crafter.com/p/collatz/docs/W4248) | Extend the calculation of §13.4 to the actual spacing and signed comparisons. The coefficients 7 and 13 and the original local test come from W4248 §6. |
+| Separate or shared supplies | [W4256](https://research-crafter.com/p/collatz/docs/W4256), [W4257](https://research-crafter.com/p/collatz/docs/W4257) | Freely chosen disjoint residues can still supply enough weight. Specify which residues each request can use and which portions can be reused. |
+| Residues fixed by the start | [W4263](https://research-crafter.com/p/collatz/docs/W4263), [W4264](https://research-crafter.com/p/collatz/docs/W4264), [W4265](https://research-crafter.com/p/collatz/docs/W4265) | Apply (14.3) and (14.5) on the original branches and the specified intervals. Distinct final choices do not imply disjoint earlier groups. The team results have additional hypotheses, including large mean and pure escape. |
 | Changing the weights or cutoff | [W4192](https://research-crafter.com/p/collatz/docs/W4192) | Compare both measures on common labels, including omitted pairs and arrivals. |
 
 ## Contribute a result
@@ -127,4 +163,4 @@ A corrected inequality, a failed inference or a small integer example can be use
 4. Supply a proof or replay command with the expected output and the strongest counterexample tested.
 5. Link the map evidence and state which cases and reviews remain open.
 
-For an example, add an assertion to [verify.py](verify.py) or [mergers.py](mergers.py). For a proof change, include all assumptions and arguments in [main.tex](main.tex), rebuild the PDF and update any affected references in this guide. Keep internal project links in this guide. Open a focused PR linking the map record. If the argument is incomplete, record the gap as a question on the map.
+For an example, add an assertion to [verify.py](verify.py), [mergers.py](mergers.py) or [visits.py](visits.py). For a proof change, include all assumptions and arguments in [main.tex](main.tex), rebuild the PDF and update any affected references in this guide. Keep internal project links in this guide. Open a focused PR linking the map record. If the argument is incomplete, record the gap as a question on the map.

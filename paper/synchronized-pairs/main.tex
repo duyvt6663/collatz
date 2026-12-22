@@ -49,9 +49,11 @@ a specified set of cumulative restrictions on partner counts.
 We give sufficient conditions for convergence in terms of weighted
 pairs and unweighted counts in groups with a high favorable fraction.
 We characterize equality when averaging bounds at several dates.
-In a finite example with $638$ starts, accounting for one later group
-reduces the largest possible threshold for earlier comparisons from
-a local upper bound of $680$ to an attained value of $427$.
+For bounds restricted by initial residues we determine the minimum
+cost of one path and give a criterion for several paths to be supported
+by the same allocation. In a group of $638$ starts, a parity restriction
+that leaves the maximum mass unchanged on its own reduces the maximum
+under a second restriction from $6265$ to $4556$ integer units.
 Whether the sufficient bounds hold at arbitrarily large times remains open.
 \end{abstract}
 
@@ -129,6 +131,13 @@ asks how much is lost by averaging estimates on the same pairs.
 Section~\ref{onetree} tests whether a single allocation on the starts
 can meet several earlier requirements. Proposition~\ref{finitethreshold}
 settles this question for one complete group.
+
+Sections~\ref{residuevisits}--\ref{visitexamples} consider the starting
+residues available at each visit. Theorem~\ref{nosplit} explains why
+counting possible splits of a residue class adds no saving to the
+individual tests. Theorem~\ref{dualsupply} gives a simultaneous test
+for real masses. Proposition~\ref{budgettable} shows how the loss of
+a few specified suppliers can change the integer optimum.
 
 \subsection{Related work}
 
@@ -2077,6 +2086,541 @@ a proof that the comparison conditions hold for the retained leaves
 and an estimate for the sum over all the required labels.
 
 
+\section{Which starting residues can supply a visit?}\label{residuevisits}
+
+Two visits to different states may be supported by the same starts.
+Conversely, two paths in the same group may have to draw on disjoint
+sets of starts. The distinction depends on the initial residues and
+on whether the same mass can be used again. We give a way to combine
+these restrictions.
+
+\subsection{The available mass on a specified set}
+Use the tree of Section~\ref{onetree} with upper capacities only. Write
+$P$ for its root and $S$ for the currently allowed leaves. For $E\subseteq S$
+let
+\[
+ u(E)=U(P,E)
+\]
+in the notation of \eqref{treebounds}. This is the largest mass that
+can be assigned to $E$ under all the original group capacities.
+It is important to restrict the allowed leaves only. For example, for
+$E$ defined by a congruence, the unfavorable starts outside that
+congruence still count in \eqref{integercap}. Write $p_x$ for the
+assigned mass of $x$ and $p(E)=\sum_{x\in E}p_x$.
+
+\begin{lem}[Filling the tree]\label{greedy}
+Any feasible allocation on $S$ can be increased coordinate by coordinate
+to one of total mass $u(S)$. Starting from zero, visit the leaves in
+any order and give each as much mass as its path to the root permits.
+The total on every prefix $E$ of that order equals $u(E)$. In particular
+the maxima on nested subsets of $S$ are simultaneously attainable.
+The constructions preserve integrality for integer data.
+\end{lem}
+\begin{proof}
+After each leaf has been filled, some node on its path is full. This
+remains true at the end of any prefix. The maximal full nodes meeting
+that prefix are disjoint and cover it. Their capacity sum is the
+assigned total and bounds every allocation on the prefix. The same
+argument at the end of the order works from an arbitrary feasible
+initial allocation. For nested sets, list the smallest one first and
+then each successive difference.
+\end{proof}
+
+In particular, if the support is fixed and all the requirements on it
+persist when masses increase, then either the support is infeasible
+or its maximum total is unchanged. To obtain a strict improvement
+one must exclude supports that could attain the old maximum. This
+argument concerns allocations under upper capacities. It does not
+permit changing the proportional weights in \eqref{quota}.
+
+\subsection{A path restricted by its initial digits}\label{pathmin}
+Fix a positive horizon $h$ in the tree and a set $S$ of allowed leaves. For $0\le i<h$ write $F_i(x)$ for
+the group of $x$ at time $i$. For integers $k\ge0$ define
+\begin{align*}
+ E_i^k(x)&=\{y\in S\cap F_i(x):y\equiv x\bmod 2^k\},\\
+ s_i^k(x)&=p(E_i^k(x)),\qquad u_i^k(x)=u(E_i^k(x)),\\
+ \mathcal H_k(x;p)&=\sum_{i<h}\frac{Q_i(x)}{s_i^k(x)},\qquad
+ \ell_k(x;S)=\sum_{i<h}\frac{Q_i(x)}{u_i^k(x)}.
+\end{align*}
+Here $Q_i=2^i/3^{J_i}$ as in \eqref{corr}. A positive numerator
+over zero gives infinity. We study an additional hypothesis on each
+positive start,
+\begin{equation}\label{budgetk}
+ \mathcal H_k(x;p)\le L_k.
+\end{equation}
+The numbers $L_k>0$ must be justified for the allocation under study.
+We do not infer them from synchronization. The same arguments for
+one path work with a fixed interval of permitted starts or additional
+fixed congruences intersected with every $E_i^k(x)$.
+
+\begin{thm}[Exact minimum for one path]\label{onepath}
+For $x\in S$ the smallest possible value of $\mathcal H_k(x;p)$
+under the upper capacities alone is $\ell_k(x;S)$. If we also
+require $p(E_{h-1}^k(x))\le b$ for $b>0$, this minimum is
+\begin{equation}\label{cappedpath}
+ \sum_{i<h}\frac{Q_i(x)}{\min(u_i^k(x),b)} .
+\end{equation}
+For any $0\le j<h$, a necessary condition for
+\eqref{budgetk} is
+\begin{equation}\label{forcedmass}
+ p(E_j^k(x))\ \ge\
+ \max_{0\le a\le j}
+ \frac{\sum_{i=a}^{j} Q_i(x)}
+ {L_k-\sum_{i<a}Q_i(x)/u_i^k(x)-\sum_{j<i<h}Q_i(x)/u_i^k(x)} .
+\end{equation}
+A nonpositive denominator rules out the start. At $j=h-1$ this is
+the exact least mass required by this single path, provided
+$\ell_k(x;S)\le L_k$. For integer data, round the required mass up to the next integer
+if it is fractional.
+\end{thm}
+\begin{proof}
+For fixed $k,x$ the sets $E_i^k(x)$ are nested. Order the leaves by
+first appearance in these sets and apply Lemma~\ref{greedy}.
+For \eqref{cappedpath} stop once the mass reaches $b$. Every prefix
+then has the stated maximum. For \eqref{forcedmass}, use
+$s_i^k(x)\le p(E_j^k(x))$ on $a\le i\le j$ and the individual
+maxima at all other dates. When $j=h-1$, the times with $u_i^k(x)>b$
+form a suffix. Thus the bound on that suffix, together with
+$\ell_k(x;S)\le L_k$, is sufficient for \eqref{cappedpath} to be at
+most $L_k$. The same construction works in integer units.
+\end{proof}
+
+The numerator in \eqref{forcedmass} can be read from the heights
+and accumulated corrections. For $1\le j\le h$,
+\begin{equation}\label{allsteps}
+ W_j:=\sum_{i<j} Q_i(x)=Q_j(x)-1+4A_j(x).
+\end{equation}
+Indeed the change in $Q_i$ is $Q_i$ at an even departure and
+$-Q_i/3$ at an odd departure. Adding four times the change in $A_i$
+gives $Q_i$ in both cases. With $s_i=s_i^k(x)$, summation by parts gives
+\[
+ \mathcal H_k(x;p)=\frac{W_h}{s_{h-1}}+
+ \sum_{j=1}^{h-1} W_j\left(\frac1{s_{j-1}}-\frac1{s_j}\right).
+\]
+Every summand is nonnegative. If $y>x$ first meets $x$ at time $h$,
+then $A_h(x)\ge y-x$. The mass on the smaller start's side just
+before contact must therefore satisfy
+\[
+ s_{h-1}^k(x)\ge\frac{Q_h(x)-1+4(y-x)}{L_k}.
+\]
+The other incoming group cannot supply this mass. Using the odd
+departures alone would give $3(y-x)/L_k$.
+
+\subsection{What the other value of the next bit must supply}\label{sibling}
+Suppose $x$ must satisfy \eqref{budgetk}. At each date put
+$u_i=u_i^{k+1}(x)$ and $v_i=u_i^k(x)$. The difference
+\[
+ D_i=E_i^k(x)\setminus E_i^{k+1}(x)
+\]
+consists of starts agreeing on the low $k$ bits and differing on
+the next bit. It increases with $i$. In particular,
+$s_i^k(x)\le\min(v_i,u_i+p(D_j))$ for $i\le j$.
+Consequently
+\begin{equation}\label{opposite}
+ \sum_{i\le j}\frac{Q_i(x)}{\min(v_i,u_i+p(D_j))}
+       +\sum_{j<i<h}\frac{Q_i(x)}{v_i}\le L_k .
+\end{equation}
+The smallest value of $p(D_j)$ passing this test is a lower bound on
+the mass required from a specified set of other starts. It is positive
+when the left side at zero exceeds $L_k$. If the test fails at
+$u(D_j)$, the start is impossible. We have used no assumption that
+the maximum masses on the two sides can be attained together.
+
+\subsection{Counting the splits}\label{splitcost}
+At a fixed time $i$ and group $F$, partition the positive starts by
+residue modulo $2^k$. A class splits if both values of the next bit
+occur. Give each split weight $Q_i(F)=2^i/3^j$, where $j$ is the odd
+count in $F$. Count visits at different times separately. Let
+$K_k(S,A)$ sum these weights when all of $S$ is treated as positive,
+counting just the splitting classes meeting $A\subseteq S$.
+
+\begin{thm}[Cost and limitation of counting splits]\label{nosplit}
+If $S$ is the positive support of $p$, then
+\begin{equation}\label{splitidentity}
+ \sum_{x\in S}p_x\big(\mathcal H_{k+1}(x;p)-\mathcal H_k(x;p)\big)=K_k(S,S).
+\end{equation}
+Now let $S$ be a set of allowed leaves, each with positive individual
+capacity. Suppose $\ell_k(x;S)\le L_k$ for every $x\in S$.
+For every $A\subseteq S$ one has
+\begin{equation}\label{splitbarrier}
+ \sum_{x\in A}p_x\big(\ell_{k+1}(x;S)-L_k\big)_+\le K_k(S,A)
+\end{equation}
+for \emph{every} allocation on $S$ satisfying just the upper capacities.
+Thus charging this required difference to all possible splits gives no
+further reduction after the individual tests.
+\end{thm}
+\begin{proof}
+At a fixed date each occupied class contributes
+$Q_i(F)\sum_{x\ {\rm in\ class}} p_x/s_i^k(x)=Q_i(F)$.
+Passing to the next bit adds exactly one such term per split.
+
+For the second claim, bound the positive part by
+$\ell_{k+1}(x;S)-\ell_k(x;S)$. At a split let $v$ be the capacity
+$u(E)$ of the whole class and let $u_0,u_1$ be those of its two parts.
+They satisfy $\max(u_0,u_1)\le v\le u_0+u_1$. Dividing by $Q_i(F)$,
+the contribution even from the full class is at most
+\[
+ u_0(1/u_0-1/v)+u_1(1/u_1-1/v)=2-(u_0+u_1)/v\le1 .
+\]
+Unsplit classes contribute zero. Summing over the classes meeting
+$A$ proves \eqref{splitbarrier}.
+\end{proof}
+
+The second conclusion concerns the list of \emph{possible} splits.
+An exclusion can remove every supplier on one side of a split.
+Then the sets in \eqref{opposite} and the minima in
+Theorem~\ref{onepath} must be recomputed.
+
+\section{Simultaneous demands on the same starts}\label{visitsjoint}
+
+\subsection{Reuse and disjoint assignment}
+Let $S$ be a fixed finite set of allowed starts. A request specifies
+a subset $E_j$ and a nonnegative demand $d_j$. A request for mass present in a
+group requires $p(E_j)\ge d_j$. Such requests can reuse the same
+mass. Other requests may require separate portions. Partition these requests into families.
+Within each family, a unit at $x$ may be assigned
+only once, to a request with $x\in E_j$. Different families may reuse
+the same mass. These are conditions on portions of mass. Requiring
+whole residue classes to be assigned exclusively would be stronger.
+
+For a nonnegative score $w$ on $S$, put
+\[
+ \Phi(w)=\int_0^\infty u(\{x:w_x\ge t\})\,dt .
+\]
+This is a finite sum over the distinct positive scores.
+Lemma~\ref{greedy} applied in decreasing order of score gives
+$\Phi(w)=\max_p\sum_x w_xp_x$. Indeed integrating the bounds on
+the sets gives the upper bound, and the indicated allocation attains
+them all.
+
+\begin{thm}[A common test for prescribed visits]\label{dualsupply}
+Let $J$ index the requests that permit reuse and let $\mathcal D$
+be the list of families requiring separate portions. In addition
+prescribe finitely many path bounds indexed by $a$, each of the form
+\[
+ \sum_i q_{ai}/p(E_{ai})\le L_a,\qquad q_{ai},L_a>0.
+\]
+All sets and all required paths are fixed. For arbitrary nonnegative
+numbers $t_j$ and $b_{ai}$ define
+\[
+ w_x=\sum_{\substack{j\in J\\ x\in E_j}} t_j
+  +\sum_{D\in\mathcal D}\max_{\substack{j\in D\\x\in E_j}}t_j
+  +\sum_{a,i:\,x\in E_{ai}} b_{ai},
+\]
+with empty maxima zero. A common allocation of real masses exists
+if and only if every such choice satisfies
+\begin{equation}\label{dualtest}
+ \sum_j t_j d_j+
+ \sum_a\frac{\big(\sum_i\sqrt{q_{ai}b_{ai}}\big)^2}{L_a}
+ \le \Phi(w).
+\end{equation}
+For integer masses the inequality remains necessary.
+\end{thm}
+\begin{proof}
+For a fixed allocation the best weighted sum uses each reusable
+portion wherever it is eligible. For each family requiring separate
+portions assign it to a highest priced eligible request. This gives
+the first two terms in $w_x$. For each path, Cauchy--Schwarz gives
+\[
+ \left(\sum_i\sqrt{q_{ai}b_{ai}}\right)^2
+ \le \left(\sum_i q_{ai}/p(E_{ai})\right)
+     \left(\sum_i b_{ai}p(E_{ai})\right).
+\]
+These facts give necessity.
+
+For sufficiency, use one coordinate per request and one per path
+term, even for repeated sets. The set of available vectors records
+the mass present for reusable requests and path terms and the portions
+assigned for the other requests. It is compact and convex since
+these coordinates and constraints are linear in the leaf masses and
+assignments. Its maximum in any nonnegative direction $(t,b)$ is
+$\Phi(w)$. The set of acceptable vectors requires each request
+coordinate to be at least $d_j$ and each path vector $y$ to satisfy
+$\sum_i q_{ai}/y_i\le L_a$ with $y_i>0$. This set is closed, convex
+and closed under coordinatewise increase. The infimum of its weighted
+sum is the left side of \eqref{dualtest}. For positive prices on a
+path, equality in Cauchy--Schwarz uses $y_i$ proportional to
+$\sqrt{q_{ai}/b_{ai}}$. Zero prices follow by taking limits.
+
+If the two sets were disjoint, choose a closest pair of points.
+The difference from the available to the acceptable point has
+nonnegative coordinates since one can increase any acceptable
+coordinate. Moving either point toward any other point of its own
+set cannot decrease the distance to first order. Thus in this
+direction the maximum available value is strictly smaller than the
+infimum acceptable value, contradicting \eqref{dualtest}.
+\end{proof}
+
+Two reusable requests alone give the useful necessary inequality
+\begin{equation}\label{tworeq}
+ d_1+d_2\le u(E_1\cup E_2)+u(E_1\cap E_2).
+\end{equation}
+For separate portions in a single family the intersection term
+drops out. In particular, two dates on a common path do not by
+themselves justify dropping it. If a request is compulsory only
+when some start survives, first specify the starts whose simultaneous
+survival is being tested.
+
+
+\subsection{Which residue classes can remain occupied?}\label{chooseclasses}
+Here is an integer case with an exact answer. Partition the allowed
+leaves into sets $E_j$. Each occupied set must have mass at least
+$d_j$, a positive integer. There are no further requirements besides
+the tree capacities, also integers. For a set $I$ of indices put
+$E(I)=\bigcup_{j\in I}E_j$.
+
+\begin{prop}[Choice of occupied classes]\label{classchoice}
+The maximum total mass is
+\begin{equation}\label{classes}
+ \max_I\left\{u(E(I)):\quad
+       \sum_{j\in J}d_j\le u(E(J))\quad\text{for every }J\subseteq I\right\}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Necessity follows by summing over disjoint sets. For sufficiency it
+is enough to deliver exactly $d_j$ units to each class in $I$, then
+apply Lemma~\ref{greedy} on $E(I)$.
+
+Send mass from a source into the root and down the tree. Give the
+edge entering each node its capacity. Each allowed leaf in $E(I)$
+sends mass to its class vertex on an edge of capacity greater than
+the sum of the demands. Each class vertex sends at most $d_j$ to the
+sink. Start at zero and repeatedly increase the flow along a path
+from source to sink, allowing previously used edges to be traversed
+backwards up to their flow. Each increase is by the smallest remaining
+capacity on the path, so the flow stays integral and terminates.
+If some demands remain unfilled, the vertices reachable from the
+source by these moves form a cut. All outgoing edges of the cut are
+full and all incoming edges carry zero. Its capacity is therefore
+less than the total demand.
+
+Let $J$ consist of the class vertices on the sink side. No leaf of
+$E(J)$ can lie on the source side, by the large edge capacities.
+The cut edges in the tree cover $E(J)$ and so cost at least $u(E(J))$.
+The other class vertices contribute $\sum_{j\in I\setminus J}d_j$.
+This contradicts the assumed inequalities.
+\end{proof}
+
+For a common corrected level $b$ with $x<b\le B_h(x)$ on the allowed
+starts, take the first departure $i$ with $B_i(x)<b\le B_{i+1}(x)$.
+At this date all starts in $F_i(x)$ have the same two corrected
+positions, so all cross for the first time there. Partitioning these
+groups by initial residues gives disjoint sets as in
+Proposition~\ref{classchoice}. Several different levels can reuse
+the same leaves. They cannot in general be pooled as one partition.
+
+\subsection{Exclusion and recalculation}\label{recompute}
+Suppose \eqref{budgetk} is required at a finite list of values of $k$
+for every positive start. From $S$ delete each $x$ with
+$\ell_k(x;S)>L_k$ for any required $k$, recomputing the sets until
+there is no change. Write $D(S)$ for the remaining set. The minima
+can only increase during deletion, so every feasible support survives,
+as in Lemma~\ref{peel}. This procedure permits a different maximizing
+allocation for each individual test.
+
+\begin{cor}[A bound from incompatible starts]\label{cascade}
+Let $S_0=D(S)$. Suppose two starts $x,y\in S_0$ would require
+incompatible masses if both were positive. This can be established,
+for instance, by \eqref{forcedmass} and \eqref{tworeq}. Then
+\begin{equation}\label{cascadebound}
+ p(P)\le\max\left\{
+ u(D(S_0\setminus\{x\})),\
+ u(D(S_0\setminus\{y\}))\right\}.
+\end{equation}
+\end{cor}
+\begin{proof}
+At least one of $x,y$ is absent. In either case the remaining support
+survives recalculation on the corresponding set.
+\end{proof}
+
+The bound can improve even if $u(S_0\setminus\{x\})$ and
+$u(S_0\setminus\{y\})$ both equal $u(S_0)$. One can repeat the argument
+inside each alternative. A conflict among several required starts
+gives one alternative per possible omission. An exclusion on one
+alternative cannot be applied to all the others.
+
+\section{Two tests on a complete Collatz group}\label{visitexamples}
+
+Use the $638$ starts ending at $(11,18)$ at time $41$ from
+Section~\ref{dateexample}, the original integer capacities
+\eqref{integercap} and the $64$ initially eligible starts. We give two
+independent experiments. They use no comparison conditions from
+Section~\ref{rowcheck}. All levels and budgets in this section are
+parameters of finite problems.
+
+\subsection{A single crossing}\label{cross62000}
+At the first crossing of corrected position $62000$, require every
+positive start to have at least $d$ units in its own residue modulo
+four in the group just before crossing. Inverse enumeration as in
+Section~\ref{rowcheck} gives just two groups. Here $E_r$ denotes the
+eligible members of the indicated group congruent to $r$ modulo four.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Time & Label & $u(E_0)$ & $u(E_1)$ & $u(E_2)$ & $u(E_3)$ &
+  $u(E_1\cup E_3)$\\
+\midrule
+38 & $(29,17)$ & 0 & 2089 & 1262 & 3592 & 4556\\
+40 & $(7,17)$ & 170 & 1709 & 1075 & 1883 & 3261\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both rows include all later capacities. At $d=1630$ or $1631$ the
+separate tests keep classes $1$ and $3$ in both rows, with combined
+upper bound $7817$. At $1630$ this is attained. At $1631$ the second
+row cannot keep both classes since $3262>3261$. Its best total is
+$1883$, giving the exact maximum $4556+1883=6439$.
+
+For an explicit check, fill the odd starts in the first row in
+increasing order. The totals on classes $1$ and $3$ are $1914,2642$.
+In the second row fill class $1$ before class $3$, in increasing
+order within each. This gives $1709,1552$. Moving $79$ units from
+$58913$ to $58919$ respects all capacities and gives $1630,1631$.
+For the larger threshold fill class $3$ alone in the second row.
+
+\subsection{A restriction that becomes effective after a deletion}\label{twolevelsvisit}
+We now impose only \eqref{budgetk}, through $h=41$, at the indicated
+values of $k$. A blank entry means that the corresponding condition
+is absent. The third and fourth columns give the number of starts and
+the maximum allowed mass after the individual path tests. The last
+column requires one allocation for all its positive starts.
+
+\begin{prop}[Finite path budgets]\label{budgettable}
+The following maxima hold in integer units.
+\begin{center}
+\normalfont
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$L_1$ & $L_2$ & $|D(S)|$ & $u(D(S))$ & Exact maximum\\
+\midrule
+22 & &47&7817&7817\\
+   &24&34&7138&6265\\
+22 &24&34&7138&4556\\
+\midrule
+14 & &30&7145&7145\\
+   & $[27,27.1]$ &39&7138&7138\\
+14 & $[27,27.1]$ &16&4154&4154\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rows with an interval hold for every budget in that interval,
+in particular $L_2=14\cdot 2^{0.95}$.
+\end{prop}
+\begin{proof}
+Compute each $u(E)$ by \eqref{treebounds} with leaves outside $E$
+excluded. For each $x,k$, form the sets $E_i^k(x)$ at the $41$
+departures, sum $Q_i/u_i^k$ exactly and delete all failures together.
+For the second row the successive sizes are $64,44,37,35,34$.
+For the third they are $64,43,35,34$. Both leave the same set $S_0$.
+
+We detail the extra step needed for those two rows. Suppose
+$58913$ and $58919$ both survive. For $x=58913$, the two-bit
+supplier set is $\{58913\}$ through time $34$. Its capacities on
+the three successive time ranges $[0,35),[35,37),[37,41)$ are
+$280,1153,1709$. For $y=58919$ the capacities on
+$[0,33),[33,37),[37,41)$ are $280,450,1199$. Its middle set is
+$\{58919,59051\}$. Write $Q_{a:b}(z)=\sum_{a\le i<b}Q_i(z)$.
+Equation~\eqref{forcedmass} implies
+\begin{align*}
+ p(\{58913\})&\ge
+ \left\lceil\frac{Q_{0:35}(x)}
+ {24-Q_{35:37}(x)/1153-Q_{37:41}(x)/1709}\right\rceil=113,\\
+ p(\{58919,59051\})&\ge
+ \left\lceil\frac{Q_{33:37}(y)}
+ {24-Q_{0:33}(y)/280-Q_{37:41}(y)/1199}\right\rceil=381 .
+\end{align*}
+The sets are disjoint. All three integers lie in the time-$33$
+group with label $(296,16)$ and capacity $450$. Thus the two
+requirements cannot hold together.
+
+Removing either start leaves $u$ equal to $7138$ before recalculation.
+Deleting further failures gives the following two alternatives.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Omitted start & $L_2=24$ alone & $L_1=22,\ L_2=24$\\
+\midrule
+$58913$ & $5755$ & $4556$\\
+$58919$ & $6265$ & $4556$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use \eqref{cascadebound} to get the claimed upper bounds.
+
+For the lower bounds choose the alternative omitting
+$58919$ in the second and third rows. In the other rows use $D(S)$.
+On the chosen set $A$ fill the leaves by Lemma~\ref{greedy} in
+decreasing order of $\max_k\ell_k(x;A)/L_k$, breaking ties by
+increasing $x$. In the first and fifth rows instead use increasing
+lexicographic order of $(x\bmod 14,x)$ and $(x\bmod 7,x)$,
+respectively. These orders are only a way to specify
+witnesses. Recount all original group masses and compute \eqref{budgetk}
+from the resulting positive weights. This gives the totals in the
+last column, with all required bounds satisfied. In the last two rows
+compute the upper bound at $27.1$ and the witness at $27$. The
+individual tests give the same sets at both endpoints. Monotonicity
+then gives the whole interval. The inclusion of $14\cdot2^{0.95}$
+follows by raising to the twentieth power.
+\end{proof}
+
+The first condition in the third row leaves the individual test set
+unchanged compared with the second row. To see why it matters later,
+consider $57485$. On $S_0$ its one-bit minimum lies between $19.720$
+and $19.721$, and its two-bit minimum between $23.145$ and $23.146$.
+At $j=40$, \eqref{opposite} with $k=1$ and $L_1=22$ requires at least
+$178$ units from
+\[
+ \{58919,59051,59351,59435,59531\}.
+\]
+Indeed substituting $177$ in its left side gives a value above
+$22.001$, while $178$ gives a value below $21.998$. After excluding
+$58919$ and repeating the two-bit test, all five suppliers are gone.
+The one-bit minimum for $57485$ now exceeds $23.145$. Its removal
+leads to further losses. This explains how a condition that changed
+neither the original upper bound nor the first set of survivors can
+change the optimum.
+
+For comparison, put a lower bound of one on each leaf of $S_0$
+and use only the original upper capacities. Theorem~\ref{intervals}
+gives the root interval $[34,7138]$. Even with all $34$ leaves present,
+the split inequalities \eqref{splitbarrier} therefore permit $7138$.
+The loss of $7138-4556=2582$ units depends on which leaves can supply
+the required mass together.
+
+\subsection{What would suffice on the full population?}\label{globalvisit}
+Use the disjoint groups and the discarded vector $e$ in
+\eqref{discardnorm}. Suppose that in integer units the old bounds
+summed within label $i$ are $U_i$, and the improved bounds after
+recalculation sum to $U_i-\Delta_i$. Put
+$\Xi=(\sqrt{0.00030472\,C}-\|e\|_2)/\delta$. If $\Xi\ge0$, the exact
+saving needed to make the right side of \eqref{discardnorm} at most
+$\sqrt{0.00030472\,C}$ is
+\begin{equation}\label{globalcost}
+ \sum_i\Delta_i(2U_i-\Delta_i)\ \ge\ \sum_i U_i^2-\Xi^2 .
+\end{equation}
+This follows by expanding the squares after summing within labels.
+Every bound in one label must apply to the same retained population.
+If a budget was proved for masses in units of $\delta$ times the
+integer masses, its right side in \eqref{budgetk} must be multiplied
+by $\delta$ when computing with integer masses.
+
+\begin{problem}\label{problemvisits}
+Can one derive budgets on a retained allocation and locate enough
+incompatible starts, with their effects after recalculation, to prove
+\eqref{globalcost} at arbitrarily large deadlines?
+\end{problem}
+The example supplies no such budgets on the full population.
+The distinction between separate requests and reuse is essential
+here. For example, if a path arrives at several later groups after
+a single merger, the same earlier starts follow it to each visit.
+By contrast, the two sets charged at time $33$ in
+Proposition~\ref{budgettable} are disjoint because the starts have
+different residues modulo four. Their demands can be added even
+though they refer to the same group. A proof restricted to escaping
+trajectories with large mean group size would still leave the other
+cases in Corollary~\ref{twolevels} to be treated.
+
+
 \section{Limitations and computational checks}\label{audit}
 \subsection{What entropy alone can establish}
 Take an abstract list $a_i=a_1+3(i-1)$ for $1\le i\le k$, with unit weights and all $k^2$
@@ -2122,7 +2666,10 @@ The remainder bound follows by summing a geometric series.
 The program \texttt{mergers.py} checks the inverse group by forward
 iteration. A second enumeration tries each $b$, sets $a=x+c(y-b)$
 and checks the exclusion at $428$ and allocation at $427$ with integer
-increments. The question about arbitrarily large deadlines remains open.
+increments. The program \texttt{visits.py} checks the integer examples
+in Section~\ref{visitexamples}, including each stated order of
+allocation. It recomputes the path sums directly from the positive
+leaf masses. The question about arbitrarily large deadlines remains open.
 
 \begin{thebibliography}{9}
 

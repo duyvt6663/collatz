@@ -7,6 +7,7 @@ all: check pdf
 check:
 	$(PYTHON) -B verify.py
 	$(PYTHON) -B mergers.py
+	$(PYTHON) -B visits.py --check
 
 pdf:
 	mkdir -p .build
