@@ -1,103 +1,74 @@
 import Collatz.RiseCapsShort.ChainB049
 
 /-!
-# Zero-Mathlib Kernel Certificate `ChainB050` (R2 (97951,97965) part 18/30 (3265 steps))
+# Zero-Mathlib Kernel Certificate `ChainB050` (R2 (97951,97965) part 5/45 (2176 steps))
 -/
 
 namespace Collatz.RiseCapsShort.ChainB050
 
 open Collatz.RiseCapsKernel
 
-private theorem c2_97951_p18_55506_55544 : checkR2Fast28Range 97951 97965 55506 55544 = true := by decide +kernel
-private theorem c2_97951_p18_55544_55582 : checkR2Fast28Range 97951 97965 55544 55582 = true := by decide +kernel
-private theorem c2_97951_p18_55582_55620 : checkR2Fast28Range 97951 97965 55582 55620 = true := by decide +kernel
-private theorem c2_97951_p18_55620_55658 : checkR2Fast28Range 97951 97965 55620 55658 = true := by decide +kernel
-private theorem c2_97951_p18_55658_55696 : checkR2Fast28Range 97951 97965 55658 55696 = true := by decide +kernel
-private theorem c2_97951_p18_55696_55734 : checkR2Fast28Range 97951 97965 55696 55734 = true := by decide +kernel
-private theorem c2_97951_p18_55734_55772 : checkR2Fast28Range 97951 97965 55734 55772 = true := by decide +kernel
-private theorem c2_97951_p18_55772_55810 : checkR2Fast28Range 97951 97965 55772 55810 = true := by decide +kernel
-private theorem c2_97951_p18_55810_55848 : checkR2Fast28Range 97951 97965 55810 55848 = true := by decide +kernel
-private theorem c2_97951_p18_55848_55886 : checkR2Fast28Range 97951 97965 55848 55886 = true := by decide +kernel
-private theorem c2_97951_p18_55886_55924 : checkR2Fast28Range 97951 97965 55886 55924 = true := by decide +kernel
-private theorem c2_97951_p18_55924_55962 : checkR2Fast28Range 97951 97965 55924 55962 = true := by decide +kernel
-private theorem c2_97951_p18_55962_56000 : checkR2Fast28Range 97951 97965 55962 56000 = true := by decide +kernel
-private theorem c2_97951_p18_56000_56038 : checkR2Fast28Range 97951 97965 56000 56038 = true := by decide +kernel
-private theorem c2_97951_p18_56038_56076 : checkR2Fast28Range 97951 97965 56038 56076 = true := by decide +kernel
-private theorem c2_97951_p18_56076_56114 : checkR2Fast28Range 97951 97965 56076 56114 = true := by decide +kernel
-private theorem c2_97951_p18_56114_56152 : checkR2Fast28Range 97951 97965 56114 56152 = true := by decide +kernel
-private theorem c2_97951_p18_56152_56190 : checkR2Fast28Range 97951 97965 56152 56190 = true := by decide +kernel
-private theorem c2_97951_p18_56190_56228 : checkR2Fast28Range 97951 97965 56190 56228 = true := by decide +kernel
-private theorem c2_97951_p18_56228_56266 : checkR2Fast28Range 97951 97965 56228 56266 = true := by decide +kernel
-private theorem c2_97951_p18_56266_56304 : checkR2Fast28Range 97951 97965 56266 56304 = true := by decide +kernel
-private theorem c2_97951_p18_56304_56342 : checkR2Fast28Range 97951 97965 56304 56342 = true := by decide +kernel
-private theorem c2_97951_p18_56342_56380 : checkR2Fast28Range 97951 97965 56342 56380 = true := by decide +kernel
-private theorem c2_97951_p18_56380_56418 : checkR2Fast28Range 97951 97965 56380 56418 = true := by decide +kernel
-private theorem c2_97951_p18_56418_56456 : checkR2Fast28Range 97951 97965 56418 56456 = true := by decide +kernel
-private theorem c2_97951_p18_56456_56494 : checkR2Fast28Range 97951 97965 56456 56494 = true := by decide +kernel
-private theorem c2_97951_p18_56494_56532 : checkR2Fast28Range 97951 97965 56494 56532 = true := by decide +kernel
-private theorem c2_97951_p18_56532_56570 : checkR2Fast28Range 97951 97965 56532 56570 = true := by decide +kernel
-private theorem c2_97951_p18_56570_56608 : checkR2Fast28Range 97951 97965 56570 56608 = true := by decide +kernel
-private theorem c2_97951_p18_56608_56646 : checkR2Fast28Range 97951 97965 56608 56646 = true := by decide +kernel
-private theorem c2_97951_p18_56646_56684 : checkR2Fast28Range 97951 97965 56646 56684 = true := by decide +kernel
-private theorem c2_97951_p18_56684_56722 : checkR2Fast28Range 97951 97965 56684 56722 = true := by decide +kernel
-private theorem c2_97951_p18_56722_56760 : checkR2Fast28Range 97951 97965 56722 56760 = true := by decide +kernel
-private theorem c2_97951_p18_56760_56798 : checkR2Fast28Range 97951 97965 56760 56798 = true := by decide +kernel
-private theorem c2_97951_p18_56798_56836 : checkR2Fast28Range 97951 97965 56798 56836 = true := by decide +kernel
-private theorem c2_97951_p18_56836_56874 : checkR2Fast28Range 97951 97965 56836 56874 = true := by decide +kernel
-private theorem c2_97951_p18_56874_56912 : checkR2Fast28Range 97951 97965 56874 56912 = true := by decide +kernel
-private theorem c2_97951_p18_56912_56950 : checkR2Fast28Range 97951 97965 56912 56950 = true := by decide +kernel
-private theorem c2_97951_p18_56950_56988 : checkR2Fast28Range 97951 97965 56950 56988 = true := by decide +kernel
-private theorem c2_97951_p18_56988_57026 : checkR2Fast28Range 97951 97965 56988 57026 = true := by decide +kernel
-private theorem c2_97951_p18_57026_57064 : checkR2Fast28Range 97951 97965 57026 57064 = true := by decide +kernel
-private theorem c2_97951_p18_57064_57102 : checkR2Fast28Range 97951 97965 57064 57102 = true := by decide +kernel
-private theorem c2_97951_p18_57102_57140 : checkR2Fast28Range 97951 97965 57102 57140 = true := by decide +kernel
-private theorem c2_97951_p18_57140_57178 : checkR2Fast28Range 97951 97965 57140 57178 = true := by decide +kernel
-private theorem c2_97951_p18_57178_57216 : checkR2Fast28Range 97951 97965 57178 57216 = true := by decide +kernel
-private theorem c2_97951_p18_57216_57254 : checkR2Fast28Range 97951 97965 57216 57254 = true := by decide +kernel
-private theorem c2_97951_p18_57254_57292 : checkR2Fast28Range 97951 97965 57254 57292 = true := by decide +kernel
-private theorem c2_97951_p18_57292_57330 : checkR2Fast28Range 97951 97965 57292 57330 = true := by decide +kernel
-private theorem c2_97951_p18_57330_57368 : checkR2Fast28Range 97951 97965 57330 57368 = true := by decide +kernel
-private theorem c2_97951_p18_57368_57406 : checkR2Fast28Range 97951 97965 57368 57406 = true := by decide +kernel
-private theorem c2_97951_p18_57406_57444 : checkR2Fast28Range 97951 97965 57406 57444 = true := by decide +kernel
-private theorem c2_97951_p18_57444_57482 : checkR2Fast28Range 97951 97965 57444 57482 = true := by decide +kernel
-private theorem c2_97951_p18_57482_57520 : checkR2Fast28Range 97951 97965 57482 57520 = true := by decide +kernel
-private theorem c2_97951_p18_57520_57558 : checkR2Fast28Range 97951 97965 57520 57558 = true := by decide +kernel
-private theorem c2_97951_p18_57558_57596 : checkR2Fast28Range 97951 97965 57558 57596 = true := by decide +kernel
-private theorem c2_97951_p18_57596_57634 : checkR2Fast28Range 97951 97965 57596 57634 = true := by decide +kernel
-private theorem c2_97951_p18_57634_57672 : checkR2Fast28Range 97951 97965 57634 57672 = true := by decide +kernel
-private theorem c2_97951_p18_57672_57710 : checkR2Fast28Range 97951 97965 57672 57710 = true := by decide +kernel
-private theorem c2_97951_p18_57710_57748 : checkR2Fast28Range 97951 97965 57710 57748 = true := by decide +kernel
-private theorem c2_97951_p18_57748_57786 : checkR2Fast28Range 97951 97965 57748 57786 = true := by decide +kernel
-private theorem c2_97951_p18_57786_57824 : checkR2Fast28Range 97951 97965 57786 57824 = true := by decide +kernel
-private theorem c2_97951_p18_57824_57862 : checkR2Fast28Range 97951 97965 57824 57862 = true := by decide +kernel
-private theorem c2_97951_p18_57862_57900 : checkR2Fast28Range 97951 97965 57862 57900 = true := by decide +kernel
-private theorem c2_97951_p18_57900_57938 : checkR2Fast28Range 97951 97965 57900 57938 = true := by decide +kernel
-private theorem c2_97951_p18_57938_57976 : checkR2Fast28Range 97951 97965 57938 57976 = true := by decide +kernel
-private theorem c2_97951_p18_57976_58014 : checkR2Fast28Range 97951 97965 57976 58014 = true := by decide +kernel
-private theorem c2_97951_p18_58014_58052 : checkR2Fast28Range 97951 97965 58014 58052 = true := by decide +kernel
-private theorem c2_97951_p18_58052_58090 : checkR2Fast28Range 97951 97965 58052 58090 = true := by decide +kernel
-private theorem c2_97951_p18_58090_58128 : checkR2Fast28Range 97951 97965 58090 58128 = true := by decide +kernel
-private theorem c2_97951_p18_58128_58166 : checkR2Fast28Range 97951 97965 58128 58166 = true := by decide +kernel
-private theorem c2_97951_p18_58166_58204 : checkR2Fast28Range 97951 97965 58166 58204 = true := by decide +kernel
-private theorem c2_97951_p18_58204_58242 : checkR2Fast28Range 97951 97965 58204 58242 = true := by decide +kernel
-private theorem c2_97951_p18_58242_58280 : checkR2Fast28Range 97951 97965 58242 58280 = true := by decide +kernel
-private theorem c2_97951_p18_58280_58318 : checkR2Fast28Range 97951 97965 58280 58318 = true := by decide +kernel
-private theorem c2_97951_p18_58318_58356 : checkR2Fast28Range 97951 97965 58318 58356 = true := by decide +kernel
-private theorem c2_97951_p18_58356_58394 : checkR2Fast28Range 97951 97965 58356 58394 = true := by decide +kernel
-private theorem c2_97951_p18_58394_58432 : checkR2Fast28Range 97951 97965 58394 58432 = true := by decide +kernel
-private theorem c2_97951_p18_58432_58470 : checkR2Fast28Range 97951 97965 58432 58470 = true := by decide +kernel
-private theorem c2_97951_p18_58470_58508 : checkR2Fast28Range 97951 97965 58470 58508 = true := by decide +kernel
-private theorem c2_97951_p18_58508_58546 : checkR2Fast28Range 97951 97965 58508 58546 = true := by decide +kernel
-private theorem c2_97951_p18_58546_58584 : checkR2Fast28Range 97951 97965 58546 58584 = true := by decide +kernel
-private theorem c2_97951_p18_58584_58622 : checkR2Fast28Range 97951 97965 58584 58622 = true := by decide +kernel
-private theorem c2_97951_p18_58622_58660 : checkR2Fast28Range 97951 97965 58622 58660 = true := by decide +kernel
-private theorem c2_97951_p18_58660_58698 : checkR2Fast28Range 97951 97965 58660 58698 = true := by decide +kernel
-private theorem c2_97951_p18_58698_58736 : checkR2Fast28Range 97951 97965 58698 58736 = true := by decide +kernel
-private theorem c2_97951_p18_58736_58771 : checkR2Fast28Range 97951 97965 58736 58771 = true := by decide +kernel
-private theorem g2_97951_p18_l0_0 : CertRange2 97951 97965 55506 56722 := (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_55506_55544) (CertRange2.leaf c2_97951_p18_55544_55582)) (CertRange2.join (CertRange2.leaf c2_97951_p18_55582_55620) (CertRange2.leaf c2_97951_p18_55620_55658))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_55658_55696) (CertRange2.leaf c2_97951_p18_55696_55734)) (CertRange2.join (CertRange2.leaf c2_97951_p18_55734_55772) (CertRange2.leaf c2_97951_p18_55772_55810)))) (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_55810_55848) (CertRange2.leaf c2_97951_p18_55848_55886)) (CertRange2.join (CertRange2.leaf c2_97951_p18_55886_55924) (CertRange2.leaf c2_97951_p18_55924_55962))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_55962_56000) (CertRange2.leaf c2_97951_p18_56000_56038)) (CertRange2.join (CertRange2.leaf c2_97951_p18_56038_56076) (CertRange2.leaf c2_97951_p18_56076_56114))))) (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_56114_56152) (CertRange2.leaf c2_97951_p18_56152_56190)) (CertRange2.join (CertRange2.leaf c2_97951_p18_56190_56228) (CertRange2.leaf c2_97951_p18_56228_56266))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_56266_56304) (CertRange2.leaf c2_97951_p18_56304_56342)) (CertRange2.join (CertRange2.leaf c2_97951_p18_56342_56380) (CertRange2.leaf c2_97951_p18_56380_56418)))) (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_56418_56456) (CertRange2.leaf c2_97951_p18_56456_56494)) (CertRange2.join (CertRange2.leaf c2_97951_p18_56494_56532) (CertRange2.leaf c2_97951_p18_56532_56570))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_56570_56608) (CertRange2.leaf c2_97951_p18_56608_56646)) (CertRange2.join (CertRange2.leaf c2_97951_p18_56646_56684) (CertRange2.leaf c2_97951_p18_56684_56722))))))
-private theorem g2_97951_p18_l0_32 : CertRange2 97951 97965 56722 57938 := (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_56722_56760) (CertRange2.leaf c2_97951_p18_56760_56798)) (CertRange2.join (CertRange2.leaf c2_97951_p18_56798_56836) (CertRange2.leaf c2_97951_p18_56836_56874))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_56874_56912) (CertRange2.leaf c2_97951_p18_56912_56950)) (CertRange2.join (CertRange2.leaf c2_97951_p18_56950_56988) (CertRange2.leaf c2_97951_p18_56988_57026)))) (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_57026_57064) (CertRange2.leaf c2_97951_p18_57064_57102)) (CertRange2.join (CertRange2.leaf c2_97951_p18_57102_57140) (CertRange2.leaf c2_97951_p18_57140_57178))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_57178_57216) (CertRange2.leaf c2_97951_p18_57216_57254)) (CertRange2.join (CertRange2.leaf c2_97951_p18_57254_57292) (CertRange2.leaf c2_97951_p18_57292_57330))))) (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_57330_57368) (CertRange2.leaf c2_97951_p18_57368_57406)) (CertRange2.join (CertRange2.leaf c2_97951_p18_57406_57444) (CertRange2.leaf c2_97951_p18_57444_57482))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_57482_57520) (CertRange2.leaf c2_97951_p18_57520_57558)) (CertRange2.join (CertRange2.leaf c2_97951_p18_57558_57596) (CertRange2.leaf c2_97951_p18_57596_57634)))) (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_57634_57672) (CertRange2.leaf c2_97951_p18_57672_57710)) (CertRange2.join (CertRange2.leaf c2_97951_p18_57710_57748) (CertRange2.leaf c2_97951_p18_57748_57786))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_57786_57824) (CertRange2.leaf c2_97951_p18_57824_57862)) (CertRange2.join (CertRange2.leaf c2_97951_p18_57862_57900) (CertRange2.leaf c2_97951_p18_57900_57938))))))
-private theorem g2_97951_p18_l0_64 : CertRange2 97951 97965 57938 58771 := (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_57938_57976) (CertRange2.leaf c2_97951_p18_57976_58014)) (CertRange2.join (CertRange2.leaf c2_97951_p18_58014_58052) (CertRange2.join (CertRange2.leaf c2_97951_p18_58052_58090) (CertRange2.leaf c2_97951_p18_58090_58128)))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_58128_58166) (CertRange2.join (CertRange2.leaf c2_97951_p18_58166_58204) (CertRange2.leaf c2_97951_p18_58204_58242))) (CertRange2.join (CertRange2.leaf c2_97951_p18_58242_58280) (CertRange2.join (CertRange2.leaf c2_97951_p18_58280_58318) (CertRange2.leaf c2_97951_p18_58318_58356))))) (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_58356_58394) (CertRange2.leaf c2_97951_p18_58394_58432)) (CertRange2.join (CertRange2.leaf c2_97951_p18_58432_58470) (CertRange2.join (CertRange2.leaf c2_97951_p18_58470_58508) (CertRange2.leaf c2_97951_p18_58508_58546)))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p18_58546_58584) (CertRange2.join (CertRange2.leaf c2_97951_p18_58584_58622) (CertRange2.leaf c2_97951_p18_58622_58660))) (CertRange2.join (CertRange2.leaf c2_97951_p18_58660_58698) (CertRange2.join (CertRange2.leaf c2_97951_p18_58698_58736) (CertRange2.leaf c2_97951_p18_58736_58771))))))
-theorem cert_r2_97951_p18 : CertRange2 97951 97965 55506 58771 :=
-  (CertRange2.join g2_97951_p18_l0_0 (CertRange2.join g2_97951_p18_l0_32 g2_97951_p18_l0_64))
+private theorem c2_97951_p5_8707_8745 : checkR2Fast28Range 97951 97965 8707 8745 = true := by decide +kernel
+private theorem c2_97951_p5_8745_8783 : checkR2Fast28Range 97951 97965 8745 8783 = true := by decide +kernel
+private theorem c2_97951_p5_8783_8821 : checkR2Fast28Range 97951 97965 8783 8821 = true := by decide +kernel
+private theorem c2_97951_p5_8821_8859 : checkR2Fast28Range 97951 97965 8821 8859 = true := by decide +kernel
+private theorem c2_97951_p5_8859_8897 : checkR2Fast28Range 97951 97965 8859 8897 = true := by decide +kernel
+private theorem c2_97951_p5_8897_8935 : checkR2Fast28Range 97951 97965 8897 8935 = true := by decide +kernel
+private theorem c2_97951_p5_8935_8973 : checkR2Fast28Range 97951 97965 8935 8973 = true := by decide +kernel
+private theorem c2_97951_p5_8973_9011 : checkR2Fast28Range 97951 97965 8973 9011 = true := by decide +kernel
+private theorem c2_97951_p5_9011_9049 : checkR2Fast28Range 97951 97965 9011 9049 = true := by decide +kernel
+private theorem c2_97951_p5_9049_9087 : checkR2Fast28Range 97951 97965 9049 9087 = true := by decide +kernel
+private theorem c2_97951_p5_9087_9125 : checkR2Fast28Range 97951 97965 9087 9125 = true := by decide +kernel
+private theorem c2_97951_p5_9125_9163 : checkR2Fast28Range 97951 97965 9125 9163 = true := by decide +kernel
+private theorem c2_97951_p5_9163_9201 : checkR2Fast28Range 97951 97965 9163 9201 = true := by decide +kernel
+private theorem c2_97951_p5_9201_9239 : checkR2Fast28Range 97951 97965 9201 9239 = true := by decide +kernel
+private theorem c2_97951_p5_9239_9277 : checkR2Fast28Range 97951 97965 9239 9277 = true := by decide +kernel
+private theorem c2_97951_p5_9277_9315 : checkR2Fast28Range 97951 97965 9277 9315 = true := by decide +kernel
+private theorem c2_97951_p5_9315_9353 : checkR2Fast28Range 97951 97965 9315 9353 = true := by decide +kernel
+private theorem c2_97951_p5_9353_9391 : checkR2Fast28Range 97951 97965 9353 9391 = true := by decide +kernel
+private theorem c2_97951_p5_9391_9429 : checkR2Fast28Range 97951 97965 9391 9429 = true := by decide +kernel
+private theorem c2_97951_p5_9429_9467 : checkR2Fast28Range 97951 97965 9429 9467 = true := by decide +kernel
+private theorem c2_97951_p5_9467_9505 : checkR2Fast28Range 97951 97965 9467 9505 = true := by decide +kernel
+private theorem c2_97951_p5_9505_9543 : checkR2Fast28Range 97951 97965 9505 9543 = true := by decide +kernel
+private theorem c2_97951_p5_9543_9581 : checkR2Fast28Range 97951 97965 9543 9581 = true := by decide +kernel
+private theorem c2_97951_p5_9581_9619 : checkR2Fast28Range 97951 97965 9581 9619 = true := by decide +kernel
+private theorem c2_97951_p5_9619_9657 : checkR2Fast28Range 97951 97965 9619 9657 = true := by decide +kernel
+private theorem c2_97951_p5_9657_9695 : checkR2Fast28Range 97951 97965 9657 9695 = true := by decide +kernel
+private theorem c2_97951_p5_9695_9733 : checkR2Fast28Range 97951 97965 9695 9733 = true := by decide +kernel
+private theorem c2_97951_p5_9733_9771 : checkR2Fast28Range 97951 97965 9733 9771 = true := by decide +kernel
+private theorem c2_97951_p5_9771_9809 : checkR2Fast28Range 97951 97965 9771 9809 = true := by decide +kernel
+private theorem c2_97951_p5_9809_9847 : checkR2Fast28Range 97951 97965 9809 9847 = true := by decide +kernel
+private theorem c2_97951_p5_9847_9885 : checkR2Fast28Range 97951 97965 9847 9885 = true := by decide +kernel
+private theorem c2_97951_p5_9885_9923 : checkR2Fast28Range 97951 97965 9885 9923 = true := by decide +kernel
+private theorem c2_97951_p5_9923_9961 : checkR2Fast28Range 97951 97965 9923 9961 = true := by decide +kernel
+private theorem c2_97951_p5_9961_9999 : checkR2Fast28Range 97951 97965 9961 9999 = true := by decide +kernel
+private theorem c2_97951_p5_9999_10037 : checkR2Fast28Range 97951 97965 9999 10037 = true := by decide +kernel
+private theorem c2_97951_p5_10037_10075 : checkR2Fast28Range 97951 97965 10037 10075 = true := by decide +kernel
+private theorem c2_97951_p5_10075_10113 : checkR2Fast28Range 97951 97965 10075 10113 = true := by decide +kernel
+private theorem c2_97951_p5_10113_10151 : checkR2Fast28Range 97951 97965 10113 10151 = true := by decide +kernel
+private theorem c2_97951_p5_10151_10189 : checkR2Fast28Range 97951 97965 10151 10189 = true := by decide +kernel
+private theorem c2_97951_p5_10189_10227 : checkR2Fast28Range 97951 97965 10189 10227 = true := by decide +kernel
+private theorem c2_97951_p5_10227_10265 : checkR2Fast28Range 97951 97965 10227 10265 = true := by decide +kernel
+private theorem c2_97951_p5_10265_10303 : checkR2Fast28Range 97951 97965 10265 10303 = true := by decide +kernel
+private theorem c2_97951_p5_10303_10341 : checkR2Fast28Range 97951 97965 10303 10341 = true := by decide +kernel
+private theorem c2_97951_p5_10341_10379 : checkR2Fast28Range 97951 97965 10341 10379 = true := by decide +kernel
+private theorem c2_97951_p5_10379_10417 : checkR2Fast28Range 97951 97965 10379 10417 = true := by decide +kernel
+private theorem c2_97951_p5_10417_10455 : checkR2Fast28Range 97951 97965 10417 10455 = true := by decide +kernel
+private theorem c2_97951_p5_10455_10493 : checkR2Fast28Range 97951 97965 10455 10493 = true := by decide +kernel
+private theorem c2_97951_p5_10493_10531 : checkR2Fast28Range 97951 97965 10493 10531 = true := by decide +kernel
+private theorem c2_97951_p5_10531_10569 : checkR2Fast28Range 97951 97965 10531 10569 = true := by decide +kernel
+private theorem c2_97951_p5_10569_10607 : checkR2Fast28Range 97951 97965 10569 10607 = true := by decide +kernel
+private theorem c2_97951_p5_10607_10645 : checkR2Fast28Range 97951 97965 10607 10645 = true := by decide +kernel
+private theorem c2_97951_p5_10645_10683 : checkR2Fast28Range 97951 97965 10645 10683 = true := by decide +kernel
+private theorem c2_97951_p5_10683_10721 : checkR2Fast28Range 97951 97965 10683 10721 = true := by decide +kernel
+private theorem c2_97951_p5_10721_10759 : checkR2Fast28Range 97951 97965 10721 10759 = true := by decide +kernel
+private theorem c2_97951_p5_10759_10797 : checkR2Fast28Range 97951 97965 10759 10797 = true := by decide +kernel
+private theorem c2_97951_p5_10797_10835 : checkR2Fast28Range 97951 97965 10797 10835 = true := by decide +kernel
+private theorem c2_97951_p5_10835_10873 : checkR2Fast28Range 97951 97965 10835 10873 = true := by decide +kernel
+private theorem c2_97951_p5_10873_10883 : checkR2Fast28Range 97951 97965 10873 10883 = true := by decide +kernel
+private theorem g2_97951_p5_l0_0 : CertRange2 97951 97965 8707 9923 := (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p5_8707_8745) (CertRange2.leaf c2_97951_p5_8745_8783)) (CertRange2.join (CertRange2.leaf c2_97951_p5_8783_8821) (CertRange2.leaf c2_97951_p5_8821_8859))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p5_8859_8897) (CertRange2.leaf c2_97951_p5_8897_8935)) (CertRange2.join (CertRange2.leaf c2_97951_p5_8935_8973) (CertRange2.leaf c2_97951_p5_8973_9011)))) (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p5_9011_9049) (CertRange2.leaf c2_97951_p5_9049_9087)) (CertRange2.join (CertRange2.leaf c2_97951_p5_9087_9125) (CertRange2.leaf c2_97951_p5_9125_9163))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p5_9163_9201) (CertRange2.leaf c2_97951_p5_9201_9239)) (CertRange2.join (CertRange2.leaf c2_97951_p5_9239_9277) (CertRange2.leaf c2_97951_p5_9277_9315))))) (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p5_9315_9353) (CertRange2.leaf c2_97951_p5_9353_9391)) (CertRange2.join (CertRange2.leaf c2_97951_p5_9391_9429) (CertRange2.leaf c2_97951_p5_9429_9467))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p5_9467_9505) (CertRange2.leaf c2_97951_p5_9505_9543)) (CertRange2.join (CertRange2.leaf c2_97951_p5_9543_9581) (CertRange2.leaf c2_97951_p5_9581_9619)))) (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p5_9619_9657) (CertRange2.leaf c2_97951_p5_9657_9695)) (CertRange2.join (CertRange2.leaf c2_97951_p5_9695_9733) (CertRange2.leaf c2_97951_p5_9733_9771))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p5_9771_9809) (CertRange2.leaf c2_97951_p5_9809_9847)) (CertRange2.join (CertRange2.leaf c2_97951_p5_9847_9885) (CertRange2.leaf c2_97951_p5_9885_9923))))))
+private theorem g2_97951_p5_l0_32 : CertRange2 97951 97965 9923 10883 := (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p5_9923_9961) (CertRange2.join (CertRange2.leaf c2_97951_p5_9961_9999) (CertRange2.leaf c2_97951_p5_9999_10037))) (CertRange2.join (CertRange2.leaf c2_97951_p5_10037_10075) (CertRange2.join (CertRange2.leaf c2_97951_p5_10075_10113) (CertRange2.leaf c2_97951_p5_10113_10151)))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p5_10151_10189) (CertRange2.join (CertRange2.leaf c2_97951_p5_10189_10227) (CertRange2.leaf c2_97951_p5_10227_10265))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p5_10265_10303) (CertRange2.leaf c2_97951_p5_10303_10341)) (CertRange2.join (CertRange2.leaf c2_97951_p5_10341_10379) (CertRange2.leaf c2_97951_p5_10379_10417))))) (CertRange2.join (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p5_10417_10455) (CertRange2.join (CertRange2.leaf c2_97951_p5_10455_10493) (CertRange2.leaf c2_97951_p5_10493_10531))) (CertRange2.join (CertRange2.leaf c2_97951_p5_10531_10569) (CertRange2.join (CertRange2.leaf c2_97951_p5_10569_10607) (CertRange2.leaf c2_97951_p5_10607_10645)))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p5_10645_10683) (CertRange2.join (CertRange2.leaf c2_97951_p5_10683_10721) (CertRange2.leaf c2_97951_p5_10721_10759))) (CertRange2.join (CertRange2.join (CertRange2.leaf c2_97951_p5_10759_10797) (CertRange2.leaf c2_97951_p5_10797_10835)) (CertRange2.join (CertRange2.leaf c2_97951_p5_10835_10873) (CertRange2.leaf c2_97951_p5_10873_10883))))))
+theorem cert_r2_97951_p5 : CertRange2 97951 97965 8707 10883 :=
+  (CertRange2.join g2_97951_p5_l0_0 g2_97951_p5_l0_32)
 
 end Collatz.RiseCapsShort.ChainB050

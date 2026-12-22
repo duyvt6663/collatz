@@ -1,24 +1,24 @@
 import Collatz.RiseCapsKernel
 
 /-!
-# Zero-Mathlib Kernel Certificate `ChainA001` (R3 522 rows [7] (10 rects))
+# Zero-Mathlib Kernel Certificate `ChainA001` (R3 (522,539) Tables+00)
 -/
 
 namespace Collatz.RiseCapsShort.ChainA001
 
 open Collatz.RiseCapsKernel
 
-private theorem cr_522_b7_r7_6 : checkR3Rect16 522 539 5 5 true 5 5 true 130 152 114 136 11 = true := by decide +kernel
-private theorem cr_522_b7_r7_7 : checkR3Rect16 522 539 5 5 true 5 5 true 130 152 136 159 11 = true := by decide +kernel
-private theorem cr_522_b7_r7_8 : checkR3Rect16 522 539 5 5 true 5 5 true 130 152 159 183 11 = true := by decide +kernel
-private theorem cr_522_b7_r7_9 : checkR3Rect16 522 539 5 5 true 5 5 true 130 152 183 210 11 = true := by decide +kernel
-private theorem cr_522_b7_r7_10 : checkR3Rect16 522 539 5 5 true 5 5 true 130 152 210 239 11 = true := by decide +kernel
-private theorem cr_522_b7_r7_11 : checkR3Rect16 522 539 5 5 true 5 5 true 130 152 239 271 11 = true := by decide +kernel
-private theorem cr_522_b7_r7_12 : checkR3Rect16 522 539 5 5 true 5 5 true 130 152 271 307 11 = true := by decide +kernel
-private theorem cr_522_b7_r7_13 : checkR3Rect16 522 539 5 5 true 5 5 true 130 152 307 350 11 = true := by decide +kernel
-private theorem cr_522_b7_r7_14 : checkR3Rect16 522 539 5 5 true 5 5 true 130 152 350 406 11 = true := by decide +kernel
-private theorem cr_522_b7_r7_15 : checkR3Rect16 522 539 5 5 true 5 5 true 130 152 406 539 11 = true := by decide +kernel
-theorem cert_r3_522_b7_r7 : CertRect3 522 539 5 5 true 5 5 true 130 152 0 539 :=
-  (CertRect3.joinS (CertRect3.joinS (CertRect3.joinS (CertRect3.joinS (CertRect3.vacuous (alo := 130) (ahi := 152) (slo := 0) (shi := 18) rfl) (CertRect3.vacuous (alo := 130) (ahi := 152) (slo := 18) (shi := 35) rfl)) (CertRect3.joinS (CertRect3.vacuous (alo := 130) (ahi := 152) (slo := 35) (shi := 54) rfl) (CertRect3.vacuous (alo := 130) (ahi := 152) (slo := 54) (shi := 73) rfl))) (CertRect3.joinS (CertRect3.joinS (CertRect3.vacuous (alo := 130) (ahi := 152) (slo := 73) (shi := 93) rfl) (CertRect3.vacuous (alo := 130) (ahi := 152) (slo := 93) (shi := 114) rfl)) (CertRect3.joinS (CertRect3.leaf cr_522_b7_r7_6) (CertRect3.leaf cr_522_b7_r7_7)))) (CertRect3.joinS (CertRect3.joinS (CertRect3.joinS (CertRect3.leaf cr_522_b7_r7_8) (CertRect3.leaf cr_522_b7_r7_9)) (CertRect3.joinS (CertRect3.leaf cr_522_b7_r7_10) (CertRect3.leaf cr_522_b7_r7_11))) (CertRect3.joinS (CertRect3.joinS (CertRect3.leaf cr_522_b7_r7_12) (CertRect3.leaf cr_522_b7_r7_13)) (CertRect3.joinS (CertRect3.leaf cr_522_b7_r7_14) (CertRect3.leaf cr_522_b7_r7_15)))))
+private theorem ctab_522_539_0 : checkTablesR3Fast28Range 522 539 0 90 = true := by decide +kernel
+private theorem ctab_522_539_1 : checkTablesR3Fast28Range 522 539 90 180 = true := by decide +kernel
+private theorem ctab_522_539_2 : checkTablesR3Fast28Range 522 539 180 270 = true := by decide +kernel
+private theorem ctab_522_539_3 : checkTablesR3Fast28Range 522 539 270 360 = true := by decide +kernel
+private theorem ctab_522_539_4 : checkTablesR3Fast28Range 522 539 360 445 = true := by decide +kernel
+private theorem ctab_522_539_5 : checkTablesR3Fast28Range 522 539 445 522 = true := by decide +kernel
+theorem cert_tab_522_539 : CertTables3 522 539 0 522 := (CertTables3.join (CertTables3.join (CertTables3.leaf ctab_522_539_0) (CertTables3.join (CertTables3.leaf ctab_522_539_1) (CertTables3.leaf ctab_522_539_2))) (CertTables3.join (CertTables3.leaf ctab_522_539_3) (CertTables3.join (CertTables3.leaf ctab_522_539_4) (CertTables3.leaf ctab_522_539_5))))
+
+private theorem cr_522_00_0_0 : checkR3Rect16 522 539 1 4 false 1 4 false 0 522 0 539 7 = true := by decide +kernel
+private theorem cbr_522_00_row_0 : CertRect3 522 539 1 4 false 1 4 false 0 522 0 539 := (CertRect3.leaf cr_522_00_0_0)
+theorem cert_rect_522_539_00 : CertRect3 522 539 1 4 false 1 4 false 0 522 0 539 :=
+  cbr_522_00_row_0
 
 end Collatz.RiseCapsShort.ChainA001

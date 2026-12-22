@@ -1,24 +1,22 @@
 import Collatz.RiseCapsShort.ChainB007
 
 /-!
-# Zero-Mathlib Kernel Certificate `ChainB008` (R3 (522,539) Tables+00)
+# Zero-Mathlib Kernel Certificate `ChainB008` (R3 522 rows [14, 15] (5 rects))
 -/
 
 namespace Collatz.RiseCapsShort.ChainB008
 
 open Collatz.RiseCapsKernel
 
-private theorem ctab_522_539_0 : checkTablesR3Fast28Range 522 539 0 90 = true := by decide +kernel
-private theorem ctab_522_539_1 : checkTablesR3Fast28Range 522 539 90 180 = true := by decide +kernel
-private theorem ctab_522_539_2 : checkTablesR3Fast28Range 522 539 180 270 = true := by decide +kernel
-private theorem ctab_522_539_3 : checkTablesR3Fast28Range 522 539 270 360 = true := by decide +kernel
-private theorem ctab_522_539_4 : checkTablesR3Fast28Range 522 539 360 445 = true := by decide +kernel
-private theorem ctab_522_539_5 : checkTablesR3Fast28Range 522 539 445 522 = true := by decide +kernel
-theorem cert_tab_522_539 : CertTables3 522 539 0 522 := (CertTables3.join (CertTables3.join (CertTables3.leaf ctab_522_539_0) (CertTables3.join (CertTables3.leaf ctab_522_539_1) (CertTables3.leaf ctab_522_539_2))) (CertTables3.join (CertTables3.leaf ctab_522_539_3) (CertTables3.join (CertTables3.leaf ctab_522_539_4) (CertTables3.leaf ctab_522_539_5))))
+private theorem cr_522_b14_r14_13 : checkR3Rect16 522 539 5 5 true 5 5 true 334 388 307 350 11 = true := by decide +kernel
+private theorem cr_522_b14_r14_14 : checkR3Rect16 522 539 5 5 true 5 5 true 334 388 350 406 11 = true := by decide +kernel
+private theorem cr_522_b14_r14_15 : checkR3Rect16 522 539 5 5 true 5 5 true 334 388 406 539 11 = true := by decide +kernel
+theorem cert_r3_522_b14_r14 : CertRect3 522 539 5 5 true 5 5 true 334 388 0 539 :=
+  (CertRect3.joinS (CertRect3.joinS (CertRect3.joinS (CertRect3.joinS (CertRect3.vacuous (alo := 334) (ahi := 388) (slo := 0) (shi := 18) rfl) (CertRect3.vacuous (alo := 334) (ahi := 388) (slo := 18) (shi := 35) rfl)) (CertRect3.joinS (CertRect3.vacuous (alo := 334) (ahi := 388) (slo := 35) (shi := 54) rfl) (CertRect3.vacuous (alo := 334) (ahi := 388) (slo := 54) (shi := 73) rfl))) (CertRect3.joinS (CertRect3.joinS (CertRect3.vacuous (alo := 334) (ahi := 388) (slo := 73) (shi := 93) rfl) (CertRect3.vacuous (alo := 334) (ahi := 388) (slo := 93) (shi := 114) rfl)) (CertRect3.joinS (CertRect3.vacuous (alo := 334) (ahi := 388) (slo := 114) (shi := 136) rfl) (CertRect3.vacuous (alo := 334) (ahi := 388) (slo := 136) (shi := 159) rfl)))) (CertRect3.joinS (CertRect3.joinS (CertRect3.joinS (CertRect3.vacuous (alo := 334) (ahi := 388) (slo := 159) (shi := 183) rfl) (CertRect3.vacuous (alo := 334) (ahi := 388) (slo := 183) (shi := 210) rfl)) (CertRect3.joinS (CertRect3.vacuous (alo := 334) (ahi := 388) (slo := 210) (shi := 239) rfl) (CertRect3.vacuous (alo := 334) (ahi := 388) (slo := 239) (shi := 271) rfl))) (CertRect3.joinS (CertRect3.joinS (CertRect3.vacuous (alo := 334) (ahi := 388) (slo := 271) (shi := 307) rfl) (CertRect3.leaf cr_522_b14_r14_13)) (CertRect3.joinS (CertRect3.leaf cr_522_b14_r14_14) (CertRect3.leaf cr_522_b14_r14_15)))))
 
-private theorem cr_522_00_0_0 : checkR3Rect16 522 539 1 4 false 1 4 false 0 522 0 539 7 = true := by decide +kernel
-private theorem cbr_522_00_row_0 : CertRect3 522 539 1 4 false 1 4 false 0 522 0 539 := (CertRect3.leaf cr_522_00_0_0)
-theorem cert_rect_522_539_00 : CertRect3 522 539 1 4 false 1 4 false 0 522 0 539 :=
-  cbr_522_00_row_0
+private theorem cr_522_b14_r15_14 : checkR3Rect16 522 539 5 5 true 5 5 true 388 522 350 406 11 = true := by decide +kernel
+private theorem cr_522_b14_r15_15 : checkR3Rect16 522 539 5 5 true 5 5 true 388 522 406 539 11 = true := by decide +kernel
+theorem cert_r3_522_b14_r15 : CertRect3 522 539 5 5 true 5 5 true 388 522 0 539 :=
+  (CertRect3.joinS (CertRect3.joinS (CertRect3.joinS (CertRect3.joinS (CertRect3.vacuous (alo := 388) (ahi := 522) (slo := 0) (shi := 18) rfl) (CertRect3.vacuous (alo := 388) (ahi := 522) (slo := 18) (shi := 35) rfl)) (CertRect3.joinS (CertRect3.vacuous (alo := 388) (ahi := 522) (slo := 35) (shi := 54) rfl) (CertRect3.vacuous (alo := 388) (ahi := 522) (slo := 54) (shi := 73) rfl))) (CertRect3.joinS (CertRect3.joinS (CertRect3.vacuous (alo := 388) (ahi := 522) (slo := 73) (shi := 93) rfl) (CertRect3.vacuous (alo := 388) (ahi := 522) (slo := 93) (shi := 114) rfl)) (CertRect3.joinS (CertRect3.vacuous (alo := 388) (ahi := 522) (slo := 114) (shi := 136) rfl) (CertRect3.vacuous (alo := 388) (ahi := 522) (slo := 136) (shi := 159) rfl)))) (CertRect3.joinS (CertRect3.joinS (CertRect3.joinS (CertRect3.vacuous (alo := 388) (ahi := 522) (slo := 159) (shi := 183) rfl) (CertRect3.vacuous (alo := 388) (ahi := 522) (slo := 183) (shi := 210) rfl)) (CertRect3.joinS (CertRect3.vacuous (alo := 388) (ahi := 522) (slo := 210) (shi := 239) rfl) (CertRect3.vacuous (alo := 388) (ahi := 522) (slo := 239) (shi := 271) rfl))) (CertRect3.joinS (CertRect3.joinS (CertRect3.vacuous (alo := 388) (ahi := 522) (slo := 271) (shi := 307) rfl) (CertRect3.vacuous (alo := 388) (ahi := 522) (slo := 307) (shi := 350) rfl)) (CertRect3.joinS (CertRect3.leaf cr_522_b14_r15_14) (CertRect3.leaf cr_522_b14_r15_15)))))
 
 end Collatz.RiseCapsShort.ChainB008
