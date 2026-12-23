@@ -592,6 +592,33 @@ def check_boundaries():
         raise AssertionError("A missing mark or an insufficient scan must prevent certification.")
 
 
+def check_original_cell():
+    # A fixed cutoff, away from the peak. Dropping 513 changes both tests.
+    for cutoff, n, c, size in [(630, 395, 2137, 8), (315, 152, 480, 6)]:
+        groups = Counter(label(x, 20) for x in range(1, cutoff+1))
+        marked = {key: k for key, k in groups.items() if key[0] > 2}
+        assert (sum(marked.values()), row_norm(marked), groups[20, 10]) == (n, c, size)
+    assert peak(20, 27)[:2] == (63, 17) and label(20, 20)[0] == 1
+    images = [y for y in range(1, 946) if label(y, 19) == (20, 9)]
+    assert images == [456, 458, 460, 461, 465, 472, 473, 474, 476, 477, 507, 513]
+    assert advance(315) == 473
+    gaps = [0]
+    v = 473
+    for _ in range(19):
+        if v % 2:
+            gaps.append(0)
+        else:
+            gaps[-1] += 1
+        v = advance(v)
+    assert gaps == [0, 1, 0, 5, 1, 0, 2, 0, 1, 0]
+    cell = [y for y in images if (y-473) % 8 == 0]
+    assert cell == [465, 473, 513] and [y % 3 for y in cell] == [0, 2, 0]
+    assert [min(j for j in range(20) if label(y, j) == label(473, j))
+            for y in (465, 513)] == [15, 19]
+    assert [y for y in cell if y <= 473 and (y-473) % 16 == 0] == [473]
+    print("t=20  fixed X=630  first cell at 473 has frequency 1/3, truncated 1/2")
+
+
 def check_offsets():
     # Include true two-cycle endpoints here, even though these are unmarked.
     pop = model.Population(22,150,150)
@@ -626,6 +653,7 @@ if __name__ == "__main__":
     check_one_gap()
     check_window()
     check_boundaries()
+    check_original_cell()
     check_offsets()
     for deadline, candidate in [(0, 4), (14, 81), (70, 110), (72, 199)]:
         audit(deadline, candidate)

@@ -4183,11 +4183,581 @@ compares earlier label counts with direct tests of both conditions.
 The program checks \eqref{gapcapscheck} with rational inputs.
 
 \clearpage
+\section{Keeping the original test at smaller cutoffs}\label{dyadic}
+
+We compare several cutoffs at one maximum. Halving the even starts
+gives a new population on which to repeat the comparison. A failure
+of a frequency test can involve integers above the new cutoff.
+We keep those integers in the test and measure the resulting deficit.
+This section uses counts of passing starts, with no assumption about
+the allocations in \eqref{quota}.
+
+\subsection{The population and the deficit}
+
+Use \eqref{peak} with $t\ge10$, $X\ge2^{20}$ and assume every marked
+start through $X$ at time $t$ remains marked at time $2t$.
+Use the active labels $\lambda=(z,b)$ with $u_\lambda=n_X(\lambda)>0$.
+Write $n=t-1$ and put
+\[
+ X_i=\fl{X/2^i},\qquad Y_i=\fl{(3X_i+1)/2},\qquad
+ Y=Y_0,\qquad u_i=n_{X_i},\qquad u=u_0 .
+\]
+For an active label define
+\[
+ D_\lambda(V)=\{y\le V:\lambda_n(y)=(z,b-1)\},\qquad
+ K=C^{-1}\sum_\lambda |D_\lambda(X)|^2 .
+\]
+The list is empty if $b=0$. An element $y\equiv2\bmod 3$ is
+\emph{favorable}. Its odd parent $(2y-1)/3$ is at most $X_i$ exactly
+when $y\le Y_i$. Thus $u_i$ counts these favorable elements together
+with the even starts of the label through $X_i$. In the following,
+counts indexed by $i$ are vectors over active labels unless a single
+label is under discussion.
+
+For $y\in D_\lambda(Y)$ write the parity word through $n$ steps as
+\[
+ \mathrm E^{e_0}\mathrm O\mathrm E^{e_1}\cdots
+       \mathrm O\mathrm E^{e_a},\qquad a=J_n(y).
+\]
+Set $\pi_0=2$ and $\pi_r=2\cdot3^{r-1}$ for $r\ge1$.
+Call $y$ a \emph{singleton} if $e_r<\pi_r$ for every $r$.
+Fixing these remainders and the total length allows just one word.
+There may be other words with the same endpoint and odd count.
+Since $n\ge9$, a singleton has at least two odd departures.
+For $e_0,e_1<2$ with $a\ge2$, the word up to the second odd departure
+is one of $\mathrm{OO},\mathrm{EOO},\mathrm{OEO},\mathrm{EOEO}$.
+
+Starting at length $2+e_0+e_1$, at every prefix length $j$ count the
+fraction of favorable members in the cell of $y$ in $D_\lambda(Y)$.
+The cell consists of those sharing its first $j$ parities. We allow
+$j>n$. These are exactly the members congruent to $y$ modulo $2^j$,
+since each step with matching parity removes one factor of two from
+the difference. In particular the cell eventually consists of $y$
+alone. For the test at $q=17/50$ require the fraction to be strictly
+greater than $q$ at every length. For $q=3/8$ require at least $q$.
+Let $s_i$ count the favorable singletons through $Y_i$ and $g_i$
+those among them passing the test in the original list. The share
+of ordered pairs whose second start is a passing odd parent is
+\[
+ m_q=\langle u,g_0\rangle/C .
+\]
+Since $0\le g_0\le u$, the fraction of squared weight on labels with
+$g_0>0$ is at least $m_q$. The fraction with both starts passing is
+$\|g_0\|_2^2/C\ge m_q^2$ by Cauchy's inequality.
+
+Fix $\rho\ge1$ and let $Z_i=\min(Y,\fl{\rho Y_i})$. Let $b_i$
+count all unfavorable members of $D_\lambda(Z_i)$ beginning with one
+of the four words. Define on nonnegative integers
+\begin{align*}
+ L_{17/50}(l)&=\lceil50l/17\rceil,\qquad
+ L_{3/8}(l)=\fl{8l/3}+\1_{\{l>0\}},\\
+ P_i&=\left(s_i-g_i-\max\{l\ge0:L_q(l)-l\le b_i\}\right)_+,
+ \qquad h_i=g_i+P_i .
+\end{align*}
+
+\begin{lem}\label{dydeficit}
+We have $P_0=0$. For each $i$ and label there are at least $P_i$
+distinct unfavorable members $y'$ in the original list above $Z_i$,
+each in the first failed cell of some singleton $y\le Y_i$ with
+$y'>\rho y$.
+\end{lem}
+\begin{proof}
+The four words are prefix-free. The first failed cells meeting the
+$s_i-g_i$ failures are disjoint after duplicates are removed, since
+the first failure is common to the cell. If they contain $a'$ favorable
+members in total, the number of unfavorable ones is at least
+$L_q(a')-a'$ by adding the failed frequency comparisons. This expression
+increases by at least one per unit of $a'$, and $a'\ge s_i-g_i$.
+All these members begin with one of the four words. Through $Z_i$
+there are at most $b_i$ unfavorable ones even if we use all four words
+together. This proves the deficit claim and $P_0=0$ since $Z_0=Y$.
+If $y'>Z_i$ then $Z_i<Y$, so $y'>\rho Y_i\ge\rho y$ for the witness
+in that cell.
+\end{proof}
+
+For example, take a fixed $X=630$ at $t=20$ and $\lambda=(20,10)$.
+The singleton $473=T(315)$ has runs $(0,1,0,5,1,0,2,0,1,0)$.
+At length three its cell is $\{465,473,513\}$, with favorable
+fraction $1/3$. The other two first synchronize with $473$ at
+steps $15$ and $19$ respectively, starting the clock at the images.
+At $Y_1=473$ the fraction would be $1/2$ if recomputed, and the next
+cell would have only $473$. At $\rho=1.03$ only $465$ contributes
+to $b_1$ through $Z_1=487$, so $P_1=1$ for both tests. This illustrates
+the need to keep the original denominator. The actual maximizing
+cutoff is $63$, and $T^{20}(20)=1$. The example satisfies neither
+the large-peak nor the survival hypothesis.
+
+\subsection{The repeated comparison}
+
+Put $\tau=5/2$ locally, $\Phi(k)=Ak^2+Bk$, and take the following
+coefficients.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$q$ & $A$ & $B$ & $f$\\
+\midrule
+$17/50$ & $183/40$ & $177/40$ & $7$\\
+$3/8$ & $389/100$ & $511/100$ & $5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Set $w=1/11585+512/262143$, $v_i=3/2+2^{i-21}$,
+$\rho_0=1$, $\rho_i=\rho$ for $i>0$ and
+$z_i=\max(v_i+64\cdot2^{i-20},\rho_i v_i)$. Write
+\[
+ D_J(\rho)=9(5/16)^{J+1}
+ +\sum_{i=0}^J (5/16)^i
+    \left[z_i^3+v_i^3(f/64+512w^2)\right],\qquad
+ S_J=\sum_{i=0}^J\tau^i .
+\]
+
+\begin{thm}\label{dycompare}
+Under the peak and survival hypotheses of Section~\ref{dyadic},
+$0\le K\le1$ and for $0\le J\le6$ we have
+\begin{equation}\label{dylower}
+ 8 S_J m_q +\frac8C\sum_{i=1}^J \tau^i\langle u_i,P_i\rangle
+ \ \ge\ \frac8C\sum_{i=0}^J\tau^i\langle u_i,h_i\rangle
+ \ \ge\ A+B/M+1-K-D_J(\rho).
+\end{equation}
+\end{thm}
+
+For $17/50$, $J=2$ and $\rho=1.04$, we have $D_2<5.737883$.
+If $M\le4$ and $K\le0.8$, this gives
+\[
+ m_{17/50}+\frac{\tau\langle u_1,P_1\rangle+
+             \tau^2\langle u_2,P_2\rangle}{9.75 C}>0.001838 .
+\]
+A member may contribute to the deficit at several cutoffs. We retain
+the separate costs in \eqref{dylower}. The next two lemmas prove the
+comparison.
+
+\begin{lem}\label{dycharge}
+Fix $i$ and an active label. Let $e$ count even starts at this cutoff.
+Among favorable nonsingletons through $Y_i$, let $r$ count those with
+$e_0<9$ and either $e_0\ge2$ or $e_1\ge2$, and let $j$ count the rest.
+Let $H_p$ count multiples of $2^p$ in $D_\lambda(Y_i)$ and let
+$d=|D_\lambda(\max(Y_i+64,Z_i))|$. With $l=s_i-h_i$,
+\begin{align*}
+ u_i&=e+r+j+l+h_i,\qquad d\ge 2r+j+L_q(l)+h_i,\\
+ r&\le H_2,\qquad
+ j\le H_9+\sum_{\substack{a'\ge2\\ \pi_{a'}\le n}}H_{\pi_{a'}} .
+\end{align*}
+\end{lem}
+\begin{proof}
+With odd positions $k_1,\ldots,k_a$ numbered from zero the inverse is
+\begin{equation}\label{dyinv}
+ y=\frac{2^n z}{3^a}-\sum_{r'=1}^a \frac{2^{k_{r'}}}{3^{r'}} .
+\end{equation}
+An integral value suffices. A failed inverse odd step leaves a factor
+of three in the reduced denominator, which both inverse operations
+preserve. Successful steps give positive integers of the specified
+parities.
+
+When $a\ge1$, fix all runs after $e_1$ and fix $e_0,e_1$ modulo two.
+Suppose at least one of these two runs is at least two. Order the
+placements by decreasing $e_0$. Transferring two evens from $e_0=p$
+to $e_1$ increases $y$ by $2^{p-2}$ by \eqref{dyinv}. Thus all
+placements are integral once one is, and residues modulo three
+cycle since the increments have constant nonzero residue.
+The cutoff selects an initial segment. If it has length $k\ge2$, at
+most $\lceil k/3\rceil\le\fl{k/2}$ are favorable and at least $k-1$
+are divisible by four. This supplies a multiple of four and two list
+members for each contribution to $r$, and at least one list member
+for each contribution to $j$. In a segment of length one, $p\ge2$
+so the sole member is divisible by four. If it contributes to $r$,
+the next placement is within $2^{p-2}\le64$. If $a=0$ then $e_0=n\ge9$
+and the member pays for itself.
+
+This leaves the four words. All favorable members through $Y_i$ in
+these words pay for themselves, including the remaining contributions
+to $j$. By the definition of $P_i$, at least $L_q(l)-l$ unfavorable
+members are available through $Z_i$. These contributions are disjoint
+from the preceding placements, proving the bound on $d$.
+
+The $j$ members with $e_0\ge9$ contribute to $H_9$. For any remaining
+one take the first $a'\ge2$ with $e_{a'}\ge p=\pi_{a'}$. Move $p$
+evens from this run to the beginning. The start decreases by
+\[
+ (2^p-1)\sum_{r'=1}^{a'}2^{k_{r'}}/3^{r'} .
+\]
+This is an integer since $3^{a'}\mid 2^p-1$ by successive cubing of
+$4=1+3$. The new start is therefore positive, in the same list and
+divisible by $2^p$. At fixed $a'$ the move can be reversed, giving
+the stated sum of bounds.
+\end{proof}
+
+\begin{lem}\label{dyinteger}
+For nonnegative integers $e,r,j,l,g$ let $k=e+r+j+l$,
+$D=2r+j+L_q(l)$. Then
+\[
+ \Phi(k+g)\le \tau\Phi(e)+fr^2+512j^2+(D+g)^2+8(k+g)g .
+\]
+\end{lem}
+\begin{proof}
+First let $g=0$. Put $m=k-e$. Since
+$m\le(1-2q)r+(1-q)j+qD$, Cauchy's inequality gives
+$fr^2+512j^2+D^2\ge Hm^2$, where
+\[
+ H^{-1}=(1-2q)^2/f+(1-q)^2/512+q^2 .
+\]
+Completing the square in $e$ bounds the slack below by
+\[
+ \left(H-\frac{\tau A}{\tau-1}\right)m^2
+   -\frac{(\tau-1)B^2}{4A}.
+\]
+This is nonnegative for $m\ge21$ and $m\ge13$ respectively.
+For smaller $m$ take $0\le r\le m$, $0\le j\le m-r$, $l=m-r-j$
+and $0\le e\le m$. This suffices since the quadratic in $e$ has its
+vertex at $m/(\tau-1)-B/(2A)\le m$. Substitution gives minimum
+slack zero in both rows, over $28{,}336$ and $4{,}550$ cases.
+
+Since $A+B=9$, the additional slack needed for $g>0$ is
+\[
+ (2(A-4)k-2D)g-Bg(g-1).
+\]
+This is nonpositive unless $q=17/50$ and $D<0.575k$. In that case
+$D\ge2m-j$ gives $2e+j>1.425k$. Hence
+\begin{align*}
+ \tau A e^2+500j^2
+ &\ge \frac{(2e+j)^2}{4/(\tau A)+1/500}>(A+1)k^2,\\
+ \tau B e+12j^2&\ge (5B/4)(2e+j)>1.78Bk
+\end{align*}
+using $j^2\ge j$. There is more than $k^2+0.78Bk$ slack.
+Completing the square in $g-1$ bounds the required amount by
+$1.15k+(1.15k)^2/(4B)$, which fits.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dycompare}]
+Apply Lemma~\ref{dyinteger} with $g=h_i$ and use
+Lemma~\ref{dycharge}. Set $C_i=\|u_i\|_2^2$ and $N_i=\sum_\lambda
+u_{i,\lambda}$. For different source labels the even starts divided
+by two have distinct labels at time $t-1$. Extending to $t$ retains
+their marks and can merge labels. Thus
+\[
+ \sum_\lambda\Phi(e_\lambda)\le AC_{i+1}+BN_{i+1}.
+\]
+For $H_p$ divide by $2^p$ and extend $p+1$ steps from the common
+endpoint $z$. The survival hypothesis covers this for $p\le n$.
+The same argument and \eqref{every} give
+\[
+ \|H_p\|_2^2\le C\left(\frac{Y_i}{2^p X}\right)^3
+ \le C8^{-i}v_i^3 2^{-3p}.
+\]
+Consequently $\|r\|_2^2\le C8^{-i}v_i^3/64$ and
+$\|j\|_2^2\le C8^{-i}v_i^3 w^2$. For the second estimate use the
+triangle inequality, $2^{-27/2}<1/11585$, and bound the series starting
+at $p=6$ by a geometric series with first term $1/512$ and ratio
+$2^{-18}$.
+
+The lists counted by $d$ are disjoint and extending one step retains
+the marks. Their cutoff is at most $X2^{-i}z_i$. Thus
+$\|d\|_2^2\le C8^{-i}z_i^3$. At $i=0$ the pairs with both entries
+through $X$ number exactly $KC$, so $K\le1$. The remaining pairs
+are bounded by $C(Y+64)-C$. This improves the bound on $\|d\|_2^2$
+by $(1-K)C$ at $i=0$.
+
+Sum the inequalities over labels, multiply by $\tau^i$ and sum from
+$i=0$ to $J$. The terms $AC_i+BN_i$ at consecutive levels cancel.
+The final term uses $N_{J+1}\le C_{J+1}\le C8^{-J-1}$ and $A+B=9$.
+Division by $C$ proves the second inequality in \eqref{dylower}.
+The first follows from $u_i\le u$, $g_i\le g_0$ and $P_0=0$.
+\end{proof}
+
+\subsection{A numerical height bound for paths with distinct inputs}
+
+We use the telescoping balance and rounded prefix test of Nikzad,
+Frinkle and Bagherzadeh~\cite[Appendices 1C--D]{NFB}. We minimize over
+a common range of prefix lengths and sum the decreases of a rounded
+upper bound. We give the details and finite computation here.
+
+\begin{lem}\label{dypath}
+Consider a finite segment of $T$ whose inputs are distinct and at least
+$F=2^{71}$. The last output is unrestricted. Over the odd inputs $v$,
+\[
+ \sum_v\frac1v<0.086,\qquad
+ \prod_v\left(1+\frac1{3v}\right)<1.03 .
+\]
+\end{lem}
+
+\begin{proof}
+Take $H=640$, $U=10/3+10^{-7}$. For $k$ steps from $x$ define
+\[
+ B(x,k)=\sum_{\substack{0\le j<k\\ T^jx\ {\rm odd}}}
+               \frac1{T^jx}+\frac7x-\frac7{T^kx}.
+\]
+Balances add on concatenation. An even step has negative balance.
+For an odd step $xB(x,1)=8-14x/(3x+1)<U$.
+
+Set the final input aside, so all endpoints used below are at least
+$F$. Partition the shortened path from the beginning. At an odd
+$x<2^H$ coprime to three with at least $H$ steps left, take a block
+minimizing $B(x,k)$ over $1\le k\le H$. At all other inputs take
+one step. There is at most one odd multiple of three, since an odd
+step gives residue two and an even step preserves coprimality.
+There are at most $H$ final positions without the required remaining
+length. Together with restoring the final input and the endpoint
+term from the balance, these exceptions cost at most
+$((H+1)U+8)/F$. An empty segment is immediate.
+
+\paragraph{Counting prefixes.}
+For $s=iU/64$, $0\le i<64$, start $V=7-s$. For an even input update
+to $V/2$ and for an odd input $v$ update to $(V+1)(3+1/v)/2$.
+Induction gives the exact identity
+\[
+ V_k-7=T^kx\bigl(B(x,k)-s/x\bigr).
+\]
+For an upper bound use $F$ in place of $v$ in the update. Discard a
+threshold if the result is below $7$. Otherwise round up to the first
+grid point at least that large, on the grid
+\[
+ 7(1+j/128)2^a,\qquad 0\le j<128,\qquad 0\le a<32.
+\]
+An overflow survives every continuation. Write $f_m$ for $U/64$
+times the number of thresholds surviving $m$ steps, zero for a word
+starting with an even step. It decreases weakly with $m$. By
+monotonicity of the updates, every threshold below the minimum of
+$xB(x,k)$ for $1\le k\le H$ survives whenever the minimum is positive.
+The minimum is below $U$ by the first step. Thus the positive part of
+the minimum is at most $f_H$. We may sum $f_H(x)/x$ over all
+$F\le x<2^H$ coprime to three, since each selected input occurs at
+most once.
+
+Write $E_m$ for the mean of $f_m$ over all $2^m$ parity words.
+These words correspond bijectively to residues modulo $2^m$ by the
+difference argument above. To compute the mean, initialize every
+grid point and overflow with one empty continuation. At each step
+the count at a point is the sum of the previous counts at its even
+and odd successors, using zero for a discarded threshold. Overflow
+has $2^r$ continuations of length $r$. To get $E_m$, add the
+length-$(m-1)$ counts after the first odd update over all thresholds
+and multiply by $U/(64\cdot2^m)$.
+
+\paragraph{Summing the reciprocal weights.}
+In one residue modulo $2^m$, scale the reciprocal sum by $2^m$.
+Its denominators are $\lambda+s'+j<Z$ with
+$\lambda=2^{71-m}$, $Z=2^{H-m}$, $0\le s'<1$ and $j\ge0$ integral.
+Exactly two terms in each triple have original inputs coprime to
+three. Write $c=(2/3)\log 2$. For $m=61$ the sum is at most
+$2/\lambda+(2/3)\log(Z/\lambda)=2^{-9}+c(H-71)$ by bounding each
+triple by $2/(\lambda+3j')$ for triple index $j'$ and using the
+integral after the first triple. For $61<m\le H$ the first
+$L=\fl{(Z-\lambda)/3}$ full triples give at least
+\[
+ \sum_{j'=1}^L\frac2{\lambda+3j'}
+ \ \ge\ \frac23\log\frac{\lambda+3(L+1)}{\lambda+3}
+ \ \ge\ \frac23\log\frac Z{\lambda+3}.
+\]
+In particular a lower bound is $c(H-\max(m,71)-2)_+$ since
+$\lambda+3\le4\max(1,\lambda)$.
+
+Start with $f_{61}$ at the upper price. At each $m>61$ subtract
+$f_{m-1}-f_m\ge0$ at the lower price on each residue modulo $2^m$.
+The mean of this difference is $E_{m-1}-E_m$. Collecting terms gives
+\[
+ \sum_{\substack{F\le x<2^H\\3\nmid x}}\frac{f_H(x)}x
+ \le (2^{-9}+2c)E_{61}+c\sum_{m=71}^{H-3} E_m <0.085664 .
+\]
+The last inequality uses the integer continuation counts above and
+$\log 2<0.693148$. For the logarithm use
+$2\sum_{j=0}^7 3^{-2j-1}/(2j+1)$ with remainder at most
+$2\cdot3^{-17}/(17(1-3^{-2}))$.
+
+\paragraph{Higher inputs.}
+Let $A_h$ count inputs below $2^h$ on the original segment, for
+$h>H$. Excluding its last $h$ positions leaves at least $(A_h-h)_+$
+such inputs with distinct $h$-step images. The sum of the square
+roots of these images is at least $(2/3)(A_h-h)_+^{3/2}$ by integration.
+By \eqref{dyinv} we have $T^h x<(4/3)3^{J_h(x)}$ for $x<2^h$,
+since the sum of the shifts in that formula is less than $2^h/3$.
+Each parity word occurs at most once among these inputs. Summing
+over the words bounds the sum of square roots by
+$\sqrt{4/3}(1+\sqrt3)^h$. Hence
+\[
+ \frac{A_h}{2^h}\le\frac{h}{2^h}
+    +3^{1/3}\left(\frac{(1+\sqrt3)^2}{8}\right)^{h/3}
+ <\frac{h}{2^h}+1.443(0.9772)^h.
+\]
+For inputs in $[2^{h-1},2^h)$ charge at most $2U/2^h$ each.
+The total for $x\ge2^H$ is at most
+\[
+ 2U\left(\frac{H+2}{2^H}
+    +\frac{1.443(0.9772)^{H+1}}{1-0.9772}\right)<0.000161 .
+\]
+Combining the three contributions gives the first assertion. The
+product is at most the geometric sum with ratio $\sum_v 1/(3v)$,
+so it is below $(1-0.086/3)^{-1}<1.03$.
+\end{proof}
+
+\begin{cor}\label{dyfinite}
+Suppose in addition to the hypotheses of Theorem~\ref{dycompare}
+that for each member of a first failed cell used in
+Lemma~\ref{dydeficit}, the $n$ inputs of its path are distinct
+within that path and at least $2^{71}$. Then $P_i=0$ for $\rho=1.03$.
+At $M\le4$ we have $m_{17/50}>0.000259$, increasing to $0.002408$
+as a strict lower bound when also $K\le0.8$. At $M\le3$ we have
+$m_{3/8}>0.000623$.
+\end{cor}
+\begin{proof}
+Write $P(y)$ for the product in Lemma~\ref{dypath}. Since
+$T^ny=3^{J_n(y)}2^{-n}yP(y)$, members $y,y'$ of the same cell
+satisfy $y'/y=P(y)/P(y')<1.03$. This excludes every witness to
+a positive deficit. At $\rho=1.03$ the strict upper bounds for
+$D_J$ used in \eqref{dylower} are
+\[
+ \begin{array}{c|ccc}
+ q & J=2 & J=3 & J=6\\ \hline
+ 17/50 & 5.693397 & 5.628602 & 5.600050\\
+ 3/8   & 5.544669 & 5.476656 & 5.446685 .
+ \end{array}
+\]
+Use $J=3$ in the first conclusion and $J=2$ in the other two.
+At $J=6$ we also obtain $m_{17/50}>0$ through $M=4.31$.
+\end{proof}
+
+\subsection{A separate peak on a permanent component}
+
+Consider a whole component of the positive integers under $T$, meaning
+all starts whose paths eventually meet a given path, possibly at
+different times. Suppose it is disjoint from $\{1,2\}$ and has
+minimum at least $2^{71}$. The component is closed under the forward
+map and under every positive inverse. We use its own labels and
+maximize its own $C(V)/V^3$ as in \eqref{peak}, counting all starts
+in this component only. The maximum exists by $C(V)\le V^2$ and
+positivity somewhere. We make no verification claim about the floor.
+
+On a component without a cycle, identify two starts when their
+endpoints and odd counts agree at some common time. On a cycle
+component use the first cycle vertex reached, the time $h$ of first
+entry and the odd count through that time, including entry at time
+zero. For an active label with an odd start through $X$ take as
+$D_\lambda(V)$ the whole label of the image of that start through
+$V$. Otherwise use the empty list. Keep the definitions of $K$,
+$M$ and the cutoffs. We specify the testing segments as follows.
+
+\begin{itemize}
+\item Without a cycle, test all the runs along the infinite path. A
+singleton satisfies the run bounds at every index. Every path has
+infinitely many odd steps, since a positive integer cannot be
+halved indefinitely.
+\item In a cycle component take the image label's time $h$ of entry.
+For $h>0$ use the segment ending at the off-cycle parent of the entry
+vertex at time $n=h-1$. For $h=0$ use $n=0$. Test the runs on that
+segment, counting an all-even word of any length as a singleton.
+\end{itemize}
+
+In both cases test the original list from the second odd departure
+onward, continuing the parities beyond the segment if necessary. In
+the cycle case this includes favorable short singletons. These labels,
+tests and the peak can all differ from those obtained by continuing
+around the cycle to a common late deadline.
+
+\begin{thm}\label{dycomponent}
+For this component population all the conclusions of
+Corollary~\ref{dyfinite} hold. In addition
+\[
+ 1-K>0.274/M^2,\qquad
+ \begin{array}{ll}
+ m_{17/50}>0 &\text{if } M\le4.375,\\
+ m_{3/8}>0 &\text{if } M\le3.335.
+ \end{array}
+\]
+\end{thm}
+\begin{proof}
+Within a fixed parity, two starts have equal labels exactly when
+their images do. Without a cycle this follows by continuation and
+subtracting the first parity. For positive time to first entry,
+passing to the image removes one step and the prescribed parity.
+At time zero each label specifies a single vertex. Conversely, an
+off-cycle image label determines the source label by adding a step
+and the given parity. An on-cycle image label specifies the exact
+vertex, with at most one parent of that parity. This equivalence
+composes for any fixed parity word. Thus the image lists are disjoint,
+their favorable members give exactly the odd starts through each
+cutoff, and division by a fixed power of two on its multiples
+preserves distinct labels as well as equality.
+
+Without a cycle, choose a common finite time $n$ realizing all label
+equalities through $Y+64$. This is possible by persistence on a finite
+set. Increase it to see at least two odd departures and every first
+run violation that ever occurs for starts there. Then the finite
+singleton decisions agree with the infinite ones. Every inverse with
+the same endpoint, length and odd count belongs to that label by
+continuation.
+
+On a cycle, an entry vertex has one parent on the cycle and hence
+at most one off it. Thus for $h>0$ the image label is a complete
+inverse list with fixed odd count to this off-cycle parent at length
+$h-1$. No path in that list can have entered the cycle earlier.
+At $h=0$ it is a one-element list. If there are fewer than two odd
+departures on the chosen segment, the parity cell at the second odd
+departure is a singleton by \eqref{dyinv}, so every favorable
+singleton then passes. All-even lists contain just one integer.
+A nonsingleton with one odd departure violates one of the first two
+run bounds and is covered by the placement argument in
+Lemma~\ref{dycharge}. Thus all failures used in Lemma~\ref{dydeficit}
+still start in the four words.
+
+All these segments have distinct inputs. Lemma~\ref{dypath} implies
+$P_i=0$ for $\rho=1.03$. The list counts, integer inequality and
+norm comparisons used for \eqref{dylower} apply in the component.
+In particular, the comparisons after division by $2^p$ follow from
+the fixed-word equivalence, even when the segment lengths vary
+between labels. The inner pairs count exactly $KC$ as before. This
+proves the first assertion.
+
+For the improvement draw one edge from each source label with
+nonempty $D_\lambda(X)$ to the label of that list. For any source
+$p$ and target $y$ one has
+\begin{equation}\label{dyedge}
+ p/y\le\alpha=2(1.03)/3 .
+\end{equation}
+Indeed the paths to a common endpoint take one more step and one
+more odd departure from $p$ than from $y$. On escape choose the
+common time large enough to realize these equalities as above.
+On a cycle with the source off the cycle, use the first entry vertex
+as the endpoint. All inputs in each of these comparisons are distinct
+within that path. Equation~\eqref{dyedge} follows by the product
+formula. For an on-cycle source there is only its own odd step
+to $y=Tp$, giving the bound directly.
+
+The graph consists of disjoint paths, including isolated vertices.
+Indeed the two degrees are at most one and heights strictly increase
+along edges. If $L$ counts the paths, $1-K$ is the fraction of squared
+weight on their initial vertices and is at least $L/C$.
+Let $s_j$ be the fraction at distance $j$ from the end of a path,
+and put $R=\alpha^{3/2}$. All starts at distance at least $i$ are
+at most $\alpha^i X$, whence $\sum_{j\ge i}s_j\le R^{2i}$ by the
+peak. There are at most $L$ labels at any distance, so
+\[
+ \frac{N}{\sqrt{LC}}\le \sum_j\sqrt{s_j}
+ \le\left(\sum_{j\ge0}R^j\sum_{j\ge0}s_j R^{-j}\right)^{1/2}
+ \le\left(\frac{1+R}{1-R}\right)^{1/2}.
+\]
+For the last step, sum the tail bounds against $R^{-i}-R^{1-i}$
+for $i\ge1$ to obtain $\sum_j s_j R^{-j}\le1+R$. Rearranging gives
+$L/C\ge(1-R)/((1+R)M^2)>0.274/M^2$. Apply \eqref{dylower} with
+$J=6$ and the table in Corollary~\ref{dyfinite}.
+\end{proof}
+
+The program \texttt{dyadic.py} checks the finite integer cases,
+the rounded continuation counts and the numerical comparisons with
+rational arithmetic. The example at $473$ is checked by
+\texttt{verify.py}. The tests in \texttt{test\_dyadic.py} also check
+short prefixes by direct enumeration and first entry on the ordinary
+cycle by forward and inverse calculations.
+
+The estimates are necessary lower bounds. They give no upper bound
+on the mean in a hypothetical permanent component, and the existence
+of a passing singleton is compatible with such a component. No
+opposing bound for these same ordered pairs has been established.
+
+\clearpage
 \begin{thebibliography}{9}
 
 \bibitem{Beale} R. Beale. \emph{Three is a Magic Number: Minimum-budget coalescence in generalised Collatz maps -- the exceptional case of multiplier three}. Preprint, 2026. \href{https://arxiv.org/abs/2612.31375}{arXiv:2612.31375}.
 \bibitem{KL} I. Krasikov and J. C. Lagarias. \emph{Bounds for the $3x+1$ problem using difference inequalities}. Acta Arithmetica \textbf{109} (2003), 237--258. \href{https://arxiv.org/abs/math/0205002}{arXiv:math/0205002}.
 \bibitem{Monks} K. Monks, K. G. Monks, K. M. Monks and M. Monks. \emph{Strongly sufficient sets and the distribution of arithmetic sequences in the $3x+1$ graph}. \href{https://arxiv.org/abs/1204.3904}{arXiv:1204.3904}, 2012.
+\bibitem{NFB} B. Nikzad, K. Frinkle and F. Bagherzadeh. \emph{On Bounds for Reciprocal Sums and Residues in Collatz Orbits, and Their Consequences}. Draft, 2026. \href{https://hexagonmath.org/pdf/2611.00033v1}{Hexagon 2611.00033v1}.
 \bibitem{Tao} T. Tao. \emph{Almost all orbits of the Collatz map attain almost bounded values}. Forum of Mathematics, Pi \textbf{10} (2022), e12. \href{https://arxiv.org/abs/1909.03562}{arXiv:1909.03562}.
 \end{thebibliography}
 

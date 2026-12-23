@@ -343,6 +343,39 @@ The following project documents give the origins of the arguments and the proble
 | Forward shares on the same starts | [W4413](https://research-crafter.com/p/collatz/docs/W4413), [W4447](https://research-crafter.com/p/collatz/docs/W4447), [W4448](https://research-crafter.com/p/collatz/docs/W4448) | Section 20 works at one maximizing cutoff. The project documents also study integrated weights and stronger fractions under other hypotheses. Give an explicit change of measure before combining the results. |
 | Concentration and arrivals | [N6889](https://research-crafter.com/p/collatz/map?step=N6889), [N7051](https://research-crafter.com/p/collatz/map?step=N7051), [N7356](https://research-crafter.com/p/collatz/map?step=N7356), [N7525](https://research-crafter.com/p/collatz/map?step=N7525) | Theorem 20.6 uses earlier counts directly, allowing bounded populations and arrivals in (20.8). Its support is measured in the squared weights of the original labels. A result on a separated tuple, a shifted pair population or an allocation after deletion needs its own comparison. |
 
+## Keeping the original test at smaller cutoffs
+
+The [companion](main.pdf), §22, gives a repeated comparison for the four-word singleton test in [Theorem 1.1 of the preprint](https://github.com/duyvt6663/collatz/blob/9e8f8de59f03ff64afde7e6b6fe9a8908875eecb/paper/synchronized-pairs/preprint.pdf). It uses the least maximum of $C(U)/U^3$, $t\ge10$, $X\ge2^{20}$ and survival of the marks through $X$ to time $2t$. Count every ordered pair, including equal starts. Test each favorable gap singleton in its original image list through $Y=\lfloor(3X+1)/2\rfloor$, from its second odd departure onward, even when the cutoff on its parent is halved. This uses all four original parity words. The twelve-word estimates count a different population.
+
+| Hypotheses in addition to the finite peak assumptions | Consequence for the fraction of pairs whose second start passes |
+|---|---|
+| $M\le4$, $K\le0.8$ | At $17/50$ the passing fraction plus the weighted deficit in §22.2 exceeds $0.001838$. A positive deficit requires unfavorable rivals over 4% higher than a failing start. |
+| Every path in the relevant first failed cells has distinct inputs at least $2^{71}$, $M\le4$ | The fraction passing the strict $17/50$ test exceeds $0.000259$. With $K\le0.8$ it exceeds $0.002408$. |
+| Same condition on paths, $M\le3$ | The fraction passing the weak $3/8$ test exceeds $0.000623$. |
+
+Here $K$ is the squared size of the image lists through $X$, summed and divided by $C$. At the same peak the supporting labels have at least the passing fraction in squared weight, and the fraction with both starts passing is at least its square.
+
+**Separate component result.** For a whole hypothetical nonconvergent component with minimum at least $2^{71}$, maximize using its own labels. On escape use eventual synchronization. On a cycle use first entry and include the short singletons specified in §22.4. These definitions give positive passing mass through $M=4.375$ at $17/50$ and through $M=3.335$ at $3/8$. The height floor is a hypothesis. Transfer to a common late deadline after repeated laps, an upper bound on $M$ and the opposing estimate in the preprint's Problem 7.1 remain open. The arguments await independent review.
+
+Run the following in this directory with the standard Python library.
+
+```sh
+python3 -I -B dyadic.py
+python3 -B -m unittest -q test_dyadic
+python3 -B verify.py
+```
+
+The [exact replay](dyadic.py) checks 28,336 and 4,550 integer cases with minimum slack zero. The odd reciprocal upper bound rounds to 0.085823786817. The [tests](test_dyadic.py) compare short-word counts against direct enumeration and check first-entry labels on the ordinary cycle. At $t=20$ and fixed $X=630$, [verify.py](verify.py) checks the singleton $473=T(315)$. Its first cell contains $465,473,513$ with first synchronization times $15,0,19$ measured from the images. Dropping $513$ changes the favorable fraction from $1/3$ to $1/2$ and reverses both tests. The least peak is $63$ and the example fails survival.
+
+[The repeated comparison](https://research-crafter.com/p/collatz/map?step=N7575), [height and component bounds](https://research-crafter.com/p/collatz/map?step=N7581) and [the integer example](https://research-crafter.com/p/collatz/map?step=N7585) record the evidence. The argument uses [first-entry lists](https://research-crafter.com/p/collatz/docs/W3981), [the chain estimate](https://research-crafter.com/p/collatz/docs/W4513) and the reciprocal-sum method in [N2605](https://research-crafter.com/p/collatz/map?step=N2605) and [N2622](https://research-crafter.com/p/collatz/map?step=N2622). N2622 gives a stronger numerical path bound. This replay uses a smaller grid sufficient for a ratio below $1.03$.
+
+[The input control](dyadic.py) checks the odd inverse and the exchange of two even steps across one odd step. With Python 3.10 or newer, run it here with the repository's control harness. All 48 genuine stretches and the ordinary cycle pass. The shuffled, rearranged, synthetic, broken-link, rational, mirror and altered-rule samples have zero passes. These checks concern the local arithmetic alone.
+
+```sh
+python3 -I -B ../../tools/kill_test.py --test dyadic.py:integer_moves --samples 48
+python3 -I -B ../../tools/kill_test.py --test dyadic.py:integer_moves --on cycle
+```
+
 ## Contribute a result
 
 For the preprint, name the theorem or equation and provide a proof or a reproducible example. Specify $t,X,h,q$, the original label and parity denominators, whether the maximum and survival were checked, and any changes to the population. Give bounds on mass and support at the **same** cutoff. A counterexample to a proposed inference is welcome even when the main problem remains open. Add a focused test to [test_preprint.py](test_preprint.py) and keep proofs in [preprint.tex](preprint.tex) self-contained. Include the map link in the PR and rebuild with `make bundle`.

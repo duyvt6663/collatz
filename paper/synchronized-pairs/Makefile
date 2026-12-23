@@ -7,6 +7,8 @@ all: check preprint pdf
 check:
 	$(PYTHON) -I -B certify.py
 	$(PYTHON) -B -m unittest -q test_preprint
+	$(PYTHON) -I -B dyadic.py
+	$(PYTHON) -B -m unittest -q test_dyadic
 	$(PYTHON) -B verify.py
 	$(PYTHON) -B mergers.py
 	$(PYTHON) -B visits.py --check

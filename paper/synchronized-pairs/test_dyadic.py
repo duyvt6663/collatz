@@ -1,0 +1,118 @@
+"""Independent forward and inverse checks for the dyadic comparison."""
+from collections import defaultdict
+from fractions import Fraction as Q
+from itertools import product
+from unittest import TestCase
+
+import dyadic as dy
+from verify import advance, label
+
+
+def runs(x, steps):
+    gaps = [0]
+    for _ in range(steps):
+        if x % 2:
+            gaps.append(0)
+        else:
+            gaps[-1] += 1
+        x = advance(x)
+    return gaps
+
+
+def first_entry(x):
+    odds = 0
+    for h in range(1000):
+        if x <= 2:
+            return x, h, odds
+        odds += x % 2
+        x = advance(x)
+    raise AssertionError("example did not reach the ordinary cycle")
+
+
+def inverses(z, length, odds):
+    if length == 0:
+        if odds == 0:
+            yield z
+        return
+    if odds < length:
+        yield from inverses(2*z, length-1, odds)
+    if odds and z % 3 == 2:
+        yield from inverses((2*z-1)//3, length-1, odds-1)
+
+
+class DyadicTests(TestCase):
+    def test_frequency_endpoints(self):
+        for q in dy.ROWS:
+            previous = 0
+            for lost in range(1, 120):
+                size = dy.list_cost(q, lost)
+                self.assertGreater(size - lost, previous)
+                previous = size - lost
+                for k in (size-1, size):
+                    p = Q(lost, k)
+                    passed = p > q if q == dy.STRICT else p >= q
+                    self.assertEqual(passed, k < size)
+        self.assertEqual(dy.list_cost(dy.STRICT, 17), 50)
+        self.assertEqual(dy.list_cost(dy.WEAK, 3), 9)
+
+    def test_failed_cell_deficit(self):
+        # Classify actual forward words. Here the old denominator forces a
+        # positive deficit even after pooling all four words through Z_1.
+        images = {y: runs(y, 19) for y in range(1, 946)
+                  if label(y, 19) == (20, 9)}
+        four = {y for y, gaps in images.items() if max(gaps[:2]) < 2}
+        self.assertEqual(four, {465, 473, 507, 513})
+        singles = {y for y in four if y % 3 == 2 and y <= 473 and
+                   all(e < 2*3**i for i, e in enumerate(images[y][1:]))}
+        self.assertEqual(singles, {473})
+        cell = {y for y in images if runs(y, 3) == [0, 1, 0]}
+        self.assertEqual(cell, {465, 473, 513})
+        self.assertGreater(513, 473*dy.RHO)
+        for q in dy.ROWS:
+            self.assertLess(Q(1, len(cell)), q)
+            for z, deficit in [(945, 0), (int(473*dy.RHO), 1)]:
+                b = sum(y <= z and y % 3 != 2 for y in four)
+                capacity = max(i for i in range(b+1) if dy.list_cost(q, i)-i <= b)
+                self.assertEqual(max(0, len(singles)-capacity), deficit)
+
+    def test_cycle_boundary(self):
+        # First entry and a common late clock give different partitions.
+        self.assertEqual(label(4, 3), label(5, 3))
+        self.assertNotEqual(first_entry(4), first_entry(5))
+        forward, backward, groups = {}, {}, defaultdict(set)
+        for x in range(1, 4097):
+            key, image = first_entry(x), first_entry(advance(x))
+            self.assertEqual(forward.setdefault((x % 2, key), image), image)
+            self.assertEqual(backward.setdefault((x % 2, image), key), key)
+            groups[key].add(x)
+        for (entry, h, odds), starts in groups.items():
+            if h == 0:
+                self.assertEqual(starts, {entry})
+            elif h <= 18:
+                # 4 is the unique off-cycle predecessor of 2.
+                self.assertEqual(entry, 2)
+                expected = {x for x in inverses(4, h-1, odds) if x <= 4096}
+                self.assertEqual(starts, expected)
+        self.assertEqual(groups[2, 4, 0], {32})  # three evens to the parent
+        self.assertEqual(groups[2, 0, 0], {2})
+
+    def test_rounded_prefix_averages(self):
+        # Visit all short words directly with rational arithmetic and round
+        # by the grid spacing, independently of the continuation recurrence.
+        means = dy.prefix_means(7)
+        for m in range(1, 8):
+            count = 0
+            for suffix in product((0, 1), repeat=m-1):
+                for i in range(dy.BINS):
+                    v = 7 - i*dy.PRICE/dy.BINS
+                    for bit in (1,) + suffix:
+                        v = ((v+1)*(3 + Q(1, dy.FLOOR))/2 if bit else v/2)
+                        if v < 7:
+                            break
+                        spacing = Q(7, dy.WIDTH)
+                        while v >= 2*dy.WIDTH*spacing:
+                            spacing *= 2
+                        v = -(-v // spacing)*spacing
+                    else:
+                        count += 1
+            self.assertEqual(means[m], count*dy.PRICE/(dy.BINS*2**m))
