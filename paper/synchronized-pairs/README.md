@@ -4,7 +4,7 @@
 
 Duy Khanh Le (corresponding author, [duyvt6663@gmail.com](mailto:duyvt6663@gmail.com)), Khanh Linh Nguyen and Tu Phan Manh Nguyen.
 
-**Version 1.0, review candidate 2, 23 December 2026.** The proposed submission is the full framework with a proposed extension in Section 24. The mathematical arguments await independent review and author approval. No submission has been made. The sufficient conditions for convergence are proved as implications. The upper bounds needed to apply them at arbitrarily late times remain open.
+**Version 1.0, review candidate 2, 23 December 2026.** The proposed submission is the full framework with proposed extensions in Sections 24 and 25. The mathematical arguments await independent review and author approval. No submission has been made. The sufficient conditions for convergence are proved as implications. The upper bounds needed to apply them at arbitrarily late times remain open.
 
 ## Read and check the preprint
 
@@ -372,7 +372,7 @@ The [full paper](main.pdf), §24, gives a repeated comparison for the four-word 
 
 Here $K$ is the squared size of the image lists through $X$, summed and divided by $C$. At the same peak the supporting labels have at least the passing fraction in squared weight, and the fraction with both starts passing is at least its square.
 
-**Separate component result.** For a whole hypothetical nonconvergent component with minimum at least $2^{71}$, maximize using its own labels. On escape use eventual synchronization. On a cycle use first entry and include the short singletons specified in §24.4. The first comparison in §24.4 gives positive passing mass through $M=4.375$ at $17/50$ and through $M=3.335$ at $3/8$. Theorem 24.8 raises these thresholds to 5.22 and 4.08. Corollary 24.10 reaches **5.5 and 4.11** respectively. The height floor is a hypothesis. Transfer to a common late deadline after repeated laps, an upper bound on $M$ and the opposing estimate in Problem 23.5 remain open. The arguments await independent review.
+**Separate component result.** For a whole hypothetical nonconvergent component with minimum at least $2^{71}$, maximize using its own labels. On escape use eventual synchronization. On a cycle use first entry and include the short singletons specified in §24.4. The first comparison in §24.4 gives positive passing mass through $M=4.375$ at $17/50$ and through $M=3.335$ at $3/8$. Theorem 24.8 raises these thresholds to 5.22 and 4.08. Corollary 24.10 reaches **5.5 and 4.11** respectively. The height floor is a hypothesis. Transfer to a common late deadline after repeated laps, a uniform upper bound on $M$ and the opposing estimate needed for Problem 23.5 remain open. The arguments await independent review.
 
 [N7591](https://research-crafter.com/p/collatz/map?step=N7591) builds on [W4520](https://research-crafter.com/p/collatz/docs/W4520) and [W4511](https://research-crafter.com/p/collatz/docs/W4511). At a smaller cutoff, consider a label containing just one start, which is odd. Either no odd start maps into that label, a favorable singleton passes, or at least three members occur by 1.03 times the cutoff. In the last case the label has gained at least eight ordered pairs. The exact replay checks 2,870 and 4,324 more integer cases. The list $44,45$ at length three, endpoint 17 and one odd step shows why the one start must be odd. The favorable 44 violates the initial run limit.
 
@@ -396,6 +396,30 @@ The [exact replay](dyadic.py) checks 28,336 and 4,550 integer cases with minimum
 python3 -I -B ../../tools/kill_test.py --test dyadic.py:integer_moves --samples 48
 python3 -I -B ../../tools/kill_test.py --test dyadic.py:integer_moves --on cycle
 ```
+
+## Early drops and delayed meetings
+
+Section 25 in the [paper](main.pdf) estimates the one-parent mass at the same least cubic maximum. All pairs are ordered, including equal starts. Choose the original odd parents through $X$ of the singletons passing the strict $17/50$ or weak $3/8$ test. Keep the full image list through $Y=\lfloor(3X+1)/2\rfloor$ for every frequency. A label supplies a pass if at least one such parent belongs to it.
+
+| Result | What it controls |
+|---|---|
+| [Proposition 25.1](https://research-crafter.com/p/collatz/map?step=N7609) | First crossings before $n$ steps cost $O(n^{4/3}/\sqrt Q)$ outside arrivals when $W=Qn^{1/3}\le X$. Proposition 8.1 gives a quadratic time factor. For $X=2^{71}, n=64, Q=2^{28}$ and zero arrivals through $X$, the two formulas for either orientation give less than $0.0441$ and more than $0.2539$ respectively. These compare upper estimates. |
+| [Theorem 25.2](https://research-crafter.com/p/collatz/map?step=N7613) and [Corollary 25.3](https://research-crafter.com/p/collatz/map?step=N7614) | Count distinct supplying labels. With the floor $2^{71}$, both tests force passes avoiding the stated drops at every date through mean 1.95 at the stable common deadline, through 2 with $K\le0.8$, and through 2.4 on a component. At mean at most 2 on a component, more than $0.0022 C$ labels supply a pass meeting the bound with $L=4$. |
+| [Lemma 25.4](https://research-crafter.com/p/collatz/map?step=N7615) and [Theorem 25.5](https://research-crafter.com/p/collatz/map?step=N7617) | A parity count in each interval controls the original squared measure. The upper bound on $m$ uses the number of different labels at the earlier date among the selected starts. If a fixed positive fraction of all pairs have met by $n$ after paying for arrivals, $M\ll n^{2.590578\ldots}/(1+\log n)^{4.090578\ldots}$. |
+| [Theorem 25.7](https://research-crafter.com/p/collatz/map?step=N7620) | On one component, $M\ll X^{0.923839\ldots}/(1+\log X)^{2.994372\ldots}$ using escape or first entry. The proof uses the actual cubic maximum also above $X$. |
+| [Proposition 25.8](https://research-crafter.com/p/collatz/map?step=N7622) | In the late common population with $M\le4$ and $K\le0.8$, zero strict passing mass requires $D(n_0)+D(n_1)>0.00046154 C$. Count both orientations of still-separated pairs in the original image lists at each date. The same pair can contribute twice. |
+| [Theorem 25.9](https://research-crafter.com/p/collatz/map?step=N7625) | On the component, at mean at most 2 and $L=8$ the selected image groups have total squared quota above $0.000155 C$. At mean at most 2.05 and $L=16$ it exceeds $0.0000049 C$. Both results use the original selection, final quota threshold $17/50$ and the diagonal. |
+
+The all-time estimate uses $w_b=2^k(k+1)(k+2)$ for $k=\lfloor\log_2 b\rfloor$ and $b=J_i(x)$. The required inequality is $T^i x>x/(L(w_b c_i)^{1/3})$. Use $c_i=1$ at the stable common deadline or on escape and $c_i=i+1$ for first-entry labels continued past entry. A late label may include several first-entry labels. The bound on their mean at the component peak does not transfer automatically. The result leaves [the late pair count](https://research-crafter.com/p/collatz/map?step=N7597) and an opposing estimate small enough for convergence open. The count comparison and the selected quota calculation use the component partition of [W4536 §4](https://research-crafter.com/p/collatz/docs/W4536) and the preprint reviewer’s suggestion in project note 22703. The statements await independent review.
+
+The parity argument extends the individual-count calculation of [W3638](https://research-crafter.com/p/collatz/docs/W3638) and [W3629](https://research-crafter.com/p/collatz/docs/W3629) by grouping dates before taking norms. Related estimates for full inverse groups appear in [W4007](https://research-crafter.com/p/collatz/docs/W4007) and [W4105](https://research-crafter.com/p/collatz/docs/W4105). The two-date calculation uses the original rectangles of [W4536](https://research-crafter.com/p/collatz/docs/W4536). The [collision examples](https://research-crafter.com/p/collatz/map?step=N7607) test multiplicity at one clock and reuse across clocks. In the first, four passing starts reach the same integer at date 77. In the second, four different labels through a common deadline of 56 share a landing at dates 56, 53, 47 and 55. Both examples are at fixed cutoffs, with no assertion of maximality or permanence.
+
+```sh
+python3 -I -B crossings.py
+python3 -B -m unittest -q test_crossings
+```
+
+The [exact replay](crossings.py) checks the crossing constants, exponents and five lower bounds for the number of supplying labels divided by $C$, and two quota bounds. The [tests](test_crossings.py) reconstruct both full integer lists and the fixed example at $473$, check actual peaks at times 14 and 20, compare the retained words with complete residue systems and recompute the component quota groups on the ordinary cycle. For the local arithmetic control use the repository harness with `--test crossings.py:affine_control` on both `--samples 48` and `--on cycle`. This control checks the integer affine relation only.
 
 ## Contribute a result
 
