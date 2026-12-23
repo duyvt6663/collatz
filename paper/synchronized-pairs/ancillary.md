@@ -8,6 +8,7 @@ python3 -B mergers.py
 python3 -B visits.py --check
 python3 -I -B certify.py
 python3 -B framework.py
+python3 -I -B dyadic.py
 python3 -B -m unittest discover -q
 ```
 
@@ -20,6 +21,7 @@ python3 -B -m unittest discover -q
 | 17–18 | `trits.py` and `test_trits.py` check deletions, inverse paths and signed comparisons. |
 | 19–22 | `gaps.py` implements the twelve-word test. `certify.py` checks the cutoff and singleton estimates, including both thresholds and finite arrivals. |
 | 23 | `framework.py` computes the joint comparison, the contribution of distinct ordered pairs and the missing label squares. `test_framework.py` checks the calculations against direct enumeration. |
+| 24 | `dyadic.py` checks the integer inequalities, path bounds and repeated comparisons. `test_dyadic.py` checks parity counts and the first-entry convention. |
 
 The following examples print the individual lists.
 

@@ -1,14 +1,15 @@
 .PHONY: all check pdf preprint bundle short-bundle
 PYTHON ?= python3
 TEX = pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=.build
-ANCILLARY = certify.py framework.py gaps.py mergers.py pairs.py saving.py transfer.py trits.py verify.py visits.py \
-	test_framework.py test_gaps.py test_preprint.py test_saving.py test_transfer.py test_trits.py
+ANCILLARY = certify.py dyadic.py framework.py gaps.py mergers.py pairs.py saving.py transfer.py trits.py verify.py visits.py \
+	test_dyadic.py test_framework.py test_gaps.py test_preprint.py test_saving.py test_transfer.py test_trits.py
 WARN = Overfull|undefined references|undefined citations|multiply defined|Rerun to get|LaTeX Warning|Package .* Warning
 
 all: check preprint pdf
 
 check:
 	$(PYTHON) -I -B certify.py
+	$(PYTHON) -I -B dyadic.py
 	$(PYTHON) -B framework.py
 	$(PYTHON) -B verify.py
 	$(PYTHON) -B mergers.py
