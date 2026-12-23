@@ -192,8 +192,11 @@ unchanged. Theorem~\ref{suffix} separates the effects of endpoint
 counts and a moving cutoff. Section~\ref{dyadic} keeps the original
 test while iterating the comparison at smaller cutoffs. It also
 gives separate bounds in a hypothetical nonconvergent component.
-Section~\ref{audit} collects limitations
-and instructions for checking the finite computations.
+Section~\ref{crossings} bounds the cost of early drops and relates
+the mean label size to the time by which a positive fraction of
+pairs have met, accounting for arrivals. Section~\ref{audit}
+collects limitations and instructions for checking the finite
+computations.
 
 Corollary~\ref{suff} establishes the implication from
 $R\le0.0009\,C$ at arbitrarily large deadlines to the Collatz
@@ -6100,10 +6103,938 @@ short prefixes by direct enumeration, verify first entry on the
 ordinary cycle by forward and inverse calculations and compare
 \eqref{dyomit} against complete inverse lists at successive cutoffs.
 
-The estimates are necessary lower bounds. They give no upper bound
-on the mean in a hypothetical permanent component, and the existence
-of a passing singleton is compatible with such a component. No
-opposing bound for these same ordered pairs has been established.
+These lower bounds allow a hypothetical permanent component to
+contain passing singletons. To exclude it one still needs an upper
+estimate small enough on the same population.
+
+\section{An upper bound using the first part of a trajectory}\label{crossings}
+
+We work at the maximum \eqref{peak}, or at the separate component
+maximum of Theorem~\ref{dycomponent}. Keep the original labels,
+$u_\lambda=n_X(\lambda)$, $N$, $C$ and $M$ of that maximum. For any
+choice of marked starts through $X$ let $g_\lambda$ count those
+chosen and write
+\[
+ m=C^{-1}\sum_\lambda u_\lambda g_\lambda,\qquad
+ p=C^{-1}\sum_{\lambda:\,g_\lambda>0}u_\lambda^2.
+\]
+The choice may use the entire future. In particular one can choose
+the odd parents of the images passing either test in
+Section~\ref{dyadic}, with all its original denominators.
+Our upper estimate in Theorem~\ref{crossmass} depends on how many
+different early labels are present within one original label.
+We also bound the number of labels that can supply a start with a
+large drop, including when its date is unrestricted.
+
+At a finite deadline let $E_n(V)$ count the ordered pairs through
+$V$ whose common marked label at $t$ enters $\{1,2\}$ within the
+next $n$ steps, including equal starts. Thus $E_n(Z)$ is $E_n$ of
+Section~\ref{screen}. Use zero for the component population. All
+counts below refer to actual integers.
+
+\subsection{Charging the correction up to its first crossing}
+
+Write $q_i=Q_i(x)=2^i/3^{J_i(x)}$ and $A_i=q_iT^ix-x$ as in
+\eqref{corr}. At an odd input the correction increases by $q_i/3$
+and $q_{i+1}=2q_i/3$. At an even input the correction stays fixed
+and $q_{i+1}=2q_i$. Consequently
+\begin{equation}\label{crosssum}
+ \sum_{j<i}q_j=4A_i+q_i-1.
+\end{equation}
+
+\begin{prop}\label{crossprice}
+Choose starts through $V$ and set aside the whole labels in $E_n(V)$,
+where $n\ge1$. Suppose every interval $(a-W,a]$ contains at most $H$
+of the chosen starts, with $W>1/4$. Let $l$ count by original label
+the remaining chosen starts that reach $A_i\ge W$ or $q_i\ge Q$
+by time $n$, for $Q>1$. Then
+\begin{equation}\label{crossnorm}
+ \frac{\|l\|_2}{\sqrt C}\le
+ H\left(\frac{V+W}{X}\right)^{3/2}
+ \left[nQ^{-3/2}+3.271\left(\frac n{4W-1}\right)^{3/2}\right].
+\end{equation}
+For the correction alone omit the first term in brackets.
+\end{prop}
+
+\begin{proof}
+Fix $i\le n$ and $b=J_i(x)$, hence $q=2^i/3^b$. Among starts with
+$A_i<W$, each $y=T^i x$ has at most $H$ preimages since
+$qy-W<x\le qy$. Also $y\le(V+W)/q$. At a finite deadline the
+destination is marked and its label is determined by the original
+label $(z,j)$, namely $(T^i z,j+J_i(z)-b)$, even if $i>t$.
+On escape continue to a common later meeting and subtract the
+first $b$ odd steps. At or before first entry on a cycle subtract
+$i,b$ from the entry clocks. After entry the vertex and elapsed
+time determine $y$ itself.
+
+Thus each source label goes to just one destination label.
+Combining nonnegative counts at a destination can only increase
+the sum of squares. By \eqref{every} the norm of the source counts
+divided by $\sqrt C$ is at most
+$H((V+W)/X)^{3/2}q^{-3/2}$.
+At a first crossing of $Q$ before the correction reaches $W$ we
+have $Q\le q_i<2Q$. This fixes at most one $b$ per date, giving the
+first term by the triangle inequality.
+
+For a first correction crossing at $h\le n$ put $r=(4W-1)/(3n)$.
+By \eqref{crosssum},
+\[
+ \sum_{i<h}(q_i-r)_+\ge4W-1-nr .
+\]
+Every one of these dates has $A_i<W$. Sum the count vectors with
+the indicated weights and use the triangle inequality. At a given
+date the ratios $q$ are spaced by factors of three, so
+\[
+ \sum_{q>r}(q-r)q^{-3/2}\le B/\sqrt r,\quad
+ B=\max_{a\ge1}\left(
+ \frac{a^{-1/2}}{1-3^{-1/2}}-\frac{a^{-3/2}}{1-3^{-3/2}}\right).
+\]
+Indeed start the geometric series at the smallest $q>r$ divided by
+$r$ and extend upwards. The maximum occurs at
+$a=3(1-3^{-1/2})/(1-3^{-3/2})$. Dividing $nB/\sqrt r$ by
+$4W-1-nr$ gives the second term since $3\sqrt3 B/2<3.271$.
+\end{proof}
+
+One can use $H=\lceil W\rceil$, or $\lceil W/2\rceil$ on odd starts.
+For $V=X$ the right side of \eqref{crossnorm} times $\sqrt p$ bounds
+the loss in $m$ outside the arrival labels by Cauchy's inequality.
+For both orientations through $V$, multiply the right side by
+$2(V/X)^{3/2}$ and add $E_n(V)/C$. With $V=O(X)$ and
+$W=Q n^{1/3}\le X$, the crossing cost outside arrivals is
+$O(n^{4/3}/\sqrt Q)$, improving the $O(n^2/\sqrt Q)$ estimate of
+Proposition~\ref{erase}. For example take $V=X=2^{71}$,
+$n=64$, $Q=2^{28}$ and $W=2^{30}$. With zero arrivals, the two
+bounds for touching either member are below $0.0441$ here and
+above $0.2539$ in \eqref{erasure}. This compares the formulas only.
+
+\subsection{The number of labels supplying a large drop}
+
+For a late common deadline in this subsection assume that all
+marked starts through $X$ are permanent and that eventual
+synchronization among them already implies equality of their labels
+at $t$. These properties hold at sufficiently late deadlines if
+there is a permanent exception. Indeed one such exception bounds
+$X$ by \eqref{peak}, and on a fixed finite interval membership and
+all equalities stabilize. Assume also the height floor $2^{71}$ on
+permanent exceptions. For the component use the hypotheses of
+Theorem~\ref{dycomponent}. Put $\rho=1.028$ as in
+Corollary~\ref{dytriple}. For $b\ge1$ define
+\[
+ w_b=2^k(k+1)(k+2),\qquad k=\fl{\log_2 b}.
+\]
+These weights are nondecreasing and $\sum_{b\ge1}1/w_b=1$ by
+summing over $k$.
+
+\begin{thm}\label{crosslabels}
+Let $L>1$ and $U\le X$. Use $c_i=1$ at the late common deadline
+or on escape. With first-entry labels use $c_i=i+1$, or use $c_i=1$
+if testing only up to and including first entry.
+The number of original labels containing any chosen odd $x\le U$
+with
+\begin{equation}\label{crossfall}
+ T^i x\le\frac{x}{L(w_b c_i)^{1/3}},
+ \qquad b=J_i(x),\quad i\ge1,
+\end{equation}
+is at most $C(\rho U/(LX))^3$. The same bound holds for the larger
+set obtained by asking for $q_i\ge L(w_b c_i)^{1/3}$ at any date
+with distinct inputs before it.
+\end{thm}
+
+\begin{proof}
+Before the first hit of \eqref{crossfall} the inputs are distinct.
+A repetition would allow the intervening segment to be erased and
+the same value reached earlier with a weakly smaller denominator.
+Also $q_iT^ix\ge x$. It suffices to count the first multiplier
+crossing on such a simple segment. It ends with an even input since
+an odd step decreases $q_i$. Its odd count $b\ge1$ therefore fixes
+the date. It is the least $i$ such that
+\[
+ 8^i/c_i\ge 27^b L^3 w_b ,
+\]
+by strict increase of the left side and failure at $i-1$.
+
+By Lemma~\ref{dypath} with the refined constant, the destination
+$y=T^i x$ is at most $\rho U/q_i$. Every occupied destination
+label contributes at least one square. At fixed $i,b$, a destination
+label determines the original one on escape and up to entry. At the
+late common deadline two such sources agree at $t+i$ and therefore
+at $t$. For first-entry labels a destination on the cycle specifies
+a vertex. Each of the $i+1$ possible entry times determines one
+entry vertex by going backwards on the cycle and fixes the odd count
+at entry by subtracting the known suffix. A destination off the cycle
+still determines one source label. Thus at each $b$ we pay at most
+\[
+ c_i C(\rho U/q_i)\le C(\rho U/(LX))^3/w_b .
+\]
+Sum over $b$. A landing may be used at several dates.
+\end{proof}
+
+The factor after entry matters. For the ordinary cycle, $13$ and
+$17$ have first-entry triples $(2,6,2)$ and $(2,8,3)$, yet both
+have label $(2,3)$ at time eight. This example concerns the label
+map alone.
+
+There is also a finite version for $i\le n$. Set aside the labels
+in $E_n(X)$ and assume the same product bound on the relevant simple
+segments of the survivors. Use $c_i=1$. Let $\Delta$ be the increase
+in the sum of squares on these survivors from time $t$ to $t+n$.
+Add $E_n(X)+\Delta/2$ to the bound on the number of original labels.
+Indeed at fixed $i,b$ the destination label at $t$ determines the
+source label at $t+n$. Merging $k$ original labels adds at least
+$2(k-1)$ squares. This pays the difference in label counts once
+across all dates.
+
+For any set of at most $\eta C$ labels, let $p'$ be its fraction
+of squared weight. The number of starts there divided by $C$ is
+at most $\sqrt{\eta p'}$, and elsewhere the squares dominate the
+counts. Consequently
+\begin{equation}\label{crosssupport}
+ p'\le\min\left\{1,\left(
+ \frac{\sqrt\eta+\sqrt{\eta+4(1-1/M)}}2\right)^2\right\}.
+\end{equation}
+This also bounds the contribution of these labels to $m$.
+
+\subsection{Forcing a pass that avoids every large drop}
+
+Call a label supplying if at least one of its odd starts passes the
+specified test in Section~\ref{dyadic}. Here we count such labels
+once each. A lower bound on their squared weight alone would allow
+many of the passes to occur in a few large labels.
+
+\begin{cor}\label{crossforce}
+In the settings of Theorem~\ref{crosslabels}, take either original
+test. For the common deadline also assume the finite hypotheses of
+Section~\ref{dyadic}. Let $S$ count the labels supplying a pass $x$
+with
+\[
+ T^i x>\frac{x}{L(w_{J_i(x)}c_i)^{1/3}}\qquad (i\ge1),
+\]
+where $c_i=i+1$ for first-entry labels and $c_i=1$ otherwise.
+The last column is a strict lower bound, also valid if we require
+$q_i<L(w_{J_i(x)}c_i)^{1/3}$ whenever the preceding inputs are
+distinct.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Population & $M$ at most & $K$ at most & $L$ & $S/C$\\
+\midrule
+Late common deadline & $1.95$ & $1$   & 20 & $0.00014$\\
+Late common deadline & $2$    & $0.8$ & 12 & $0.00028$\\
+Component            & $2$    & $1$   &  4 & $0.0022$\\
+Component            & $2.25$ & $1$   &  8 & $0.00091$\\
+Component            & $2.4$  & $1$   & 27 & $0.000006$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each counted label contributes at least one ordered pair, so the
+bounds hold also for the one-parent mass and the squared support of
+these passes.
+\end{cor}
+
+\begin{proof}
+Let $B_i^+$ count supplying labels with a pass through $X_i$,
+always using the full frequency test at $Y$. Count $S$ with the
+stronger multiplier requirement. By Theorem~\ref{crosslabels},
+\begin{equation}\label{crosssupply}
+ B_i^+/C\le S/C+8^{-i}(\rho/L)^3.
+\end{equation}
+
+\paragraph{At a common deadline.}
+Use Lemma~\ref{dycharge} at $i=0$, so $h_0=g_0=g$ because $P_0=0$.
+Write $k=e+r+j+l+g$. We claim
+\[
+ 0.8 k^2+8.2 k \le 10.6 e^2 +5r^2+8j^2+d^2+148\1_{\{g>0\}}.
+\]
+For $g>0$ minimize $10.6e^2+(k-e)^2$ at fixed $k$ and complete
+the square in $k$. The additional cost is at most $48749/330<148$.
+For $g=0$ put $v=r+j+l$. By expansion using
+$L_q(l)^2\ge9l+2l(l-1)$ for both tests, the three terms after the
+even cost give at least $9v+2v(v-1)$. The slack is at least
+\[
+ 9.8e^2-8.2e+1.2v(v-1)-1.6ev .
+\]
+For $e=0,1$ this is nonnegative at integer $v\ge0$. For $e\ge2$
+minimize in $v$ to subtract $(1.2+1.6e)^2/4.8$ from
+$9.8e^2-8.2e$, again leaving a nonnegative quantity.
+
+Summing as in Theorem~\ref{dycompare} gives, even before
+stabilization and without a height floor,
+\[
+ 148 B_0^+/C \ge 0.8+8.2/M+1-K-
+ \left[10.6/8+z_0^3+v_0^3(5/64+8w^2)\right].
+\]
+The bracket is below $4.9642$. Apply \eqref{crosssupply} at the
+late common deadline.
+
+\paragraph{On a component.}
+Use the notation of Theorem~\ref{dyunit}, with $\rho=1.028$ and
+$k=e+r+l+g$. In Lemma~\ref{dyone} one may replace
+$\sum_\lambda g_{i,\lambda}$ by $B_i^+$ because distinct targets
+charge distinct source labels. Take $A=a+1/8$, $b=10-a$, and use
+the first row below for $M\le2.25$, the second for $M\le2.4$.
+\[
+ \begin{array}{c|ccc|c}
+ a & \tau & D & J & \text{cost ceiling}\\ \hline
+ 0 & 88/81 &25&2&4.427943\\
+ 3/10 &23/20&64&3&4.460335
+ \end{array}
+\]
+We use
+\begin{align*}
+ ak^2+bk\le{}&\tau(Ae^2+be)+5r^2+(2r+L_q(l)+g)^2\\
+             &+\1_{\{k=1,\ e=0\}}+D\1_{\{g>0\}}.
+\end{align*}
+For $g>0$ replace the square by $(k-e)^2$. Completing squares
+first in $k$ and then in $e$ costs at most
+\[
+ \frac{b^2}{4(1-a)}
+ +\frac{b^2(1/(1-a)-\tau)_+^2}{4(\tau A-a/(1-a))}.
+\]
+The denominators are positive and the values are $25$ and
+$2154661/33700$, respectively.
+
+For $g=0$ set $v=r+l$. At $v=0$ the even cost suffices. At $v=1$
+the two squares involving $r,l$ give at least nine. The indicator
+pays one at $e=0$ and $\tau(A+b)\ge11+2a$ suffices at $e=1$,
+with the slack increasing thereafter. For $v\ge2$ the same two
+squares give at least $9v+2v(v-1)$ as above. This suffices at
+$a=0$. For $a=3/10$ the slack is at least
+\[
+ (\tau A-a)e^2+((\tau-1)b-2av)e+1.7v^2-2.7v .
+\]
+At $v=2$ both coefficients of $e$ and $e^2$ are positive. For
+$v\ge3$, dropping the positive linear term $(\tau-1)be$ and
+minimizing in $e$ costs at most $a^2 v^2/(\tau A-a)<0.48v^2$.
+
+Now sum using \eqref{dyomit} and the norm comparisons from
+Theorem~\ref{dyunit}, with $f=5,c=1/8$. This gives
+\[
+ (D+1)\sum_{i=0}^J\tau^i B_i^+/C
+ \ge A+b/M-\sum_{i=0}^J(\tau/8)^i d_i^*-(A+b)(\tau/8)^{J+1}.
+\]
+The last two costs together are below the stated ceiling in each
+row. Substitute \eqref{crosssupply} and divide by
+$(D+1)\sum_{i=0}^J\tau^i$.
+\end{proof}
+
+\subsection{A parity test for all intervals of a given length}
+
+To bound the contribution of starts left after removals, we need
+an interval capacity $H$ in Proposition~\ref{crossprice}. The next
+test uses only the first $\ell$ parities. The date of the largest
+multiplier will determine its threshold. In this subsection alone
+put $p_*=\log_3 2$ and use
+\[
+ \sigma=-p_*\log_2 p_*-(1-p_*)\log_2(1-p_*),
+ \qquad \kappa=\log_3(p_* /(1-p_*)).
+\]
+The inequalities $0.63<p_*<0.631$ imply $1/4<\kappa<1/2$.
+
+\begin{lem}\label{crossfilter}
+Let $1\le\ell\le\lceil\log_2 X\rceil$ and let $D\ge2$ be an
+integer. There is a test of words of length $\ell$ with the
+following bounds.
+\begin{enumerate}
+\item Among marked starts through $X$ outside the labels in
+$E_\ell(X)$, the vector of discarded counts on the original
+labels has norm at most $23\cdot2^{-D/2}\sqrt C$.
+\item The number $R_{\ell,D}$ of retained words satisfies
+\begin{equation}\label{crosswords}
+ R_{\ell,D}\ll (1+D)2^{\kappa D}
+                   2^{\sigma\ell}(1+\ell)^{-3/2}.
+\end{equation}
+In particular at most $R_{\ell,D}$ retained starts occur in any
+interval of $2^\ell$ consecutive integers.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Write $B_j=\log_2 q_j$, and let $i$ maximize $B_j$ for
+$0\le j\le\ell$. The maximum is unique since no positive power of
+two is a power of three. Put
+\[
+ a=B_i,\quad d=\fl a,\quad r=\ell-i,\quad
+ g=\fl{\log_2(1+\min(i,r))},\qquad
+ D_g=D+g+4\lceil\log_2(g+1)\rceil .
+\]
+For $0\le u\le r$ set
+\[
+ h_u=2^{-\fl{(a-B_{i+u})/8}},\quad L_u=1+\sum_{j<u}h_j,\quad
+ \theta=\frac{h_r}{L_r(L_r+h_r)},\quad
+ \omega=\frac{\theta}{(1+2^{-d}A_i)^2}.
+\]
+Discard the word if
+\begin{equation}\label{crossrule}
+ d\ge D_g,\qquad 4\cdot 2^{\fl{(d-D_g)/4}}\omega\ge1 .
+\end{equation}
+The correction in this rule is a function of the parity word by
+its additive recurrence.
+
+\paragraph{Discarded starts.}
+Fix $g,d$ with $d\ge D_g$, put $s=\fl{(d-D_g)/4}$, and fix a
+date $i$ in this group. At this date $d$ determines $J_i$ since
+$\log_2 3>1$. The last step before $i$ is even, as $i$ is a
+positive maximum. Hence $A_i\le(2^{i-1}-1)/3\le X/3$ and the
+destination $y=T^i x$ is at most $V=(4/3)X 2^{-d}$.
+
+For fixed $y$ the quantities $a-B_{i+u}$ come from its own path,
+independently of the start. In particular for each available length
+$r$, $\theta=1/L_r-1/L_{r+1}$, defining $L_{r+1}=L_r+h_r$.
+Over distinct lengths these weights sum to at most one. At fixed
+$i,y$, the corrections $A_i=q_i y-x$ are spaced by at least one.
+If $N_{iy}$ counts discarded starts with the specified maximum,
+\eqref{crossrule} gives
+\[
+ N_{iy}\le 2^d(2^{1+s/2}\sqrt\theta-1+2^{-d})_+
+            \le (4/3)2^{d+s}\theta .
+\]
+Use $(v-b)_+\le v^2/(4b)$ for $b>0$ and $1-2^{-d}\ge3/4$.
+Thus $\sum_iN_{iy}\le(4/3)2^{d+s}$.
+
+Let $v_i$ count these discarded starts by original label. Project
+to destination labels $\mu$ separately for each $i$ as in
+Proposition~\ref{crossprice}. Summing squares and then combining
+nonnegative counts at a destination gives
+\[
+ \sum_i\|v_i\|_2^2
+ \le\sum_\mu\left(\sum_{y\le V:\,\mu(y)=\mu}\sum_iN_{iy}\right)^2
+ \le (4/3)^2 2^{2(d+s)}C(V) .
+\]
+Here $\mu(y)$ denotes the destination label at the original
+deadline or in the original component. To bound the norm of
+$\sum_i v_i$, apply Cauchy's inequality over at most $2^{g+1}$
+dates. This factor allows the same source label to occur at
+different dates. Apply \eqref{every} and sum norms over $d,g$.
+The coefficient of $2^{-D/2}\sqrt C$ is at most
+\begin{align*}
+ &\sqrt2(4/3)^{5/2}
+ \left(\sum_{j\ge0} 2^{-j/2+\fl{j/4}}\right)
+ \left(\sum_{g\ge0}2^{-2\lceil\log_2(g+1)\rceil}\right)\\
+ &\hspace{15mm}=\sqrt2(4/3)^{5/2}
+        \left(2\sum_{j=0}^3 2^{-j/2}\right)(3/2)<23 .
+\end{align*}
+
+\paragraph{A walk estimate for counting words.}
+Give independent bits probability $p_*$ of being odd. This is a
+measure on words only. Then $B$ has centered increments of absolute
+value at most one. For the walk with either sign of these increments
+starting at $x\ge0$, the probability of staying nonnegative and
+ending in $[y,y+1)$ at step $n$ is
+\begin{equation}\label{crosswalk}
+ \ll (1+x)(1+y)v_n,\qquad v_n=(1+n)^{-3/2},\qquad y\ge0 .
+\end{equation}
+To see this, first bound survival by $O((1+x)/\sqrt n)$ for $n\ge1$.
+For $x\le\sqrt n$ stop at exit from $[0,\sqrt n]$ or at $n$.
+The expected stopped position is $x$, so the chance of upper exit
+is at most $(1+x)/\sqrt n$. The position lies between $-1$ and
+$\sqrt n+1$, so its second moment is $O((1+x)\sqrt n)$ by bounding
+the positive part using its first moment. The centered square
+identity bounds the expected stopping time by the same order,
+since the variance per step is positive. Both stopped identities
+follow by summing the conditional increments up to this bounded
+time. Markov's inequality handles reaching time $n$ without exit.
+For $x>\sqrt n$ the bound is immediate.
+
+Split the walk into thirds of lengths differing by at most one.
+Require survival on the first third and on the reversed last third
+with opposite increments started at $y+1$. Given these two parts
+the middle third must end in a unit interval, at probability
+$O(n^{-1/2})$ by the binomial maximum bound from Stirling's formula
+and spacing $\log_2 3>1$. This proves \eqref{crosswalk}, absorbing
+small $n$ into the constant.
+
+For such a walk $U$ started at zero, the expectation of
+$(\sum_{j=0}^n 2^{-U_j/8})^4$ restricted to the event in
+\eqref{crosswalk} is still $O((1+y)v_n)$. Expand the fourth power
+into ordered visits allowing repetitions and apply \eqref{crosswalk}
+between visits. Each internal height bin $[h,h+1)$ costs at most a
+constant times $(1+h)^2 2^{-h/8}$, summable over $h\ge0$. The time
+sums use $\sum_{j=0}^n v_j v_{n-j}\ll v_n$ by splitting at $n/2$.
+
+\paragraph{Retained words.}
+Fix $i,d$ and $j=\fl{a-B_\ell}$. The two walks $a-B_{i-u}$ and
+$a-B_{i+u}$ on either side of the maximum stay nonnegative, end in
+bins $d,j$, and use disjoint increments. The left occupation sum
+bounds $2^{-d}A_i$ up to an absolute factor by \eqref{corr}. The
+right one bounds $L_r+h_r$ up to a constant. Also
+$h_r^{-2}\le2^{(j+1)/4}$. Each word has reciprocal probability
+$2^{\sigma\ell+\kappa B_\ell}$. Applying the fourth moment bound to
+the two walks gives, for all words in this group,
+\[
+ \sum\omega^{-2}
+ \ll 2^{\sigma\ell+\kappa(d-j)+j/4}(1+d)(1+j)v_i v_r .
+\]
+For retained words with $d\ge D_g$ we have
+$1\le 2^{-(d-D_g)/2}\omega^{-2}$ by \eqref{crossrule}. For smaller
+$d$ use $1\le\omega^{-2}$. The sums in $j$ and $d$ converge after
+factoring out $2^{\sigma\ell}(1+D_g)2^{\kappa D_g}v_i v_r$ since
+$1/4<\kappa<1/2$. In group $g$ the sum of $v_i v_r$ costs
+$O(2^{-g/2}v_\ell)$. After removing the right side of
+\eqref{crosswords}, the remaining series is bounded by a constant
+times
+\[
+ \sum_{g\ge0}(1+g)^{1+4\kappa}2^{(\kappa-1/2)g}<\infty.
+\]
+Finally the first $\ell$ parities determine the start modulo
+$2^\ell$ by \eqref{word}, proving the interval claim.
+\end{proof}
+
+\subsection{Upper estimates on the original ordered pairs}
+
+For each original label $\lambda$ let $s_\lambda$ count the
+different labels $\lambda_n(x)$ among its chosen starts, where
+$n\ge1$. Let $P_n^*$ be the fraction of all original ordered pairs
+through $X$ that also agree at time $n$, including equal starts.
+The next bound keeps the full choice of either singleton test,
+even though it uses only the first part of the trajectory to
+estimate its contribution.
+
+\begin{thm}\label{crossmass}
+Use $1\le\ell\le\min(n,\lceil\log_2 X\rceil)$, $W=2^\ell$,
+$D\ge2$ integral, $R=R_{\ell,D}$ and $e=E_n(X)/C$. Put
+\[
+ \delta=23\cdot 2^{-D/2}+
+ \1_{\{W<X\}}\,3.271 R
+ \left(\frac{X+W}X\right)^{3/2}
+ \left(\frac n{4W-1}\right)^{3/2}.
+\]
+Then
+\begin{align}
+ m &\le e+\delta\sqrt p+
+       \frac1C\sum_\lambda u_\lambda\min(u_\lambda,R s_\lambda),
+       \label{crossupper}\\
+ P_n^* &\le e+\delta\sqrt{P_n^*}+R/M. \label{crosspairs}
+\end{align}
+For any fixed $\epsilon>0$ the assumption $P_n^*\ge e+\epsilon$
+implies
+\begin{equation}\label{crossmean}
+ M\ll_\epsilon \frac{n^\alpha}{(1+\log n)^{\alpha+3/2}},
+ \qquad
+ \alpha=\frac{3\sigma}{3-2\sigma}=2.590578\ldots .
+\end{equation}
+In particular this holds at $n=t\ge1$ when all marked starts through
+$X$ survive to $2t$, or at any positive common synchronization
+horizon for the labels through $X$ on a component.
+\end{thm}
+
+\begin{proof}
+Set aside the labels in $E_n(X)$ and apply Lemma~\ref{crossfilter}
+to all remaining starts through $X$. If $W<X$, also remove the
+remaining starts with $A_n\ge W$. Use the correction part of
+Proposition~\ref{crossprice} with $H=R$, since every interval
+$(a-W,a]$ contains at most $R$ starts that survived the parity
+test. Thus outside arrivals the removed vector on the original
+labels has norm at most $\delta\sqrt C$.
+
+Each remaining class with specified $T^n x$ and $J_n(x)$ has at
+most $R$ members. For $W<X$ they lie in the single interval
+$(q_n T^n x-W,q_n T^n x]$. For $W\ge X$ the original interval
+itself suffices. On labels with a chosen start the original vector
+has norm $\sqrt{pC}$. Apply Cauchy's inequality to the removals
+and count at most $\min(u_\lambda,R s_\lambda)$ remaining chosen
+starts per label to prove \eqref{crossupper}.
+
+Subdivide each original label by the label at $n$. This can only
+decrease the norm of the removed vector, while the full vector
+now has norm $\sqrt{P_n^* C}$. In each cell of original size $k$
+at most $kR$ ordered pairs have a retained second member. Sum the
+bounds, using $NR/C=R/M$, to prove \eqref{crosspairs}.
+
+To obtain \eqref{crossmean} choose $D$ large enough to make the
+first cost at most $\epsilon/4$. For large $n$ round $W$ up to a
+power of two from
+\[
+ \min\left\{X,\ B_\epsilon
+       \left(\frac{n}{1+\log n}\right)^{3/(3-2\sigma)}\right\}.
+\]
+Then $\ell\le n$. When $W<X$, \eqref{crosswords} bounds the second
+cost by $O_D(n^{3/2} W^{\sigma-3/2}(1+\log W)^{-3/2})$, at most
+$\epsilon/4$ for a sufficiently large constant $B_\epsilon$.
+In both cases \eqref{crosswords} gives
+$R\ll_\epsilon n^\alpha(1+\log n)^{-\alpha-3/2}$ by eventual
+monotonicity of the bound in $W$. Now $R/M\ge\epsilon/2$ by
+\eqref{crosspairs}. For bounded $n$ use $P_n^*\le 2^n/M$ since
+a word and endpoint specify at most one start.
+\end{proof}
+
+With $m\ge e+\epsilon$ the same proof bounds $M$ divided by
+$N^{-1}\sum_\lambda u_\lambda s_\lambda$ by the right side of
+\eqref{crossmean}. A large number of early classes can therefore
+make \eqref{crossupper} ineffective. These estimates give no
+upper bound on the synchronization horizon of a hypothetical
+permanent component. The all-time lower bounds in
+Corollary~\ref{crossforce} are compatible with a path that keeps
+growing.
+
+\subsection{An estimate independent of the meeting date}
+
+Write $L(V)=1+\log V$ for $V\ge1$. We first estimate the
+reciprocal sum on a path using the same rule as in
+Lemma~\ref{crossfilter}. Here the inputs are individual positions
+on a path. No estimate for the number of positions on another path
+is needed.
+
+\begin{lem}\label{crossvisits}
+On any finite segment with distinct inputs, the number $F(V)$
+of inputs at most $V$ satisfies
+\[
+ F(V)\ll V^\sigma L(V)^{-3/2}.
+\]
+At either maximum let $P=X^3/C$, so $X\le P\le X^3$. If every
+input of the segment is marked in that population, then
+\begin{equation}\label{crossrecip}
+ \sum_v\frac1v \ll P^{-\beta}L(X)^{-\gamma},\qquad
+ \beta=\frac{1-\sigma}{3-\sigma},\qquad
+ \gamma=\frac{3}{3-\sigma},
+\end{equation}
+summing over its inputs.
+\end{lem}
+
+\begin{proof}
+For $V\ge2$ take $\ell=\lceil\log_2 V\rceil$ and set aside the
+last $\ell$ positions of the segment, or all of them if shorter.
+Apply \eqref{crossrule} to each remaining position with value at
+most $V$. Retained positions cost $O_D(V^\sigma L(V)^{-3/2})$ by
+\eqref{crosswords}. At a discarded position fix $d$ and the
+destination $y$ at the maximizing date $i$. As before
+$y\le (4/3)V2^{-d}$. This destination occurs only once among
+the inputs of the segment, so for each $i$ it determines at most
+one starting position. The weights $\theta$ at this $y$ sum to
+at most one over all $i$. Each is at least
+$1/(4\cdot2^{(d-D)/4})$ by \eqref{crossrule} and $D_g\ge D$.
+Thus, for some constant $K_D$ also covering the final positions,
+\[
+ F(V)\le K_D V^\sigma L(V)^{-3/2}+
+       \sum_{d\ge D}4\cdot2^{(d-D)/4}F((4/3)V2^{-d}).
+\]
+Take the supremum of $F(V)L(V)^{3/2}V^{-\sigma}$ over $V\ge1$,
+finite for each fixed segment. The coefficient of this supremum
+on the right after normalization is at most
+\[
+ 4(4/3)^\sigma\sum_{d\ge D}
+        2^{(d-D)/4-d\sigma}(1+d)^{3/2}.
+\]
+Indeed for nonempty terms the ratio of the two logarithmic factors
+before taking powers is at most $1+d$. Fix $D$ large enough for
+the coefficient to be below $1/2$ and absorb this term. Values
+$1\le V<2$ cost at most a constant.
+
+For marked inputs we also have $F(V)\le C(V)\le V^3/P$. Split the
+sum of reciprocals at
+$Z_*=P^{1/(3-\sigma)}L(P)^{-3/(2(3-\sigma))}$.
+On dyadic intervals below this point the cubic estimate costs
+$O(Z_*^2/P)$ in total. Above it the first estimate gives
+$O(Z_*^{\sigma-1}L(Z_*)^{-3/2})$ by a geometric series.
+Substitution gives \eqref{crossrecip}, with bounded sizes absorbed
+in the constant.
+\end{proof}
+
+\begin{thm}\label{crossheight}
+At the component maximum of Theorem~\ref{dycomponent}, put
+\[
+ a=\sigma\beta,\quad b=3/2+\sigma\gamma,\quad
+ \nu=\sigma-\frac{a(3-2\sigma)}{1-a},\quad
+ \eta=\frac{b+3a/2}{1-a}.
+\]
+Then
+\[
+ M\ll X^\nu L(X)^{-\eta},\qquad
+ C\ll X^{\nu+\sigma} L(X)^{-\eta-3/2},
+ \qquad \nu=0.923839\ldots,\quad \eta=2.994372\ldots .
+\]
+\end{thm}
+
+\begin{proof}
+For two starts in one label take their common meeting on escape,
+or first entry on a cycle. Both initial paths are simple. For the
+smaller start $x$ and the larger $x'$ the product formula gives
+\[
+ x'/x\le \exp\left(\frac13\sum_v 1/v\right),
+\]
+using only inputs of the smaller start up to that meeting.
+All these inputs are marked on the component. By
+\eqref{crossrecip}, every label through $X$ lies in an interval of
+at most $U$ consecutive integers for a common integer
+\[
+ U\asymp X P^{-\beta}L(X)^{-\gamma}.
+\]
+For large $X$ one may take $2\le U\le X$ and $L(U)\asymp L(X)$,
+since $1-3\beta>0$.
+
+Apply Lemma~\ref{crossfilter} at lengths $\lceil\log_2 X\rceil$
+and $\lceil\log_2 U\rceil$ with $D=14$, keeping the starts that
+pass both tests. The total discarded norm is at most
+$(46/128)\sqrt C$. Thus the squared norm remaining is at least
+$C/4$. The total retained count is at most $N$ and also
+$O(X^\sigma L(X)^{-3/2})$. The largest retained label has size
+$O(U^\sigma L(X)^{-3/2})$. Bound the sum of squares by the product
+of the total and the largest size. The two estimates for the total
+give
+\[
+ M\ll X^\sigma P^{-a} L(X)^{-b},\qquad
+ P^{1-a}\gg X^{3-2\sigma} L(X)^{b+3/2}.
+\]
+Eliminating $P$ proves the result.
+\end{proof}
+
+The first-entry convention matters in Theorem~\ref{crossheight}.
+On a cycle a label at a common late deadline can include paths
+that made different numbers of full laps. We now return to the
+original maximum and bound how late a meeting is needed to supply
+the deficits in Theorem~\ref{dycompare}.
+
+\subsection{Two dates for the original deficits}
+
+Assume the late common deadline of Theorem~\ref{crosslabels}
+and the finite hypotheses of Section~\ref{dyadic}. In each
+original active image list $D_\lambda(Y)$ subdivide by the early
+label $\lambda_n(y)$. Let $D(n)$ be the original sum of the
+squares of list sizes minus the sum of squares after subdivision.
+It counts both orientations of pairs in a list still separated
+at $n$. In particular $D(n)=0$ for $n\ge t-1$. Put
+\[
+ V=\max(2^{71},X/C^{1/3}),\quad n_0=\fl{0.1176V},\quad
+ n_1=\fl{2.19V}.
+\]
+
+\begin{prop}\label{crosslate}
+For $M\le4$ and $K\le0.8$ at this maximum,
+\begin{equation}\label{crosslateineq}
+ m_{17/50}+\frac4{39}
+ \sqrt{\frac{1425}{1024}\frac{D(n_0)+D(n_1)}{2C}}
+ >0.001838 .
+\end{equation}
+In particular $m_{17/50}=0$ would require
+$(D(n_0)+D(n_1))/C>0.00046154$.
+\end{prop}
+
+\begin{proof}
+Use $P_i$ of Lemma~\ref{dydeficit} at $\rho=1.04$, for $i=1,2$.
+For each label take the Cartesian product of its failing favorable
+singletons through $Y_i$ and the unfavorable members above
+$\rho Y_i$ in their first failed cells. The members in the second
+factor are taken together across these cells. Each factor has size
+at least the corresponding entry of $P_i$ by Lemma~\ref{dydeficit}.
+Write $E_i'$ for the union of the products over labels.
+
+All members of an active list are permanent because their common
+endpoint is reached by a permanent start. Every permanent input
+$v$ satisfies $1\le C(v)\le C(v/X)^3$, so $v\ge V$. A pair
+$(y,y')$ in either product has $y'/y>1.04$. In the intersection
+it has
+\[
+ y'/y>1.04\,Y_1/Y_2\ge1.04(2-1/393216)>2.07999
+\]
+since $Y_2\ge393216$ and $Y_1\ge2Y_2-1$. At the first common
+label at time $h$ the product formula gives $y'/y\le\exp(h/(3V))$.
+For $r=1.04,2.07999$, respectively, $3\log r$ exceeds $0.1176$
+and $2.19$ by using the lower bound $6(w+w^3/3)$ with
+$w=(r-1)/(r+1)$. Thus the union is still separated at $n_0$
+and the intersection at $n_1$. Both products are oriented from
+smaller to larger, so
+\[
+ \|P_1\|_2^2+\|P_2\|_2^2
+ \le |E_1'\cup E_2'|+|E_1'\cap E_2'|
+ \le \tfrac12(D(n_0)+D(n_1)).
+\]
+Apply Cauchy's inequality to the two deficit terms following
+Theorem~\ref{dycompare}, using
+$(5/2)^2/8+(5/2)^4/64=1425/1024$.
+\end{proof}
+
+In this setting $V\gg X^{1-\sigma/3}L(X)^{1/2}$.
+Indeed apply Lemma~\ref{crossfilter} at the full length
+$\lceil\log_2 X\rceil$ with $D=14$. The discarded count is at most
+the squared norm of its integer vector, at most $(23/128)^2 C$.
+Since $C\le4N$, \eqref{crosswords} yields
+$C\ll X^\sigma L(X)^{-3/2}$. This proves the assertion about $V$.
+
+Moreover, every pair in the union in this proof must have different
+numbers of laps of the same cycle. Otherwise the two initial
+segments to their first visits to the common terminal vertex would
+give ratio below $1.028$ by Lemma~\ref{dypath}. Their lengths
+differ by an integer multiple $k$ of the period in absolute value.
+Each initial segment and each full lap is simple, so by
+\eqref{crossrecip} and the bound just proved for $C$, its log
+product is $O(X^{\sigma-1}L(X)^{-3/2})$. Removing full laps on both
+sides gives
+\[
+ \log(1.04)<\log(y'/y)\ll (1+k)X^{\sigma-1}L(X)^{-3/2}.
+\]
+Thus $k\gg X^{1-\sigma}L(X)^{3/2}$ for large $X$. The date
+restriction and the number of laps leave open how many pairs can
+meet this late.
+
+\subsection{Positive quota on the same passing starts}
+
+Return to the component maximum of Theorem~\ref{dycomponent}.
+We now use both the original frequency test and the weights of
+\eqref{quota}. Work on all starts of the component through
+$Z=\fl{501Y/500}$. At date $j$ group them by \emph{both} the
+component label and $\lambda_j$. These partitions coarsen and on
+this finite set eventually give the component partition. In
+particular different first-entry labels remain separate even after
+a later meeting. Use $G$ through $Y$ and the quota threshold
+$17/50$ for both choices of frequency test.
+
+At an original source label with odd starts through $X$, let $F$
+count them and $U=|D_\lambda(Z)|-F$. By fixed-parity equivalence
+the favorable images through $Y$ in this group come from just this
+source. Distinct sources with odd starts give distinct final
+groups. The final quota on the group is $(F-17U/33)_+$ by
+\eqref{quota}. If $g$ of its favorable members are selected, the
+other $F-g$ have individual weights at most one. Thus the final
+weight on the selection is at least
+\begin{equation}\label{crossfloor}
+ l_\lambda=(g-17U/33)_+.
+\end{equation}
+Write $R_P$ for the sum of squares of the final selected weights
+per group, including equal pairs. For a selection with $hC$
+supplying labels put $d_1=C^{-1}\sum(1-l_\lambda)_+$, summing
+over supplying labels only. Then
+\[
+ h\le d_1+\sqrt{hR_P/C}
+\]
+by applying Cauchy's inequality to $\sum\min(1,l_\lambda)$.
+The same holds with any proved lower bounds for the selected
+weights. At $M\le2$ with the multiplier restriction of
+Corollary~\ref{crossforce} and $L=4$, the bound $h>0.0022$
+therefore requires $d_1>0.00055$ or $R_P/C>0.0012375$.
+
+We can also force positive selected weight directly, with a
+different value of $L$.
+
+\begin{thm}\label{crossquota}
+Use either original frequency test. Select the images of passing
+odd parents that satisfy the multiplier restriction in
+Corollary~\ref{crossforce} at the indicated $L$. Let $S$ count the
+source labels on which \eqref{crossfloor} is at least $16/33$.
+The last two columns give strict lower bounds.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$M$ at most & $L$ & $S/C$ & $R_P/C$\\
+\midrule
+$2$    & 8  & $0.00066$  & $0.000155$\\
+$2.05$ & 16 & $0.000021$ & $0.0000049$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{thm}
+
+\begin{proof}
+At cutoff $X_i$ keep a source's image list if it has an odd member
+through $X_i$, as in Theorem~\ref{dyunit}. Let $g_i$ count original
+passes there before the multiplier restriction. Keep $U$ from the
+full list through $Z$. Write $B_i'$ for the number of retained
+sources satisfying
+\begin{equation}\label{crosssmall}
+ (g_i\ge1,\ U\le1)\qquad\text{or}\qquad(g_i\ge2,\ U=2).
+\end{equation}
+If no passing member through $X_i$ is discarded by the multiplier
+restriction, either condition gives at least $16/33$ in
+\eqref{crossfloor}. Thus
+\[
+ B_i'/C\le S/C+8^{-i}(\rho/L)^3
+\]
+by Theorem~\ref{crosslabels}.
+
+Let $J_i'$ count labels through $X_i$ consisting of just one odd
+member plus twice the number consisting of just two odd members.
+In both cases there are no even members through this cutoff.
+With the missing target weight $H_i$ from Lemma~\ref{dyone},
+\begin{equation}\label{crossmissing}
+ J_i'\le H_i+\tfrac25(C(\rho X_i)-C_i)+2B_i'.
+\end{equation}
+Indeed a missing label pays its charge from its own square. A
+target with at least three members in its complete label gains
+at least eight or five ordered pairs, respectively, by $\rho X_i$.
+Otherwise it has odd minimum and at most two members in the
+complete label. By the proof of Lemma~\ref{dyone} its favorable image from
+the retained source is a gap singleton and passes. The source has
+$U\le1$, and different targets give distinct sources. This proves
+\eqref{crossmissing}.
+
+For one source put $k=e+n$, where $e$ counts even starts and
+$n=r+l+g_i$ counts odd ones as in \eqref{dyomit}. Use the same
+$d,F'$ there, enlarging the cutoff defining $d$ at $i=0$ to
+include $Z$. For $i>0$ and $n>0$ the entire image label is through
+$\rho Y_i$ since one member is through $Y_i$. In particular, for
+$n>0$,
+\[
+ d\ge n+U,\qquad d+F'\ge 2r+L_q(l)+g_i.
+\]
+Set $\tau=55/47$ and $\Phi(k)=(2/5)k^2+9k$. We claim
+\begin{align*}
+ 9k\le{}&\tau\Phi(e)+4r^2+(d+F')^2\\
+        &+\1_{\{e=0\}}(\1_{\{k=1\}}+2\,\1_{\{k=2\}})
+        +20\,\1_{\{\text{\eqref{crosssmall} holds}\}}.
+\end{align*}
+The even term pays $9e$ plus at least two when $e>0$.
+If \eqref{crosssmall} holds use $9n-n^2\le20$ on integers.
+If $g_i=0$, the square costs pay at least eight for $n=1$ and at
+least $4n^2$ for $n\ge2$. The possible deficits of one or two
+are covered by the indicators or the even term. If $g_i>0$ but
+\eqref{crosssmall} fails then $d\ge n+2$, enough except for
+$n=2,3$. At two the same payment covers the deficit. At three,
+either $U\ge3$ or $U=2$ and $g_i=1$. In the latter case $r\ge1$
+pays at least four, or $l=2$ and $d+F'\ge1+L_q(2)\ge7$.
+
+Sum using \eqref{crossmissing} and the norm bounds in
+Theorem~\ref{dyunit}. Use $v_i$ as there and put
+$z_i=\max(v_i+128\cdot2^{i-20},\rho_i v_i)$ with
+$\rho_0=1.002$, $\rho_i=\rho$ for $i>0$. The difference term
+in \eqref{crossmissing} supplies $(2/5)C_i$ on the left. Iteration
+gives
+\begin{align*}
+ 22\sum_{i=0}^J\tau^i B_i'/C\ \ge{}&
+ \tfrac25+9/M-9.4(\tau/8)^{J+1}\\
+ &-\sum_{i=0}^J(\tau/8)^i
+ \left[(z_i^{3/2}+1/32768)^2+4v_i^3/64+\tfrac25\rho^3\right].
+\end{align*}
+The two subtracted costs together are below $4.793343$ at $J=2$
+and $4.780023$ at $J=4$. Substitute the bound for $B_i'/C$ and
+use $R_P\ge(16/33)^2 S$.
+\end{proof}
+
+This establishes a lower bound for the actual selected quota.
+The bound can be supplied by diagonal pairs alone. It gives no
+positive lower bound for distinct selected partners.
+
+\subsection{Two collisions on complete integer lists}
+
+There can be several preimages at a fixed date and odd count,
+even if all pass both frequency tests. Put $s=2^{80}$,
+$X=500+2^{77}s$, and take $x=2^{77}s+r$ for
+$r=457,459,463,471$. All four first fall through $X/50$ at time
+$77$, reaching $10+3^{45}s$ with $45$ odd steps. At this deadline
+their common image list through $Y$ is
+\[
+ 3\cdot2^{76}s+\{684,685,686,689,690,691,694,695,697,706,707\}.
+\]
+The four images are gap singletons with minimum favorable fractions
+$1/2,1/2,2/3,1/2$ in the indicated order.
+
+For a collision across dates put $X=100+3\cdot2^{55}s$, $t=56$,
+and $x=r+2^h3^{35-b}s$ with
+\[
+ (r,h,b)=(63,56,35),(71,53,33),(91,47,29),(95,55,34).
+\]
+Each first reaches a value at most $X/2$ at its own time $h$ with
+$b$ odd steps. All reach $46+3^{35}s$ then. At the common deadline
+they lie in four different labels of sizes $2,1,1,2$ through $X$,
+and their images pass both tests. Both examples use fixed cutoffs
+and all inputs exceed $2^{71}$. Neither example asserts maximality
+or permanence.
+
+The script \texttt{crossings.py} checks the constants, the two
+selected quota bounds and the exponents with rational arithmetic.
+It implements \eqref{crossrule}. The tests in
+\texttt{test\_crossings.py} reconstruct the inverse lists, check the
+clock and entry conventions, and compare the retained words against
+integer starts in complete residue systems. They also check the
+arrival and merger counts at the actual maxima for $t=14,20$ and
+rebuild the quota groups on the ordinary cycle at a fixed cutoff.
 
 \section{Limitations and computational checks}\label{audit}
 \subsection{What entropy alone can establish}
@@ -6202,6 +7133,8 @@ python3 -B mergers.py
 python3 -B visits.py --check
 python3 -I -B certify.py
 python3 -B framework.py
+python3 -I -B dyadic.py
+python3 -I -B crossings.py
 python3 -B -m unittest discover -q
 \end{verbatim}
 The examples check particular finite populations. The inequalities
