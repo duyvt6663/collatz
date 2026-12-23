@@ -16,6 +16,7 @@ pdf:
 	mkdir -p .build
 	$(TEX) main.tex
 	$(TEX) main.tex
+	@if grep -q 'Rerun to get' .build/main.log; then $(TEX) main.tex; fi
 	@if grep -E 'Overfull|undefined references|undefined citations|multiply defined|Rerun to get' .build/main.log; then exit 1; fi
 	cp .build/main.pdf main.pdf
 
