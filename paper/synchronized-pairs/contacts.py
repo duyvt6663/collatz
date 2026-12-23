@@ -589,7 +589,7 @@ def class_weight(group, Y, H, q):
     return common_tree(trees)
 
 
-def partition_cost(parts, C, Y, H, q, *, count=False):
+def partition_cost(parts, C, Y, H, q, *, count=False, image_power=None):
     """Partition the sources. Each class uses at most one per piece."""
     from functools import lru_cache
     from itertools import product
@@ -599,6 +599,9 @@ def partition_cost(parts, C, Y, H, q, *, count=False):
         if not count:
             return class_weight(group, Y, H, q)**2
         if any(r.exposed for r in group):
+            return 0
+        if image_power is not None and any(y % 2**image_power == 0
+                                           for r in group for y in r.group):
             return 0
         u = sum(not favorable(y, Y) for r in group for y in r.group)
         return int(33*len(class_selection(group, Y, q))-17*u >= 16)
@@ -647,15 +650,18 @@ def partition_upper(X, C, H, L=8, q=STRICT, escape=False):
     return best
 
 
-def unexposed_upper(X, C, H, D, A, L=8, q=STRICT, escape=False):
+def unexposed_upper(X, C, H, D, A, L=8, q=STRICT, escape=False, image_power=None):
     """Count classes with floor >= 16/33 and no visible signed witness."""
+    if image_power is not None and image_power < 1:
+        raise ValueError("image_power must be positive when specified")
     if D < 1 or A <= 1:
         raise ValueError("require D >= 1 and A > 1")
     Y = cutoffs(X)[0]
     best = None
     for pieces in configurations(X, H, escape):
         data = [fragments(p, g, X, H, L, escape, (D, A))[1] for p, g in pieces]
-        candidate = partition_cost(data, C, Y, H, q, count=True)
+        candidate = partition_cost(data, C, Y, H, q, count=True,
+                                   image_power=image_power)
         if candidate is not None and (best is None or candidate > best):
             best = candidate
     return best
@@ -702,7 +708,37 @@ def limits():
         yield D, A, upper, q/8, q/16, q*16/363
 
 
+def halving_bounds():
+    """Prices for whole image labels. The last two rows assume the guide inputs."""
+    rho, a = F(257, 250), F(6, 7)
+    small, large = F('1.503001'), F('1.542001')
+    assert F(501, 500)*(3+F(1, 2**71))/2 < small
+    assert rho*(3+F(4, 2**71))/2 < large
+    # A multiple of four either occupies a singleton or forces n < d.
+    for d in range(1, 9):
+        s = F(max(0, 4*d-d*d), 3)
+        for n in range(1, d+1):
+            if d == 1 or n < d:
+                assert 8*n+s-d*d <= 8
+    for D, A, r, floor, lower in (
+            (4, 24, 5, '.00066', '.0002114'),
+            (6, 96, 6, '.000021', '.00000175')):
+        residual = F(floor)-signed_cost(D, A)-large**3/8**r
+        assert residual > F(lower)
+        yield 'all heights', D, A, r, residual
+    for D, A, r, price, debit, residual, lower in (
+            (3, 24, 3, '.0401798', '.023090701', '.00194324', '.00012145'),
+            (4, 48, 5, '.0023598', '.000360793', '.000105775', '.00000661')):
+        cost = 8*(small**3+large**3*(a/8+(a/8)**2))/(8**r*(1+a+a*a))
+        remaining = F(price)-F(877, 127)*signed_cost(D, A)-cost
+        assert cost < F(debit) and remaining > F(residual)
+        assert remaining/16 > F(lower)
+        yield 'conditional through Z', D, A, r, remaining/16
+
+
 if __name__ == '__main__':
+    for mode, D, A, r, lower in halving_bounds():
+        print('halvings, label lower', mode, D, A, r, float(lower))
     for D, A, limit in ((4, 16, '.000621'), (6, 64, '.00000971')):
         result = signed_cost(D, A)
         assert result < F(limit)

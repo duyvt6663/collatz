@@ -352,3 +352,42 @@ class ContactTests(TestCase):
         for D, A in ((3, 7), (4, 16)):
             bounds = [ct.unexposed_upper(27, 39, h, D, A) for h in (3, 5, 9, 30)]
             self.assertEqual(bounds, sorted(bounds, reverse=True))
+
+    def test_initial_halvings_across_entry(self):
+        for r in range(1, 8):
+            direct, reverse = {}, {}
+            for w in range(1, 501):
+                a, b = first_entry(w*2**r), first_entry(w)
+                self.assertEqual(direct.setdefault(a, b), b)
+                self.assertEqual(reverse.setdefault(b, a), a)
+        # Move two of the initial even departures past the first odd.
+        for e in range(2, 8):
+            for w in range(1, 400, 2):
+                v = w << e
+                u = v+(1 << (e-2))
+                self.assertNotEqual(u%3, v%3)
+                self.assertEqual(label(u, e+1), label(v, e+1))
+                if first_entry(v)[1] > e+1:
+                    self.assertEqual(first_entry(v), first_entry(u))
+                if e >= 4:
+                    third = u+(1 << (e-4))
+                    self.assertEqual(label(third, e+1), label(v, e+1))
+                    self.assertEqual({v%3, u%3, third%3}, {0, 1, 2})
+
+    def test_exclusion_in_both_lists(self):
+        for D, A, r, L, original, kept, lost in (
+                (4, 24, 5, 8, 33, 33, []), (6, 96, 6, 16, 45, 45, []),
+                (3, 24, 3, 8, 33, 32, [8]), (4, 48, 5, 16, 45, 44, [32])):
+            self.assertEqual(ct.unexposed_upper(500, 2684, 300, D, A, L), original)
+            self.assertEqual(ct.unexposed_upper(500, 2684, 300, D, A, L,
+                                                image_power=r), kept)
+            for v in lost:
+                self.assertEqual(first_entry(v), (2, r-1, 0))
+                self.assertEqual([w for w in range(1, 752)
+                                  if first_entry(w) == first_entry(v)], [v])
+                self.assertTrue(height_to_cycle((2*v-1)//3, L))
+                self.assertTrue(singleton(runs(v, r-2)))
+        for D, A, r in ((3, 24, 3), (4, 48, 5)):
+            sizes = [ct.unexposed_upper(27, 39, h, D, A, image_power=r)
+                     for h in (3, 5, 9, 30)]
+            self.assertEqual(sizes, sorted(sizes, reverse=True))

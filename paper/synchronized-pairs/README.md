@@ -442,6 +442,8 @@ The [exact replay](crossings.py) checks the crossing constants, exponents and fi
 | 2 | 8 | 3 | 7 | 0.0001409 |
 | 2.05 | 16 | 4 | 24 | 0.00000216 |
 
+[Proposition 26.8 and Lemma 26.9](https://research-crafter.com/p/collatz/map?step=N7667) add an exclusion on the image label. The fixed parity word of $r$ halvings identifies the original label even across cycle entry. In the code use `unexposed_upper` with `image_power=r` to exclude any multiple of $2^r$ through $Z$ in the pooled class. The direct proof with $(D,A,r)=(4,24,5)$ or $(6,96,6)$ leaves more than $0.0002114C$ or $0.00000175C$ labels respectively, even excluding those multiples at all heights. With the additional charge inputs above, the two choices $(3,24,3)$ and $(4,48,5)$ give $0.00012145C$ and $0.00000661C$ as strict lower bounds after the exclusion through $Z$. These comparisons concern the component labels. [W4570](https://research-crafter.com/p/collatz/docs/W4570) motivated the test with a restriction on initial halvings at a common deadline. The two-even move uses [W4547 §2](https://research-crafter.com/p/collatz/docs/W4547).
+
 [Question N7665](https://research-crafter.com/p/collatz/map?step=N7665) asks for the opposite inequality at some horizon for every actual instance of one row. Its horizon may depend on the instance. [The original square comparison](https://research-crafter.com/p/collatz/map?step=N7631) remains open.
 
 ```sh

@@ -29,6 +29,7 @@ Version 1.0, candidate 2, 23 December 2026. [Full paper](main.pdf) · [TeX](main
 | Lemma 26.1 and Theorems 26.2–26.3 | Restrict a later common path to an earlier terminal vertex. Check the two different outside budgets and both orientations of every pair. Verify that only unfavorable members can vanish under restriction of a class and that contracted merger groups cannot split. |
 | Theorem 26.4 through Proposition 26.6 | Check both signs of the odd-count difference. Doubling on a first-entry component requires the comparison start to be off the cycle. Verify that a mark anywhere in a class excludes the whole class and that all relevant witnesses eventually appear. |
 | Theorem 26.7 and §26.8 | Separate the two arrival lists from an entire component. Check the six-digit average, the split at the last freely counted block, the geometric tail and the last input below half the cutoff. The two explicit 72-bit integers have different stopping rules. |
+| Proposition 26.8 and Lemma 26.9 | Distinguish exclusion at all heights from exclusion through the buffer. Verify fixed parity across first entry and the singleton exception to moving the initial two even steps. The last numerical table assumes the two price inputs. |
 
 ## Finite checks
 
