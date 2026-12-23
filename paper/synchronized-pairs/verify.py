@@ -707,6 +707,42 @@ def check_observed_branches():
     print("X=8  outputs=6 at 31,62  path=65400/136817 at 6..50  zero at 51")
 
 
+def check_later_competitors():
+    """Charge one start once at its first meeting before entering 1, 2."""
+    def until_entry(x):
+        a = []
+        while x > 2:
+            assert x not in a and len(a) < 200
+            a.append(x)
+            x = advance(x)
+        return a
+
+    assert 5**5000 <= 7**4374 < 6**5000
+    reference = until_entry(7)
+    assert label(7, 5) == (20, 4) and label(23, 5) == (20, 3)
+    assert set(reference[:5]).isdisjoint(until_entry(23)[:5])
+    competitors = {u: until_entry(u) for u in range(1, 344)}
+    counts = []
+    for h in range(6):
+        w = reference[h]
+        total, arrivals, aligned = F(0), 0, []
+        for u, path in competitors.items():
+            if w not in path:
+                continue
+            d = path.index(w) - h
+            arrivals += 1
+            if d == 0:
+                aligned.append(u)
+            total += F(7, u*(1+abs(d)))
+        counts.append(arrivals)
+        if h == 0:
+            assert aligned == [7] and F("2.03911") < total < F("2.03912")
+    assert counts == [50, 138, 149, 157, 158, 305]
+    assert aligned == [7, 22, 23, 68, 69, 70, 208, 212, 213]
+    assert F("5.93352") < total < F("5.93353")
+    print(f"v=7  origins={counts}  equal ages={len(aligned)}")
+
+
 def check_offsets():
     # Include true two-cycle endpoints here, even though these are unmarked.
     pop = model.Population(22,150,150)
@@ -745,5 +781,6 @@ if __name__ == "__main__":
     check_offsets()
     check_independent_arrivals()
     check_observed_branches()
+    check_later_competitors()
     for deadline, candidate in [(0, 4), (14, 81), (70, 110), (72, 199)]:
         audit(deadline, candidate)

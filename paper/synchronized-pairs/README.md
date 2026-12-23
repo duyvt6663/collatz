@@ -498,6 +498,14 @@ For the [unequal-age example](https://research-crafter.com/p/collatz/map?step=N7
 
 Run `python3 -B verify.py` here. The lines beginning with `X=2^160` and `X=8` check the integer examples, including every horizon of the positive plateau. The conditional bound for permanent components in [W4767 (5)](https://research-crafter.com/p/collatz/docs/W4767) awaits review. These finite losses give no coverage of squared weight or estimate for [the cumulative loss at growing cutoffs](https://research-crafter.com/p/collatz/map?step=N7889).
 
+### Later competitors on the same history
+
+[W4771 §6](https://research-crafter.com/p/collatz/docs/W4771) gives $M_2=o(X^{.8493943179833281})$ at the cubic maximum under its translated estimate and predecessor input. This excludes the two $.85$ hypotheses in W4767 (5) for sufficiently large cutoffs. The $.835$ tests and the unmarked upper in N7869 remain separate.
+
+[The signed comparison](https://research-crafter.com/p/collatz/map?step=N7895) of [W4773 (2)–(5)](https://research-crafter.com/p/collatz/docs/W4773) uses the **complete class** maximizing $D/H^{1.585}$ in [W4759](https://research-crafter.com/p/collatz/docs/W4759), where $D$ is the size minus one and $H$ the corrected height. Take $D\to\infty$, $H\le D^{1.15}$, entry rule 26 and the retained image weights at $.3413$ of [W4762](https://research-crafter.com/p/collatz/docs/W4762). With W4771, many odd sites $v$ require the signed difference to exceed $D^{.97572176}$ times the following price. For each $u\le v^3$ with a nonperiodic contact $T^j u=T^k v$ through $k\le\lfloor v^{.8748}\rfloor$, use $(v/u)/(1+|j-k|)$ once. Allow every $j$ and every rank. The proof awaits review. [The signed upper](https://research-crafter.com/p/collatz/map?step=N7897) is open.
+
+For $v=7$ take all $u\le343$ in the ordinary component and allow the observation horizon to increase from zero to five. The number of origins rises from 50 to 305, the price from between 2.03911 and 2.03912 to between 5.93352 and 5.93353. Exactly nine origins arrive at equal ages by the last horizon. In particular 7 and 23 first meet at 20 at age five with four and three odd departures. The line beginning with `v=7` in the verifier reports the six counts. The example illustrates the role of later contacts and the unrestricted ranks. It gives no saving on the permanent population.
+
 ## Contribute a result
 
 For Section 27 include the population, its cubic bound, the two starting integers and the exact stopping rule. Identify the first path that reaches the required correction, then give the number of parity disagreements and the maximum number of occurrences of any one value. State which of the two inequalities in (27.3) the proposed estimate would violate. A conclusion about a pair needs a separate argument showing that this population contains such a pair.
