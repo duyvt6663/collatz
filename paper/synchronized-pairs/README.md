@@ -360,6 +360,26 @@ The verifier also checks three limitations of signed comparisons on these rows. 
 
 For the age-20 charge the same verifier checks six odd suppliers and one full endpoint translation of each. [W4814](https://research-crafter.com/p/collatz/docs/W4814) combines the three pairs of suppliers with Appendix C in a conditional comparison on whole failure components. Its remaining case has two favorable images out of six. The [problem of a fixed comparison with the full charge](https://research-crafter.com/p/collatz/map?step=N7912) and the upper estimate for the original weighted pairs remain open.
 
+### When the sign changes and when the paths meet
+
+The [late-arrival example](https://research-crafter.com/p/collatz/docs/W4825) starts at 14369371 in the component of 1. At date $t$ take the endpoint and odd count of this start. A shift $2^i3^j$ adds $i$ to the duration and subtracts $j$ from the odd count. Use every positive input, with unit weights. For a source at $x$ let $K,O$ count all and odd inputs and let $P$ count all inputs at $3x/2$. The sign of $O-.341P$ changes at date 44 in opposite directions.
+
+| Source | $(K,O,P)$ through dates 36–43 | $(K,O,P)$ through dates 44–48 | Arrival at 44 |
+| --- | --- | --- | --- |
+| $64/9$ | $(3,2,5)$ | $(3,2,6)$ | Image 153273321 |
+| $81/4$ | $(5,2,6)$ | $(6,3,7)$ | Source 290979823, image 436469735 |
+
+A positive comparison at a later date can fail on the original images. The verifier checks the complete lists at both ends of both intervals. Nesting gives the intervening dates. This is a test of a proposed inference, with no assumption of maximality.
+
+For a separate conditional application of Appendix C, [W4817](https://research-crafter.com/p/collatz/docs/W4817) removes the residues 39 and 219 modulo 256 by the factor $243/256$ after eight steps. [W4831](https://research-crafter.com/p/collatz/docs/W4831) and [W4833](https://research-crafter.com/p/collatz/docs/W4833) use the selected inputs and the actual suppliers for the age-20 charge. At the modified maximum of W4833, absence of the full comparison forces nine or ten odd departures in the first thirteen steps of the winning singleton. This argument uses a protected interval through $\lfloor m/1880\rfloor$ for minimum mark $m$. The changed maximum can choose a different endpoint.
+
+On a single hypothetical escaping component, use complete eventual lists at their limiting corrected heights. [W4832](https://research-crafter.com/p/collatz/docs/W4832) takes the smallest occupied height among rank columns $j\ge J$. A record is a column whose removal strictly raises that minimum. If the full comparison is unavailable even at arbitrarily late presentations, consecutive record inputs $w,v$ less than 19 ranks apart satisfy [W4837](https://research-crafter.com/p/collatz/docs/W4837) and [the sharper tests in W4841](https://research-crafter.com/p/collatz/docs/W4841). For gap $k=2$ one has $T^3w=v$. For $k=7,12$ write $d=11,19$ respectively. Only one word at seven and seven words at twelve remain, all with
+$$
+w\equiv27\bmod32,\qquad v\equiv25\bmod27,\qquad T^dw=3v+1,\qquad T^{d+1}w=Tv .
+$$
+
+Run `python3 -B verify.py` for the line beginning with `Two sign reversals`. It checks two inverse paths supplying a fourth member at relative height six and the exact integer arithmetic of all eight strict words. The [map certificate](https://research-crafter.com/p/collatz/map?step=N7975) checks the other exclusions. These conditional deductions await review. They provide no example of an escaping orbit and leave both infinite strings of short jumps and arbitrarily large gaps open.
+
 ## Research history and open work
 
 The following project documents give the origins of the arguments and the problems that motivated them. The paper can be read without access to the project map.

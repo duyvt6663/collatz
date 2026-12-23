@@ -660,6 +660,91 @@ def check_sixth_image_cap():
     print("Fourteen image charges force a cap of at least six at 32/3")
 
 
+def check_record_examples():
+    """W4825 and W4837–W4841. Exact examples and conditional word arithmetic."""
+    # At 43 and 44 the two signs switch in opposite directions.
+    def complete(t, i, j):
+        z, r = label(14369371, t)
+        stack = [(z, t + i, r - j)]
+        out = set()
+        while stack:
+            v, d, h = stack.pop()
+            if h < 0 or h > d:
+                continue
+            if d == 0:
+                assert label(v, t + i) == (z, r - j)
+                out.add(v)
+                continue
+            if d > h:
+                stack.append((2 * v, d - 1, h))
+            if h and v % 3 == 2:
+                stack.append(((2 * v - 1) // 3, d - 1, h - 1))
+        return out
+
+    for i, j, before, after, new_sources, new_images in (
+        (6, -2, (3, 2, 5), (3, 2, 6), set(), {153273321}),
+        (-2, 4, (5, 2, 6), (6, 3, 7), {290979823}, {436469735}),
+    ):
+        rows = []
+        for t in (36, 43, 44, 48):
+            a, b = complete(t, i, j), complete(t, i - 1, j + 1)
+            good = {advance(x) for x in a if x % 2}
+            assert good == {x for x in b if x % 3 == 2}
+            assert (len(a), len(good), len(b)) == (before if t < 44 else after)
+            rows.append((a, b))
+        assert rows[0] == rows[1] and rows[2] == rows[3]
+        assert rows[0][0] | new_sources == rows[-1][0]
+        assert rows[0][1] | new_images == rows[-1][1]
+    assert label(14369371, 181)[0] == 1
+    assert all(3**label(w, 8)[1] == 243 for w in (39, 219))
+
+    # Each of two excluded destinations forces a selected arrival at height 6.
+    # Representatives need not themselves be odd. Choose an actual selected lift.
+    for r, digits, first in ((1888, "243111", 10607), (1090, "513111", 6127)):
+        n = next(n for n in range(32) if (r + 2187 * n) % 32 == 27)
+        v = r + 2187 * n
+        assert duration_seed(v)
+        for d in map(int, digits):
+            num = (3 * v + 1 + d % 2) * 2**d - 7
+            assert num % 9 == 0
+            v = num // 9
+            assert duration_seed(v)
+        assert v == first + 3 * 4096 * n
+        assert F(2187, 2048) * F(4096, 729) == 6
+
+    # Check every remaining strict short word on a positive integer lift.
+    # 2^d v = 3^k w + b.  The first d parity bits depend only on w modulo 2^d.
+    records = (
+        ("1211132", 2519, 1691, 1807),
+        ("121113211132", 945941, 67227, 68146),
+        ("121121212132", 978773, 213595, 216511),
+        ("121122112132", 1040981, 270171, 273859),
+        ("121211113132", 869045, 317691, 322027),
+        ("121211131132", 896693, 109819, 111319),
+        ("121211212132", 1048757, 15099, 15307),
+        ("121212112132", 1110965, 71675, 72655),
+    )
+    for digits, b, r, s in records:
+        k, d = len(digits), sum(map(int, digits))
+        assert 2**d < 3**k < 2**(d + 1)
+        assert r % 32 == 27 and s % 27 == 25 and digits.endswith("132")
+        assert 2**d * s == 3**k * r + b
+        assert label(r, d) == (3 * s + 1, k + 1)
+        n = (27 - s) * pow(3**k, -1, 32) % 32
+        v = s + n * 3**k
+        a = v
+        assert duration_seed(a)
+        for h in map(int, reversed(digits)):
+            num = (3 * a + 1 + h % 2) * 2**h - 7
+            assert num % 9 == 0
+            a = num // 9
+            assert duration_seed(a)
+        assert a == r + n * 2**d
+        assert label(a, d + 1) == (advance(v), k + 1)
+        assert F(b, 3**k - 2**d) <= F(1110965, 7153)
+    print("Two sign reversals at 44, two arrivals at 6, eight strict short words")
+
+
 def check_window():
     pop = model.Population(32,2017,2017)
     assert 182*2**32//3**18 == 2017
@@ -777,6 +862,7 @@ if __name__ == "__main__":
     check_positive_rows()
     check_shifted_examples()
     check_sixth_image_cap()
+    check_record_examples()
     check_window()
     check_boundaries()
     check_original_cell()
