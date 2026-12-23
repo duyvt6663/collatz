@@ -160,7 +160,7 @@ Then $z<2^M$ by $3^5\le2^8$ and the growth bound on $T$. A violation would still
 
 The full grid has 83,685,283 interior tuples and 646,639 cutoff checks including the prefix. The earlier dyadic search used 126,698,513 interior tuples at this size.
 
-The first three windows are checked in Lean. Regenerate those modules with `python3 -I -B experiments/four-rise/generate532.py --through 23`. The four remaining windows and the full upper bound are still open in this revision.
+The first five windows are checked in Lean. Regenerate those modules with `python3 -I -B experiments/four-rise/generate532.py --through 107`. The two remaining windows and the full upper bound are still open in this revision.
 
 ## What the implementations check
 
