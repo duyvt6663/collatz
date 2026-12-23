@@ -471,6 +471,8 @@ Use `unexposed_upper(..., image_power=r, depths=(u,v))` for the [additional cont
 
 The [72-bit integer from N7680](https://research-crafter.com/p/collatz/map?step=N7680) keeps the full square through horizon 97 under [all five tests](https://research-crafter.com/p/collatz/map?step=N7698). It first drops below itself at step 313 and reaches one at step 512. Run `python3 -B saving.py --part singleton 1 1 1 1` to check the fixed unit budget, unit passing allocation and zero loss. The inverse check in `outlets.py` examines 21,296,630 nodes after pruning. These are finite checks.
 
+[A follow-up argument for review](https://research-crafter.com/p/collatz/docs/W4616) extends [the growing-horizon construction](https://research-crafter.com/p/collatz/map?step=N7686) to all five interval tests. It proposes at least a constant times $2^{0.82q}$ different $q$-bit starts keeping unit weight through $H=\lfloor0.54q\rfloor$. It uses the observed graph alone. The starts may change with $q$. The proof and rational checks are on the map, separate from the paper.
+
 [Question N7665](https://research-crafter.com/p/collatz/map?step=N7665) asks for the opposite inequality at some horizon for every actual instance of one row. Its horizon may depend on the instance. [The original square comparison](https://research-crafter.com/p/collatz/map?step=N7631) remains open.
 
 ```sh
