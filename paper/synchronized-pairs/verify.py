@@ -743,6 +743,73 @@ def check_later_competitors():
     print(f"v=7  origins={counts}  equal ages={len(aligned)}")
 
 
+def check_arrival_weights():
+    """W4846. Compare the three weights at the exact first meeting."""
+    def path(x):
+        states = []
+        while x > 2:
+            assert x not in states and len(states) < 256
+            states.append(x)
+            x = advance(x)
+        return states
+
+    for u, v, j, k, count in [(168587, 159359, 56, 216, 8),
+                               (871, 469, 107, 11, 1)]:
+        U, V = path(u), path(v)
+        assert 0 < u <= v**3
+        assert U[j] == V[k] == 20
+        assert set(U[:j]).isdisjoint(V) and set(V[:k]).isdisjoint(U)
+        a = sum(x % 2 for x in U[:j])
+        b = sum(x % 2 for x in V[:k])
+        Q = F(2**k * 3**a, 2**j * 3**b)
+        visits = sum(x % 2 for x in V[:k] if v <= 2*x <= 4*v)
+        assert visits == count
+        old = F(v, u*(1+abs(j-k)))
+        corrected = F(v, u)/(1+abs(4*v+1-Q*(4*u+1)))
+        price = max(old, corrected, F(v, u*visits))
+        if v == 159359:
+            assert (a, b) == (27, 128)
+            assert F("0.9067") < price == corrected < F("0.9069")
+            assert 154 < price/old < 155
+        else:
+            assert price == 97*old == F(v, u)
+        print(f"v={v}  u={u}  first meeting=20  ages={j},{k}  visits={visits}")
+
+
+def check_early_corrections():
+    """W4852 and W4855. All positive inputs at a nonperiodic terminal."""
+    layer = {(4, 0)}
+    for _ in range(20):
+        layer = ({(2*v, j) for v, j in layer}
+                 | {((2*v-1)//3, j+1) for v, j in layer if v % 3 == 2})
+    starts = [x for x, j in layer if j == 4]
+    assert len(starts) == 77
+    labels, dates = {}, defaultdict(set)
+    for y in starts:
+        x, q, total = y, F(1), F(0)
+        for i in range(21):
+            assert labels.setdefault(x, (i, q)) == (i, q)
+            assert q*(4*x+1) == 4*y+1+total
+            if q >= 1:
+                b = (q.numerator // q.denominator).bit_length()-1
+                dates[b].add(i)
+            if i == 20:
+                assert x == 4 and q == F(2**20, 3**4)
+                break
+            total += q
+            q *= F(2, 3**(x % 2))
+            x = advance(x)
+    pairs = sum(map(len, dates.values()))
+    assert (len(labels), len(dates), pairs) == (569, 14, 65)
+    s, a = F(".92162591"), F("1.585")
+    for k, r, d, b in [(".001", ".30", ".2595", "1.365"),
+                       ("0", ".32", ".2722", "1.380")]:
+        assert 1/s-1+(a-1)*F(r)-F(k) > F(d)
+        assert s*F(b)-1+F(k) < F(d)-F(".00035")
+        assert s*F("1.2")-1+F(k) < F(d)-F(".15")
+    print(f"z=4  age=20  rank=4  starts={len(starts)}  vertices={len(labels)}  band dates={pairs}")
+
+
 def check_pre_entry_dates():
     """A periodic deadline can assign multiple dates to a simple vertex."""
     dates = defaultdict(set)
@@ -870,6 +937,8 @@ if __name__ == "__main__":
     check_independent_arrivals()
     check_observed_branches()
     check_later_competitors()
+    check_arrival_weights()
+    check_early_corrections()
     check_pre_entry_dates()
     check_shifted_sources()
     check_unpaid_intervals()
