@@ -1,0 +1,185 @@
+"""Independent finite checks for the trit comparisons."""
+from fractions import Fraction as F
+from itertools import combinations_with_replacement, product
+import unittest
+
+if __package__:
+    from . import trits as tr
+else:
+    import trits as tr
+
+
+class TritTest(unittest.TestCase):
+    def test_complete_groups(self):
+        data = tr.examples()
+        a = data["switch"]
+        self.assertEqual(a["counts"], [7, 3, 1])
+        self.assertEqual((a["fixed_min"], a["switching_min"]), (1, 0))
+        self.assertEqual(sorted(tr.inverse_starts(9, 11, 3)),
+                         [196, 197, 198, 200, 202, 204, 205])
+        b = data["negative"]
+        self.assertEqual(b["counts"], [53, 15, 6, 2, 2])
+        self.assertEqual((b["fixed_min"], b["forced_surpluses"]), (2, 2))
+        self.assertEqual(b["signed_sum"], F(-1, 2))
+        plain = tr.group_profile(17, 11, 5, 4425, 6, prices=[1]*4)
+        self.assertEqual(plain["failure_caps"], [286, 95, 31, 10])
+        self.assertEqual(plain["possible_range"][1], F(271, 2))
+        self.assertEqual(plain["interval_range"][1], F(169, 2))
+        self.assertEqual([(x["high_sites"], x["geometric_sum"])
+                          for x in data["same_total"]], [(2, 2), (1, 2)])
+
+    def test_all_subsets(self):
+        # Four rivals. Compute each deletion without using the recurrence.
+        for a in range(1, 6):
+            for depths in combinations_with_replacement(range(a+1), 4):
+                n = [1+sum(d >= j for d in depths) for j in range(a+1)]
+                for q in [tr.Q, F(2, 5)]:
+                    cases = []
+                    for mask in product((0, 1), repeat=4):
+                        left = [d for d, drop in zip(depths, mask) if not drop]
+                        m = [1+sum(d >= j for d in left) for j in range(a+1)]
+                        sites = [int(v > q*u) for u, v in zip(m, m[1:])]
+                        cases.append((sum(mask), sites, [x-y for x, y in zip(n, m)]))
+                    for r in range(6):
+                        result = tr.profile(n, r, q)
+                        rows = [(s, d) for cost, s, d in cases if cost <= r]
+                        best = min(sum(s) for s, _ in rows)
+                        self.assertEqual(result["fixed_min"], best)
+                        self.assertIn(result["removed_counts"],
+                                      [d for s, d in rows if sum(s) == best])
+                        self.assertEqual(result["switching_min"],
+                                         sum(min(s[j] for s, _ in rows) for j in range(a)))
+                        self.assertLessEqual(result["forced_surpluses"],
+                                             result["actual_surpluses"])
+
+    def test_deepest_deletions(self):
+        checked = 0
+        for a in range(1, 9):
+            for d in combinations_with_replacement(range(a+1), 7):
+                n = [1+sum(t >= j for t in d) for j in range(a+1)]
+                for r in range(1, 8):
+                    left = [1+sum(t >= j for t in d[:-r]) for j in range(a+1)]
+                    self.assertEqual(left, [max(1, u-r) for u in n])
+                    for j in range(a):
+                        if 5000*left[j+1] > 1761*left[j]:
+                            self.assertTrue(5000*n[j+1]-1761*n[j] > 3239*r or
+                                            (n[j+1] <= r and n[j] <= r+2))
+                    checked += 1
+        self.assertEqual(checked, 90083)
+
+    def test_price_range_is_sharp(self):
+        for a in range(1, 5):
+            for w in product((0, 1, 3), repeat=a):
+                values = []
+                for middle in combinations_with_replacement(range(2, 7), a-1):
+                    n = [6, *reversed(middle), 2]
+                    values.append(sum(F(p*(3*v-u), 2) for p, u, v in zip(w, n, n[1:])))
+                bounds = tr.profile(n, prices=w)["possible_range"]
+                self.assertEqual(bounds, [min(values), max(values)])
+
+    def test_interval_enumeration(self):
+        for lo, width in product(range(1, 8), range(1, 8)):
+            hi = lo+width
+            for y in range(lo, hi+1):
+                rivals = [x for x in range(lo, hi+1) if x != y]
+                caps = tr.interval_caps(lo, hi, y, 3)
+                cases = {}
+                for mask in product((0, 1), repeat=width):
+                    n = [1+sum((v-y) % 3**j == 0 for v, b in zip(rivals, mask) if b)
+                         for j in range(4)]
+                    value = sum(F(p*(3*v-u), 2) for p, u, v in zip((2, 1, 5), n, n[1:]))
+                    cases.setdefault((n[0], n[3]), []).append(value)
+                for (total, end), values in cases.items():
+                    bound = tr.price_range([total, total, end, end], [F(2), F(1), F(5)], caps)
+                    self.assertEqual(bound, [min(values), max(values)])
+
+    def test_overlap_and_price_breakpoints(self):
+        for a, b, c, d in product(range(4), repeat=4):
+            rows = [(2, a, b), (3, c, d)]
+            data = tr.match(rows)
+            self.assertEqual(data, tr.match([(2, a, 0), (2, 0, b), (3, c, d)]))
+            def upper(s):
+                return (s*(b-F(d, 2)) + max(a-s*b, (s*b-a)/2)
+                        + max(c-s*d, (s*d-c)/2))
+            optimum = min(upper(F(i, j)) for i in range(4) for j in range(1, 4))
+            self.assertEqual(data["best"]["upper"], optimum)
+            self.assertGreaterEqual(optimum, data["target_signed"])
+            self.assertEqual(upper(data["best_scale"]), optimum)
+        sharp = tr.match([(2, 2, 1), (3, 1, 2)])
+        self.assertEqual(sharp["unit"]["upper"], sharp["target_signed"])
+
+    def test_common_mass_and_witness(self):
+        for i in range(21):
+            theta = 1+F(i, 20)
+            case = tr.example_cover(theta)
+            self.assertTrue(case["optimal"])
+            self.assertEqual(case["outside_lower"], F(1, 5)+theta*F(7, 20))
+        exact = F(54251, 52500)
+        self.assertEqual(tr.example_cover(exact)["signed_upper"], tr.TARGET)
+        self.assertEqual(tr.example_cover(exact-F(1, 10**12))["comparison"],
+                         "insufficient_constraints")
+        twice = tr.cover([(3, 1)], [("a", 3, 1), ("b", 3, 1)], [("a", 1, 1), ("b", 1, 1)])
+        self.assertEqual((twice["reward"], twice["excess"], twice["outside_lower"]), (2, 1, 1))
+        self.assertEqual(tr.cover([(3, 1)], [("a", 3, 1)], [("a", 1, 0)])["comparison"],
+                         "unresolved")
+        for extra in [[(2, 1)], [(2, 0), (3, 0)], [(2, 2), (3, 1)], [(2, 1), (2, 0)]]:
+            with self.assertRaises(ValueError):
+                tr.cover([(2, 1)], [("a", 3, 1)], [("a", 1, 1)], extra)
+        with self.assertRaises(ValueError):
+            tr.cover([(2, 1)], [("a", 2, 1)], [("a", 1, 1)])
+
+    def test_exact_boundary(self):
+        a = tr.shifted_test(62, 31, 3)
+        self.assertTrue(a["survives"])
+        self.assertEqual((a["inner"], a["outer"], a["average"]),
+                         (F(11, 26), F(1, 2), F(12, 13)))
+        self.assertEqual((a["boundary_ratio"], a["leaf_ratio"]), (0, F(1, 9)))
+        b = tr.shifted_test(14, 81, 5)
+        self.assertFalse(b["survives"])
+        self.assertEqual(b["boundary_ratio"], F(20, 1863))
+        self.assertEqual(b["average"], F(899, 6256))
+        for t, x in [(7, 27), (9, 41), (12, 51), (20, 65), (72, 199)]:
+            for h in range(1, 7):
+                row = tr.shifted_test(t, x, h)
+                self.assertEqual(row["weight"], tr.tree_bound(h)["weight"])
+                self.assertEqual(row["average"], row["inner"]+row["outer"])
+                self.assertGreaterEqual(row["boundary_ratio"], 0)
+
+    def test_certificate(self):
+        bounds = tr.tree_bound()
+        self.assertLess(bounds["weight"], F("2.071082"))
+        self.assertLess(bounds["leaf_upper"], F(".782544"))
+        self.assertGreater(3*(1-F(".782544"))/(2*F("2.071082")), tr.TARGET)
+        self.assertEqual(tr.descent_check(), 183)
+        # Independently sum over words for small stopping depths.
+        for depth in range(1, 9):
+            stack = [(0, 0)]
+            total = leaf = F(0)
+            while stack:
+                h, p = stack.pop()
+                if h == depth or 3**p < 2**h:
+                    leaf += F(1, 2**h)*(1+F(h, 3*2**20))**2*F(
+                        tr.isqrt(3**p*10**34//2**h), 10**17)
+                else:
+                    total += F(1, 3**p)
+                    stack.extend([(h+1, p), (h+1, p+1)])
+            bound = tr.tree_bound(depth)
+            self.assertEqual(total, bound["weight"])
+            self.assertTrue(0 < bound["leaf_upper"]-leaf < F(2, 10**17))
+
+    def test_invalid(self):
+        for n in [[], [2], [2, 0], [1, 2]]:
+            with self.assertRaises(ValueError):
+                tr.profile(n)
+        for opt in [dict(r=-1), dict(q=F(1, 3)), dict(q=F(1, 2)),
+                    dict(prices=[1, 2]), dict(prices=[-1])]:
+            with self.assertRaises(ValueError):
+                tr.profile([4, 2], **opt)
+        with self.assertRaises(ValueError):
+            tr.group_profile(9, 11, 3, 181, 3)
+        with self.assertRaises(ValueError):
+            tr.match([(3, 0, -1)])
+
+
+if __name__ == "__main__":
+    unittest.main()

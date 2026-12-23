@@ -39,24 +39,19 @@
 We call two Collatz trajectories synchronized when they reach the same
 integer after the same number of steps and the same number of odd
 departures. We study starts that have not reached the trivial cycle by
-a fixed time. We assign weights to individual starts according to the
-frequency of one residue class modulo three in the groups that form as
-trajectories synchronize. We bound the weight of synchronized pairs in
-terms of the number of distinct first meeting times, the heights visited before
-meeting, the residue excess in the groups that merge, and the weight
-lost in later mergers. We also compute the best bound that follows from
-a specified set of cumulative restrictions on partner counts.
-We give sufficient conditions for convergence in terms of weighted
-pairs and unweighted counts in groups with a high favorable fraction.
-We characterize equality when averaging bounds at several dates.
-For bounds restricted by initial residues we determine the minimum
-cost of one path and give a criterion for several paths to be supported
-by the same allocation. In a group of $638$ starts, a parity restriction
-that leaves the maximum mass unchanged on its own reduces the maximum
-under a second restriction from $6265$ to $4556$ integer units.
-We determine how far the two budgets can vary before this maximum
-changes. We also characterize a uniform relative saving in terms
-of the squared weight of labels with a fixed fractional loss.
+a fixed time. We weight each start by the frequency of residue two
+modulo three in the groups it joins. We bound the total weight of
+synchronized pairs using first meeting times, heights and the changes
+in residue frequencies as groups merge. We give a criterion for several
+paths to be supported by one allocation of mass to the same starts.
+We also determine when a fractional loss on individual groups gives
+a uniform saving in the sum of squares.
+For a signed comparison along inverse paths, we show that a high
+residue fraction at all but one step, even after deletions, leaves
+both extrema unchanged if only the initial and final counts are fixed.
+We give sharper bounds using the available integers and identify
+the contribution of changes in the height cutoff. These comparisons
+give sufficient conditions for convergence.
 Whether the sufficient bounds hold at arbitrarily large times remains open.
 \end{abstract}
 
@@ -146,6 +141,17 @@ Lemma~\ref{project} gives conditions for applying a finite bound to
 another group. Theorem~\ref{uniformloss} specifies how much of the
 population must improve, and Proposition~\ref{repair} limits that
 fraction when one allocation already satisfies the new conditions.
+
+Section~\ref{trits} considers a different way to retain the identities
+of the starts. When we invert a parity word, each integer either
+passes the entire word or has a unique first failure.
+Theorem~\ref{tritblind} shows why counting high residue fractions
+alone can leave a signed bound unchanged. Section~\ref{signedshifts}
+gives a signed average whose upper bound would imply convergence.
+Theorem~\ref{suffix} separates the terms that depend only on endpoint
+counts from those that involve a changing cutoff.
+Theorem~\ref{commonoutside} tests how much several comparisons can
+prove together when they use the same integers.
 
 \subsection{Related work}
 
@@ -2939,6 +2945,549 @@ one must show that the bound applies to that allocation. A comparison
 requiring a fixed total that is lost in the reduction needs another
 argument. These estimates do not address bounded $M$.
 
+\section{Inverse steps with a fixed set of deletions}\label{trits}
+
+We now ask what a lower bound on the number of large residue
+fractions implies for a signed sum. We use the two quantities on the
+same inverse path. The distinction between deleting a set once and
+choosing a new set at each step is important even for seven starts.
+
+\subsection{The nested sets}
+
+Fix a word of $h$ parities with $a\ge1$ odd steps. Read it backwards
+from a finite set $D$ of positive integers. At an even step double
+the current integer. At an odd step retain only integers congruent
+to $2$ modulo three and replace each retained $v$ by $(2v-1)/3$.
+Each operation is injective on its domain. A trit is a base-three
+digit. We read the low trits first.
+
+Suppose $y\in D$ passes the whole word. The points of $D$ passing
+the first $j$ inverse odd steps, including intervening doublings, are
+\begin{equation}\label{tritsets}
+ D_j=D\cap(y+3^j\Z),\qquad n_j=|D_j|\qquad(0\le j\le a).
+\end{equation}
+Indeed, after $\ell$ inversions including $j$ odd ones, the difference
+between the states from $v$ and $y$ is $2^\ell(v-y)/3^j$ whenever
+both have passed. The next odd inversion tests whether this difference
+is divisible by three, after any intervening doublings. This proves
+\eqref{tritsets} by induction. If there is no such $y$ we can still
+define $D_j$ by the successful inversions themselves, allowing empty sets.
+
+Here is one way to obtain $D$ from a cutoff. Write
+$U=2^h m$ with $m$ a positive integer. For a label $(z,b)$ at
+time $t\ge h$ take
+\[
+ D=\{v\le 3^a m:\lambda_{t-h}(v)=(z,b-a)\}.
+\]
+The full inversions give exactly the starts through $U$ of that label
+and word. At time $i<h$ the forward bound
+$3^{J_i}2^{h-i}m$ is even, so each next step preserves the bound
+with the updated indices. Conversely $T^h x\ge 3^a x/2^h$ on the word.
+This choice of $D$ works for every order of the bits with $a$ odd steps.
+For other cutoffs Section~\ref{signedshifts} keeps the rounding error.
+
+\subsection{A lower bound after deletions}
+
+Fix $1/3<q<1/2$ for this section. Call a step high when
+$n_j>q n_{j-1}$. Its signed contribution at the fraction $1/3$ is
+\[
+ V_j=\tfrac12(3n_j-n_{j-1}).
+\]
+For $H\subset D\setminus\{y\}$ put $h_j=|H\cap D_j|$ and define
+\[
+ G(H)=\#\{1\le j\le a:n_j-h_j>q(n_{j-1}-h_{j-1})\}.
+\]
+All steps use the same $H$. The following result assumes a lower bound
+on $G$. It makes no assumption about how often this hypothesis holds.
+
+\begin{thm}[Surplus before deletion]\label{tritsurplus}
+Suppose $G(H)\ge k$ for every allowed deletion. If one allowed $H$
+consists of $m$ points of $D_a$, then at least $k$ steps satisfy
+\begin{equation}\label{tritmargin}
+ V_j>\tfrac32\big((q-1/3)n_{j-1}+(1-q)m\big).
+\end{equation}
+If every set of at most $r$ singletons other than $y$ may be deleted,
+put $s=\#\{j:n_j\le r,\ n_{j-1}\le r+2\}$. At least $(k-s)_+$
+steps satisfy \eqref{tritmargin} with $m=r$.
+\end{thm}
+\begin{proof}
+In the first case $h_j=m$ at every level. Rearranging the strict
+inequality for a high step proves the claim. For the second case,
+order the points other than $y$ by decreasing depth, where the depth
+of $v$ is the largest $d$ with $v\in D_d$. Delete the first $r$ or
+all of them if fewer are available. The retained counts are
+$\max(1,n_j-r)$ simultaneously. For $n_j\ge r+1$ the same subtraction
+works at both levels. Otherwise a high step requires
+$\max(1,n_{j-1}-r)<1/q<3$. There are at most $s$ such steps.
+\end{proof}
+
+For example, at $q=0.3522$ the right side of \eqref{tritmargin}
+is $0.0283 n_{j-1}+0.9717m$. If the allowed deletions are unions of
+whole earlier groups, the first assertion applies to any such union
+inside $D_a$ that avoids $y$. The second needs the stated permission
+to delete singletons. The same $m$ points can contribute at every step.
+
+\begin{prop}[Minimum over fixed deletion sets]\label{fixeddeletion}
+For deletions of at most $r$ singletons the minimum of $G(H)$ is the
+minimum of the sum of its indicators over integer paths satisfying
+\begin{equation}\label{delpath}
+ h_0\le r,\qquad 0\le h_{j-1}-h_j\le n_{j-1}-n_j,\qquad
+ 0\le h_a\le n_a-1 .
+\end{equation}
+It can be computed in $O(a(r+1)^2)$ arithmetic operations.
+\end{prop}
+\begin{proof}
+Each path specifies $h_{j-1}-h_j$ deletions in $D_{j-1}\setminus D_j$
+and $h_a$ in $D_a\setminus\{y\}$. The sets are disjoint, so the bounds
+are necessary and sufficient. At level zero give each possible
+$h_0$ cost zero. For each next value take the minimum over its possible
+predecessors of their cost plus the indicator on the joining step.
+There are at most $r+1$ states on each level. Take the smallest final
+cost. Keeping a predecessor at each minimum recovers one witness.
+\end{proof}
+
+In contrast, the smallest possible ratio at a \emph{single} step is
+$(n_j-b)/(n_{j-1}-b)$ with $b=\min(r,n_j-1)$. Removing a point
+from both sets can only decrease the ratio, and removing it from the
+denominator alone increases it. To see the difference, use the complete
+group
+\[
+ \{v:\lambda_9(v)=(11,3)\}=\{196,197,198,200,202,204,205\}.
+\]
+The first three steps from $179$ end at $202$ and give $(7,3,1)$.
+At $q=0.3522$ only the first step is high. Removing $196$ gives
+$(6,2,1)$ and only the second step is high. Removing a point outside
+$D_1$ gives $(6,3,1)$. Thus the minimum over one deletion is one,
+while the sum of the separate minima is zero.
+
+\subsection{Which bounds can high steps improve?}
+
+Let $p_1,\ldots,p_a\ge0$ be prescribed prices. Put
+\[
+ P_d=\sum_{j=1}^d p_j,\quad
+ c_d=P_d-\tfrac12p_{d+1}\quad(0\le d<a),\quad
+ F_d=n_d-n_{d+1}.
+\]
+Each point that fails first at step $d+1$ has passed $d$ odd tests.
+It contributes its earlier prices and loses half the price at failure.
+Consequently
+\begin{equation}\label{failureprice}
+ \sum_{j=1}^a p_jV_j=n_aP_a+\sum_{d=0}^{a-1}F_dc_d.
+\end{equation}
+
+\begin{thm}[Sharp bounds at fixed endpoint counts]\label{tritblind}
+Fix $n_0\ge n_a\ge1$ and vary the nested counts. The least and
+greatest values of \eqref{failureprice} are
+\[
+ n_aP_a+(n_0-n_a)\min_d c_d,\qquad
+ n_aP_a+(n_0-n_a)\max_d c_d .
+\]
+Both extrema remain attainable if at least $a-1$ steps must be high
+after every deletion retaining $y$. The width of this interval is
+at most
+\begin{equation}\label{pricestability}
+ \tfrac12(n_0-n_a)\sum_{j=1}^{a-1}|3p_j-p_{j+1}|.
+\end{equation}
+For $p_j=3^{j-1}$ the signed sum is exactly
+\begin{equation}\label{geometrictrits}
+ \sum_{j=1}^a 3^{j-1}V_j=\tfrac12(3^a n_a-n_0).
+\end{equation}
+\end{thm}
+\begin{proof}
+The $F_d$ sum to $n_0-n_a$. Put all these failures at one minimizing
+or maximizing depth. At every other step the two sets are equal,
+so their ratio stays one under any common deletion retaining $y$.
+Such sets can be realized by distinct positive integers. Choose the
+$n_a$ points congruent to $y$ modulo $3^a$ and the rest congruent
+to $y+3^d$ modulo $3^{d+1}$. This construction imposes no common
+future label or height limit. Finally
+$c_j-c_{j-1}=(3p_j-p_{j+1})/2$. Summation gives the width bound,
+and geometric prices give $c_d=-1/2$ at every depth.
+\end{proof}
+
+The theorem describes what follows from the two endpoint counts
+and the frequency assumption alone. It also gives a test of any proposed
+change of prices. The right side of \eqref{pricestability} limits how
+much knowing the intermediate counts could improve that comparison.
+
+Even complete groups can have different frequencies and the same
+geometric sum. Take $\{v:\lambda_7(v)=(20,2)\}=\{272,276,277,280,282\}$.
+The first four steps from $497$ and $483$ end at $280$ and $272$.
+Their counts are $(5,2,1)$ and $(5,1,1)$. The numbers of high steps
+are two and one at $q=0.3522$. Both geometric sums equal two.
+
+\subsection{A restriction from the height interval}
+
+Suppose $D\subset [L,U]$ and $y$ is fixed. Define
+\[
+ B_d=\fl{\frac{U-y}{3^d}}-\fl{\frac{L-1-y}{3^d}},\qquad
+ K_d=B_d-B_{d+1}\quad (0\le d<a),
+\]
+where the formula for $B_d$ includes $d=a$. Then $F_d\le K_d$.
+These capacities also apply to any smaller interval proved from the
+common label. For example, on $\lambda_t(v)=(z,b)$, a bound
+$A_t(v)\in[\alpha,\beta]$ in \eqref{corr} places $v$ between
+$2^t z/3^b-\beta$ and $2^t z/3^b-\alpha$. Round both endpoints inwards.
+
+\begin{prop}[Using the available integers]\label{failurecap}
+For feasible endpoint counts the sharp upper bound from the interval
+alone is obtained by filling $n_0-n_a$ places in decreasing order of
+$c_d$, up to $K_d$ places at depth $d$. Increasing order gives the
+lower bound.
+\end{prop}
+\begin{proof}
+The capacities count disjoint sets. Moving one failure from a lower
+price to any available higher price improves the sum. Conversely
+any such filling can be realized by choosing the indicated number
+of integers from each set, together with $n_a$ points in the last
+class including $y$.
+\end{proof}
+
+Take $D=\{v:\lambda_{17}(v)=(11,5)\}$ and the six steps from $4425$
+to $5602$. The counts are $(53,15,6,2,2)$. At $q=0.3522$ at least
+two steps stay high after any one singleton deletion retaining $5602$.
+The second and fourth steps attain their smallest ratios at $5/14$
+and $1$. Nevertheless the four signed terms are $-4,3/2,0,2$, with
+sum $-1/2$. For unit prices the upper bound in Theorem~\ref{tritblind}
+is $271/2$. The span $[5504,5931]$ gives capacities
+$(286,95,31,10)$. Filling the last three depths with $10,31,10$
+failures in decreasing order of price lowers the upper bound to
+$169/2$. The remaining gap measures how much the interval alone
+allows beyond this actual group.
+
+\section{A signed comparison at several shifts}\label{signedshifts}
+
+We return to the maximizing cutoff in \eqref{peak}. We derive a
+sufficient condition using signed sums, then identify the part of
+each sum that can depend on the intermediate trits. This comparison
+keeps negative terms when adding different labels.
+
+\subsection{The tree of comparisons}
+
+Write $u_\lambda=n_X(\lambda)$ and use only $\lambda=(z,b)$
+with $u_\lambda>0$. Fix $1\le H\le t$. For $0\le p\le h\le H$ put
+\begin{align*}
+ w_{h,p}&=3^p/2^h,\qquad R_{h,p}=w_{h,p}(X+h/3),\\
+ P_{h,p}(\lambda)&=\{v\le R_{h,p}:\lambda_{t-h}(v)=(z,b-p)\}.
+\end{align*}
+All lists consist of positive integers. An impossible count gives
+an empty list. Let $D_{h,p}(\lambda)$ be the size of this list and
+$f_{h,p}(\lambda)$ the number of its members congruent to $2$
+modulo three. Set
+\begin{equation}\label{shiftA}
+ g(v)=\tfrac12(3\1_{\{v\equiv2\bmod3\}}-1),\qquad
+ A_{h,p}=\frac1C\sum_\lambda u_\lambda
+                    \sum_{v\in P_{h,p}(\lambda)}g(v).
+\end{equation}
+In particular a member in the chosen residue contributes one and
+each other member contributes $-1/2$.
+
+Start at the empty word. A binary word of length $i$ with $j$ ones
+is a leaf if $i=H$ or $w_{i,j}<1$. Otherwise append each of the
+two bits. Let $m_{ij}$ count the internal words of type $(i,j)$.
+Define
+\begin{equation}\label{signedmean}
+ b_{ij}=3^{-j}m_{ij},\qquad S=\sum_{i,j} b_{ij},\qquad
+ \overline A=\frac1S\sum_{i,j}b_{ij}A_{i+1,j+1}.
+\end{equation}
+In sums over leaves each word occurs separately. For a leaf $\pi$
+let $(l,a)$ denote its length and number of ones.
+
+\begin{thm}[Signed average and the cutoff error]\label{signedaverage}
+Define
+\begin{align*}
+ L&=\frac1C\sum_{\pi\ {\rm leaf}}3^{-a}
+                 \sum_\lambda u_\lambda D_{l,a}(\lambda),\\
+ B&=\frac1C\sum_{i,j} b_{ij}\sum_\lambda u_\lambda
+       (D_{i+1,j}(\lambda)+f_{i+1,j+1}(\lambda)-D_{i,j}(\lambda)).
+\end{align*}
+At every deadline,
+\begin{equation}\label{exactboundary}
+ B\ge0,\qquad \overline A=\frac{3}{2S}(1-L+B).
+\end{equation}
+If no marked start through $X$ reaches $\{1,2\}$ in the next $H$
+steps, then
+\begin{equation}\label{leaflimit}
+ L\le \sum_{\pi\ {\rm leaf}}3^{-a}w_{l,a}^{3/2}
+                              (1+l/(3X))^{3/2}.
+\end{equation}
+\end{thm}
+\begin{proof}
+At an internal word the even inputs map injectively into the even
+branch list and the odd inputs map injectively into the residue-two
+part of the odd branch list. The counts and endpoints follow by
+removing the first step. The even radius is at least $R_{i,j}/2$,
+and the odd radius satisfies
+\[
+ R_{i+1,j+1}-(3R_{i,j}+1)/2=(w_{i,j}-1)/2\ge0.
+\]
+Conversely, each such child entry has a unique parent on its branch.
+The difference counted in $B$ consists exactly of parents above the
+current radius. Write $f=D/3+(2/3)\sum g$ on the odd child.
+Multiply the difference by $3^{-j}u_\lambda/C$ and sum over all
+internal words and labels. Interior counts cancel, the root contributes
+$-1$ and the leaves contribute $L$. This proves \eqref{exactboundary}.
+
+Under the survival hypothesis every list member is marked at time
+$t$, since $T^h z>2$. At fixed $(h,p)$ the lists are disjoint
+over labels, and each list has one label at time $t$. Several lists
+may then have the same label. Combining their counts can only increase
+the sum of squares. Therefore \eqref{every} gives
+$\|D_{h,p}\|_2\le\sqrt C(R_{h,p}/X)^{3/2}$. Pair this with
+$\|u\|_2=\sqrt C$ and sum over the leaves.
+\end{proof}
+
+\begin{cor}[A sufficient bound at depth 500]\label{signedcriterion}
+With $H=500$, the inequality $\overline A\le0.15749$ at arbitrarily
+large deadlines would imply the Collatz conjecture.
+\end{cor}
+\begin{proof}
+For $X\ge2^{20}$ and under the survival hypothesis, the finite
+estimates below give
+\[
+ S<2.071082,\qquad L<0.782544,\qquad
+ \overline A\ge\frac{3(1-L)}{2S}>0.15749.
+\]
+Here are details for reproducing the numerical inequalities. Put one
+word at $(0,0)$. Send its multiplicity, and then that of each internal
+type $(i,j)$ in increasing order of $i$, to both $(i+1,j)$ and
+$(i+1,j+1)$. Sum $m_{ij}/3^j$ at the internal types. At each leaf
+type use its multiplicity times
+\[
+ \frac{1+\fl{\sqrt{\fl{10^{34}3^a/2^l}}}}{10^{17}2^l}
+       \left(1+\frac{l}{3\cdot 2^{20}}\right)^2 .
+\]
+This rounds \eqref{leaflimit} upwards and uses the actual length of
+each leaf. Integer square roots and rational additions suffice.
+For the cutoff check, iterate each $v=3,\ldots,2^{20}$ until the
+first value below $v$, failing the check after $1000$ steps. The
+largest first descent time is $183$. Induction on $v$ proves arrival
+for this finite interval, so eventually every maximizing cutoff exceeds
+$2^{20}$.
+
+If any start $m$ never arrived, \eqref{peak} would give
+$m^{-3}\le C/X^3\le1/X$. The finitely many starts through $m^3$
+have only finitely many finite arrival times. Thus for every sufficiently
+large deadline the survival hypothesis holds, a contradiction.
+\end{proof}
+
+The upper bound in Corollary~\ref{signedcriterion} is open. An upper
+bound on every requested $A_{h,p}$ would suffice. The average also
+permits an excess at one shift to be offset at another.
+
+\subsection{Which trits enter this average?}
+
+An entry of the odd child list is tested even when it fails the odd
+inversion. Its subsequent forward parities determine the rest of the
+word. This specifies exactly which occurrence to count.
+
+Fix a leaf word $\pi$ and a label $\lambda$. For the $j$th one read
+from the right of $\pi$, let $h$ be its position counted from the
+left starting at one, and let $p=a-j+1$ be the number of ones
+through that position. Write $\sigma$ for the suffix strictly after
+that one. Let $T_\sigma$ denote the increasing affine map obtained by
+performing the branches of $\sigma$ in forward order on real inputs,
+without testing parity. Put
+\[
+ E_j=P_{l,a}(\lambda)\cap[1,T_\sigma(R_{h,p})],\qquad
+ D^-=P_{l,a}(\lambda)\cap[1,w_{l,a}X].
+\]
+For any set $E$ in this terminal list let $n_j(E)$ count the points
+passing $j$ inverse odd steps of $\pi$ as in Section~\ref{trits}.
+Write $V_j(E)=(3n_j(E)-n_{j-1}(E))/2$ even when a count is zero.
+
+\begin{thm}[Exact decomposition by the later parities]\label{suffix}
+The same signed average satisfies
+\begin{equation}\label{suffixformula}
+ CS\overline A=\sum_{\lambda,\pi}u_\lambda
+                     \sum_{j=1}^a 3^{j-a} V_j(E_j).
+\end{equation}
+Here and below $\pi$ ranges over the leaves. Every $E_j$ contains
+$D^-$. In particular,
+\begin{align}
+ CS\overline A
+ &=\frac32\sum_{\lambda,\pi}u_\lambda
+                  \big(n_a(D^-)-3^{-a}|D^-|\big)
+     +\sum_{\lambda,\pi}u_\lambda
+          \sum_{j=1}^a 3^{j-a}V_j(E_j\setminus D^-).
+ \label{suffixinner}
+\end{align}
+The first summand is zero on words with no odd step.
+\end{thm}
+\begin{proof}
+Consider an internal word followed by a one, so the child has type
+$(h,p)$. From a member $v$ of its list follow its actual forward
+parities until the first leaf. Each next radius contains the image
+by the proof of Theorem~\ref{signedaverage}. This determines one
+suffix $\sigma$ and one terminal integer $T_\sigma(v)$. Conversely,
+invert $\sigma$ from a terminal point passing these inversions.
+The bound $v\le R_{h,p}$ is equivalent to the terminal bound in
+$E_j$. The odd count and endpoint restore exactly the child label.
+Thus the number of child entries with this suffix is
+$n_{j-1}(E_j)$, and exactly $n_j(E_j)$ of them have $v\equiv2$
+modulo three. The residue is tested at $v$, before inverting the
+displayed one. Testing the terminal integer itself could reverse
+the sign even after a single doubling.
+
+The weight of the preceding internal word is $3^{-(p-1)}=3^{j-a}$.
+Keeping that word distinguishes repeated occurrences of the same
+shift in \eqref{signedmean}. Summing proves \eqref{suffixformula}.
+The slope of $T_\sigma$ is $w_{l,a}/w_{h,p}$ and its constant term
+is nonnegative. Hence $T_\sigma(R_{h,p})\ge w_{l,a}X$. On $D^-$
+the set is now the same at every step, so \eqref{geometrictrits}
+gives \eqref{suffixinner} by additivity.
+\end{proof}
+
+For a finite check take $t=62$, $X=31$ and $H=3$. The marked starts
+through $31$ are $27,31$ and their labels are $(80,40),(10,38)$.
+Here $C=2$, $S=13/9$, $L=1/9$ and $B=0$. After division by $CS$,
+the two terms of \eqref{suffixinner} are $11/26$ and $1/2$.
+Their sum is $12/13$. The contribution from outside $D^-$ can thus
+be substantial even when $B=0$. At $t=14$, $X=81$, $H=5$ we find
+$B=20/1863$ and $\overline A=899/6256$. There are arrivals in this
+window. The identities still apply.
+
+The same cancellation holds for any one subset of $D^-$ retained
+at every step of the word. In particular, repeated tests on that
+subset give no improvement of the first term once the two endpoint
+counts are known. Possible sources of an improvement are a restriction
+on the endpoint counts themselves, the signs in the changing part of
+the lists, or bounds that retain the separate shifts.
+
+\subsection{Comparing two populations at the tested integers}
+
+Define the mass of the tested integer $v$ by
+\[
+ \mu_v=\frac1{CS}\sum_{i,j,\lambda} b_{ij}u_\lambda
+                  \1_{\{v\in P_{i+1,j+1}(\lambda)\}} .
+\]
+Thus $\overline A=\sum_v g(v)\mu_v$. When estimating the average
+one may sum repeated occurrences at the same integer before comparing
+the masses. For a statement about one shift, make the comparison
+within that shift. If a statement also restricts the label or the path,
+keep those indices as well.
+
+\begin{prop}[Cost of changing the mass]\label{signedcost}
+For two finite nonnegative masses $\mu,\nu$ write
+$A(\nu)=\sum_v g(v)\nu_v$. Then
+\begin{equation}\label{signprice}
+ A(\mu)\le A(\nu)+\sum_v(\mu_v-\nu_v)_+
+                         +\tfrac12\sum_v(\nu_v-\mu_v)_+.
+\end{equation}
+Equality holds precisely when every point with $\mu_v>\nu_v$ is
+in residue two and every point with $\nu_v>\mu_v$ is outside it.
+If $A(\nu)\le U$ is the available bound, the best upper bound from
+\eqref{signprice} over multiples $s\nu$, $s\ge0$, is
+\begin{equation}\label{onescale}
+ \sum_v\mu_v-\tfrac32
+ \max_{s\ge0}\left(sd-\sum_v(s\nu_v-\mu_v)_+\right),
+ \qquad d=\tfrac23\left(\sum_v\nu_v-U\right).
+\end{equation}
+For $d\le0$ take $s=0$. Otherwise choose the first ratio
+$\mu_v/\nu_v$ in increasing order, omitting zero denominators,
+at which the cumulative $\nu$ mass reaches $d$.
+\end{prop}
+\begin{proof}
+Apply $-1/2\le g(v)\le1$ to the signed difference point by point.
+This gives both the bound and its equality condition. Use $sU$ for
+the new signed upper bound and
+$(x-y)_+=x-y+(y-x)_+$ to obtain \eqref{onescale}. The expression
+being maximized is piecewise linear. Its slope starts at $d$ before
+any ratios are crossed and drops by $\nu_v$ at each ratio, including
+those equal to zero. Since $U\ge A(\nu)\ge-\sum_v\nu_v/2$,
+$d\le\sum_v\nu_v$ and the stated rule finds a maximum.
+\end{proof}
+
+For several comparisons the same calculation gives an exact test
+of what their bounds alone imply. Here the unknowns are allowed
+to be fractional, so the test measures how much information is lost
+by keeping only the indicated totals.
+
+\begin{thm}[Common mass outside residue two]\label{commonoutside}
+Let $V$ be a finite set containing the supports of $\mu$ and of
+the nonnegative masses $\nu^r$, $1\le r\le m$. Suppose $d_r$
+is a lower bound on the mass of $\nu^r$ outside residue two.
+The largest lower bound on the corresponding mass of $\mu$
+using only $0\le x_v\le1$ and $\sum_v\nu^r_v x_v\ge d_r$ is
+\begin{align}
+ D_*&=\min_x\sum_v\mu_v x_v \notag\\
+ &=\sup_{s_r\ge0}
+ \left\{\sum_r s_r d_r-\sum_v
+            \left(\sum_r s_r\nu^r_v-\mu_v\right)_+\right\}.
+ \label{commoncost}
+\end{align}
+For the actual residue indicators,
+$\overline A\le\sum_v\mu_v-\tfrac32D_*$.
+\end{thm}
+\begin{proof}
+The indicator of the complement of residue two is feasible. Multiply
+each constraint by $s_r$ and sum. The part at a point $v$ in excess
+of $\mu_v$ contributes at most that excess since $x_v\le1$.
+This proves one inequality.
+
+For the reverse, fix $d<D_*$. The compact convex image of the unit
+cube under $x\mapsto((\sum_v\nu^r_v x_v)_r,-\sum_v\mu_v x_v)$
+is disjoint from the closed set of vectors coordinatewise at least
+$((d_r)_r,-d)$. As in the proof of Theorem~\ref{dualsupply}, a
+closest pair gives a strict separating direction with nonnegative
+coordinates $(s_1,\ldots,s_m,b)$. The last coordinate is positive
+by feasibility of the first $m$ requirements. Divide by $b$ so it
+equals one. Maximizing the resulting linear form on the cube gives
+$\sum_v(\sum_r s_r\nu^r_v-\mu_v)_+<\sum_r s_r d_r-d$.
+Let $d$ increase to $D_*$. The last assertion follows by writing
+$g(v)=1-\tfrac32\1_{\{v\not\equiv2\bmod3\}}$.
+\end{proof}
+
+One source of $d_r$ comes directly from Section~\ref{trits}.
+At step $j$ place mass $p_j$ on each current state just before the
+odd inversion. Every point first failing there contributes $p_j$
+outside residue two and can never fail again on this path. Thus the
+total outside that residue is $\sum_{j=1}^a p_j F_{j-1}$. For
+unit prices this is exactly $n_0-n_a$. Across several such paths
+the same current integer can occur many times. Equation~\eqref{commoncost}
+subtracts the excess only after adding these contributions. For
+example, two unit demands both supported on the same single integer
+of target mass one give $D_*=1$.
+
+\begin{problem}\label{signedproblem}
+At arbitrarily large deadlines with $H=500$, can one construct
+comparisons on the indicated lists for which
+\[
+ D_*\ \ge\ \tfrac23\left(\sum_v\mu_v-0.15749\right)?
+\]
+\end{problem}
+
+An affirmative answer implies convergence by
+Corollary~\ref{signedcriterion}. The problem requires lower bounds on
+the mass outside the chosen residue and control of repeated uses of
+the same integers. A lower bound on the number of high steps supplies
+neither quantity by itself. A feasible fractional vector below the
+target in \eqref{commoncost} rules out a proposed collection of
+bounds for that deadline. It need not describe actual residues.
+
+\subsection{How strong must a second comparison be?}
+
+Consider an illustrative target mass $(1/10,9/20,9/20)$ at the
+integers $2,3,6$. Impose only the two inequalities
+\[
+ x_2+x_3+x_6\ge2,\qquad x_3+x_6\ge\theta,\qquad 1\le\theta\le2.
+\]
+Both are true of the actual indicators. Taking prices $1/10,7/20$
+in \eqref{commoncost} gives a lower bound with no excess.
+The vector $(2-\theta,\theta/2,\theta/2)$ attains it, so
+\[
+ D_*=\tfrac15+\tfrac7{20}\theta .
+\]
+At $\theta=1$ the best signed upper bound from these constraints
+is $7/40$. The required lower bound in Problem~\ref{signedproblem}
+is $84251/150000$ for total mass one. Thus the first value of
+$\theta$ meeting the numerical target is $54251/52500$.
+The vector proving sharpness can assign a positive value to $x_2$.
+This is allowed in the fractional test, although the actual value is
+zero. This example measures the information in two inequalities.
+The masses are illustrative and need not arise at a maximizing cutoff.
+In general $\sum_v\mu_v$ in Problem~\ref{signedproblem} need not be one.
+
 \section{Limitations and computational checks}\label{audit}
 \subsection{What entropy alone can establish}
 Take an abstract list $a_i=a_1+3(i-1)$ for $1\le i\le k$, with unit weights and all $k^2$
@@ -2991,8 +3540,16 @@ leaf masses. For Proposition~\ref{jump}, \texttt{test\_transfer.py}
 also recalculates capacities by \eqref{treebounds} and checks every
 departure without combining successive dates. The program
 \texttt{transfer.py} evaluates \eqref{lossprofile}, \eqref{mincover}
-and \eqref{repairpower} for specified inputs. The question about
-arbitrarily large deadlines remains open.
+and \eqref{repairpower} for specified inputs.
+
+The program \texttt{trits.py} checks \eqref{delpath}, computes the
+shifted lists both directly and from the leaves, and verifies
+\eqref{exactboundary}, \eqref{suffixinner} and the finite calculations
+in Corollary~\ref{signedcriterion}. The exact tests in
+\texttt{test\_trits.py} check Proposition~\ref{fixeddeletion} against
+all subsets of four rivals for one to five odd steps. They check
+$90{,}083$ cases of Theorem~\ref{tritsurplus} using seven rivals,
+one to eight odd steps and budgets one to seven.
 
 \begin{thebibliography}{9}
 

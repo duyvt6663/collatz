@@ -1,10 +1,10 @@
 # Synchronized pairs in the Collatz map
 
-[Paper](main.pdf) · [TeX source](main.tex) · [Example program](pairs.py) · [Verification](verify.py) · [Inverse group example](mergers.py) · [Visit tests](visits.py) · [Uniform loss](transfer.py)
+[Paper](main.pdf) · [TeX source](main.tex) · [Example program](pairs.py) · [Verification](verify.py) · [Inverse group example](mergers.py) · [Visit tests](visits.py) · [Uniform loss](transfer.py) · [Signed comparisons](trits.py)
 
 Duy Khanh Le (corresponding author, [duyvt6663@gmail.com](mailto:duyvt6663@gmail.com)), Khanh Linh Nguyen and Tu Phan Manh Nguyen.
 
-Working draft 0.6, 23 December 2026. The manuscript contains its own definitions, proofs and examples. The research history below is for contributors. The mathematical arguments await independent review.
+Working draft 0.7, 23 December 2026. The manuscript contains its own definitions, proofs and examples. The research history below is for contributors. The mathematical arguments await independent review.
 
 ## What has been proved in the draft?
 
@@ -13,6 +13,44 @@ Corollary 2.2 gives a sufficient condition for convergence. At a deadline $t$, c
 Section 2 assigns weights to starts in a slightly larger interval. A group has positive quota only if more than 34% of its members belong to the specified residue class within the cutoff. A start that loses all its weight cannot regain it. Let $R$ be the total final weight of the synchronized ordered pairs.
 
 If $R\le 0.0009C$ at arbitrarily large deadlines, every positive start reaches $1$. A counterexample would force $R>0.0009C$ at every sufficiently large deadline. **Problem 10.4 asks whether the upper bound holds often enough.** That remains open. The same argument covers nontrivial cycles and escape.
+
+## What can frequent high trit fractions prove?
+
+Start with [trits.py](trits.py) or the constraint engine's `trits` command. A trit is a base-three digit. Inverting an odd step keeps the current integers congruent to 2 modulo 3. The counts $n_0,\ldots,n_a$ give the sizes before testing and after each successive odd test. Each step contributes $(3n_j-n_{j-1})/2$ to the unweighted signed sum.
+
+**Keep the same deletion throughout a word.** In the group $(7,3,1)$ every fixed deletion of at most one rival leaves a step with fraction above 0.3522. Changing the deletion between tests can eliminate both steps. Theorem 17.1 turns a lower bound after deletions into an absolute surplus before deletion. Proposition 17.2 gives the exact minimum over fixed sets of singletons. If whole groups may be deleted, this minimum tests only the singleton choices.
+
+**Check whether the requested weights cancel.** With prices $1,3,9,\ldots$, equation (17.6) gives $(3^a n_a-n_0)/2$. No intermediate count remains. With any other nonnegative prices Theorem 17.3 gives the sharp range from endpoint counts. Requiring every step except one to stay high after every deletion leaves both endpoints of this range attainable in the abstract model. For the actual group of 53 starts, the integer span lowers the unit-price upper bound from $271/2$ to $169/2$. The actual signed sum is $-1/2$.
+
+```sh
+python3 -B trits.py --example
+python3 -B trits.py --counts 7 3 1 --remove 1 --q .3522
+python3 -B trits.py --group 17 11 5 4425 6 --prices 1 1 1 1 --json
+python3 -B trits.py --shift 62 31 3
+python3 -B trits.py --certificate
+```
+
+Use `--group T Z B X H` for the complete group with endpoint $Z$ and odd count $B$ at time $T$. Its distinguished point is the image of $X$ after $H$ steps. The command checks the inversions directly, records one minimizing deletion, and uses the exact span of the enumerated group. The default prices are geometric. With `--counts` the supplied profile has no verified arithmetic origin.
+
+Use `--shift T X H` for a small deadline, cutoff and depth. It enumerates every occurrence of each shift, reconstructs it by following the later parities, and checks (18.3) and (18.6). It assumes no maximizing property of $X$. Both this and `--group` can take exponential time. In the depth-three example the inner sum contributes $11/26$ and the outer sum $1/2$, even though the excess from the child radii in (18.3) vanishes. For depth 500, `--certificate` counts word types, rounds leaf contributions upwards and checks first descents through $2^{20}$.
+
+## Test a signed comparison
+
+Corollary 18.2 proves convergence if the signed average (18.2) is at most **0.15749** at arbitrarily late cubic maxima. The average includes negative contributions, and the mass in it can exceed one. Problem 18.6 remains open.
+
+1. Identify the target masses on the integers **at the instant their residues are tested**. For a statement about an individual shift or label, keep that restriction on both sides. With a second population use repeated `--match STATE TARGET PROXY` to check the signed cost of changing masses and the best common scale from (18.8).
+2. For several bounds give `--target STATE MASS` and `--support NAME STATE MASS` entries. Each `--bound NAME DEMAND PRICE` supplies a lower bound on mass outside residue two and a nonnegative multiplier in (18.9). The program checks each demand against the given integers. It sums the loads at a state before subtracting the excess. Supply one optional `--witness STATE FRACTION` per state to bound what any choice of prices could achieve.
+3. Record both bounds on the required outside mass. A witness below the target proves the chosen inequalities insufficient even when the actual indicators would pass. A fractional witness only tests those inequalities. It need not give the true residue pattern. The report keeps `needs_transfer` because it does not prove the target masses, hypotheses or late deadlines.
+
+```sh
+python3 -B trits.py --match 2 1 2 --match 3 2 1
+python3 -B trits.py --target 2 1/10 --target 3 9/20 --target 6 9/20 \
+  --support all 2 1 --support all 3 1 --support all 6 1 --bound all 2 1/10 \
+  --support part 3 1 --support part 6 1 --bound part 1 7/20 \
+  --witness 2 1 --witness 3 1/2 --witness 6 1/2 --json
+```
+
+The second command uses §18.4 with the smaller demand equal to 1. The exact lower bound on outside mass is $11/20$, below the required $84251/150000$. The signed upper bound is $7/40$. Run `--example` to check the first demand that suffices, $54251/52500$. These masses are illustrative.
 
 ## Which starts can supply several visits?
 
@@ -131,7 +169,11 @@ Theorem 4.5 uses a cumulative distance restriction. One initial gap can supply a
 | When do two bit lengths interact? | §16 | The finite budgets are examples. Prove the budgets separately on the intended support. |
 | Can a finite loss persist? | Theorem 16.5 and Corollary 16.6 | Prove coverage in squared weight and include the discarded norm. |
 | Can a nearly unchanged allocation pass? | Proposition 16.7 | The deficit must include any gap between the old bounds and that allocation. |
-| How are the examples obtained? | §17 | Finite computations cannot settle Problem 10.4. |
+| Can the same deletion suppress many high fractions? | §17.2 | Changing the deleted set between steps changes the problem. |
+| Can frequency improve a signed sum? | §§17.3–17.4 | Report the endpoint counts and prices. For an improvement identify which actual integers are available. |
+| How do trits enter the signed comparison? | §§18.1–18.2 | The inner contribution depends only on endpoints. Changes in cutoff still matter. |
+| How much can several signed bounds force? | §§18.3–18.4 | Compare (18.9) with a feasible fractional vector using the same states. |
+| How are the examples obtained? | §19 | Finite computations cannot settle Problem 10.4. |
 
 ### Incoming weights at a fixed larger start
 
@@ -155,6 +197,7 @@ python3 -B mergers.py
 python3 -B visits.py --check
 python3 -B -m unittest -q test_saving
 python3 -B -m unittest -q test_transfer
+python3 -B -m unittest -q test_trits
 python3 -B visits.py --compare --test 1 22 --test 2 24
 python3 -B visits.py --test 2 24
 python3 -B visits.py --group 13 5318 6 --test 1 1 --test 2 1
@@ -203,8 +246,12 @@ The following project documents give the origins of the arguments and the proble
 | Residues fixed by the start | [W4263](https://research-crafter.com/p/collatz/docs/W4263), [W4264](https://research-crafter.com/p/collatz/docs/W4264), [W4265](https://research-crafter.com/p/collatz/docs/W4265) | Apply (14.3) and (14.5) on the original branches and the specified intervals. Distinct final choices do not imply disjoint earlier groups. The team results have additional hypotheses, including large mean and pure escape. |
 | Removal at small cost | [W4282](https://research-crafter.com/p/collatz/docs/W4282), [W4286](https://research-crafter.com/p/collatz/docs/W4286) | Test an optimizer before pursuing a uniform saving. Keep both the norm lost to deletion and the slack in the original bound. |
 | Changing the weights or cutoff | [W4192](https://research-crafter.com/p/collatz/docs/W4192) | Compare both measures on common labels, including omitted pairs and arrivals. |
+| High fractions after exclusions | [W4392](https://research-crafter.com/p/collatz/docs/W4392), [W4393](https://research-crafter.com/p/collatz/docs/W4393), [W4394](https://research-crafter.com/p/collatz/docs/W4394) | Keep the stated alignment, range of lengths, peak and exceptional weight. Section 17 assumes a frequency bound when it uses one. It does not prove the project drafts' frequency estimates. |
+| Signed comparison and changing cutoffs | [W4374](https://research-crafter.com/p/collatz/docs/W4374), [W4361](https://research-crafter.com/p/collatz/docs/W4361) | Section 18 retains the depth of each leaf in W4374 at the cubic maximum. Test the actual overlap and the changing terms of (18.6). A single inverse group cannot certify the required average. |
 
 ## Contribute a result
+
+For inverse trits, include the [fixed deletion check](#what-can-frequent-high-trit-fractions-prove) and the signed prices. For a [signed comparison](#test-a-signed-comparison), give the actual shifts, states, cutoffs and normalization, plus the excess charged in (18.9). Include the best fractional obstruction you found or identify the missing inputs. Add replayable examples to [test_trits.py](test_trits.py).
 
 For a proposed finite saving, include the [three checks](#review-a-proposed-saving) and the source of each input. A failed comparison is useful when it identifies which assumption would need to improve.
 
