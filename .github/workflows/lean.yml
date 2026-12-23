@@ -20,7 +20,9 @@ concurrency:
 jobs:
   lean:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # A build from nothing has to fit in the limit: a cancelled run saves no build, so the next run starts from
+    # nothing again. The heavy certificates need more than two hours from nothing on GitHub's four-core machine.
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - name: Install elan

@@ -1,5 +1,4 @@
 import Collatz.Cycles
-import Mathlib
 
 /-
 Lean reduction for claim C12 of the Collatz research map (arbitrarily dense convergence implies the conjecture).

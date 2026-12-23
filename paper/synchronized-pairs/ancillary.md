@@ -1,5 +1,7 @@
 # Computational checks for Synchronized pairs in the Collatz map
 
+Duy Khanh Le, Tu Phan Manh Nguyen, Khanh Linh Nguyen and Hai Nam Duong.
+
 Use Python 3.9 or later in this directory. The scripts require only the standard library. Run without optimization, since some checks use Python assertions.
 
 ```sh
@@ -12,6 +14,7 @@ python3 -I -B crossings.py
 python3 -I -B contacts.py
 python3 -I -B outlets.py
 python3 -I -B dyadic.py
+python3 -I -B check_windows.py
 python3 -B -m unittest discover -q
 ```
 
@@ -27,6 +30,12 @@ python3 -B -m unittest discover -q
 | 24 | `dyadic.py` checks the integer inequalities, path bounds and repeated comparisons. `test_dyadic.py` checks parity counts and the first-entry convention. |
 | 25 | `crossings.py` checks the crossing constants, exponents, delay threshold, five supplying-label bounds and two selected-quota bounds. `test_crossings.py` checks collisions, first-entry clocks, finite peaks and retained parity words. |
 | 26 | `contacts.py` checks the upper bounds, signed comparisons and interval counts. `test_contacts.py` checks the finite optimizations against first entry, subset and tree enumeration, including competitors in other pieces. `outlets.py` checks the recurrence, contraction and three 72-bit examples with integers or rational numbers. |
+
+The tests for Section 27 and Appendix A are in `check_windows.py`. The functions `lag_shares` and `persistence_shares` use the values of the two trajectories at time b and the number of steps H minus b. The first takes an odd lag as its last argument. The second takes the first lag of each disjoint block. The fractions refer to the correction on the first trajectory. A visit to the same value at another time is counted separately.
+
+The function `required_intervals(10**10, 10**18, 1, 30, 1)` returns (17, 235). This is the numerical example in Section 27. It assumes the cubic population bound and the stopping rule in that section. Its inputs alone cannot establish that such a pair exists.
+
+`test_illustrations.py` checks the examples in all 15 diagrams and independently tests the numerical boundary in Section 27. The illustrations are drawn by TikZ in the manuscript. No external plot files are needed.
 
 The conditional debit lines of `contacts.py` use separate input prices 0.0401798 and 0.0023598 to illustrate equation (26.4). The two strict lower bounds in Corollary 26.5 use only Theorem 25.9 and the signed displacement sums. Proposition 26.8 also uses no additional price input. The last two lines of the halving comparison in §26.9 condition on the same two prices. The integer examples in the paper use no conditional price.
 

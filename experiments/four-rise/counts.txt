@@ -1,0 +1,7 @@
+N=74 max=89 entries=3829 edge=64898 joins=1088430 filtered=34399 matches=509 replayed=65407 maximizers=1
+N=78 max=91 entries=4006 edge=76154 joins=1353275 filtered=41527 matches=950 replayed=77104 maximizers=5
+N=125 max=144 entries=10154 edge=317875 joins=9381251 filtered=320119 matches=1094 replayed=318969 maximizers=2
+N=203 max=223 entries=24532 edge=1373904 joins=67331650 filtered=1733011 matches=3199 replayed=1377103 maximizers=1
+N=333 max=354 entries=62129 edge=6099339 joins=497123935 filtered=8664187 matches=9270 replayed=6108609 maximizers=1
+N=532 max=554 entries=152629 edge=24953992 joins=3275282340 filtered=38204032 matches=25013 replayed=24979005 maximizers=7
+N=852 max=879 entries=385004 edge=102716552 joins=21699053300 filtered=163823667 matches=59033 replayed=102775585 maximizers=2
