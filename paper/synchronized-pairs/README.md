@@ -6,7 +6,7 @@ Duy Khanh Le (corresponding author, [duyvt6663@gmail.com](mailto:duyvt6663@gmail
 
 Working draft 0.8, 23 December 2026. The manuscript contains its own definitions, proofs and examples. The research history below is for contributors. The mathematical arguments await independent review.
 
-New in this draft are [a test using twelve parity words](#a-test-using-twelve-parity-words), [a sharp bound at a height cutoff](#check-a-height-cutoff) and [the exact checker](gaps.py).
+New in this draft are [a test using twelve parity words](#a-test-using-twelve-parity-words), [a bound on how concentrated the survivors can be](#test-two-upper-bounds-together), [a sharp bound at a height cutoff](#check-a-height-cutoff) and [the exact checker](gaps.py).
 
 ## What has been proved in the draft?
 
@@ -26,9 +26,35 @@ An upper bound of **0.00288** at arbitrarily late deadlines would imply converge
 
 Theorem 20.3 gives two more targets. Count the selected integers in residue two whose share in **every** later parity cell stays above 0.34, beginning at the second odd step. Use the original list in every denominator. After odd step $i\ge2$, require fewer than $2\cdot3^{i-1}$ consecutive even steps through the list's deadline. Write $G_\lambda$ for the count passing both requirements. Either $\sum u_\lambda G_\lambda\le0.000777C$ or $\sum G_\lambda^2\le0.000000603729C$ at arbitrarily late deadlines would also suffice. These are open problems.
 
+### Test two upper bounds together
+
+[Theorem 20.6 and Corollary 20.7](main.pdf#page=56) quantify the trade-off between the surviving mass and the number of original pairs in labels that support it. Use the same cubic maximum and the twelve words for both quantities.
+
+- **Mass** $m=\sum_\lambda u_\lambda G_\lambda/C$ counts ordered pairs whose second parent passes both tests, divided by $C$.
+- **Support** $p=\sum_{G_\lambda>0}u_\lambda^2/C$ counts every original pair in a label with at least one passing parent, divided by $C$. A label containing 100 starts contributes 10,000 to this numerator even if only one passes.
+
+A permanent miss would force the following strict lower bounds at all sufficiently late deadlines. If the surviving mass is close to its minimum, the passing starts must occur across most of the original squared weight.
+
+| Upper bound on mass | Required support exceeds |
+|---:|---:|
+| 0.00077724 | 98.713% |
+| 0.000778 | 20.764% |
+| 0.0008 | 0.919% |
+| 1 | 0.115975% |
+
+```sh
+python3 -B gaps.py --coverage .000778 .20
+python3 -B gaps.py --coverage .000778 .21 --json
+python3 -B gaps.py --sample 72 199 1 2 .34 --json
+```
+
+The arguments to `--coverage` are upper bounds on $m$ and $p$ as fractions. The first pair would exclude a counterexample if proved together at arbitrarily late deadlines. For the second pair the two bounds allow enough weight in the relaxed model. The constant-share example on page 57 proves sharpness for arbitrary weights. Whether actual trajectories can realize those shares is open.
+
+For a **finite cutoff with arrivals**, (20.8) uses only counts at earlier dates to give a lower bound for each label. In the third command all marked starts enter the trivial cycle within seven more steps. Earlier counts force at least 11 ordered pairs, 5 pairs with both parents passing and support of at least 25/28. The observed counts are 21, 16 and 28/28. In the JSON output `forced_support` and `actual_support` are numerators. Divide by `square` to obtain fractions. No maximizing property is needed for this finite check.
+
 ### Check a height cutoff
 
-A gap class fixes the label and all the even runs after the first $r$ gaps, keeping the earlier runs modulo the periods in (19.1). Theorem 19.2 shows that **once at least 52 members of one class remain below a cutoff, at most 19/54 lie in any one residue**. This is slightly below the cubic fraction $0.35188096\ldots$. The result applies separately to each class. A large label can contain many small classes. Removing arbitrary integers or restricting to a later parity cell can destroy the bound.
+A gap class fixes the label and all the even runs $e_i$ with $i>r$, keeping the runs $e_0,\ldots,e_r$ modulo the periods in (19.1). Theorem 19.2 shows that **once at least 52 members of one class remain at or below a cutoff, at most 19/54 lie in any one residue**. This is slightly below the cubic fraction $0.35188096\ldots$. The result applies separately to each class. A large label can contain many small classes. Removing arbitrary integers or restricting to a later parity cell can destroy the bound.
 
 ```sh
 python3 -B gaps.py --example
@@ -285,6 +311,7 @@ The following project documents give the origins of the arguments and the proble
 | Signed comparison and changing cutoffs | [W4374](https://research-crafter.com/p/collatz/docs/W4374), [W4361](https://research-crafter.com/p/collatz/docs/W4361) | Section 18 retains the depth of each leaf in W4374 at the cubic maximum. Test the actual overlap and the changing terms of (18.6). A single inverse group cannot certify the required average. |
 | Moving odd steps within a label | [W4440](https://research-crafter.com/p/collatz/docs/W4440), [W4441](https://research-crafter.com/p/collatz/docs/W4441), [W4443](https://research-crafter.com/p/collatz/docs/W4443) | Section 19 uses the complete-class phase calculation of W4441. The order lemma gives the exact cut through a class. Record the smallest member and compare the charge with (20.4) before estimating a boundary loss. |
 | Forward shares on the same starts | [W4413](https://research-crafter.com/p/collatz/docs/W4413), [W4447](https://research-crafter.com/p/collatz/docs/W4447), [W4448](https://research-crafter.com/p/collatz/docs/W4448) | Section 20 works at one maximizing cutoff. The project documents also study integrated weights and stronger fractions under other hypotheses. Give an explicit change of measure before combining the results. |
+| Concentration and arrivals | [N6889](https://research-crafter.com/p/collatz/map?step=N6889), [N7051](https://research-crafter.com/p/collatz/map?step=N7051), [N7356](https://research-crafter.com/p/collatz/map?step=N7356), [N7525](https://research-crafter.com/p/collatz/map?step=N7525) | Theorem 20.6 uses earlier counts directly, allowing bounded populations and arrivals in (20.8). Its support is measured in the squared weights of the original labels. A result on a separated tuple, a shifted pair population or an allocation after deletion needs its own comparison. |
 
 ## Contribute a result
 

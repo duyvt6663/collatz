@@ -129,6 +129,54 @@ class GapTest(unittest.TestCase):
                 self.assertEqual((y >> (j-2)) % 8 == 4,
                                  v % (2**(j+1)) == 2**j and y < v+2**(j-2))
 
+    def test_finite_forcing_with_arrivals(self):
+        a = g.sample(72, 199)
+        self.assertTrue(all(trajectory(v["label"][0], 7)[-1][0] <= 2
+                            for v in a["labels"]))
+        self.assertEqual([v["forced"] for v in a["labels"]], [1, 2, 0, 0, 0])
+        self.assertEqual((a["forced_pairs"], a["forced_odd_pairs"], a["forced_support"]),
+                         (11, 5, 25))
+        self.assertEqual((a["common_pairs"], a["odd_pairs"], a["actual_support"]),
+                         (21, 16, 28))
+        for t, X in [(9, 200), (14, 81), (70, 110), (72, 199), (62, 31)]:
+            a = g.sample(t, X)
+            for row in a["labels"]:
+                z, b = row["label"]
+                wanted = sum(trajectory(x, t-j-1)[-1] == (z, b-1)
+                             for j in (6, 18, 54) if j < t
+                             for x in range(1, (a["Y"] >> j)+1))
+                self.assertEqual(row["shorter"], wanted)
+                self.assertLessEqual(row["forced"], len(row["retained"]))
+            self.assertEqual(a["residual_square"], a["square"]-F(33, 25)*a["common_pairs"]
+                             +F(33, 50)**2*a["odd_pairs"])
+            self.assertLessEqual(a["residual_square"], a["budget_square"])
+
+    def test_two_caps_and_strict_boundaries(self):
+        for mass, lower in [(".00077724", ".98713"), (".000778", ".20764"),
+                            (".0008", ".00919"), ("1", ".00115975")]:
+            u, p = F(mass), F(lower)
+            row = g.coverage(u, p)
+            self.assertTrue(row["excludes_if_uniform"])
+            f = row["strict_support_floor"]
+            self.assertGreater(f, p)
+            self.assertTrue(g.coverage(u, f)["excludes_if_uniform"])
+            self.assertFalse(g.coverage(u, f+F(".0000001"))["excludes_if_uniform"])
+        self.assertTrue(g.coverage(F(".000778"), F(".20"))["excludes_if_uniform"])
+        self.assertFalse(g.coverage(F(".000778"), F(".21"))["excludes_if_uniform"])
+        self.assertIsNone(g.coverage(F(".0007772374"), F(1))["strict_support_floor"])
+        self.assertEqual(g.coverage(F(1), F(0))["maximum_gain"], 0)
+        with self.assertRaises(ValueError):
+            g.coverage(F(1), F(2))
+        # Four equally weighted labels. At attainable caps the bound is attained.
+        d = F(33, 50)
+        for count in range(1, 5):
+            for level in range(1, 5):
+                caps = g.coverage(F(count*level, 16), F(count, 4))
+                choices = (v for v in product(range(5), repeat=4)
+                           if sum(v) <= count*level and sum(map(bool, v)) <= count)
+                best = max(sum(1-(1-d*x/4)**2 for x in v)/4 for v in choices)
+                self.assertEqual(best, caps["maximum_gain"])
+
     def test_reject_bad_data(self):
         for fields in [(0, 9, 1), (17, -1, 1), (8, 2, 1), (9, 3, 0)]:
             with self.assertRaises(ValueError):

@@ -164,6 +164,9 @@ a class. Charging the whole class to its smallest member gives
 a signed comparison involving only twelve initial words of length at
 most six. Theorem~\ref{gappersist} keeps the same starts through all
 later parity tests and bounds the lengths of their later even runs.
+Theorem~\ref{gapjoint} bounds the variation between labels in the
+fraction of starts passing both tests. It also gives a finite
+lower bound when some trajectories enter the trivial cycle.
 
 \subsection{Related work}
 
@@ -3971,6 +3974,140 @@ at $i=2$. There are six first partners, accounting for the entire
 loss. The sum of the squared remaining counts is $87$. This example
 uses a prescribed cutoff and has arrivals.
 
+\subsection{How much label weight must support the passing starts?}
+\label{gapsupport}
+
+There are two ways for the count in \eqref{gappair} to be small.
+Few labels may have a passing start, or many labels may have only
+a small fraction of passing starts. We give a joint restriction and
+a finite version that allows arrivals.
+
+Write $d=1-c$. For each $\lambda=(z,b)$ and $0\le j\le t-1$ put
+\[
+ H_{\lambda,j}
+   =\#\{w\le Y/2^j:\lambda_{t-1-j}(w)=(z,b-1)\}.
+\]
+Thus $H_{\lambda,0}=|D_\lambda|$ and $H_{\lambda,2K}=R_\lambda$,
+by inserting $2K$ even steps at the beginning. Recall
+$P_i=2\cdot3^{i-1}$. Define
+\[
+ L_\lambda=E_\lambda+cH_{\lambda,0}+B_r(c)H_{\lambda,2K}
+             +d\sum_{\substack{i>r\\ P_i\le t-1}}H_{\lambda,P_i}.
+\]
+These counts use just earlier labels and cutoffs. None requires
+testing the individual words in \eqref{gapgood}.
+
+\begin{thm}[A bound for each label and a bound on concentration]\label{gapjoint}
+For any fixed cutoff with $C>0$ and $t-1\ge B$, allowing arrivals,
+\begin{equation}\label{gapfinite}
+ G_\lambda\ge
+ \max\left\{0,\left\lceil\frac{u_\lambda-L_\lambda}{d}\right\rceil\right\},
+ \qquad
+ \sum_\lambda (u_\lambda-dG_\lambda)^2
+ \le\sum_\lambda\min(u_\lambda,L_\lambda)^2 .
+\end{equation}
+Under the maximizing and survival hypotheses of
+Theorem~\ref{gappersist}, let $\eta>0$ be as there. Put
+\[
+ \pi_\lambda=\frac{u_\lambda^2}{C},\qquad
+ x_\lambda=\frac{G_\lambda}{u_\lambda},\qquad
+ m=\sum_\lambda\pi_\lambda x_\lambda,\qquad
+ p=\sum_{x_\lambda>0}\pi_\lambda,\qquad
+ b_d(x)=1-(1-dx)^2 .
+\]
+Then
+\begin{equation}\label{gapcurve}
+ b_d(\eta)\le\sum_\lambda\pi_\lambda b_d(x_\lambda)
+ \le p\,b_d(m/p).
+\end{equation}
+In particular the variance satisfies
+\[
+ d\sum_\lambda\pi_\lambda(x_\lambda-m)^2
+       \le (m-\eta)\big(2-d(m+\eta)\big).
+\]
+\end{thm}
+\begin{proof}
+In a single label the stopping argument of Theorem~\ref{gappersist}
+bounds the signed sum on the selected words by $d$ times the number
+passing \eqref{gapgood}. At most $H_{\lambda,P_i}$ of these fail
+the run test at index $i$, by the injection in the same proof.
+Inserting this in \eqref{gapreserve} gives
+$u_\lambda-dG_\lambda\le L_\lambda$. Since $0\le G_\lambda\le
+u_\lambda$, rounding and squaring give \eqref{gapfinite}.
+
+At a maximizing cutoff with the stated survival, the norm estimate
+in Theorem~\ref{gapstar} applies at every indicated date. Thus
+\[
+ \frac{\|L\|_2}{\sqrt C}
+ \le u+cv+B_r(c)vu^{2K}+\frac{dva}{1-a^2}=1-d\eta.
+\]
+Divide the squared inequality in \eqref{gapfinite} by $C$ and
+subtract from one. This gives the first inequality in
+\eqref{gapcurve} and implies $p>0$. The second follows by concavity
+on the labels with $G_\lambda>0$. Expanding the quadratic around
+$m$ gives the variance bound.
+\end{proof}
+
+For example, at $t=72$, $X=199$ all marked starts reach the trivial
+cycle within seven more steps, so Theorem~\ref{gappersist} cannot
+be applied directly. For the twelve words, $Y=299$ and $C=28$.
+All terms $H_{\lambda,j}$ used with $j>0$ vanish. In label order
+$(4,42),(5,42),(8,43),(10,43),(40,44)$ we obtain
+\[
+ (u_\lambda)=(3,4,1,1,1),\qquad
+ (L_\lambda)=\frac1{50}(118,152,51,68,68).
+\]
+Equation \eqref{gapfinite} forces at least $(1,2,0,0,0)$ passing
+starts. This gives $\sum u_\lambda G_\lambda\ge11$,
+$\sum G_\lambda^2\ge5$ and $p\ge25/28$. Direct enumeration gives
+$(2,3,1,1,1)$, hence $21$, $16$ and $1$, respectively.
+
+\begin{cor}[Testing two upper bounds together]\label{gapcaps}
+For the twelve words at the cubic maximum take $d=0.66$ and
+$\eta_0=0.0007772374$. Suppose $m\le M_0$ and $p\le P_0$ hold
+together at arbitrarily late deadlines, with $M_0,P_0\in[0,1]$.
+If
+\begin{equation}\label{gapcapscheck}
+ P_0 b_d\big(\min(1,M_0/P_0)\big)\le b_d(\eta_0),
+\end{equation}
+then every positive integer reaches $1$. Use zero on the left
+when $P_0=0$.
+\end{cor}
+\begin{proof}
+Under a permanent miss the first row of the table in Section~\ref{gaptest},
+evaluated before rounding the last column, gives $\eta>\eta_0$ at
+all sufficiently late deadlines. In \eqref{gapcurve} enlarge the
+support to weight $P_0$ by adding zero values, splitting their
+weights if necessary. The conditional mean is at most
+$\min(1,M_0/P_0)$. Concavity and monotonicity bound the middle
+expression by the left side of \eqref{gapcapscheck}, a contradiction.
+\end{proof}
+
+The left side of \eqref{gapcapscheck} is the exact maximum for
+arbitrary probability weights and shares in $[0,1]$ under these
+two upper bounds. Give weight $P_0$ the constant share
+$\min(1,M_0/P_0)$ and give the rest zero. This construction imposes
+no integer or trajectory conditions.
+
+To see the size of the restriction, let $b_0=b_d(\eta_0)$.
+If $\eta_0<M_0<b_0/d$, a permanent miss and $m\le M_0$ require
+$p>d^2M_0^2/(2dM_0-b_0)$ at late deadlines. For $M_0\ge b_0/d$
+they require $p>b_0/b_d(1)$. These formulas follow by solving
+\eqref{gapcapscheck} on the two sides of $P_0=M_0$. Rounding down,
+we obtain
+\[
+\begin{array}{c|cccc}
+ M_0&0.00077724&0.000778&0.0008&1\\ \hline
+ \text{required }p\text{ exceeds}&0.98713&0.20764&0.00919&0.00115975
+\end{array}
+\]
+For example, bounds $m\le0.000778$ and $p\le0.20$ would suffice
+together. Taking $p\le0.21$ instead leaves the comparison
+inconclusive. The weight $p$ counts all original pairs in labels
+with at least one passing start. A label of size $k$ contributes
+$k^2/C$ as soon as a single start passes. Establishing simultaneous
+bounds at arbitrarily late deadlines is open.
+
 \section{Limitations and computational checks}\label{audit}
 \subsection{What entropy alone can establish}
 Take an abstract list $a_i=a_1+3(i-1)$ for $1\le i\le k$, with unit weights and all $k^2$
@@ -4041,7 +4178,9 @@ Sections~\ref{cutgaps} and \ref{gaptest}. The tests in
 lists just below and at each member. For \eqref{gapgood} the program
 groups by residues modulo powers of two and the tests also use the
 actual forward parities. The example at $t=9$ uses both counts
-before and after imposing \eqref{gaplater}.
+before and after imposing \eqref{gaplater}. The example at $t=72$
+compares earlier label counts with direct tests of both conditions.
+The program checks \eqref{gapcapscheck} with rational inputs.
 
 \clearpage
 \begin{thebibliography}{9}

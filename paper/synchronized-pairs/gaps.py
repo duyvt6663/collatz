@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from fractions import Fraction as F
 from itertools import islice, product
 import json
+from math import ceil
 
 if __package__:
     from .mergers import trajectory
@@ -209,6 +210,32 @@ def down(x):
     return F((x*10**18)//1, 10**18)
 
 
+def coverage(mass, support):
+    """Sharp two-moment test for the rounded cubic threshold in Section 20.4."""
+    if not 0 <= mass <= 1 or not 0 <= support <= 1:
+        raise ValueError("need mass and support caps in [0,1]")
+    d = F(33, 50)
+    eta = F(".0007772374")
+    assert bound(*ROWS[0])["common_mass_lower"] > eta
+
+    def gain(x):
+        return d*x*(2-d*x)
+
+    required = gain(eta)
+    share = min(1, mass/support) if support else F(0)
+    possible = support*gain(share)
+    if mass <= eta:
+        lower = None
+    elif mass < required/d:
+        lower = (d*mass)**2/(2*d*mass-required)
+    else:
+        lower = required/gain(1)
+    return dict(mass_cap=mass, support_cap=support, strict_mass_floor=eta,
+                strict_support_floor=lower, required_gain_strict=required,
+                maximum_gain=possible, share_at_maximum=share,
+                excludes_if_uniform=possible <= required)
+
+
 def edge(Y, k, h, c, reserve, deep, largest):
     """Upper on the omitted signed contribution, in counts of pairs, for r=1."""
     if not (2*k <= h and k >= 1 and F(1, 3) <= c <= F(2, 5)
@@ -243,12 +270,31 @@ def sample(t, X, r=1, k=2, c=F(".34")):
     if not u:
         raise ValueError("no marked starts")
     square = sum(n*n for n in u.values())
+    # Counts before testing any words. Removing a long run gives an injection
+    # into a shorter list with the same endpoint and odd count.
+    shorter = Counter()
+    length = 2*3**r
+    while length < t and (Y >> length):
+        for y in range(1, (Y >> length)+1):
+            shorter[trajectory(y, t-1-length)[-1]] += 1
+        length *= 3
+    forced_pairs = forced_square = forced_support = actual_support = 0
+    residual = budget = F(0)
     full = kept = F(0)
     first = good = both = tails = deep = 0
     records = []
     for tag, n in sorted(u.items()):
         assert n == even[tag]+odd[tag]
         row = rows[tag]
+        z, b = tag
+        reserve = sum(y % 4**k == 0 for y in row)
+        later = shorter[z, b-1]
+        cost = even[tag]+c*len(row)+price*reserve+(1-c)*later
+        forced = max(0, ceil((n-cost)/(1-c)))
+        forced_pairs += n*forced
+        forced_square += forced**2
+        forced_support += n*n*bool(forced)
+        budget += min(n, cost)**2
         score = odd[tag]-c*len(row)
         # Parity words of length j are precisely the classes modulo 2^j.
         sizes_at = Counter()
@@ -279,7 +325,9 @@ def sample(t, X, r=1, k=2, c=F(".34")):
                 passed.append(y)
                 if all(e[i] < 2*3**(i-1) for i in range(r+1, len(e))):
                     cleaned.append(y)
-        reserve = sum(y % 4**k == 0 for y in row)
+        assert forced <= len(cleaned) <= n
+        actual_support += n*n*bool(cleaned)
+        residual += (n-(1-c)*len(cleaned))**2
         assert score <= short+price*reserve
         assert short <= (1-c)*len(passed)
         full += n*score
@@ -290,7 +338,9 @@ def sample(t, X, r=1, k=2, c=F(".34")):
         good += n*len(cleaned)
         both += len(cleaned)**2
         records.append(dict(label=tag, starts=n, original_row=len(row), multiples=reserve,
+                            even=even[tag], shorter=later, cost=cost, forced=forced,
                             full=score, kept=short, passed=passed, retained=cleaned))
+    assert residual <= budget <= square
     assert good**2 <= square*both
     extra = None
     if r == 1:
@@ -299,6 +349,9 @@ def sample(t, X, r=1, k=2, c=F(".34")):
     return dict(t=t, X=X, Y=Y, rank=r, K=k, threshold=c, square=square,
                 full=full, kept=kept, reserve=tails, edge=extra, prefix_pairs=first,
                 common_pairs=good, odd_pairs=both,
+                forced_pairs=forced_pairs, forced_odd_pairs=forced_square,
+                forced_support=forced_support, actual_support=actual_support,
+                residual_square=residual, budget_square=budget,
                 survives=all(trajectory(z, t)[-1][0] > 2 for z, _ in u),
                 peak_verified=False, labels=records)
 
@@ -313,6 +366,8 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--example", action="store_true")
     mode.add_argument("--certificate", action="store_true")
+    mode.add_argument("--coverage", nargs=2, metavar=("MASS_CAP", "SUPPORT_CAP"),
+                      help="conditional test at the cubic maximum for the twelve words")
     mode.add_argument("--member", nargs=4, type=int, metavar=("START", "TIME", "R", "UPPER"))
     mode.add_argument("--bound", nargs=4, metavar=("S", "R", "K", "C"))
     mode.add_argument("--sample", nargs=5, metavar=("TIME", "X", "R", "K", "C"))
@@ -331,6 +386,8 @@ def main():
         elif a.sample:
             t, X, r, k, c = a.sample
             result = sample(int(t), int(X), int(r), int(k), F(c))
+        elif a.coverage:
+            result = coverage(*map(F, a.coverage))
         elif a.certificate:
             result = dict(finite=prefix_certificate(), estimates=[bound(*p) for p in ROWS])
         else:
@@ -351,8 +408,16 @@ def main():
                   f"common {float(item['common_mass_lower']):.9g}  positive={item['positive']}")
         elif "square" in item:
             print(f"t={item['t']} X={item['X']} (fixed)  C={item['square']}  "
-                  f"signed {item['kept']}  retained {item['common_pairs']}  "
+                  f"signed {item['kept']}  forced {item['forced_pairs']}  "
+                  f"retained {item['common_pairs']}  "
                   f"odd pairs {item['odd_pairs']}  survival={item['survives']}")
+        elif "maximum_gain" in item:
+            lower = item["strict_support_floor"]
+            print("The mass cap alone is too small." if lower is None else
+                  f"Required support strictly above {lower} (about {float(lower):.9g}).")
+            print("Excludes a permanent miss if both caps hold together at arbitrarily "
+                  "late cubic maxima." if item["excludes_if_uniform"] else
+                  "The two caps pass the rounded moment test. Arithmetic feasibility is open.")
         else:
             print(json.dumps(item, default=str))
     if a.example or a.certificate:
