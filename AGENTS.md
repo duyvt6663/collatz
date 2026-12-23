@@ -11,6 +11,12 @@
 - **An open problem is recorded as a question step, not a finding.** A step that asks something nobody has settled yet (a gap, a conjecture, "does X hold?") is added with `"type": "question"` and `"status": "open"`. A finding records a result that was obtained: proved, computed, checked or refuted. When the question is settled, add the finding under it and mark the question resolved.
 - **Every new step carries its route (idea).** Set `"ideas": ["I.."]` on every step you add: the idea the step advances, usually its parent's (`crafter map ls idea` lists them). If no route fits, name the closest one and say in the body why it fits badly; never leave `ideas` empty.
 
+## Contribute to the working papers
+
+When a result changes a bound, exposes a failed inference or gives a reusable integer example, check the [paper index](paper/README.md). For synchronized pairs, [contribute a result](paper/synchronized-pairs/README.md#contribute-a-result) with its map link, affected statement, exact population and a proof or replay. Small corrections and negative results are welcome. Keep conjectures and checked examples distinct from proofs. If a finding is still provisional, link it from the map for review.
+
+Before using a finite loss in an argument at larger scales, [review the saving](paper/synchronized-pairs/README.md#review-a-proposed-saving). Record the budgets the proof supports, the fraction of squared weight affected and the best common passing allocation checked. Run `python3 -B paper/synchronized-pairs/saving.py --example` for the format. Use the actual inputs for the claim and identify missing evidence.
+
 <!-- crafter:begin -->
 ## Research Crafter
 
