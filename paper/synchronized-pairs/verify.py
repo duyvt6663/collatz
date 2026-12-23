@@ -619,6 +619,94 @@ def check_original_cell():
     print("t=20  fixed X=630  first cell at 473 has frequency 1/3, truncated 1/2")
 
 
+def check_independent_arrivals():
+    """Replay 27 independent ages by specifying the two odd departures."""
+    A, Z, h = 1 << 160, 1 << 168, 34
+    s = [2923003274661805836407369665445032355661971610619]
+    for _ in range(64):
+        s.append(advance(s[-1]))
+    assert len(set(s)) == 65 and Z**20 == A**21
+    assert h**12500 <= A**399 < (h+1)**12500
+    starts, states, ages = set(), set(), []
+    for j, w in enumerate(s[:27]):
+        # 256*w = 9*z + 3*2^i + 2^k for odd departure dates i < k.
+        options = []
+        for i, k in combinations(range(8), 2):
+            z, rem = divmod(256*w-3*(1 << i)-(1 << k), 9)
+            if rem or not (Z//8 <= z <= Z and z % 2 and label(z, 8) == (w, 2)):
+                continue
+            if all(9*(1 << t) < 256*3**label(z, t)[1] for t in range(8)):
+                options.append(z)
+        z = min(options)
+        a = [label(z, t)[0] for t in range(h+1)]
+        assert a[8:] == s[j:j+27] and len(set(a)) == h+1
+        starts.add(z)
+        states.update(a)
+        ages.append(a.index(s[26]))
+    assert len(starts) == 27 and ages == list(range(34, 7, -1))
+    units = [v for v in s[:27] if v % 2 and v % 3]
+    assert len(units) == 18 and all(2*A <= v < 4*A for v in units)
+    # Pull back the union of states. After r further steps from y <= A,
+    # T^r(y)+1 is at most (3/2)^r (A+1), also an upper for earlier dates.
+    for r in range(h, -1, -1):
+        assert all(v > A for v in states)
+        live = [v for v in states if (v+1)*(1 << r) <= (A+1)*3**r]
+        states = {2*v for v in live} | {(2*v-1)//3 for v in live if v % 3 == 2}
+    print("X=2^160  starts=27  ages=8..34  odd units=18")
+
+
+def check_observed_branches():
+    """Compare physical outputs with all possible paths in a small graph."""
+    units = {v for v in range(1, 81, 2) if v % 3}
+    small = set(range(1, 9))
+    six = {31, 41, 47, 55, 71, 73}
+
+    def weight(vs, b):
+        return sum((F(8, v) for v in sorted(vs)[b:]), F(0))
+
+    for h in (31, 62):
+        blocked = {label(y, j)[0] for y in small for j in range(h-3, h+4)}
+        assert blocked == {1, 2}
+        reps = {}
+        for v in sorted(units):
+            w = label(v, h)[0]
+            if w not in blocked:
+                reps.setdefault(w, v)
+        assert set(reps.values()) == six
+        assert weight(six, 1) == F(402681608, 549320255)
+
+    for h in range(6, 52):
+        edges = {}
+        for seed in units | small:
+            x = seed
+            for _ in range(h + (3 if seed in small else 0)):
+                edges[x] = advance(x)
+                x = edges[x]
+        open_paths = {}
+        for seed in units | small:
+            x, path = seed, set()
+            while x not in (1, 2) and x in edges:
+                assert x not in path
+                path.add(x)
+                x = edges[x]
+            if x not in (1, 2):
+                assert seed not in small
+                open_paths[seed] = (x, (path | {x}) & units)
+        if h == 51:
+            assert not open_paths
+            assert label(71, 51)[0] == 61 and label(61, 14)[0] == 1
+            break
+        # One open piece with no small start, so its local debit vanishes.
+        assert set(open_paths) == six
+        assert len({x for x, _ in open_paths.values()}) == 1
+        lists = [vs for _, vs in open_paths.values()]
+        assert {frozenset(vs) for vs in lists if not any(vs < u for u in lists)} == {
+            frozenset((41, 31, 47, 71)), frozenset((73, 55, 47, 71))}
+        assert max(weight(vs, 1) for vs in lists) == F(65400, 136817)
+        assert max(weight(vs, 2) for vs in lists) == F(944, 3337)
+    print("X=8  outputs=6 at 31,62  path=65400/136817 at 6..50  zero at 51")
+
+
 def check_offsets():
     # Include true two-cycle endpoints here, even though these are unmarked.
     pop = model.Population(22,150,150)
@@ -655,5 +743,7 @@ if __name__ == "__main__":
     check_boundaries()
     check_original_cell()
     check_offsets()
+    check_independent_arrivals()
+    check_observed_branches()
     for deadline, candidate in [(0, 4), (14, 81), (70, 110), (72, 199)]:
         audit(deadline, candidate)

@@ -482,6 +482,22 @@ python3 -B -c 'from check_windows import required_intervals; print(required_inte
 
 The output `(17, 235)` means that the selected lag is 17 and at least 235 disjoint intervals of joint growth are necessary under the assumptions of that example. The calculation does not produce a pair satisfying those assumptions. See [the checks](check_windows.py) and [the figure examples](test_illustrations.py).
 
+## Counting contacts at different ages on the same path
+
+### Twenty-seven arrival ages after a common multiplier record
+
+[The contact estimate](https://research-crafter.com/p/collatz/map?step=N7884) in [W4764 (1)–(3)](https://research-crafter.com/p/collatz/docs/W4764) concerns **one** fixed reference trajectory. Count each $z\in[Z/8,Z]$ once if $T^i z=T^j y$ for that reference $y$ and $0\le i,j\le h$, with departures before contact at least $A/2$ on both histories. For $Z=X^\lambda$, $A=X^\alpha$, $h=\lfloor X^\rho\rfloor$ and $0<\rho<\alpha<\lambda$, the conditional upper is $(Z/A) h^{1+s} X^{o(1)}$ using $s=.92362879$ from [W4745](https://research-crafter.com/p/collatz/docs/W4745). This replaces the power $h^2$ in the second term of [N2752 (1)](https://research-crafter.com/p/collatz/map?step=N2752). The total avoiding every smaller trajectory in [N7869](https://research-crafter.com/p/collatz/map?step=N7869) remains open.
+
+For the [unequal-age example](https://research-crafter.com/p/collatz/map?step=N7881) take $X=A=2^{160}$, $Z=2^{168}$ and $h=34$. Set $s_j=T^j(2923003274661805836407369665445032355661971610619)$. For each $0\le j\le26$ use the least odd $z$ in the shell reaching $s_j$ at age 8 with two odd departures and a strict record $2^8/3^2$ for the inverse multiplier. With departure dates $i<k$ the exact equation is $9z=256s_j-3\cdot2^i-2^k$. None of these 27 starts meets any $1\le y\le A$ with both dates through 34. They first visit $s_{26}$ at all ages 8 through 34. Shared age and rank at the record permit substantial reuse of a later state.
+
+### Six distinct outputs reduce to two branches and then none
+
+[W4758 §6](https://research-crafter.com/p/collatz/docs/W4758) uses $X=A=8$, $Y=80$, $d_y=3$ and one deletion. Observe $H$ steps from every odd $v\le Y$ prime to three, and $H+3$ steps from every $1\le y\le8$. The ordinary count keeps the least origin of each $T^H v$ outside the small starts' images at dates $H-3$ through $H+3$. At both $H=31$ and $62$ the representatives are $31,41,47,55,71,73$. Removing the heaviest $8/v$ gives $402681608/549320255$.
+
+[The path restriction](https://research-crafter.com/p/collatz/map?step=N7888) in [W4767 §§1–3](https://research-crafter.com/p/collatz/docs/W4767) identifies equal integers at any observed dates. A nonperiodic trajectory can leave a connected piece only at its unique sink. Returning to that piece would make the sink periodic. A trajectory avoiding the component of 1 can therefore use at most one directed path per open piece. From $H=6$ through $50$ the six representatives form the only eligible set outside the component of 1. They lie in one piece with no small starts. The maximal lists in path order are $(41,31,47,71)$ and $(73,55,47,71)$. With the same deletion the maximum is $65400/136817$ throughout. At $H=51$, $T^{51}(71)=61$ and $T^{14}(61)=1$. The graph already contains both paths. Every eligible start now belongs to the component of 1.
+
+Run `python3 -B verify.py` here. The lines beginning with `X=2^160` and `X=8` check the integer examples, including every horizon of the positive plateau. The conditional bound for permanent components in [W4767 (5)](https://research-crafter.com/p/collatz/docs/W4767) awaits review. These finite losses give no coverage of squared weight or estimate for [the cumulative loss at growing cutoffs](https://research-crafter.com/p/collatz/map?step=N7889).
+
 ## Contribute a result
 
 For Section 27 include the population, its cubic bound, the two starting integers and the exact stopping rule. Identify the first path that reaches the required correction, then give the number of parity disagreements and the maximum number of occurrences of any one value. State which of the two inequalities in (27.3) the proposed estimate would violate. A conclusion about a pair needs a separate argument showing that this population contains such a pair.
