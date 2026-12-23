@@ -1,59 +1,57 @@
-# Review of Synchronized pairs and residue persistence in the Collatz map
+# Review of Synchronized pairs in the Collatz map
 
-Version 1.0, candidate 1, 23 December 2026. [Paper](preprint.pdf) · [Source](preprint.tex) · [Standalone checker](certify.py) · [Cross-checks](test_preprint.py)
+Version 1.0, candidate 2, 23 December 2026. [Full paper](main.pdf) · [TeX](main.tex) · [Computational guide](ancillary.md) · [Joint comparison](framework.py)
 
-**Status.** The authors are preparing a preprint for review. No independent mathematical review, author sign-off or arXiv submission has been recorded. The finite comparisons and the conditional implications are the claims under review. Problem 7.1 is open. This manuscript does not establish the Collatz conjecture.
+**Submission plan.** One self-contained manuscript with the computational material in `anc/`. The 14-page [persistence paper](preprint.pdf) from candidate 1 is a shorter reading option. It is outside the submission archive. The full text keeps Sections 2–20 of the research draft, adds the newer proofs in Sections 21–23 and is extended here by Section 24. Section 25 describes the finite checks.
 
-## What a reader should try to disprove
+**Review status.** Independent mathematical review, approval from all authors and an arXiv submission are outstanding. The manuscript proves implications from several proposed upper bounds. It leaves the upper bounds at arbitrarily late times open. Problem 23.5 is one formulation of that gap. The numerical examples cannot establish a uniform loss.
 
-| Claim | Specific check |
+## Questions for a mathematical reader
+
+| Location | What to check |
 |---|---|
-| Lemma 2.2 | Count ordered pairs including the diagonal. Each list must keep its terminal label. Check which pairs reach the trivial cycle on the extra step. In Section 5.1 the inequality would give $62\le44$ if the arrival term were omitted. |
-| Lemma 2.3 | When a cutoff leaves one member of a class, verify that the next member fits under $Y_h$ or the initial run is charged once. Check disjointness of the first failing cells with the original denominators. Reverse the deletion of an even block at a fixed index. |
-| Lemma 2.4 and Theorem 2.1 | Recompute the two integer minima. The $3/8$ test includes equality, the $17/50$ test excludes it. Check the sign of the squared term when $G$ is moved to the other side. |
-| Theorem 1.1 and Corollary 1.2 | Locate every use of maximality and survival. Follow the finite interval through $r^3$ associated with a single hypothetical permanent miss. This implication uses neither a distributional assumption nor a choice between cycles and escape. |
-| Propositions 3.1 and 4.1 | Verify that the image of each moved start can be decoded and cannot coincide with a start mapped to itself. The extremizing distribution in Section 4 is abstract. No arithmetic realization is claimed. |
-| Proposition 5.1 | After subtracting the translation, allow signed integers until positivity is proved. Recheck the four finite exclusions and the agreement of the extended lists. The starts vary with time and the large cutoffs need not maximize the ratio. |
-| Theorem 6.2 and Proposition 6.3 | Check the ordering of the starts, the reduction to three free indices and the enumeration through length 107. Check that the minimum of a class with weight $A$ is divisible by $4^A$. The class bound assumes a height cutoff. It need not survive selective deletion. |
-| Proposition 7.2 | Count the marked left endpoints of consecutive pairs that disagree. Check the boundary at $X$ and the incomplete period at $X-1$. A frequency in a full period does not control marked starts in a short initial segment. |
+| Sections 2–4 | Check which starts are marked, which labels merge, the normalization by $C$ and the diagonal. In Theorem 4.2 check that a negative merger after first meeting reduces both members' weights. Corollary 2.2 uses a bounded cutoff for a putative permanent miss. |
+| Sections 5–11 | Verify the admissible displacements and both orientations. Check the treatment of repeated values on cycles and the eligibility of each part in the cover. In Section 11 the original denominator is the entire group through $Y$. |
+| Sections 12–16 | Check the distinction between reusable and disjoint demands. The common allocation must obey the original capacities at every containing group. Identify any finite comparison being used without a lower bound on the covered squared weight. |
+| Sections 17–18 | The same rivals must be deleted throughout a path. Check the scope of conditional frequency assumptions and the signed comparison at a changing cutoff. |
+| Sections 19–20 | Recheck the ordering of the starts, the reduction to three free indices, and the tests on all 131,124 short prefixes. The sharp bound assumes an initial segment. A proof allowing arbitrary deletions would require new input. |
+| Sections 21–22 | Check the two thresholds at equality, the injection obtained by deleting a block of even steps, the use of original parity denominators, and survival in the norm estimates. In Proposition 22.1 allow signed integers after translation until positivity has been proved. The examples concern different starts as the deadline varies. |
+| Theorem 23.1 | Distinguish labels of parents at time $t$ from labels of their images at $t-1$ and $t$. Sum the lower bounds inside each final label before squaring. Verify the weight lost to arrivals and the floor in the off-diagonal estimate. Check the time at which partner quotas apply. |
+| Theorem 23.3 | Each vertex has at most one outgoing edge. Several paths can enter the same vertex. Check disjoint lists, the tail estimate using the original maximizing height, and both subtractions in (23.7). Corollary 23.4 gives a disjunction. The exceptional contribution is still uncontrolled. |
+| Proposition 23.6 | Compare the full dyadic period with a truncated interval of marked left endpoints. The full-period result does not by itself control the maximizing interval. |
+| Section 24 | Check the unchanged frequency denominator after halving, the deficit and the height floor. Review first-entry labels, including short singletons, separately from common late deadlines. See [N7594](https://research-crafter.com/p/collatz/map?step=N7594). |
 
-## Reproduction record
+## Finite checks
 
-Run in the paper directory with Python 3.9 or later and pdfLaTeX.
+Run from the repository paper directory.
 
 ```sh
-python3 -I -B certify.py
-python3 -I -B certify.py --sample 17 67 --height 3
-python3 -I -B certify.py --sample 17 67 --height 8 --threshold 17/50
-python3 -B -m unittest -q test_preprint
 make check
 make bundle
+python3 -B framework.py --sample 17 67
+python3 -B framework.py --sample 72 199
+python3 -I -B certify.py --sample 17 67 --height 3
 ```
 
-- The standalone calculation checks 7,315 and 27,405 small integer quadruples, the two rational tail bounds and 131,124 residue prefixes. The maximum first descent time through $2^{20}$ is 183.
-- At time 17, cutoff 67, both tests give numerators 17, 13 and 27 for mass, second moment and support, with denominator 27. For $h=3$ the two finite right sides are 110 and 40. For $h=8$ they are $-6$ and $-18$.
-- Eight preprint tests passed. They include 444 combinations of time, cutoff, test and height parameter with nonempty marked populations. Direct forward words and ordered pairs check the binary residue calculation. Inverse enumeration checks both translated example lists after 0, 1, 2, 5 and 12 additional odd steps. Direct histories at times 10, 11 and 12 check the bound for neighboring starts across two periods and their partial intervals. The 35 companion tests also passed.
-- For Proposition 7.2, the time-17 check gives 79,967 mismatches in the full period of 131,072 possible positions. Through cutoff 67, the lower bound is 8 and the observed count of marked left endpoints with a different neighboring label is 10.
-- The source ZIP contained just `preprint.tex` and `anc/certify.py`. After extraction into an empty directory the checker passed and two pdfLaTeX runs produced the same 14-page PDF byte for byte in the local TeX environment. The final log had no unresolved references, undefined citations or overfull boxes.
+The standalone archive at `.build/synchronized-pairs-source.zip` contains `main.tex`, the computational guide and 16 Python files. After extracting it into an empty directory, compile with pdfLaTeX up to three times until the contents and references stabilize. In `anc/`, run the commands in `README.md`. Python 3.9 or later with the standard library is sufficient.
 
-For a separate build, extract the archive into an empty directory and run the following there.
+- For the original candidate 2 before the proposed extension, the full build and the isolated build both passed the 49 tests and reproduced the same 76-page PDF byte for byte in the local TeX environment. All references resolved and the last pass had no overfull boxes.
+- The singleton checks cover 7,315 and 27,405 integer quadruples, the two rational tail bounds and the first descents of all starts from 2 through $2^{20}$. The maximum descent time was 183. The direct comparison with ordered pairs and original parity cells covers 444 nonempty cases. Inverse enumeration recovers both translated lists after 0, 1, 2, 5 and 12 additional odd steps.
+- At $t=17$, $X=67$ the finite comparison needs 25 arrivals. Without them it would require $62\le44$. Restricting the partners to the selected starts gives a sharp upper bound of $6692/1089$.
+- At $t=72$, $X=199$, the zero quota of the group containing 293 at time 5 raises the squared lower bound from $25/121$ to $256/121$. This equals the observed weight.
+- For $t=28$, $V=501$, the missing-label estimate counts 60 edges and 59 targets. Removing the correction term would require $699\le656$. The graph tests check the correction product on every exceptional member in the tested lists. They check all smaller cutoffs of four certified maxima.
+- At $t=17$, there are 79,967 neighboring mismatches in the full period of 131,072 positions. The number of marked left endpoints below 67 with a different neighboring label is 10, against a lower bound of 8.
 
-```sh
-python3 -I -B anc/certify.py
-pdflatex -no-shell-escape -halt-on-error preprint.tex
-pdflatex -no-shell-escape -halt-on-error preprint.tex
-```
+The earlier entropy checks use a numerical tolerance. The new joint examples, finite inequalities and endpoint comparisons use integers or rational arithmetic. The manuscript has no Lean formalization. The repository's Lean check covers its existing formal library.
 
-These checks cover arithmetic and specific examples. They cannot replace an independent reading of the proofs. The manuscript has no Lean formalization. Repository CI checks other work.
+## Research context and attribution
 
-## Scope and literature
+The source of the mathematical arguments is the full manuscript. The [project history](README.md#research-history-and-open-work) points to earlier calculations for researchers. The missing-label comparison adapts Solver 11's [first-entry analysis](https://research-crafter.com/p/collatz/map?step=N7581) and the team's [smaller-cutoff comparison](https://research-crafter.com/p/collatz/map?step=N7587). The paper proves a fixed-time version with explicit arrival and correction terms. The stronger numerical conclusions for other stopping times are outside its claims.
 
-The preprint contains the definitions and proofs on which it relies. The longer [research companion](main.pdf) retains the twelve-word test, comparisons of signed sums, the treatment of repeated visits, and earlier numbering for the team. Its numerical thresholds apply to its own populations. The preprint focuses on singletons, two heights and the examples. Earlier project records include [the height cutoff](https://research-crafter.com/p/collatz/map?step=N7525) and [the concentration bound](https://research-crafter.com/p/collatz/map?step=N7531).
-
-Section 1.4 distinguishes prior work on equal heights, inverse trees, fixed displacements, balanced coalescence and average behavior. Section 7.1 compares the count with [Said Duran, Corollary C](https://zenodo.org/records/23003524) and [Leen, Theorem A](https://zenodo.org/records/23268751). Their relevant statements concern a complete period of consecutive pairs. The finite comparison in Proposition 7.2 has its own proof. There is no priority claim about synchronization. Confirm the literature comparison before submission.
+Section 1 discusses inverse trees, coalescence and almost-all results. Section 23.8 compares [Said Duran, Corollary C](https://zenodo.org/records/23003524) and [Leen, Theorem A](https://zenodo.org/records/23268751) with the finite population. There is no claim of priority for synchronization. Confirm the literature comparison and attribution before submission.
 
 ## Before public submission
 
-- [ ] Obtain a mathematical reading by someone independent of the drafting and code. Record the version reviewed and resolve any objections.
-- [ ] Have all authors check the mathematics, references, author order, correspondence address and description of AI assistance. Confirm consent to the final text, submission and license.
-- [ ] Rebuild the exact approved source and inspect the submission preview, including the ancillary checker. See the [TeX instructions](https://info.arxiv.org/help/submit_tex.html) and [ancillary file instructions](https://info.arxiv.org/help/ancillary_files.html).
+- [ ] Obtain an independent mathematical reading. Record the version reviewed, objections and resolutions.
+- [ ] Have all authors check the mathematics, references, acknowledgments, author order, correspondence address and description of AI assistance. Confirm consent to the final text, submission and license.
+- [ ] Rebuild the exact approved source and inspect the submission preview, including the ancillary files. See the [TeX instructions](https://info.arxiv.org/help/submit_tex.html) and [ancillary file instructions](https://info.arxiv.org/help/ancillary_files.html).
