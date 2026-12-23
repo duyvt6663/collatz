@@ -194,7 +194,9 @@ test while iterating the comparison at smaller cutoffs. It also
 gives separate bounds in a hypothetical nonconvergent component.
 Section~\ref{crossings} bounds the cost of early drops and relates
 the mean label size to the time by which a positive fraction of
-pairs have met, accounting for arrivals. Section~\ref{audit}
+pairs have met, accounting for arrivals. Section~\ref{contacts}
+uses a common partition and observed mergers to bound the selected
+weight on a component. Section~\ref{audit}
 collects limitations and instructions for checking the finite
 computations.
 
@@ -7036,6 +7038,783 @@ integer starts in complete residue systems. They also check the
 arrival and merger counts at the actual maxima for $t=14,20$ and
 rebuild the quota groups on the ordinary cycle at a fixed cutoff.
 
+\section{Upper bounds from observed contacts}\label{contacts}
+
+Consider the component population and the selected square $R_P$
+of Theorem~\ref{crossquota}. A contact of two paths is a common
+integer, possibly reached at different times. A contact alone need
+not identify their labels. We give finite upper bounds that use the
+observed contacts, include the diagonal, and decrease to $R_P$ for
+each fixed instance. Their rate of decrease is the unresolved issue.
+We also bound how many labels can have a much smaller start elsewhere
+on an aligned path.
+
+\subsection{A common path for all entry times}
+
+Fix the branch (escape or first entry), the integers $X,Y,Z$ and
+$C=C(X)$, the multiplier parameter $L$ and one original frequency
+test. Require that $X$ itself belongs to the component, as it must at
+a positive maximum. The finite bounds in this and the next three
+subsections also apply without the height floor or maximality, with
+this membership requirement.
+
+For $H\ge1$ record all edges in the first $H$ steps from every
+positive start through $Z$, identifying equal vertices at all dates.
+Call a weak component of this graph a piece. Any actual population
+is a union of whole pieces on these vertices. Choose a subset
+including the piece of $X$. Each piece has a unique terminal vertex
+with unknown successor or a unique directed cycle.
+
+\begin{lem}\label{contactprojection}
+Within each chosen piece the restriction of the actual labels is
+among the following choices.
+\begin{enumerate}
+\item For a tree with terminal vertex $z$, one choice labels vertices
+by the time and odd count to $z$. This is the only choice on escape.
+\item For first entry one may instead specify a single simple
+directed path of proposed cycle vertices ending at $z$, possibly
+just $z$. It avoids multiples of three. Label each vertex by the
+first path vertex it reaches, the time and the odd count to it.
+\item On a piece with a visible cycle require first entry and use
+the cycle itself in place of the path.
+\end{enumerate}
+The choices restrict to choices at every earlier horizon.
+\end{lem}
+\begin{proof}
+On escape a difference of times to $z$ cannot disappear since there
+is no repetition. For equal times the differences of odd counts
+persist. With first entry, if $z$ is off the cycle, the common
+continuation to entry adds the same two counts to every label.
+Otherwise the unique cycle predecessor at each cycle vertex
+determines the observed part of the cycle back from $z$. No cycle
+contains a multiple of three since the only predecessor of such a
+vertex is its double, again a multiple of three. The path describes
+all entries in the piece. Allowing a proposed path to end backwards
+even where eventual closure could rule it out enlarges the choices.
+In an earlier tree the intersection with a chosen path or cycle is
+empty or one path ending at its terminal vertex. In the empty case
+extension beyond that vertex just adds common counts. This proves
+the restriction assertion.
+\end{proof}
+
+Call a projected source label with $s_i>0$ members through $X$
+a fragment. Distinct fragments of one piece must stay distinct for
+this choice. For each fragment with $f_i>0$ odd members take the
+whole projected label of their images through $Z$. Its favorable
+members, those through $Y$ congruent to two modulo three, are
+exactly the $f_i$ images. Indeed every such image has an observed
+odd parent through $X$. The fixed-parity equivalence in the proof of
+Theorem~\ref{dycomponent} holds for the projected labels on the
+observed edges as well. Write $u_i$ for the number of other members
+of this image list. For $f_i=0$ take an empty list and $u_i=0$.
+
+On these lists run the proportional rule of \eqref{quota} through
+date $H$, grouping by both projected label and current state
+$(T^j y,J_j(y))$. Any two starts with equal state through this date
+belong to the same piece. Thus for the true choice these weights are
+exact at $H$ and cannot increase later. Reject a candidate if the
+multiplier test fails through $H$ on a prefix with distinct inputs.
+Test the known image runs through its time to the terminal vertex
+when off the cycle. On escape an initial run of two evens already
+fails. On first entry allow an all-even segment. For a specified
+path or cycle use the exact segment through the last off-cycle
+vertex as in Theorem~\ref{dycomponent}. None of these exclusions
+changes any denominator.
+
+\subsection{Two ways to charge missing members}
+
+For a fragment $i$ use its list through $Y$ for frequencies.
+Allow at most $v$ additional favorable images from other chosen
+pieces and omit any additional unfavorable images. Let $P_i(v)$
+be the largest sum of the current weights of observed candidates
+passing the frequency test with one common choice of additions in
+that list. The added images earn no weight in $P_i$. We may use the
+same available image in separate optimizations for different lists.
+
+To compute $P_i$, split by successive binary digits starting with
+the lowest. Each cell modulo $2^j$ specifies the first $j$ parities.
+From the second odd departure onward, in a cell with $f$ known
+favorable and $u$ other members, the required number of additions is
+\[
+ \big(1+\fl{17u/33}-f\big)_+
+ \quad\text{or}\quad
+ \big(\lceil3u/5\rceil-f\big)_+
+\]
+for the strict or weak test, respectively. Use zero before that
+departure. Stop at depth $\lceil\log_2(Y+1)\rceil$, where each
+cell has at most one member. At a cell needing $d$ additions, two
+child solutions costing $a,b$ can be used with budget
+$\max(a+b,d)$ if this does not exceed the number of available
+positions in the cell. Extra additions can only help, so one may
+pad from unused positions. A failed cell gives zero. Maximizing over
+these choices gives the stated optimum by induction.
+
+\begin{thm}\label{contacttwo}
+Put $C_0=\sum_i s_i^2$. Over choices of pieces and paths maximize
+\begin{equation}\label{contactU}
+ U_H=\max\sum_i (1+v_i/s_i)P_i(v_i)^2
+\end{equation}
+using nonnegative integers $v_i$ subject to
+\[
+ \sum_i s_i v_i=C-C_0,\qquad s_i+v_i\le\fl{\sqrt C},\qquad
+ 2s_i v_i\le C-C_0,\qquad C-C_0\in2\Z .
+\]
+For a second estimate use only the piece of $X$, allowing all
+favorable positions outside it in $P_i$. Put
+\[
+ W_i(v)=\min\{P_i(v)+v,(f_i+v-17u_i/33)_+\}.
+\]
+Minimize over its path and integers $v_i\ge0$ with
+$\sum_i(s_i+v_i)^2\le C$ to define
+\begin{equation}\label{contactV}
+ V_H=C-\min\sum_i\big((s_i+v_i)^2-W_i(v_i)^2\big).
+\end{equation}
+Both quantities are nonincreasing in $H$, lie between $R_P$ and $C$,
+and eventually equal $R_P$ at every fixed actual instance.
+\end{thm}
+\begin{proof}
+In \eqref{contactU} let $v_i$ count all other members of the true
+source through $X$. The sum $\sum_i s_i v_i$ counts precisely the
+ordered pairs in different pieces. Both orientations occur. On one
+true label of size $S=s_i+v_i$ let $r_i$ be the final selected
+weight supplied by fragment $i$. Then $r_i\le P_i(v_i)$, since
+the true outside favorable images are an allowed choice and dropping
+unfavorable members helps the frequency test. Cauchy's inequality
+gives
+\[
+ \left(\sum_{i\ \mathrm{in\ label}} r_i\right)^2
+ \le S\sum_{i\ \mathrm{in\ label}}r_i^2/s_i .
+\]
+Also $P_i(v_i)\le s_i$, proving the upper $C$.
+
+In \eqref{contactV} let $v_i$ count only the outside \emph{odd}
+members of the true source. The two bounds in $W_i$ follow from
+the observed tests and the full quota, respectively. Extra even
+members can only increase the source square. Labels absent from
+the piece have nonnegative difference between their source square
+and selected square. This proves both bounds for $V_H$. In computing
+the minimum it suffices to try zero and the budgets where $P_i$
+increases. While it is constant, $W_i$ increases by at most one per
+unit and never exceeds $s_i+v_i$.
+
+Now restrict a later choice in \eqref{contactU} to earlier pieces.
+A fragment of size $s$ splits into sizes $s_j$. Replace its $v$
+by $v_j=v+s-s_j$. This preserves the total budget identity and
+the size bound. The increase $s^2-\sum_j s_j^2$ in the available
+pair count is even and at least $2s_j(s-s_j)$ for each $j$.
+The extra known odd parents are available for the earlier frequency
+test, in addition to the later choices. Dropping any extra
+unfavorable members can only help. The masks can only weaken on
+going back and the earlier weights cannot be smaller, since all
+early equalities were internal. Thus $P(v)\le\sum_j P_j(v_j)$.
+Cauchy's inequality gives the claimed monotonicity.
+
+For \eqref{contactV} each earlier fragment in the piece of $X$
+gains, say, $a$ odd and $e$ even members. Use $a+v$ in place of
+the later $v$. Its earlier $P_i(a+v)$ is at least the later $P_i(v)$
+minus $a$. Also the earlier quota ceiling is no smaller. The size
+charged earlier omits $e$, so the missing square cannot increase
+on going back. Newly represented labels have nonnegative cost.
+
+Finally, all actual starts through $Z$ eventually contact the path
+of $X$ in a finite observed graph, and any actual cycle becomes
+visible. The mandatory piece then exhausts $C$ through $X$.
+There is no remaining budget for outside members. The label lists
+and their quota weights stabilize. Each rejected start has a finite
+witness of rejection. This proves eventual equality for the
+specified branch.
+\end{proof}
+
+The piece of $X$ can be found without scanning the interval through
+$Z$. An edge out of $v$ is recorded exactly when a positive inverse
+path of length at most $H-1$ from $v$ reaches a start through $Z$.
+With $r$ steps left prune when
+\[
+ (v+1)2^r>(Z+1)3^r ,
+\]
+since $T(x)+1\le(3/2)(x+1)$. Follow recorded edges from $X$ to a
+terminal vertex or cycle, then all recorded edges backwards.
+Intermediate vertices may exceed $Z$. For the second estimate count
+the possible favorable additions in a cell modulo $2^j$ using
+one progression modulo $3\cdot2^j$ and subtract all known favorable
+positions in the piece.
+
+\subsection{One partition and all known mergers}
+
+A stricter estimate uses the actual identities of the possible
+outside members. For the choices of Lemma~\ref{contactprojection}
+partition the fragments into classes, with at most one fragment
+from each piece in each class. Require
+\[
+ \sum_{\text{classes }A}\left(\sum_{i\in A}s_i\right)^2=C.
+\]
+For each class pool the image lists of its fragments with odd
+parents. Use the original frequency test through $Y$ on the pooled
+list, together with the same gap and multiplier exclusions. Keep the
+members through $Z$ in all weight calculations, including members
+failing any of the tests.
+
+The merger tree of a fragment records how its image list coalesces
+by current state. It has at most two children per merger, since
+the last input parity fixes the preceding state. Its entire shape is
+known, even at dates beyond $H$, by following the observed edges to
+the projected boundary. Contract each group already formed by $H$
+to one leaf carrying its net $33f-17u$ and its current selected
+weight. For a class consider all binary trees on these leaves
+restricting to the known tree on each fragment. Restriction means
+deleting other leaves and suppressing nodes with one remaining
+child. Score a class by the greatest final selected weight over such
+trees, using the proportional update at each merger. An empty list
+scores zero. Let $B_H$ be the maximum sum of squared scores over the
+choices and partitions.
+
+\begin{thm}\label{contacttree}
+For the proportional rule,
+\[
+ R_P\le B_{H+1}\le B_H\le\min(U_H,V_H).
+\]
+At each fixed actual instance $B_H$ eventually equals $R_P$.
+\end{thm}
+\begin{proof}
+At a merger with child nets $a,b$, the weight multiplier is
+\[
+ \frac{(a+b)_+}{a_++b_+}.
+\]
+For this calculation set it to zero at a zero denominator. Both
+children then have zero weight, giving the same update as
+\eqref{quota}. The displayed function with this convention is
+nondecreasing in each variable. For example, against $b<0$ it is
+zero up to $a=-b$ and then $1+b/a$. Deleting unfavorable leaves
+can therefore only increase or preserve the weights of remaining
+leaves. Suppressing a merger with an empty side has the same
+property.
+
+Use the actual partition of the fragments. Every favorable image
+has its odd parent through $X$, so the only omitted image members
+in each class are unfavorable. Dropping them can only help the
+frequency test and the final weights. All states through $H$ that
+agree within one true label are already grouped inside one piece.
+The restricted actual merger tree is thus allowed, giving the
+lower inequality.
+
+For any proposed partition, the weights of a fragment cannot exceed
+their values at $H$. The favorable additions from other fragments
+fit the corresponding budget in \eqref{contactU}. Cauchy's
+inequality as before gives the upper $U_H$. Keeping just the
+fragments in the piece of $X$, the outside odd counts and the
+quota ceiling give \eqref{contactV} for each represented class.
+Other classes have nonnegative missing square.
+
+For monotonicity restrict the pieces and paths to an earlier horizon.
+Split fragments within their assigned classes, preserving the
+partition of source integers. Every favorable image remains in its
+class. A list forgotten because its earlier piece had no odd parent
+in that class loses only unfavorable members. Expand the later
+contracted groups using their recorded mergers, restrict the tree
+to the earlier lists and contract at the earlier horizon. Each
+earlier fragment has its prescribed tree by restriction of the
+observed paths. No merger by the earlier horizon joins different
+earlier pieces. The deletion argument and the weaker exclusions
+show that the earlier score cannot be smaller. Eventual equality
+now follows from Theorem~\ref{contacttwo}.
+\end{proof}
+
+The class maximum has an exact recursion. At the root split, send
+each fragment tree wholly to either side or split it into its two
+prescribed children, one on each side in either order. A contracted
+leaf cannot split. Use both sides. For each choice multiply the
+sum of their recursive scores by the displayed multiplier. The two
+nets depend only on the choice. Maximizing gives the exact score
+because these are precisely the allowed root splits. A single
+fragment has its known score. The optimizing trees need not all
+occur on actual paths.
+
+\subsection{Two fixed-cutoff comparisons}
+
+For the ordinary cycle, first-entry labels, the strict test and
+$L=8$, the following are exact values. The search uses the stated
+$C$ and no additional cutoff restrictions.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$X$ & $C$ & $H$ & $U_H$ & $V_H$ & $B_H$\\
+\midrule
+14 & 16 & 1 & 12 & 15 & 6\\
+14 & 16 & 3 & 6 & 6 & 6\\
+14 & 16 & 6 & $5701/1089$ & $5701/1089$ & $5701/1089$\\
+17 & 21 & 5 & $6790/1089$ & $5957/1089$ & $5957/1089$\\
+17 & 21 & 9 & $5957/1089$ & $5957/1089$ & $5957/1089$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $X=14$ the images $2,5,8,11,17$ retain unit weight. Images
+$14,15$ first meet at date six at state $(20,4)$, reducing the
+weight of $14$ from one to $16/33$. Against the bound six, this
+affects one sixth of the square. The relative loss is $833/6534$,
+attained on this list.
+
+The order of mergers can matter even when the entire final quota
+is known. Take $X=157$, $Y=Z=236$, $L=16$ and $H=2$. The complete
+source label $(2,24,11)$ through $X$ consists of $153,156,157$.
+The image label $(2,23,10)$ through $Z$ is $228,229,230,236$.
+They are all in one observed piece. Both tests select just $230$
+after the other restrictions, since the other favorable image $236$
+starts with two even steps. The current weight of $230$ is one and
+the final quota is $32/33$. But $228,229$ meet at date three at
+$(86,1)$, then meet $230$ at date five at $(65,2)$. Their net is
+$33-34<0$. The resulting zero weight of $230$ cannot recover when
+$236$ joins at date fourteen at $(11,6)$. The two-step graph
+contains all edges forcing this hierarchy. Neither example asserts
+a maximizing cutoff or a uniform loss.
+
+\subsection{Comparing labels at different dates}
+
+Return to the component hypotheses of Theorem~\ref{dycomponent}
+and $\rho=257/250$. On escape compare any two starts $x,y$ by
+following them to a common vertex. Let $(d,b)$ be the time and
+odd count from $x$ minus the corresponding counts from $y$. These
+differences are independent of the common vertex, since the shared
+path has no repetitions. On first entry compare starts with the same
+first cycle vertex only, taking the two differences at entry and
+adding no laps. Each difference may have either sign.
+
+For an integer $D\ge1$ and real $A>1$, call a source label exposed
+if one member has any such comparison satisfying
+\begin{equation}\label{contactshift}
+ b=0,\quad d\ge D
+ \qquad\text{or}\qquad
+ b\ne0,\quad 2^d/3^b\ge A w_{|b|}^{1/3}.
+\end{equation}
+Use $w_j$ from Theorem~\ref{crosslabels}. For $b\ne0$ let $d_b$
+be the least integer satisfying the second threshold.
+
+\begin{thm}\label{contactsigned}
+The number of exposed source labels with an odd parent through
+$U\le X$ is at most $E(U/X)^3C$, where
+\[
+ E=\rho^3\left(8^{-D}+\sum_{b<0}27^b8^{-d_b}
+                  +\frac87\sum_{b>0}27^b8^{-d_b}\right).
+\]
+There is no cutoff on the comparison starts.
+\end{thm}
+\begin{proof}
+For fixed $(d,b)$ the comparison defines a partial injection of
+source labels into destination labels. On escape one may use a
+common vertex far enough along the shared path of any finite set
+to realize every equality. On first entry one subtracts the two
+counts from the source triple, keeping its entry vertex. In
+particular exposure is independent of the member of a label.
+Choose its odd $x\le U$. By Lemma~\ref{dypath} on the two paths,
+\[
+ \rho^{-1}x3^b2^{-d}<y<\rho x3^b2^{-d}.
+\]
+Each destination label contributes at least one to the square count
+through the upper cutoff. By maximality the cost at this displacement
+is at most $C(\rho U/X)^3\,27^b8^{-d}$. For positive $b$ sum over
+$d\ge d_b$.
+
+For negative $b$ the comparison path from $y$ contains an odd step,
+so on first entry it starts off the cycle. This also holds when
+$b=0$ and $d\ge D$, since $x$ is odd with positive entry time.
+Repeatedly double $y$ to reduce $d$ to $d_b$ or $D$, respectively.
+All these predecessors are off the cycle. On escape doubling always
+works. Thus in these two cases a single displacement suffices.
+\end{proof}
+
+\begin{cor}\label{contactsupply}
+Under Theorem~\ref{crossquota} either frequency test gives the
+following strict lower bounds on the number of unexposed labels
+with selected weight at least $16/33$, divided by $C$.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$M$ at most & $L$ & $D$ & $A$ & Upper on $E$ & Lower on fraction\\
+\midrule
+$2$ & 8 & 4 & 16 & $0.000621$ & $0.000039$\\
+$2.05$ & 16 & 6 & 64 & $0.00000971$ & $0.00001129$\\
+\bottomrule
+\end{tabular}
+\end{center}
+No member of such a label, even above $X$, is divisible by $2^D$.
+\end{cor}
+\begin{proof}
+Sum through $|b|=2047$ by integer comparison after cubing the
+threshold. Each unweighted tail of the two sums is at most
+$A^{-3}\sum_{k\ge11}1/((k+1)(k+2))=1/(12A^3)$.
+Subtract the resulting bounds from Theorem~\ref{crossquota}.
+A member divisible by $2^D$ would give the comparison by $D$
+halvings. A first-entry label with an odd parent is either an odd
+singleton at entry or has a positive odd count before entry.
+Thus those halvings cannot cross entry.
+\end{proof}
+
+For a comparison that charges at most $16$ per exposed source with
+an odd parent at each $X_i=\fl{X/2^i}$, $i=0,1,2$, the normalized
+loss in the weighted average with weights $a^i$, $a=6/7$, is at most
+\begin{equation}\label{contactdebit}
+ 16E\frac{1+a/8+(a/8)^2}{1+a+a^2}=\frac{877}{127}E.
+\end{equation}
+This form allows additional restrictions on the selection if one
+has already proved the corresponding lower bound and charge.
+
+
+\subsection{A finite test on the remaining labels}
+
+Let $S^\circ(D,A)$ count unexposed source labels with
+$l_\lambda\ge16/33$ in \eqref{crossfloor}. Use the choices and
+partition from Theorem~\ref{contacttree}. Mark a fragment if its
+projected label has a comparison satisfying \eqref{contactshift}
+with any vertex through $Z$ in the same piece with the same
+projected boundary vertex. For an off-cycle terminal vertex all
+labels in its piece have that boundary. Include marks on fragments
+with no odd member.
+
+Pool the image lists as in Theorem~\ref{contacttree}. Write
+$\widehat g$ for the number of favorable members passing the
+observed gap and multiplier restrictions and the chosen frequency
+test on the pooled list through $Y$. Let $\widehat U$ count the
+unfavorable members through $Z$. Give the class score one if none
+of its fragments is marked and
+$33\widehat g-17\widehat U\ge16$, and zero otherwise.
+Maximize the sum of these scores to obtain $F_H(D,A)$. There is no
+optimization over future merger trees in this calculation.
+
+\begin{prop}\label{contactcount}
+Under the hypotheses of Theorem~\ref{contactsigned},
+\[
+ S^\circ(D,A)\le F_{H+1}(D,A)\le F_H(D,A).
+\]
+At each fixed instance $F_H(D,A)$ eventually equals $S^\circ(D,A)$.
+In particular the bounds in Corollary~\ref{contactsupply} are
+necessary strict lower bounds on $F_H(D,A)/C$ for every $H$.
+\end{prop}
+\begin{proof}
+Extension of two paths from a common boundary adds common counts,
+so all marks persist. Exposure belongs to the whole label.
+Restricting a later partition as in Theorem~\ref{contacttree}
+keeps all favorable members, can only drop unfavorable ones,
+weakens the restrictions and cannot add a mark. The true choice
+gives the lower inequality.
+
+For a label counted before testing exposure, choose an odd parent
+$x\le X$. Every witness can be compared using this $x$ and by
+the product estimate lies below
+\[
+ \rho X/\min(2^D,2^{1/3}A)<X .
+\]
+Thus all witnesses occur in the eventual piece of $X$. All other
+tests stabilize by Theorem~\ref{contacttwo}. The last assertion uses
+the lower bound on $l_\lambda$ itself in
+Theorem~\ref{crossquota}.
+\end{proof}
+
+For example, on the ordinary cycle at $X=500$, $C=2684$, $Y=750$,
+$Z=751$, $H=300$, use the strict frequency test. For $L=8$ there
+are $33$ supplying labels before marking. At $(D,A)=(4,16)$ the
+only one removed is that of $327$, with first-entry triple
+$(2,90,52)$, image list $487,491$ and witness $2$. The resulting
+count is $32$. At $(3,7)$ it is $21$. For $L=16$ and $(4,24)$ the
+count is $43$. This checks the finite rule without assuming the
+height floor or maximality.
+
+To exclude a row of Corollary~\ref{contactsupply} it would suffice
+to prove the opposite bound on $F_H(D,A)/C$ at some horizon for
+every actual instance in that row. The horizon could depend on the
+instance. We do not have such a bound.
+
+\subsection{A singleton maximum through a long observation window}
+
+We give a limitation of the three finite estimates. In this
+subsection an arrival list consists of positive integers stopped
+at their first visit to a specified vertex. Label by time and odd
+count to this visit. At cutoff $R$ write $C_R$ for the sum of
+squared label sizes through $R$ in the stated list. The lists need
+not continue beyond that vertex.
+
+\begin{thm}\label{contactlong}
+For each sufficiently large integer $q$ put
+\[
+ H=\fl{523q/1000},\qquad f=H+1,\qquad
+ \alpha=\log_2 3,\qquad K=\fl{(H+2)/\alpha}.
+\]
+There are $\gg2^{q-f}$ integers $2^{q-1}<n\le2^q$ with
+$n\equiv96\bmod729$ and $n\equiv-1\bmod 2^f$ satisfying the
+following conclusions. Put $X=n$ and
+\[
+ z_i=(3/2)^i(n+1)-1=T^i n\quad(0\le i\le f),
+ \qquad Y=z_1,\qquad Z=\fl{501Y/500}.
+\]
+\begin{enumerate}
+\item In the arrival list to $z_f$ with at most $f+K$ odd
+departures and no bound on even departures, only $n,z_1$ lie
+through $Z$. They have singleton labels. At all heights
+$C_R/R^3$ is uniquely maximized at $n$, with $C_n=1$.
+\item This list contains every arrival by age $f+H=1.046q+O(1)$.
+The same conclusions hold on restricting to those ages.
+\item In the graph of the first $H$ steps from all starts through
+$Z$, the piece containing $n$ consists exactly of $z_0,\ldots,z_f$.
+With candidate $C=1$ the estimates $U_H,V_H,B_H$ all equal one,
+for either branch, either frequency test and either $L$ in
+Theorem~\ref{crossquota}. The parent $n$ can also be required to
+pass \eqref{crossrule} at every length through $q$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+We first describe the inverse paths. Write $p=3/2$. For a word
+with $j$ odd and $r$ even departures, inversion from $z_f$ gives
+\begin{equation}\label{contactscale}
+ x=2^r(3/2)^{f-j}(n+1)-b,\qquad 1\le b\le2^r .
+\end{equation}
+Indeed the two formal inverses applied to $-1$ act on its absolute
+value by $v\mapsto2v$ and $v\mapsto(2v+1)/3$, the latter
+nonincreasing for $v\ge1$.
+
+For $j\le f$ the first term is a multiple of $2^{j+r}$.
+Thus $b$ is integral and the same parity word takes $-b$ to $-1$.
+Equivalently the map halving evens and sending odd $v$ to
+$(3v-1)/2$ takes $b$ to one. Its fixed point one has no further
+even departures. For $r=0$ only $b=1$ is possible, for $r=1$
+only $b=2$, and for $r=2$ only $b=3,4$. At fixed $(j,r)$ the
+number of starts is at most
+\begin{equation}\label{contactsmall}
+ L_0=1,\quad L_1=1,\quad L_2=2,\quad L_r=2^r\quad(r\ge3),
+ \qquad x\ge2^r(3/2)^{f-j}n.
+\end{equation}
+
+For $j=f+k$, $k>0$, stop the backwards walk just after its $f$th
+odd inversion, having used $r_0$ doublings. The current value is
+$2^{r_0}(n+1)-b$. Here $b$ is odd by the last inversion. Allow
+as bases $(b,r_0)=(1,0)$ and all odd $b>1$ first reaching one
+under the preceding map with $r_0$ even steps, omitting the bound
+on its odd steps. This enlarges the list. Each further block uses
+$a\ge0$ doublings and one odd inverse, taking $v$ to
+$(2^{a+1}v-1)/3$ when integral. After $k$ blocks, before any
+terminal doublings, write
+\[
+ \sigma=2^{r_0+\sum a}(2/3)^k
+\]
+for the scale in \eqref{contactscale}. A given string at a given
+base is valid on one residue of $n$ modulo $3^k$. The coefficient
+of $n$ after clearing the denominator is a power of two, and final
+integrality implies all earlier congruences by reduction.
+
+\paragraph{Short strings.}
+Put $m=\fl{(q-f-\sqrt q)/\alpha}$. First prescribe the six low
+ternary digits of $n$ and take the higher ones independent and
+uniform. We bound the expectation of the sum of $\sigma^{-p}$
+over all bases and nonempty valid strings, without terminal
+doublings. Put $\eta=2^{-p}$ and $g=(3/2)^p$. With no current
+digit prescribed, each block has one acceptable digit, leaving
+the higher ones uniform. The expectation for the blocks alone is
+$D_0=v/(1-v)<18$ where $v=g/(3(1-\eta))$. For $h$ prescribed
+digits of the current value $y$ use
+\[
+ D_h(y)=
+ \sum_{\substack{a\ge0\\2^{a+1}y\equiv1\bmod3}}
+ g\eta^a\left(1+D_{h-1}\left((2^{a+1}y-1)/3\right)\right),
+\]
+using the argument modulo $3^{h-1}$ on the right. The desired
+expectation is bounded by
+\[
+ \sum_{(b,r_0)}\eta^{r_0}D_6(97\cdot2^{r_0}-b)<0.481.
+\]
+
+Here are details for reproducing the strict bound. Replace
+$\eta,g$ by $0.353554,1.837118$, both rounded up. Begin at $18$.
+At each of the six stages round each of the first $24$ summands
+up to a multiple of $10^{-12}$, counting inadmissible indices as
+zero. Add the similarly rounded upper
+$g\eta^{24}(1+\max D_{h-1})/(1-\eta)$ for the rest. Enumerate the
+bases through $r_0=20$ by starting at one, taking the double first
+to avoid its loop, then following both permitted predecessors.
+There are $1{,}676$ bases including one. Their contribution is
+below $0.459178$. At $r_0>20$ each residue occurs at most
+$2^{r_0-1}/729+1$ times among the odd $b\le2^{r_0}$. Thus the
+remaining upper is below $0.021218$, using
+\[
+ \left(\sum_{y\bmod729}D_6(y)\right)
+ \left(\frac{(2\eta)^{21}}{1458(1-2\eta)}
+             +\frac{\eta^{21}}{1-\eta}\right).
+\]
+The integer calculation is in \texttt{outlets.py}.
+
+Now take $n$ uniformly in the specified interval and progression
+of step $729\cdot 2^f$. For $k\le m$ the probability of each
+compatible residue is at most $1+O(2^{-\sqrt q})$ times its
+conditional ternary probability, by counting in the progression.
+The estimate is uniform in the base and block lengths. By Markov's
+inequality a fixed positive fraction of $n$ have the short sum,
+through length $m$, below $0.49$.
+
+\paragraph{Long strings.}
+Set $s=27/20$, $g_s=(3/2)^s$, $\eta_s=2^{-s}$. Let $A$ be the
+sum of $\sigma^{-s}$ for length exactly $m$ at all bases.
+Ignoring the six fixed digits at a factor of at most $729$ gives
+\[
+ \E A\ll\left(\frac{g_s}{3(1-\eta_s)}\right)^m .
+\]
+The base sum converges since $2\eta_s<1$. From a fixed intermediate
+integer $y$ the number of further inverse paths with $d$ odd and
+$r$ even departures is at most $2^r$. Their starts are in
+$2^r(2/3)^d(y+1)-[1,2^r]$ and each integer determines its parity
+word. This counts even the terminal doublings. The sum for
+$m<k\le K$, now including all such doublings in the scale, is
+therefore bounded by
+\[
+ A\sum_{d=1}^{K-m}g_s^d\sum_{r\ge0}(2\eta_s)^r
+ \ll A g_s^{K-m}.
+\]
+Its expectation decreases exponentially since
+\[
+ (3/2)^{(27/20)523}<
+ \big(3(1-2^{-27/20})\big)^{477}.
+\]
+One checks this using $2^{-27/20}<392293/10^6$ and raising to
+the twentieth power. Outside a vanishing fraction the long sum is
+exponentially small, by Markov's inequality. In particular every
+scale in it exceeds one, so the same bound holds with exponent
+$p>s$. This step needs no independent digits beyond length $m$.
+
+\paragraph{The two low starts.}
+Choose $n$ satisfying both estimates. Suppose $x\le Z$ reaches
+$z_f$ with $j\le f+K$. If any input is below $n/2$, start just
+after the last such input. This gives a start in
+$[n/2,3n/4+1]$ with all subsequent inputs at least $n/2$.
+Otherwise keep $x$. Write $w$ for the resulting start and reuse
+$j$ for its odd count. For $j>f$ write $\sigma$ for the scale
+including any terminal doublings. The product formula gives
+\[
+ w\ge \sigma\big(n+1-(2/3)^f\big)\exp(-2j/(3n))
+      \ge (1-o(1))\sigma n.
+\]
+Every short scale before terminal doublings exceeds
+$0.49^{-1/p}>1.504$ and the long scales grow. Since
+$Z/n\le1.503+O(1/n)$ this is impossible. For $j\le f$,
+\eqref{contactsmall} leaves only $n,z_1$. This also excludes the
+proposed last small input. If the age is at most $f+H$ and
+$j>f+K$, then $3^{j-f}>2^{H+2}$, so \eqref{contactscale} puts
+the start below $n/2$. The same argument on the suffix just after
+the last small input excludes this case as well.
+
+\paragraph{All heights.}
+Every input on every path in the odd-count list is now at least
+$n$, since its suffix also reaches $z_f$. The product estimate
+holds uniformly in the initial height. For a short string ending
+at $w$ the number of $w,2w,4w,\ldots$ through $R$ is at most
+$(R/w)^p$. Summing the short and long estimates gives at most
+$0.5(R/n)^p$ starts with $j>f$ for all large $q$. Their square
+contribution is at most $0.25(R/n)^3$.
+
+Write $u=R/n$. By \eqref{contactsmall} the square contribution
+for $j\le f$ is at most
+\[
+ \sum_{2^r\le u}L_r^2
+ \left(1+\fl{\log_{3/2}(u/2^r)}\right).
+\]
+For $u\ge2$ the term $r=0$ divided by $u^3$ is at most
+$\max(2/8,3/(3/2)^6)<0.264$, since the ratios at successive
+jumps decrease. For $r\ge1$ the corresponding ratio is at most
+$L_r^2/8^r$. The total ratio is below
+$0.264+1/8+4/64+\sum_{r\ge3}2^{-r}<0.702$.
+For $1.5\le u<2$ the small-$j$ bound is two, and for smaller
+$u$ use the low list. This proves the unique maximum. Restricting
+to the stated ages keeps the low list and can only decrease the
+other squares.
+
+\paragraph{Observed paths.}
+Any path from a start through $Z$ meeting a $z_i$ by age $H$
+reaches $z_f$ by age $f+H$. Hence it begins at $n$ or $z_1$.
+Only $z_1$ reaches $z_f$ within $H$ steps, on the last step.
+The piece has the asserted form. Choose that piece alone, taking
+the terminal vertex off the cycle. Its one source through $X$
+has a single favorable image. All tested steps along the parent
+path are odd. The estimates therefore attain one. The only possible comparisons
+through $Z$ in this piece have $(d,b)=(0,0)$ or $(1,1)$, so there
+is no mark. Even imposing
+the cubic cutoff inequalities on this piece does not remove it,
+since its projected labels are the restrictions of the arrival
+labels above.
+
+Finally, outside a vanishing fraction of the progression
+$2^i<3^{J_i(n)}$ for every $1\le i\le q$. A violation at
+$i=f+r$ requires $r\ge(\alpha-1)f$ and at most
+\[
+ (r-(\alpha-1)f)/\alpha<r/4
+\]
+odd departures among the remaining $r$ positions for large $q$.
+The inequality follows by using $r\le q-f$. Each parity word of
+length $q$ occurs once modulo $2^q$, and the first $f$ positions
+are fixed odd. The fraction of bad $r$-bit suffixes is bounded
+by $3^{r/4}(2/3)^r$ by weighting an odd position by $1/3$.
+Sum over $r$. The interval and congruence modulo $729$ cost only
+a bounded factor. The maximum in Lemma~\ref{crossfilter} is then
+at date zero at each length, as required.
+\end{proof}
+
+\subsection{Two checks at 72 bits}
+
+The following calculations use finite paths of the positive integer
+map. Their two populations differ.
+
+\paragraph{All arrivals through age 75.}
+Take $n=2^{71}+14\cdot 2^{38}-1$. Then $n\equiv96\bmod729$,
+$f=38$ and $z_f=11603727917213776536865331933$. For the first
+arrivals to this vertex through age 75, the unique cubic maximum
+is at $n$ with $C_n=1$. To check this, traverse both permitted
+positive inverse edges to depth 75 with at most 26 even inversions.
+The search visits $2{,}210{,}296$ nodes including the root, with
+$556{,}773$ using more than 38 odd inversions. Only $n,z_1$ are
+through $Z$.
+
+For $j=38+k$, $k>0$, one has $k+r\le37$ and every start is at
+least $0.999\cdot2^r(2/3)^k n$ by \eqref{contactscale}, since
+$(3/2)^{37}<n/1000$. Thus $r>26$ excludes low starts. Let $c_{k,r}$
+be the counts just enumerated, using $2^r$ for $r>26$. At every
+$R$ the square contribution from $j>38$ divided by $(R/n)^3$ is
+at most
+\[
+ (1000/999)^3\sum_{k=1}^{37}\sum_{r=0}^{37-k}
+               c_{k,r}^2(27/8)^k8^{-r}<0.01709 .
+\]
+Use \eqref{contactsmall} for the remaining terms as in the proof
+above. This verifies the age cutoff for this integer. Its path first
+falls below itself at step 124 and reaches one at step 477.
+
+\paragraph{Isolation through the bit length.}
+Now take $n=2^{72}-1$ and $z_i=T^in$. At horizon 72 the piece of
+$n$ in the observed graph is exactly $z_0,\ldots,z_{73}$.
+Here $z_{72}=3^{72}-1$ and $z_{73}=z_{72}/2$. Only $n,z_1$
+on this path lie through $Z$. To check for a first contact, search
+backwards from every path vertex along each incoming edge other than
+its preceding path edge, to total inverse depth 72. Use the pruning
+inequality following Theorem~\ref{contacttwo}. None of the
+$621{,}034$ remaining inverse nodes lies through $Z$. The path
+from $z_1$ ends at $z_{73}$ at the horizon. The projected labels
+are singletons for the off-cycle choice and their cubic maximum
+is at $n$. Indeed below $2n$ there are just the two possible low
+vertices, and for the $i$th rising vertex its height is at least
+$(3/2)^i n$. The last vertex alone adds one at height above
+$10n$. With $C=1$, all three bounds at horizon 72 equal one.
+
+At horizon 73 the walk from $z_1$ reaches
+$z_{74}=(3^{72}-1)/4$. The smaller $v=(n-1)/2=2^{71}-1$
+reaches precisely this integer in 73 steps, after 71 odd steps,
+an even and an odd. Thus the piece now fails the proposed floor,
+and even without a floor maximality would require
+$C(n)\ge(n/v)^3>8$. The start $n$ first falls below itself at
+step 268 and reaches one at step 600.
+
+The script \texttt{contacts.py} evaluates the finite estimates
+and the displacement sums by rational arithmetic.
+The tests in \texttt{test\_contacts.py} independently compute
+the selected weights by first entry, enumerate common additions
+in small lists and check the merger recursion against all $105$
+binary trees on five labeled leaves. The script \texttt{outlets.py}
+checks the two numerical bounds in Theorem~\ref{contactlong} and
+the two integer examples. Neither a stopped list nor an isolated
+piece certifies membership in a permanent component.
+
 \section{Limitations and computational checks}\label{audit}
 \subsection{What entropy alone can establish}
 Take an abstract list $a_i=a_1+3(i-1)$ for $1\le i\le k$, with unit weights and all $k^2$
@@ -7135,6 +7914,8 @@ python3 -I -B certify.py
 python3 -B framework.py
 python3 -I -B dyadic.py
 python3 -I -B crossings.py
+python3 -I -B contacts.py
+python3 -I -B outlets.py
 python3 -B -m unittest discover -q
 \end{verbatim}
 The examples check particular finite populations. The inequalities

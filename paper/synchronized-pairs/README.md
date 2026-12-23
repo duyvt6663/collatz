@@ -4,7 +4,7 @@
 
 Duy Khanh Le (corresponding author, [duyvt6663@gmail.com](mailto:duyvt6663@gmail.com)), Khanh Linh Nguyen and Tu Phan Manh Nguyen.
 
-**Version 1.0, review candidate 2, 23 December 2026.** The proposed submission is the full framework with proposed extensions in Sections 24 and 25. The mathematical arguments await independent review and author approval. No submission has been made. The sufficient conditions for convergence are proved as implications. The upper bounds needed to apply them at arbitrarily late times remain open.
+**Version 1.0, review candidate 2, 23 December 2026.** The proposed submission is the full framework with proposed extensions in Sections 24–26. The mathematical arguments await independent review and author approval. No submission has been made. The sufficient conditions for convergence are proved as implications. The upper bounds needed to apply them at arbitrarily late times remain open.
 
 ## Read and check the preprint
 
@@ -420,6 +420,41 @@ python3 -B -m unittest -q test_crossings
 ```
 
 The [exact replay](crossings.py) checks the crossing constants, exponents and five lower bounds for the number of supplying labels divided by $C$, and two quota bounds. The [tests](test_crossings.py) reconstruct both full integer lists and the fixed example at $473$, check actual peaks at times 14 and 20, compare the retained words with complete residue systems and recompute the component quota groups on the ordinary cycle. For the local arithmetic control use the repository harness with `--test crossings.py:affine_control` on both `--samples 48` and `--on cycle`. This control checks the integer affine relation only.
+
+## Upper bounds from observed contacts
+
+[Section 26](main.pdf#page=96) keeps the population and selected square $R_P$ of [Theorem 25.9](https://research-crafter.com/p/collatz/map?step=N7625). A contact is a common integer at possibly different dates. Observe $H$ steps from all positive starts through $Z$. A connected piece must be kept or omitted as a whole, with the piece of $X$ required. Each piece uses one path of proposed cycle vertices for every start, count and cutoff. Include the diagonal and keep the original two frequency tests separate. The quota rate is $17/50$ in both.
+
+| Result | What the calculation retains |
+|---|---|
+| [Lemma 26.1](https://research-crafter.com/p/collatz/map?step=N7642) and [Theorem 26.2](https://research-crafter.com/p/collatz/map?step=N7645) | Bound $U_H$ uses the exact number of ordered pairs across pieces. [Bound $V_H$](https://research-crafter.com/p/collatz/map?step=N7656) charges missing squares using just the piece of $X$. Both allow missing favorable images in the original parity cells. |
+| [Theorem 26.3](https://research-crafter.com/p/collatz/map?step=N7663) | Require a single partition of source labels. The trees used in $B_H$ must preserve all observed mergers, even those forced after $H$. At each fixed actual instance $R_P\le B_H\le\min(U_H,V_H)$ with all three upper bounds nonincreasing to equality. There is no uniform date in the proof. |
+| [Theorem 26.4 and Corollary 26.5](https://research-crafter.com/p/collatz/map?step=N7652) | Charge a whole label if any aligned start has a sufficiently large time advantage at any signed difference in odd counts. The product bound assumes the component minimum is at least $2^{71}$. On first entry both paths must have the same first cycle vertex. |
+| [Proposition 26.6](https://research-crafter.com/p/collatz/map?step=N7664) | $F_H(D,A)$ bounds the number of unexposed original source labels with $g-17U/33\ge16/33$. It uses the same partition, excluding a class if any fragment has a witness. At $X=500$, $C=2684$, $H=300$, strict test, $L=8$, the threshold $(D,A)=(4,16)$ removes the label of 327 from 33 supplying labels on the ordinary cycle. |
+| [Theorem 26.7](https://research-crafter.com/p/collatz/map?step=N7650) and [the two 72-bit checks](https://research-crafter.com/p/collatz/map?step=N7659) | A complete list of arrivals at a specified vertex through age $1.046q+O(1)$ can retain a singleton cubic maximum for arbitrarily large bit lengths $q$. The observed piece is isolated through $\lfloor0.523q\rfloor$. The separate integer $2^{72}-1$ has no other contact through step 72, then meets the path of $2^{71}-1$ in the observed graph at horizon 73. The two explicit 72-bit starts reach one at steps 477 and 600. |
+
+**The remaining comparison.** Under the component hypotheses the first two rows below are proved in the paper as strict lower bounds on $F_H/C$ for every $H$. The last two use the additional price estimates proposed in [W4547 §10](https://research-crafter.com/p/collatz/docs/W4547) and [W4552 §7](https://research-crafter.com/p/collatz/docs/W4552#block-34408db17144). Subtract $(877/127)E$ from their normalized prices $0.0401798$ and $0.0023598$ and divide by 16. The remaining suppliers have $g\ge1$ and $U\le1$. The script checks this last arithmetic conditionally on those inputs. The extra parity thresholds in that comparison are separate from $D$.
+
+| $M$ at most | $L$ | $D$ | $A$ | Lower bound on $F_H/C$ |
+|---|---|---|---|---|
+| 2 | 8 | 4 | 16 | 0.000039 |
+| 2.05 | 16 | 6 | 64 | 0.00001129 |
+| 2 | 8 | 3 | 7 | 0.0001409 |
+| 2.05 | 16 | 4 | 24 | 0.00000216 |
+
+[Question N7665](https://research-crafter.com/p/collatz/map?step=N7665) asks for the opposite inequality at some horizon for every actual instance of one row. Its horizon may depend on the instance. [The original square comparison](https://research-crafter.com/p/collatz/map?step=N7631) remains open.
+
+```sh
+python3 -I -B contacts.py
+python3 -I -B outlets.py
+python3 -B -m unittest -q test_contacts
+python3 -B saving.py --part y2 1 1 1 1 --part y5 1 1 1 1 --part y8 1 1 1 1 \
+  --part y11 1 1 1 1 --part y14 1 16/33 16/33 16/33 --part y17 1 1 1 1
+```
+
+At $X=14,C=16,H=1$ the three bounds in order are $12,15,6$. From date six the image 14, after meeting 15 at $(20,4)$, has weight $16/33$. The last command uses those six selected groups, with the proportional rule fixed and no adjustable budgets. One sixth of the earlier square changes, and the resulting relative loss $833/6534$ is attained by the displayed weights. No coverage at a component peak is inferred. At $X=157,H=2,L=16$ the joins of $228,229,230,236$ at dates 3, 5 and 14 leave zero selected weight despite a positive final quota. Both checks concern ordinary first entry at fixed cutoffs.
+
+[contacts.py](contacts.py) includes the small exhaustive searches. They may take exponential time. The local inverse search raises an error if its node limit is exceeded. [test_contacts.py](test_contacts.py) checks the projection, cell counts, trees, first entries and visible comparisons independently. [outlets.py](outlets.py) includes the outward integer calculations, the inverse search through age 75 and the second search through the full bit length. The inverse bases and short-string estimate adapt [W3905 §§2–3](https://research-crafter.com/p/collatz/docs/W3905), which treats a shorter opening with a different closure in time. The smaller contact uses [N307](https://research-crafter.com/p/collatz/map?step=N307). The single-path calculation benefits from [the five-step review](https://research-crafter.com/p/collatz/map?step=N7642). These arguments await independent review.
 
 ## Contribute a result
 
