@@ -1,42 +1,57 @@
-# Synchronized pairs and residue persistence in the Collatz map
+# Synchronized pairs in the Collatz map
 
-[Preprint](preprint.pdf) · [TeX source](preprint.tex) · [Exact checks](certify.py) · [Review checklist](REVIEW.md) · [Research companion](main.pdf)
+[Full submission manuscript](main.pdf) · [TeX](main.tex) · [Review checklist](REVIEW.md) · [Joint comparison](framework.py) · [Computational guide](ancillary.md)
 
 Duy Khanh Le (corresponding author, [duyvt6663@gmail.com](mailto:duyvt6663@gmail.com)), Khanh Linh Nguyen and Tu Phan Manh Nguyen.
 
-**Version 1.0, review candidate 1, 23 December 2026.** The 14-page preprint is self-contained. It gives a finite inequality and a conditional application to convergence. The upper bound in Problem 7.1 remains open. Independent mathematical review and author approval are pending.
+**Version 1.0, review candidate 2, 23 December 2026.** The proposed submission is the full 76-page framework. The mathematical arguments await independent review and author approval. No submission has been made. The sufficient conditions for convergence are proved as implications. The upper bounds needed to apply them at arbitrarily late times remain open.
 
 ## Read and check the preprint
 
-| Question | Where to look |
-|---|---|
-| How many starts stay in residue-rich parity classes? | [Theorem 1.1](preprint.pdf#page=3) gives bounds at a maximizing cutoff under survival through twice the specified time. |
-| What can be verified on an ordinary finite sample? | [Theorem 2.1](preprint.pdf#page=4) accounts for arrivals in the trivial cycle. The first example in [Section 5](preprint.pdf#page=8) gives a positive bound. |
-| Can a high overall fraction hide complete failure? | [Section 5.2](preprint.pdf#page=9) exhibits a list with 6 of 16 favorable members. All four favorable singletons fail. Proposition 5.1 extends both examples to arbitrarily late times at other cutoffs. |
-| Can better estimates in large classes settle the comparison? | [Section 6](preprint.pdf#page=10) gives the sharp cutoff bound and shows how little original weight those classes can carry under the same survival hypotheses. |
-| What can a density estimate for consecutive starts tell us? | [Proposition 7.2](preprint.pdf#page=13) measures the loss in restricting a full period to marked neighboring starts through the chosen cutoff. |
+Start with [the introduction and four constraints](main.pdf#page=3). The central question is how many synchronized pairs one population can supply while each start remains subject to all earlier restrictions. For a quick test of the method read [the two worked examples](main.pdf#page=70) and then [Theorem 23.1](main.pdf#page=69).
 
-Run these commands here with Python 3.9 or later. The first command needs only the standard library and the standalone script.
+| Question | Results in the full manuscript |
+|---|---|
+| How much dispersion is required by synchronization? | [Sections 2–4](main.pdf#page=5) define the quadratic count, compare the displacement entropy with accumulated correction, and bound the first meetings. |
+| Which partners and repeated visits can the same integers supply? | [Sections 5–11](main.pdf#page=13) bound partners from both sides and [Sections 12–16](main.pdf#page=28) impose one allocation across visits. Theorem 16.5 states when a finite improvement gives a uniform one. |
+| What can a signed comparison or a cutoff prove? | [Sections 17–20](main.pdf#page=44) treat fixed deletions, signed comparisons, residue counts and the twelve-word test. |
+| How much weight must persist across finer parity classes? | [Sections 21–22](main.pdf#page=59) distinguish four singleton words from twelve words, allow arrivals in the trivial cycle and give examples at arbitrarily late times. |
+| Can the same starts pass and retain enough partners? | [Section 23](main.pdf#page=68) combines the earlier tests. Theorem 23.3 charges the lists that require a large correction. Problem 23.5 states the open upper bound. |
+
+The [14-page short paper](preprint.pdf) and [its source](preprint.tex) preserve the narrower treatment of residue persistence from candidate 1. This is an alternative reading aid. The full paper includes its arguments and is the only manuscript in the submission archive. Unless specified otherwise the numbers in this guide refer to the full manuscript.
+
+## Test the joint inequality
+
+For a selection of images, $m$ measures the original pairs whose second start supplies a selected image. The fraction $p$ counts all original pairs in labels where at least one image was selected. Theorem 23.1 gives
+
+$$
+m\le d+\sqrt{pJ}.
+$$
+
+Here $d$ allows for weight lost on the selected images, and $J$ bounds their surviving pair weight divided by $C$. The weight of a start depends on the original groups at all earlier times. Taking a subset for a later test never changes those denominators.
+
+- At $t=17$, $X=67$, restricting the possible partners lowers the upper bound on the selected pair weight from $7748/1089$ to $6692/1089$. The latter equals the observed value.
+- At $t=72$, $X=199$, the early group containing 293 has zero quota. That fact raises the lower bound on the same selection from $25/121$ to the exact $256/121$.
+- At $t=28$, $V=501$, two labels merge in the last step. Theorem 23.3 gives $650\le656$. Omitting the correction term would require $699\le656$.
+
+Run these commands locally with Python 3.9 or newer.
 
 ```sh
-python3 -I -B certify.py
+python3 -B framework.py
+python3 -B framework.py --sample 17 67
+python3 -B framework.py --sample 72 199 --test 3/8
+python3 -B framework.py --sample 38 4882 --test twelve
 python3 -I -B certify.py --sample 17 67 --height 3
-python3 -I -B certify.py --sample 38 4882 --threshold 17/50
-python3 -B -m unittest -q test_preprint
+python3 -B -m unittest -q test_framework
+make check
 make bundle
 ```
 
-The sample prints **integer numerators**. Divide `m`, `s`, `support` and `inner` in `totals` by `C` to obtain the four fractions in the preprint. The per-label counts are $E,F,L,W,G$ in that order. `W` in `totals` is the sum of squares of the upper bounds $U$ from (2.1). A sample checks the finite inequality. The flag `survives` is a separate calculation. The sample command makes no claim that the cutoff maximizes the ratio.
+The sample output uses **integer or rational numerators**. The [computational guide](ancillary.md) explains the fields. In `certify.py`, divide `m`, `s`, `support` and `inner` in `totals` by `C`. The per-label counts are $E,F,L,W,G$. The entry `W` in `totals` is the sum of squares of the upper bounds $U$. The sample command makes no claim of maximality.
 
-`make bundle` builds the preprint and a two-file source archive at `.build/synchronized-pairs-source.zip`. It requires pdfLaTeX. `make check` also runs the companion checks. See the [review checklist](REVIEW.md) for the proof dependencies, tests and remaining decisions.
+`make bundle` builds `main.pdf` and `.build/synchronized-pairs-source.zip`. The ZIP has one TeX document at its root, plus the source of the checks in `anc/`. Use `make short-bundle` only to reproduce the smaller reading copy. Both builds require pdfLaTeX.
 
-## Research companion, draft 0.8
-
-[Companion PDF](main.pdf) · [TeX source](main.tex) · [Example program](pairs.py) · [Verification](verify.py) · [Inverse group example](mergers.py) · [Visit tests](visits.py) · [Uniform loss](transfer.py) · [Signed comparisons](trits.py)
-
-The longer draft retains the earlier section numbers and tools. The remaining sections of this guide refer to the companion unless they explicitly name the preprint. Its twelve-word test and the preprint's singleton test use different populations. Their constants cannot be exchanged.
-
-New in this draft are [a test using twelve parity words](#a-test-using-twelve-parity-words), [a bound on how concentrated the survivors can be](#test-two-upper-bounds-together), [a sharp bound at a height cutoff](#check-a-height-cutoff) and [the exact checker](gaps.py).
+[Example program](pairs.py) · [Verification](verify.py) · [Inverse groups](mergers.py) · [Visit tests](visits.py) · [Uniform loss](transfer.py) · [Signed comparisons](trits.py) · [Cutoff counts](gaps.py) · [Two heights](certify.py)
 
 ## What has been proved in the draft?
 
@@ -48,7 +63,7 @@ If $R\le 0.0009C$ at arbitrarily large deadlines, every positive start reaches $
 
 ## A test using twelve parity words
 
-[Section 20](main.pdf#page=52) gives a new sufficient condition at the same cubic maximum. Take the second list for each marked label at time $t$ by removing one step and one odd count. Keep its original cutoff $Y=\lfloor(3X+1)/2\rfloor$. Write $e_0$ for the initial even run and $e_1$ for the one after the first odd step.
+[Section 20](main.pdf#page=54) gives a new sufficient condition at the same cubic maximum. Take the second list for each marked label at time $t$ by removing one step and one odd count. Keep its original cutoff $Y=\lfloor(3X+1)/2\rfloor$. Write $e_0$ for the initial even run and $e_1$ for the one after the first odd step.
 
 **Select the words ending at the second odd step with $\lfloor e_0/2\rfloor+\lfloor e_1/2\rfloor<2$.** There are twelve words of length at most six. Score each selected integer by its indicator of residue two modulo three minus 0.34. Multiply each list's signed sum by the original multiplicity of its label. Divide the total by $C$ to obtain (20.2).
 
@@ -58,7 +73,7 @@ Theorem 20.3 gives two more targets. Count the selected integers in residue two 
 
 ### Test two upper bounds together
 
-[Theorem 20.6 and Corollary 20.7](main.pdf#page=56) quantify the trade-off between the surviving mass and the number of original pairs in labels that support it. Use the same cubic maximum and the twelve words for both quantities.
+[Theorem 20.6 and Corollary 20.7](main.pdf#page=58) quantify the trade-off between the surviving mass and the number of original pairs in labels that support it. Use the same cubic maximum and the twelve words for both quantities.
 
 - **Mass** $m=\sum_\lambda u_\lambda G_\lambda/C$ counts ordered pairs whose second parent passes both tests, divided by $C$.
 - **Support** $p=\sum_{G_\lambda>0}u_\lambda^2/C$ counts every original pair in a label with at least one passing parent, divided by $C$. A label containing 100 starts contributes 10,000 to this numerator even if only one passes.
@@ -318,7 +333,7 @@ python3 -B pairs.py --deadline 32 --through 2017 --anchor 1814
 
 The JSON field `residues` reports $H$, $R^*$ and the earlier upper bound in §11, all at $216/625$. JSON rationals are strings. The program keeps all partitions and paths in memory for the selected window. Use small windows.
 
-`make check` runs the finite tests, including 1,620 small optimization problems, 27 systems with overlapping tests and two enumerations of the comparison example. The visit tests check 512 prices and 25 pairs of budgets by exhaustive enumeration on a small tree with reduced capacities. `make pdf` builds [main.tex](main.tex) twice with pdfLaTeX and checks the log. `make` runs both. The paper uses the standard article class, AMS mathematics packages, geometry, booktabs, microtype and hyperref. The repository's Lean check covers the Lean library. It does not verify these proofs.
+`make check` runs the finite tests, including 1,620 small optimization problems, 27 systems with overlapping tests and two enumerations of the comparison example. The visit tests check 512 prices and 25 pairs of budgets by exhaustive enumeration on a small tree with reduced capacities. `make pdf` builds [main.tex](main.tex) with pdfLaTeX, runs an extra pass if requested and checks the log. `make` runs both. The paper uses the standard article class, AMS mathematics packages, geometry, booktabs, microtype and hyperref. The repository's Lean check covers the Lean library. It does not verify these proofs.
 
 ## Research history and open work
 
@@ -343,11 +358,13 @@ The following project documents give the origins of the arguments and the proble
 | Forward shares on the same starts | [W4413](https://research-crafter.com/p/collatz/docs/W4413), [W4447](https://research-crafter.com/p/collatz/docs/W4447), [W4448](https://research-crafter.com/p/collatz/docs/W4448) | Section 20 works at one maximizing cutoff. The project documents also study integrated weights and stronger fractions under other hypotheses. Give an explicit change of measure before combining the results. |
 | Concentration and arrivals | [N6889](https://research-crafter.com/p/collatz/map?step=N6889), [N7051](https://research-crafter.com/p/collatz/map?step=N7051), [N7356](https://research-crafter.com/p/collatz/map?step=N7356), [N7525](https://research-crafter.com/p/collatz/map?step=N7525) | Theorem 20.6 uses earlier counts directly, allowing bounded populations and arrivals in (20.8). Its support is measured in the squared weights of the original labels. A result on a separated tuple, a shifted pair population or an allocation after deletion needs its own comparison. |
 
+The joint estimates in Section 23 use [the exact two-height lists](https://research-crafter.com/p/collatz/map?step=N7570) and the original merger quotas. Theorem 23.3 adapts the path argument of Solver 11 in [N7581](https://research-crafter.com/p/collatz/map?step=N7581), [N7578](https://research-crafter.com/p/collatz/map?step=N7578) and [N7587](https://research-crafter.com/p/collatz/map?step=N7587) to a fixed common time. It allows labels to merge and records both arrivals and the exceptional correction explicitly. The first-entry estimates on separate components are not assumed. For the broader twelve-word statistics see [N7562](https://research-crafter.com/p/collatz/map?step=N7562) through [N7564](https://research-crafter.com/p/collatz/map?step=N7564). Their population includes the second term of (21.6).
+
 ## Contribute a result
 
-For the preprint, name the theorem or equation and provide a proof or a reproducible example. Specify $t,X,h,q$, the original label and parity denominators, whether the maximum and survival were checked, and any changes to the population. Give bounds on mass and support at the **same** cutoff. A counterexample to a proposed inference is welcome even when the main problem remains open. Add a focused test to [test_preprint.py](test_preprint.py) and keep proofs in [preprint.tex](preprint.tex) self-contained. Include the map link in the PR and rebuild with `make bundle`.
+For Theorems 23.1 and 23.3 report the parent and image labels separately. Give $t,X,Y,Z$, the selection, the original denominators, the diagonal and both orientations of distinct pairs. Specify the contribution from every source removed in the comparison. Check the earlier quotas before discarding any supplier. If a width assumption is used, report the cost of each omitted list as a **square** and give the stopping time. For a reproducible example, extend [test_framework.py](test_framework.py).
 
-For the companion, use the following conventions.
+For the parity tests state whether equality passes, which words are eligible and whether maximality and survival were verified. Keep the four and twelve words distinct. Include an example in [test_preprint.py](test_preprint.py) or [test_gaps.py](test_gaps.py). Add new proofs to [main.tex](main.tex) with all assumptions stated. The short paper is a separate, stable reading copy. Rebuild with `make bundle`.
 
 For a gap class give one member, age, rank, cutoff and the counts in all three residues. Include a [replay](#check-a-height-cutoff). For a proposed bound on the twelve words, report the full signed score, the score on the selected words, and the two counts before and after the later run test. Specify which maximum was used and which survival hypotheses were verified.
 
