@@ -2,7 +2,7 @@
 
 Version 1.0, candidate 2, 23 December 2026. [Full paper](main.pdf) · [TeX](main.tex) · [Computational guide](ancillary.md) · [Joint comparison](framework.py)
 
-**Submission plan.** One self-contained manuscript with the computational material in `anc/`. The 14-page [persistence paper](preprint.pdf) from candidate 1 is a shorter reading option. It is outside the submission archive. The full text keeps Sections 2–20 of the research draft, adds the newer proofs in Sections 21–23 and is extended here by Section 24. Section 25 describes the finite checks.
+**Submission plan.** One self-contained manuscript with the computational material in `anc/`. The 14-page [persistence paper](preprint.pdf) from candidate 1 is a shorter reading option. It is outside the submission archive. The full text keeps Sections 2–20 of the research draft, adds the newer proofs in Sections 21–23 and is extended here by Sections 24 and 25. Section 26 describes the finite checks.
 
 **Review status.** Independent mathematical review, approval from all authors and an arXiv submission are outstanding. The manuscript proves implications from several proposed upper bounds. It leaves the upper bounds at arbitrarily late times open. Problem 23.5 is one formulation of that gap. The numerical examples cannot establish a uniform loss.
 
@@ -20,6 +20,12 @@ Version 1.0, candidate 2, 23 December 2026. [Full paper](main.pdf) · [TeX](main
 | Theorem 23.3 | Each vertex has at most one outgoing edge. Several paths can enter the same vertex. Check disjoint lists, the tail estimate using the original maximizing height, and both subtractions in (23.7). Corollary 23.4 gives a disjunction. The exceptional contribution is still uncontrolled. |
 | Proposition 23.6 | Compare the full dyadic period with a truncated interval of marked left endpoints. The full-period result does not by itself control the maximizing interval. |
 | Section 24 | Check the unchanged frequency denominator after halving, the deficit and the height floor. Review first-entry labels, including short singletons, separately from common late deadlines. See [N7594](https://research-crafter.com/p/collatz/map?step=N7594). |
+| Proposition 25.1 and Theorem 25.2 | Check the two directions of projection separately. One source determines one destination at a fixed date and odd count. In the reverse direction, first-entry labels after entry can cost a factor of the date plus one. The collisions in §25.9 use complete lists. |
+| Corollary 25.3 | Count distinct labels supplying a passing parent at each cutoff. Verify the indicator payment and the geometric discount for each smaller cutoff. Review the floor and stabilization assumptions separately. |
+| Lemma 25.4 and Theorem 25.5 | Check the sum over lengths at each destination, the Cauchy factor over dates, the two fourth moments, and the summation using $1/4<\kappa<1/2$. The mean bound assumes enough agreements by the chosen date after the cost of arrivals. |
+| Lemma 25.6 and Theorem 25.7 | Check the path count at each scale, the bound on simple paths using the cubic maximum and the two simultaneous applications of the parity test. The diameter argument needs entry labels or escape. |
+| Proposition 25.8 | Use the original common-deadline lists. Charge both orientations of each pair and both dates for a pair used at both cutoffs. A large number of laps alone gives no upper on the number of such pairs. |
+| Theorem 25.9 | Keep the full number of unfavorable or out-of-cutoff members through the expanded height, even at lower cuts. Use the component partition throughout. The quota threshold is always 17/50. The bound includes the diagonal. |
 
 ## Finite checks
 
@@ -33,7 +39,7 @@ python3 -B framework.py --sample 72 199
 python3 -I -B certify.py --sample 17 67 --height 3
 ```
 
-The standalone archive at `.build/synchronized-pairs-source.zip` contains `main.tex`, the computational guide and 16 Python files. After extracting it into an empty directory, compile with pdfLaTeX up to three times until the contents and references stabilize. In `anc/`, run the commands in `README.md`. Python 3.9 or later with the standard library is sufficient.
+The standalone archive at `.build/synchronized-pairs-source.zip` contains `main.tex`, the computational guide and 20 Python files. After extracting it into an empty directory, compile with pdfLaTeX up to three times until the contents and references stabilize. In `anc/`, run the commands in `README.md`. Python 3.9 or later with the standard library is sufficient.
 
 - For the original candidate 2 before the proposed extension, the full build and the isolated build both passed the 49 tests and reproduced the same 76-page PDF byte for byte in the local TeX environment. All references resolved and the last pass had no overfull boxes.
 - The singleton checks cover 7,315 and 27,405 integer quadruples, the two rational tail bounds and the first descents of all starts from 2 through $2^{20}$. The maximum descent time was 183. The direct comparison with ordered pairs and original parity cells covers 444 nonempty cases. Inverse enumeration recovers both translated lists after 0, 1, 2, 5 and 12 additional odd steps.
@@ -46,7 +52,7 @@ The earlier entropy checks use a numerical tolerance. The new joint examples, fi
 
 ## Research context and attribution
 
-The source of the mathematical arguments is the full manuscript. The [project history](README.md#research-history-and-open-work) points to earlier calculations for researchers. The missing-label comparison adapts Solver 11's [first-entry analysis](https://research-crafter.com/p/collatz/map?step=N7581) and the team's [smaller-cutoff comparison](https://research-crafter.com/p/collatz/map?step=N7587). The paper proves a fixed-time version with explicit arrival and correction terms. The stronger numerical conclusions for other stopping times are outside its claims.
+The source of the mathematical arguments is the full manuscript. The [project history](README.md#research-history-and-open-work) points to earlier calculations for researchers. The missing-label comparison adapts Solver 11's [first-entry analysis](https://research-crafter.com/p/collatz/map?step=N7581) and the team's [smaller-cutoff comparison](https://research-crafter.com/p/collatz/map?step=N7587). The paper proves a fixed-time version with explicit arrival and correction terms. Sections 24 and 25 make separate statements on components. The first-entry labels can differ from the labels at a common deadline.
 
 Section 1 discusses inverse trees, coalescence and almost-all results. Section 23.8 compares [Said Duran, Corollary C](https://zenodo.org/records/23003524) and [Leen, Theorem A](https://zenodo.org/records/23268751) with the finite population. There is no claim of priority for synchronization. Confirm the literature comparison and attribution before submission.
 
