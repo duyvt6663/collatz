@@ -7948,6 +7948,309 @@ are $2$ and $4$, shorter than the respective numbers of halvings.
 The scripts \texttt{contacts.py} and \texttt{test\_contacts.py}
 check the four comparisons and this boundary case.
 
+\subsection{Counting only the comparisons still needed}\label{contactrecords}
+
+Keep the all-height image exclusion in Proposition~\ref{contactboth}.
+The following refinement concerns the same labels, with all the
+hypotheses of that proposition. It changes the price of the signed
+comparisons in \eqref{contactshift}.
+
+\begin{lem}\label{recordprice}
+Put $d_0=D$. Suppose $d_1-1\ge\max(D,r)$. Let $I$ consist of the
+positive $k$ for which $d_{-k}+k$ is a strict record low in the
+sequence starting at $k=0$. Set $D'=D+1$ if $D$ is even and
+$D\ge r$, and $D'=D$ otherwise. After excluding the image
+multiples of $2^r$ at all heights, the remaining exposed labels
+with an odd parent through $X$ number at most $E_*C$, where
+\[
+ E_*=\rho^3\left(8^{-D'}+
+             \sum_{k\in I}27^{-k}8^{-d_{-k}}+
+             \sum_{k\ge2}27^k8^{-d_k}\right).
+\]
+\end{lem}
+\begin{proof}
+For each exposed label take its odd $x\le X$ and an exposing
+comparison with $y$ minimizing $|b|$. If $b=-k<0$, the path of
+$y$ has at least $k$ odd departures. For $0\le j<k$ replace $y$
+by the point just after its first $k-j$ odd departures, at age
+$h\ge k-j$. The differences become $(-j,d+h)$ in order of odd
+count and time. The replacement can be the first entry vertex
+itself. If $d_{-k}+k\ge d_{-j}+j$, this comparison still exposes
+the source, contradicting minimality. Thus $k\in I$.
+
+For positive $b$ we may double $y$ to reduce $d$ to $d_b$, as in
+the proof of Theorem~\ref{contactsigned}, except possibly when
+both $y$ and $2y$ are periodic. In that case $x$ enters at $y$
+from outside via the odd parent $z=(2y-1)/3$, since $2y$ is the
+periodic parent. Comparing with $z$ reduces both differences by
+one. For $b>1$ we have $d_b-1\ge d_{b-1}$ by monotonicity of the
+weights and $3/2>1$. For $b=1$ use the hypothesis on $d_1$.
+This contradicts minimality in either case. In the remaining case
+$b=1$ the image $Tx$ has the label of $2^{d-1}y$. Indeed, remove
+one odd step from the first path and add $d-1$ initial halvings
+to the second. The result violates the image exclusion.
+
+Finally suppose $b=0$, $D$ even and $D\ge r$. Doubling the witness
+$d$ times gives a source member $2^dy$. A multiple of $2^{D+1}$
+in the source already gives the stronger comparison by halving.
+It remains to treat a member $2^Dw$ for odd $w$. The odd integer
+\[
+                x'=2^Dw+(2^D-1)/3
+       \qquad\text{satisfies}\qquad Tx'=2^D T w.
+\]
+After $D+1$ steps the two paths agree, with one odd departure
+each. In the first-entry case the label has positive odd count,
+so $2^Dw$ cannot enter before $Tw$. If it entered at $Tw$, then
+$x$ would enter there with exactly one odd step in $D+1$ steps.
+It would arrive via $2Tw$, whereas $2^Dw$ arrives via $w$. One
+of these two parents of $Tw$ must already be periodic, which is
+impossible for two first arrivals. Thus the meeting respects
+first entry and $x'$ is in the label, even if $x'>X$. This again
+violates the image exclusion. Summing the fixed-displacement
+bounds of Theorem~\ref{contactsigned} proves the claim.
+\end{proof}
+
+\paragraph{Why first entry matters.}
+On the ordinary cycle the first-entry triples of $5,85,113$ are
+$(2,3,1),(2,7,1),(2,9,2)$. At time seven $85$ compares to $5$
+at time three with $(d,b)=(4,0)$. At time nine $113$ compares
+to $5$ at time five with the same differences, now using one
+extra lap. Thus even fixed differences would allow the same
+witness for two different first-entry labels if laps were allowed.
+
+\paragraph{The remaining two tails.}
+For either sign sum the retained terms through $|b|=2047$ by
+integer comparisons. For the tail include every rank of that sign.
+In a dyadic block of constant $w=w_{|b|}$, put
+$z=b\log_2 3+\log_8(A^3w)$. The normalized price is
+\[
+         A^3w\,27^b8^{-d_b}=8^{z-\lceil z\rceil}.
+\]
+For 53 consecutive ranks of one sign, vary the common additive
+constant in $z$ over a period. The sum increases between integral
+arguments and drops immediately after each one. At a maximum
+some argument is integral. Reversing the order if necessary gives
+the following bound on the average. Integer comparisons give
+\[
+ g=\frac1{53}\max_{0\le i<53}\sum_{j=0}^{52}
+       27^{j-i}8^{-\lceil(j-i)\log_2 3\rceil}<0.430399.
+\]
+A block has length at least 2048, so at most 52 remaining terms
+of price at most one give the average bound
+$G=g+(1-g)52/2048<0.444861$. Summing $1/w$ as in
+Corollary~\ref{contactsupply} gives at most $2G/(12A^3)$ for
+both tails before multiplication by $\rho^3$.
+
+\begin{cor}\label{recordgain}
+Under Proposition~\ref{contactboth}, its two strict lower bounds
+improve to $0.0002541254$ and $0.0000060460$, respectively.
+\end{cor}
+\begin{proof}
+The respective upper bounds on $E_*$ are $0.000293981262$ and
+$0.000000967293$. Subtract $E_*+(1.542001/2^r)^3$ from the two
+supply bounds of Theorem~\ref{crossquota}. The proof uses the
+all-height exclusion on the actual population. The finite upper
+bound still excludes image multiples only through $Z$.
+\end{proof}
+
+For a boundary check on the ordinary cycle take $X=2559$,
+$Y=3839$, $Z=3846$. The starts $2559,2624,2645$ all have
+first-entry triple $(2,74,40)$. Here $2624=64\cdot41$ and
+$T(2645)=3968$. The least multiple of 64 in the label of 3839
+is 3968, strictly above $Z$. The two image exclusions can
+therefore differ.
+
+\subsection{Contacts without a common entry vertex}\label{contactintervals}
+
+For an integer $p$ and an initial depth $d\ge1$, consider all
+positive integers $a$ satisfying, for some $j\ge0$,
+\begin{equation}\label{contactinterval}
+ 2^{d+j}a\le2X,\qquad
+             |a-p/2^{d+j}|\le 3^j .
+\end{equation}
+For every odd $x\le X$ in a source label, apply the test to $x$
+at depth $u$ and to $Tx$ at depth $v$. Discard the whole label
+if any tested $a$ belongs to the component. Even an odd member
+failing the selection can cause this exclusion. It applies to
+meetings at any two dates, including meetings after different
+first entries.
+
+\begin{thm}\label{contactintervalgain}
+Start with the labels of Corollary~\ref{recordgain}, including
+the all-height image exclusion. For either frequency test, after
+\eqref{contactinterval} the following strict lower bounds hold
+for the number of remaining labels divided by $C$.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$M$ at most & $L$ & $D$ & $A$ & $r$ & $u$ & $v$ & Lower bound\\
+\midrule
+$2$    & 8  & 4 & 24 & 5 & 8 & 8 & $0.0000778209$\\
+$2$    & 8  & 4 & 24 & 5 & 7 & 9 & $0.0000035543$\\
+$2.05$ & 16 & 6 & 96 & 6 & 11 & 11 & $0.0000032935$\\
+$2.05$ & 16 & 6 & 96 & 6 & 10 & 11 & $0.0000007121$\\
+$2.05$ & 16 & 6 & 96 & 6 & 12 & 12 & $0.0000053579$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rows are separate assertions.
+\end{thm}
+\begin{proof}
+Count discarded odd parents, which bounds the number of lost
+labels. For each $p=x$ or $p=Tx$ use its earliest failing index
+$j$. Put $B=2^d$, $R_j=B6^j$, $R_{-1}=0$ and $z=2^{d+j}a$.
+For $j>0$ we must have
+\[
+                R_{j-1}<|p-z|\le R_j .
+\]
+Otherwise $2a$ is in the component and gives the same center at
+$j-1$. At $j=0$ use the whole closed interval of radius $B$.
+
+For the source the number of odd integers at one center is at
+most $\Delta R_j=R_j-R_{j-1}$, since both endpoints at each
+radius are even. For the image count only integers congruent to
+two modulo three, each with a single possible odd parent. At
+$j=0$ there are at most $2B/3+2/3$, since $3\nmid B$. At $j=1$
+use $2\Delta R_1/3+4/3$ for the two intervals. At $j\ge2$ the
+two lengths are divisible by three and $2\Delta R_j/3$ suffices.
+
+If $z\le cX$, the number of centers at index $j$ is at most
+\[
+        C\big(\fl{cX/2^{d+j}}\big)\le c^3 C/8^{d+j}
+\]
+by the diagonal and maximality, with $C(0)=0$. For $j\le18$
+use $c=\alpha=1.001$ on the source and $c=\beta=1.501$ on the
+image, since $2^{12}6^{18}+1<0.001\cdot2^{71}$. Subsequently
+use $c=2$. The sum of $\Delta R_j/(B8^j)$ is $7/2$, with tail
+$t=(5/2)(3/4)^{18}$ from index 19. Thus the combined debit in
+units of $C$ is at most
+\[
+ \frac{(7/2)\alpha^3+(8-\alpha^3)t}{4^u}
+ +\frac{(7/3+5/(6\cdot2^v))\beta^3+(8-\beta^3)2t/3}{4^v}.
+\]
+Subtract from the bounds of Corollary~\ref{recordgain}, keeping
+the exact debits in the calculation. The script
+\texttt{contacts.py} uses rational arithmetic throughout.
+\end{proof}
+
+\paragraph{The corresponding finite upper bound.}
+In $F_H(D,A,r)$ give a class zero score if any of its odd parents
+through $X$ or their images has a witness in \eqref{contactinterval}
+among \emph{all} chosen pieces. Write $F_H(D,A,r,u,v)$ for the
+resulting maximum. Every tested integer is through $X$ and hence
+observed. When restricting a later configuration to an earlier
+one, keep the same chosen starts through $Z$ and the same classes
+as in Theorem~\ref{contacttree}. This preserves the interval test
+exactly. Thus the new maximum is nonincreasing in $H$ and is
+bounded above by $F_H(D,A,r)$. The actual choice proves the same
+strict lower bounds on $F_H(D,A,r,u,v)/C$ at every horizon.
+At a fixed actual instance the maximum eventually equals the
+count using the whole component for the intervals and image
+multiples only through $Z$, by Proposition~\ref{contactcount}.
+An upper bound at or below a table entry for every corresponding
+instance, at some possibly varying horizon, would exclude that
+row's component hypotheses. This remains open.
+
+At $X=500$, $C=2684$, $H=300$ in the ordinary-cycle example,
+$(D,A,r,L)=(4,24,5,8)$ gives 33 labels before the interval
+test. At depths $(8,8)$ the count becomes zero. At depths
+$(10,11)$ it stays 33, since already $2^{10}>2X$. Neither check
+uses a height floor or gives a saving at larger scales.
+
+\subsection{Both neighbors at a cubic maximum}\label{contactneighbors}
+
+There is a separate conclusion about individual odd integers.
+It applies both at the component maximum and at the original
+common deadline. In the former case let $\mathcal A$ be the
+component. In the latter case let $\mathcal A$ contain all
+positive starts never entering $\{1,2\}$, and take a deadline
+at which all marked starts through $X$ are in $\mathcal A$.
+If there is a permanent exception $m$, this condition holds
+eventually. Indeed \eqref{peak} gives $X\le m^3$, since
+$C(m)\ge1$ and $C(X)\le X^2$. Only finitely many starts
+through $m^3$ can still need to reach the trivial cycle.
+
+\begin{prop}\label{contactodd}
+In either population suppose $X\ge2^{71}$ and $M\le2.05$.
+More than $0.00199C$ odd $x\le X$ in $\mathcal A$ have both
+properties below, where $y=Tx$. In each line the exclusion is
+for every positive integer $a$ satisfying $2^ha\le 2X$.
+\begin{align*}
+ h\ge1,\quad |a-x/2^h|\le3^{(h-3)_+}
+     &\quad\Longrightarrow\quad a\notin\mathcal A,\\
+ h\ge4,\quad |a-y/2^h|\le3^{h-4}
+     &\quad\Longrightarrow\quad a\notin\mathcal A.
+\end{align*}
+For every such $x$, both $x-1$ and $x+1$ are outside $\mathcal A$.
+Its initial odd run is followed by exactly one halving before
+the next odd step.
+\end{prop}
+\begin{proof}
+The set $\mathcal A$ is closed under doubling and halving of
+even members. Its count through $X$ is $C/M$, and through any
+$U$ is at most $C(U)$ by the diagonal. Even inputs through $X$
+therefore account for at most $C/8$. Apply the argument of
+Theorem~\ref{contactintervalgain} using radii
+\[
+ R_j=2^{1+j}3^{(j-2)_+}\quad\hbox{and}\quad R_j=16\cdot6^j
+\]
+on the source and image, respectively, numbering each from
+$j=0$. The first three source radii are $2,4,8$. For the source
+the sum of $\Delta R_j/(2\cdot8^j)$ is $21/16$, with tail
+$t/9$ from index 22, where $t=(5/2)(3/4)^{21}$. Through index
+21 one may use $\alpha=1.000003$, $\beta=1.50015$ because
+$2\cdot6^{21}/9<0.000003X$ and $16\cdot6^{21}+1<0.00015X$.
+The two costs divided by $C$ sum to at most
+\[
+ \frac{(21/16)\alpha^3+(8-\alpha^3)t/9}{4}
+ +\frac{(7/3+5/96)\beta^3+(8-\beta^3)2t/3}{256}
+ <0.360814 .
+\]
+Subtract this and $1/8$ from $20/41$.
+
+At $h=1$ the two halves $(x\pm1)/2$ are excluded, hence also
+both neighbors. Write $x=2^s u-1$ with $s\ge1$ and $u$ odd.
+The start $(x-1)/2$ reaches $w=3^{s-1}u-1$ in $s-1$ steps, and
+$T^s x=3w+2$ is even. If $4\mid 3w+2$, then $w\equiv2\bmod4$
+and $T^2w=(3w+2)/4=T^{s+2}x$. This would put $(x-1)/2$ back
+in $\mathcal A$.
+\end{proof}
+
+In the common-deadline case all the excluded integers converge
+to one. In the component case they need only lie outside that
+component. The proposition counts original starts without the
+selection or the weights in \eqref{crossfloor}.
+
+\paragraph{A finite check with just one halving.}
+Take $x=X=2516477982266928136191$, $p_i=T^i x$, $Y=p_1$,
+$Z=\fl{501Y/500}$ and $H=97$. This 72-bit start begins with
+46 odd steps and one halving. The observed piece of $X$ consists
+precisely of $p_0,\ldots,p_{98}$. Only $p_0,p_1$ are through $Z$.
+To check all first contacts, start at each displayed vertex and
+follow every incoming edge except that from the preceding path
+vertex, up to depth 97. Prune at $v$ with $s$ steps left if
+$(v+1)2^s>(Z+1)3^s$, using $T(u)+1\le3(u+1)/2$. All
+$21{,}296{,}630$ retained nodes are above $Z$. The path from
+$p_1$ ends at $p_{98}$ at the horizon. No edge out of that
+vertex occurs in the graph.
+
+Keep just this piece with the off-cycle projection. The 99
+vertices have distinct times to the terminal vertex. Sorting
+them as $z_1<\dots<z_{99}$ gives $z_1=x$ and $z_i^3>ix^3$
+for all $i>1$. This verifies the cubic comparison at every
+cutoff of this finite choice, with $C=1$. The only image through
+$Z$ of an odd source through $X$ is $p_1$. Its label is a
+singleton of weight one. There are 85 odd departures in the
+98 steps, with $3^{J_i(x)}>2^i$ at every positive prefix. The
+initial 45 odd steps from $p_1$ ensure the gap test. Both
+frequency tests pass. There is no other chosen integer through
+$X$ to witness an interval exclusion, and $x$ itself is too
+large. The signed and image tests also pass in all five rows.
+Thus the entire square survives for this choice. The checks
+are in \texttt{outlets.py} and \texttt{test\_contacts.py}.
+The trajectory drops below $x$ at step 313 and reaches one at
+step 512. The example gives no permanent component.
+
 \section{Limitations and computational checks}\label{audit}
 \subsection{What entropy alone can establish}
 Take an abstract list $a_i=a_1+3(i-1)$ for $1\le i\le k$, with unit weights and all $k^2$

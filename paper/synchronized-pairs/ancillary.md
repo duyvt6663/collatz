@@ -26,9 +26,11 @@ python3 -B -m unittest discover -q
 | 23 | `framework.py` computes the joint comparison, the contribution of distinct ordered pairs and the missing label squares. `test_framework.py` checks the calculations against direct enumeration. |
 | 24 | `dyadic.py` checks the integer inequalities, path bounds and repeated comparisons. `test_dyadic.py` checks parity counts and the first-entry convention. |
 | 25 | `crossings.py` checks the crossing constants, exponents, delay threshold, five supplying-label bounds and two selected-quota bounds. `test_crossings.py` checks collisions, first-entry clocks, finite peaks and retained parity words. |
-| 26 | `contacts.py` checks the upper bounds and signed comparisons. `test_contacts.py` checks the finite optimizations against first entry, subset and tree enumeration. `outlets.py` checks the recurrence, contraction and two 72-bit examples with integers or rational numbers. |
+| 26 | `contacts.py` checks the upper bounds, signed comparisons and interval counts. `test_contacts.py` checks the finite optimizations against first entry, subset and tree enumeration, including competitors in other pieces. `outlets.py` checks the recurrence, contraction and three 72-bit examples with integers or rational numbers. |
 
 The conditional debit lines of `contacts.py` use separate input prices 0.0401798 and 0.0023598 to illustrate equation (26.4). The two strict lower bounds in Corollary 26.5 use only Theorem 25.9 and the signed displacement sums. Proposition 26.8 also uses no additional price input. The last two lines of the halving comparison in §26.9 condition on the same two prices. The integer examples in the paper use no conditional price.
+
+For Corollary 26.11 and Theorem 26.12, `interval_bounds()` prints the two stages of each lower bound under the original component hypotheses. The finite check uses `unexposed_upper` with `image_power=r` and `depths=(u,v)`. It stops the image exclusion at the observed cutoff even though the proof excludes image multiples at every height. In Proposition 26.13, `odd_bound()` counts individual starts at a cubic maximum. It does not impose any selection. The horizon-97 search in `outlets.py` visits 21,296,630 nodes after pruning and `test_singleton_through_97` checks both tests on the resulting piece. Run `python3 -B saving.py --part singleton 1 1 1 1` for the unit allocation with zero loss.
 
 The following examples print the individual lists.
 

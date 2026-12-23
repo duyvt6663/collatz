@@ -391,3 +391,83 @@ class ContactTests(TestCase):
             sizes = [ct.unexposed_upper(27, 39, h, D, A, image_power=r)
                      for h in (3, 5, 9, 30)]
             self.assertEqual(sizes, sorted(sizes, reverse=True))
+
+    def test_exact_even_valuation_and_extra_laps(self):
+        # At 64w the first six steps are halvings.  The odd representative
+        # and its image give exactly the same counts after seven steps.
+        for w in range(1, 601, 2):
+            x = 64*w+21
+            self.assertEqual(advance(x), 64*advance(w))
+            self.assertEqual(label(x, 7), label(64*w, 7))
+            if first_entry(64*w)[1] > 7:
+                self.assertEqual(first_entry(x), first_entry(64*w))
+        self.assertEqual([first_entry(n) for n in (5, 85, 113)],
+                         [(2, 3, 1), (2, 7, 1), (2, 9, 2)])
+        self.assertEqual(label(5, 5), (2, 2))
+        self.assertEqual(label(113, 9), (2, 2))
+        # On the ordinary cycle the first image multiple can be above Z.
+        self.assertEqual({first_entry(v) for v in (2559, 2624, 2645)}, {(2, 74, 40)})
+        self.assertEqual(ct.cutoffs(2559), (3839, 3846))
+        self.assertEqual(advance(2645), 3968)
+        self.assertEqual([v for v in range(64, 3969, 64)
+                          if first_entry(v) == first_entry(3839)], [3968])
+
+    def test_rank_rounding(self):
+        for b in range(-60, 61):
+            for scale in (1, 2*24**3, 8*12*96**3):
+                d, price = ct.rank_term(b, scale)
+                target = F(27)**b*scale
+                self.assertTrue(F(8)**(d-1) < target <= F(8)**d)
+                self.assertEqual(price, F(27)**b / F(8)**d)
+        intervals = list(ct.interval_bounds())
+        self.assertEqual(len(intervals), 5)
+        self.assertTrue(all(0 < after < before for *_, before, after in intervals))
+        self.assertGreater(ct.odd_bound(), F('.00199'))
+
+    def test_interval_members(self):
+        for X in (13, 40, 71):
+            for x in range(1, X+1, 2):
+                for depths in ((1, 2), (3, 1), (4, 5), (7, 9)):
+                    for a in (1, 2, 4, X//2, X):
+                        expected = any(
+                            a*2**(d+j) <= 2*X and abs(F(p, 2**(d+j))-a) <= 3**j
+                            for p, d in zip((x, advance(x)), depths)
+                            for j in range((2*X).bit_length()))
+                        self.assertEqual(ct.nearby_member(x, X, [a], depths), expected)
+        # Include a start from another piece with a different boundary.
+        pieces = list(ct.observe(40, 1))
+        part = next(p for p in pieces if 27 in p.vertices)
+        other = next(p for p in pieces if 3 in p.vertices)
+        self.assertNotEqual(part, other)
+        args = part, frozenset(), 27, 1, 8, True
+        for starts, hit in ((part.vertices, False),
+                            (part.vertices | other.vertices, True)):
+            _, info = ct.fragments(*args, nearby=lambda x: ct.nearby_member(
+                x, 27, starts, (3, 8)))
+            self.assertEqual(next(f.exposed for f in info if 41 in f.group), hit)
+        for depths, expected in (((8, 8), 0), ((7, 9), 0), ((10, 11), 33)):
+            self.assertEqual(ct.unexposed_upper(500, 2684, 300, 4, 24,
+                                                image_power=5, depths=depths), expected)
+        with self.assertRaises(ValueError):
+            ct.unexposed_upper(14, 16, 1, 4, 24, depths=(0, 1))
+
+    def test_singleton_through_97(self):
+        # outlets.py checks all outside arrivals. Here test the resulting piece.
+        x = 2516477982266928136191
+        path = [x]
+        for _ in range(98):
+            path.append(advance(path[-1]))
+        piece = ct.Piece(frozenset(path), path[-1], frozenset())
+        starts = {v for v in path if v <= x}
+        self.assertEqual(starts, {x})
+        Y = ct.cutoffs(x)[0]
+        for D, A, r, L, depths in ((4, 24, 5, 8, (7, 9)), (4, 24, 5, 8, (8, 8)),
+                                    (6, 96, 6, 16, (10, 11)), (6, 96, 6, 16, (11, 11)),
+                                    (6, 96, 6, 16, (12, 12))):
+            for escape in (False, True):
+                _, data = ct.fragments(piece, frozenset(), x, 97, L, escape, (D, A),
+                                       lambda z: ct.nearby_member(z, x, starts, depths))
+                for q in (ct.STRICT, ct.WEAK):
+                    self.assertEqual(ct.partition_cost([data], 1, Y, 97, q,
+                                                       count=True, image_power=r), 1)
+                    self.assertEqual(ct.partition_cost([data], 1, Y, 97, q), 1)

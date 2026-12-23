@@ -360,7 +360,7 @@ def visible(source, targets, D, A):
     return False
 
 
-def fragments(part, path, X, H, L, escape, thresholds=None):
+def fragments(part, path, X, H, L, escape, thresholds=None, nearby=None):
     """Keep all known image members, including those rejected by the masks."""
     Y, Z = cutoffs(X)
     labels = project(part, path)
@@ -378,6 +378,9 @@ def fragments(part, path, X, H, L, escape, thresholds=None):
         if not odd:
             out.append(Fragment(len(source), (), (), 0, marked))
             continue
+        # Test every odd parent, even when its own image fails selection.
+        if nearby is not None and any(nearby(x) for x in odd):
+            marked = True
         key = labels[step(odd[0])]
         assert key not in used
         used.add(key)
@@ -650,16 +653,45 @@ def partition_upper(X, C, H, L=8, q=STRICT, escape=False):
     return best
 
 
-def unexposed_upper(X, C, H, D, A, L=8, q=STRICT, escape=False, image_power=None):
-    """Count classes with floor >= 16/33 and no visible signed witness."""
+def nearby_member(x, X, starts, depths):
+    """Test source and image against the union of the chosen positive starts."""
+    for p, depth in zip((x, step(x)), depths):
+        factor = radius = 1 << depth
+        while factor <= 2*X:
+            lo = max(1, (p-radius+factor-1)//factor)
+            hi = min(p+radius, 2*X)//factor
+            if any(lo <= v <= hi for v in starts):
+                return True
+            factor *= 2
+            radius *= 6
+    return False
+
+
+def unexposed_upper(X, C, H, D, A, L=8, q=STRICT, escape=False, image_power=None,
+                    *, depths=None):
+    """Count classes with floor >= 16/33 after the specified exclusions.
+
+    depths=(u,v) rejects a class if any odd parent through X or its image
+    has a nearby member of any chosen piece at the indicated scales.
+    """
     if image_power is not None and image_power < 1:
         raise ValueError("image_power must be positive when specified")
+    if depths is not None and (len(depths) != 2 or min(depths) < 1):
+        raise ValueError("supply two positive starting depths")
     if D < 1 or A <= 1:
         raise ValueError("require D >= 1 and A > 1")
     Y = cutoffs(X)[0]
     best = None
     for pieces in configurations(X, H, escape):
-        data = [fragments(p, g, X, H, L, escape, (D, A))[1] for p, g in pieces]
+        nearby = None
+        if depths is not None:
+            starts = {v for p, _ in pieces for v in p.vertices if v <= X}
+
+            def nearby(x):
+                return nearby_member(x, X, starts, depths)
+
+        data = [fragments(p, g, X, H, L, escape, (D, A), nearby)[1]
+                for p, g in pieces]
         candidate = partition_cost(data, C, Y, H, q, count=True,
                                    image_power=image_power)
         if candidate is not None and (best is None or candidate > best):
@@ -667,23 +699,26 @@ def unexposed_upper(X, C, H, D, A, L=8, q=STRICT, escape=False, image_power=None
     return best
 
 
+def rank_term(b, scale=1):
+    """Least d with 8**d >= scale * 27**b, and the exact price at d."""
+    n, t = (27**b, 1) if b >= 0 else (1, 27**(-b))
+    z = n*scale
+    d = (z.bit_length()-t.bit_length())//3
+    if t << max(0, 3*d) < z << max(0, -3*d):
+        d += 1
+    price = F(n << max(0, -3*d), t << max(0, 3*d))
+    assert price*scale <= 1 < 8*price*scale
+    return d, price
+
+
 def rank_sum(A, sign, blocks=11):
     """Upper on sum (3**b/2**d_b)**3 for nonzero ranks of one sign."""
     assert sign in (-1, 1)
     total = F(0)
-    power = 1
     for b in range(1, 1 << blocks):
         k = b.bit_length()-1
         w = (1 << k)*(k+1)*(k+2)
-        power *= 27
-        n, d = (power, 1) if sign > 0 else (1, power)
-        v = n*A**3*w
-        m = (v.bit_length()-d.bit_length())//3
-        if d << max(0, 3*m) < v << max(0, -3*m):
-            m += 1
-        term = F(n << max(0, -3*m), d << max(0, 3*m))
-        assert term*A**3*w <= 1 < 8*term*A**3*w
-        total += term
+        total += rank_term(sign*b, A**3*w)[1]
     return total+F(1, (blocks+1)*A**3)
 
 
@@ -691,6 +726,74 @@ def signed_cost(depth, A, blocks=11):
     rho = F(257, 250)
     return rho**3*(F(1, 8**depth)+rank_sum(A, -1, blocks)
                    + F(8, 7)*rank_sum(A, 1, blocks))
+
+
+def phase_bound():
+    """Worst average of 53 consecutive terms, then allow block remainders."""
+    prices = [rank_term(b)[1] for b in range(-52, 53)]
+    g = max(sum(prices[i:i+53]) for i in range(53))/53
+    upper = g+(1-g)*F(52, 2048)
+    assert g < F('.430399') and upper < F('.444861')
+    return upper
+
+
+def record_cost(D, A, r):
+    """Signed cost after excluding image multiples of 2**r at all heights."""
+    assert D >= 1 and r >= 1 and rank_term(1, 2*A**3)[0]-1 >= max(D, r)
+    # If even D >= r, an exact initial valuation D forces an image multiple.
+    zero = D+int(D%2 == 0 and D >= r)
+    total = F(1, 8**zero)
+    record = D
+    for k in range(1, 2048):
+        j = k.bit_length()-1
+        scale = A**3*(1 << j)*(j+1)*(j+2)
+        if k > 1:
+            total += rank_term(k, scale)[1]
+        d, term = rank_term(-k, scale)
+        if d+k < record:
+            record = d+k
+            total += term
+    return F(257, 250)**3*(total+2*phase_bound()/(12*A**3))
+
+
+def interval_cost(u, v):
+    """Earliest failing interval at depths u (source) and v (image)."""
+    assert 1 <= min(u, v) <= max(u, v) <= 12
+    assert 1000*(2**12*6**18+1) < 2**71
+    t = F(5, 2)*F(3, 4)**18
+    a, b = F('1.001')**3, F('1.501')**3
+    return ((F(7, 2)*a+(8-a)*t)/4**u
+            + ((F(7, 3)+F(5, 6*2**v))*b+(8-b)*F(2, 3)*t)/4**v)
+
+
+def interval_bounds():
+    """Strict lower bounds using the two unconditional supply inputs."""
+    for D, A, r, supply, debit, lower, choices in (
+            (4, 24, 5, '.00066', '.000293981262', '.0002541254',
+             [(8, 8, '.0000778209'), (7, 9, '.0000035543')]),
+            (6, 96, 6, '.000021', '.000000967293', '.0000060460',
+             [(11, 11, '.0000032935'), (10, 11, '.0000007121'),
+              (12, 12, '.0000053579')])):
+        signed = record_cost(D, A, r)
+        before = F(supply)-signed-F('1.542001')**3/8**r
+        assert signed < F(debit) and before > F(lower)
+        for u, v, bound in choices:
+            after = before-interval_cost(u, v)
+            assert after > F(bound)
+            yield D, A, r, u, v, before, after
+
+
+def odd_bound():
+    """Unselected odd integers at either cubic maximum with M <= 2.05."""
+    assert F(2*6**21, 9*2**71) < F('.000003')
+    assert F(16*6**21+1, 2**71) < F('.00015')
+    a, b = F('1.000003')**3, F('1.50015')**3
+    t = F(5, 2)*F(3, 4)**21
+    cost = ((F(21, 16)*a+(8-a)*t/9)/4
+            + ((F(7, 3)+F(5, 96))*b+(8-b)*F(2, 3)*t)/256)
+    remaining = F(20, 41)-F(1, 8)-cost
+    assert cost < F('.360814') and remaining > F('.00199')
+    return remaining
 
 
 def limits():
@@ -737,6 +840,10 @@ def halving_bounds():
 
 
 if __name__ == '__main__':
+    for D, A, r, u, v, before, after in interval_bounds():
+        print('D, A, r, u, v, before and after intervals',
+              D, A, r, u, v, float(before), float(after))
+    print('odd starts with both neighbors excluded', float(odd_bound()))
     for mode, D, A, r, lower in halving_bounds():
         print('halvings, label lower', mode, D, A, r, float(lower))
     for D, A, limit in ((4, 16, '.000621'), (6, 64, '.00000971')):

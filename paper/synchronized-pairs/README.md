@@ -444,6 +444,22 @@ The [exact replay](crossings.py) checks the crossing constants, exponents and fi
 
 [Proposition 26.8 and Lemma 26.9](https://research-crafter.com/p/collatz/map?step=N7667) add an exclusion on the image label. The fixed parity word of $r$ halvings identifies the original label even across cycle entry. In the code use `unexposed_upper` with `image_power=r` to exclude any multiple of $2^r$ through $Z$ in the pooled class. The direct proof with $(D,A,r)=(4,24,5)$ or $(6,96,6)$ leaves more than $0.0002114C$ or $0.00000175C$ labels respectively, even excluding those multiples at all heights. With the additional charge inputs above, the two choices $(3,24,3)$ and $(4,48,5)$ give $0.00012145C$ and $0.00000661C$ as strict lower bounds after the exclusion through $Z$. These comparisons concern the component labels. [W4570](https://research-crafter.com/p/collatz/docs/W4570) motivated the test with a restriction on initial halvings at a common deadline. The two-even move uses [W4547 §2](https://research-crafter.com/p/collatz/docs/W4547).
 
+**Smaller competitors in the same component.** [N7678](https://research-crafter.com/p/collatz/map?step=N7678) and [N7682](https://research-crafter.com/p/collatz/map?step=N7682) remove repeated charges for signed comparisons. [N7697](https://research-crafter.com/p/collatz/map?step=N7697) also uses the parity of the initial valuation and a bound on groups of 53 consecutive terms. With the same all-height image exclusions, the two guaranteed fractions above increase to 0.0002541254 and 0.0000060460.
+
+Use `unexposed_upper(..., image_power=r, depths=(u,v))` for the [additional contact test](https://research-crafter.com/p/collatz/map?step=N7684). Check every odd parent through $X$ in each class and its image, including parents whose images failed selection. For a parent $p$ start at depth $d=u$, and for its image use $d=v$. A positive integer $a$ in **any** chosen piece excludes the class if $2^{d+j}a\le 2X$ and $|a-p/2^{d+j}|\le 3^j$ for some $j\ge0$. The comparison can cross first entry and uses no alignment of counts. The finite test for image multiples still stops at $Z$. Under the hypotheses of the component comparison each row below gives a strict lower bound with the original quota floor $16/33$.
+
+| $M$ at most | $L$ | $(D,A,r)$ | Depths $(u,v)$ | Remaining labels divided by $C$ |
+|---|---|---|---|---|
+| 2 | 8 | (4,24,5) | (8,8) | 0.0000778209 |
+| 2 | 8 | (4,24,5) | (7,9) | 0.0000035543 |
+| 2.05 | 16 | (6,96,6) | (11,11) | 0.0000032935 |
+| 2.05 | 16 | (6,96,6) | (10,11) | 0.0000007121 |
+| 2.05 | 16 | (6,96,6) | (12,12) | 0.0000053579 |
+
+[Question N7699](https://research-crafter.com/p/collatz/map?step=N7699) asks for a matching upper bound on at least one row at a horizon that may depend on the instance. [A separate count of odd starts](https://research-crafter.com/p/collatz/map?step=N7687) applies at both kinds of cubic maximum for $X\ge 2^{71}$ and $M\le2.05$. More than $0.00199C$ such starts have both neighbors outside the tested population and exactly one halving after the initial rise. At the original deadline, assume every marked start through $X$ is permanent. In that case both neighbors converge.
+
+The [72-bit integer from N7680](https://research-crafter.com/p/collatz/map?step=N7680) keeps the full square through horizon 97 under [all five tests](https://research-crafter.com/p/collatz/map?step=N7698). It first drops below itself at step 313 and reaches one at step 512. Run `python3 -B saving.py --part singleton 1 1 1 1` to check the fixed unit budget, unit passing allocation and zero loss. The inverse check in `outlets.py` examines 21,296,630 nodes after pruning. These are finite checks.
+
 [Question N7665](https://research-crafter.com/p/collatz/map?step=N7665) asks for the opposite inequality at some horizon for every actual instance of one row. Its horizon may depend on the instance. [The original square comparison](https://research-crafter.com/p/collatz/map?step=N7631) remains open.
 
 ```sh
