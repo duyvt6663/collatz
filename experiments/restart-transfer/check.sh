@@ -28,7 +28,9 @@ for mod in Basic DigitLift Restart TransferLink ChainLink BackJump Trits \
     ForcedMatches Swap Normalize Seeds Reflect Center Budget Records Tree \
     Bands Half Shadow Rigidity RealLimit Singletons PairCells LocalRanks \
     Counts Anchor Phases \
-    Blocks Grid ChainCap Past Cutoff Lifts Arrival Landings Neighbors Lead Tripling Endpoint Interval
+    Blocks Grid ChainCap Past Cutoff Lifts Arrival Landings Neighbors Lead Tripling Endpoint Interval ShortReversal \
+    RankFloor MinimumRecord VisitCost VisitSites VisitTransfer VisitCharge FirstCancellation \
+    VerifiedFloor StrictLabel FirstLoss PhaseCode LossThreshold LateEntries PhaseChanges SignedEnergy IncomingWindow ReturnSlots PositiveSample MovingBoundary
 do
     echo "Checking Relaunch/$mod"
     lean -DwarningAsError=true -o "$out/Relaunch/$mod.olean" "Relaunch/$mod.lean"

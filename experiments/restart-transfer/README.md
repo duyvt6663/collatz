@@ -173,6 +173,171 @@ For [N5091](OrderToFloor.md) the issue is how often the earlier group succeeds w
 * At a higher floor, [long chains of distinct landing values](OrderedChains.md) can be required with a common ternary class and many shared low bits.
 * [A limit on this approach](OrderedDeadline.md) shows that even a lead proportional to $G$ can persist with either genuine outcome imposed separately. The summable bound for **both** opposite permanent outcomes together remains open.
 
+## Can the nearby reverse disagreements coexist?
+
+[N5116](SpacedReturns.md) starts with a successful $X$ for which $3^GX-1$ fails permanently. The nearby starts with opposite outcomes can share the same cause. These conditional written arguments are for independent review.
+
+* [One direct join](DirectReverses.md) connects many nearby starts on each side to the same alternating triple. One permanent failure forces a divergent weighted count on a short list of doubled gaps. [Integer checks](check_direct_reverses.py) cover the joins and the counting identity.
+* [One prescribed gap](FixedGapTriples.md) gives a positive lower share of direct returns under an additional comparison for permanent outcomes. [A gap chosen separately on each band](Adaptive.md) uses a further whole-band comparison.
+* [A common reverse depth](CommonReturn.md) works even when the lag varies at every step, with [finite checks](check_common_return.py). [Synchronized returns](SynchronizedReturns.md) retain a linear number of shared bits and entire reverse neighborhoods on a population of divergent weight.
+* [An auxiliary coloring](PhaseGrid.md) tests the arithmetic of the positions. [A finite set of omitted equations](OmittedShell.md) can support many reverse disagreements even as its reciprocal weight tends to zero. [Extensions](ControlExtensions.md) cover the stronger chain tests. These examples change the terminal conditions.
+
+The open task is to bound alternating outcomes with every Collatz equation enforced and the true condition of reaching one. None of these results rules out even one permanent failure.
+
+## How short can a reversal be?
+
+For [N5203](https://research-crafter.com/p/collatz/map?step=N5203), use the exact list $X_i=3^i(x+1)-1$ and label entries by whether they permanently miss one. The [Lean proof](Relaunch/ShortReversal.lean) rules out alternation on three consecutive entries. For $x=65536z+56444$, Lean also checks that $X_0,X_2,X_4$ alternate exactly when $6561z+5651$ and three times that number plus two have opposite labels.
+
+The following arguments are written proofs for independent review. Their project inputs are listed in each note.
+
+* [Permanent comparison](CutTransfer.md) derives the two comparisons used in N5203 and the whole-band variant directly on invariant labels.
+* [Prescribed triples](PrescribedTriples.md) computes the necessary weight of each orientation on the displayed class and bounds the occurrence of any alternating triple on a grid of growing mesh. The upper and lower estimates have matching cubic order in the small spacing parameter.
+* [The distribution of Fourier energy](PermanentSpectrum.md) gives another necessary condition at each fixed interior range of resolutions and phases.
+* [One altered transition](SingleOmission.md) can imitate the unsigned lower bound. [Signed reversals](SignedReversals.md) recover the W2394 tests from this one class, including at finite deadlines, and reject binary assignments constant outside a finite set of first sites.
+
+The [arithmetic checks](check_prescribed_triples.py) and [signed checks](check_signed_reversals.py) cover finite identities. No upper bound here contradicts the existence of a true permanent failure.
+
+## How much of the N5249 signed sum cancels?
+
+These are conditional written proofs for independent review. The analytic estimates they use are listed in each note. No conclusion below rules out a permanent failure.
+
+* [The late part cancels](CommonDeadline.md) at N5249's original dates. An alternative uses one common deadline. It can read [one orientation at consecutive starts](AdjacentRun.md).
+* [The single-octave tests](OneOctave.md) use either a frequency range with a known successful reference or the original target lists. [Prefix cancellation](PrefixCancellation.md) gives the exact squared response to reading a proportion of the leading bits, and vanishing for subexponentially many intervals.
+* [The integer count test](ReferenceSign.md) proves cancellation for fixed cutoffs on two reference counts. A comparison of the counts to each other remains open. Section 5 gives a small explicit rectangle on which cancellation alone would suffice.
+* [Changing the clock](DiagonalDates.md) gives the response for one date per octave, including [a single window](SingleWindowDates.md) at most dates in a nearly linear range. [Changing the reference](RobustReferences.md) handles false failures from altered transitions with the stated exceptions.
+
+The six finite checks cover the [adjacent lifts](check_adjacent_run.py), [endpoint calculations](check_common_deadline.py), [moving dates](check_diagonal_dates.py), [block identities](check_prefix_cancellation.py), [integer comparisons](check_reference_sign.py) and [reference lists](check_robust_references.py). They do not verify the asymptotic inputs.
+
+## What remains inside the N5401 box?
+
+Use [N5401](ReferenceSign.md)'s original block selection and triple deadline $5K+16$. For each parent $a$ keep a lead of one plus the number of odd steps from $3a+2$ minus the number from $a$. The following are conditional written proofs, each with its map inputs.
+
+* [First ties](FirstTie.md) remove every parent whose lead hits zero in the first $K$ steps, at a cost $K^{-1/2+o(1)}$ in the normalized sum. This works for arbitrary block selections. The [integer check](check_first_tie.py) gives a lower bound on the mean absolute lead.
+* [The two first sites](ReferenceFlow.md) determine where the remaining signed imbalance can occur. Within the original box, pairs with neither first site at $65536$ cancel in the limit. Under a failure, less than $1/40$ of the unsigned disagreement mass with a reference arm survives in the limiting signed sum. The [finite checks](check_reference_flow.py) cover the marked partitions, integer lifts and kernel arithmetic.
+* [Matching by site](SiteSurplus.md) and [the matching replay](check_site_surplus.py) isolate an unsigned list of right-hand starts. [Rare blocks](BoxTails.md) and [their replay](check_box_tails.py) give separate tests for escape and other cycles.
+
+The remaining question in ReferenceFlow §7 is whether, on the selected starts keeping the lead through $K$, the proportion of $101$ can exceed the proportion of $010$ by a fixed positive amount at every sufficiently large level. The constant bounds leave this open.
+
+## How large can the strict-lead excess be?
+
+The following are conditional written results for review under [N5458](ReferenceFlow.md). Each uses the original deadline. The assumptions include the project's coalescing limit and short-interval comparisons.
+
+* [The sharp threshold](LeadExtremes.md) lies between 37.528% and 37.529%. Even one permanent failure would force a positive fraction of blocks in the original box with a $101$ excess over $3/8$ and arbitrarily few $010$s. The threshold applies to positive frequencies of blocks, allowing isolated exceptions. The [rational check](check_lead_extremes.py) certifies the constants.
+* [Sorting every ordinary start in a block](RankLaw.md) recovers both strict-lead fractions in mean absolute error. Section 5 gives a sufficient test on just one list of parity words. Order them by a drop in the parity product and predict whether the odd count exceeds $2.51K$ from membership in the last quarter. Proving that 95% accuracy is rare would exclude both types of failure. The [replay](check_rank_law.py) checks the barrier and rank sums.
+* [Odd counts through step $5K$](LeadDates.md) also distinguish the escape and nontrivial cycle contributions in the limit. The [finite checks](check_lead_dates.py) cover the clock and sign identities.
+* [Prescribing low bits](AlternatingTags.md) would expose almost unanimous reversals in both directions inside the same high blocks. [Their frequency](CellTail.md) admits an exponential upper bound at sublinear depth and a sharp conditional exponent at small fixed linear depths. The replays cover [residue lifts](check_alternating_tags.py) and [stopped prefixes](check_cell_tail.py).
+
+The missing step is an arithmetic bound ruling out the concentrations required by a failure. The finite replays and the conditional limits do not supply it.
+
+## How much of the rank test can come from high minima?
+
+The [95 percent test](RankFloor.md) now has a finite upper bound with an explicit unresolved term. In a qualifying block at least one in five starts must either stay above the chosen floor through $4.86K$ or visit a lower integer that needs more than $\lfloor K/50\rfloor$ further steps. [Lean](Relaunch/RankFloor.lean) checks this deterministic inequality for every $K\ge600$ and every ordering with exactly a quarter predicted one. A low permanent failure could still account for positive limiting mass.
+
+* [The high-minimum estimate](CriticalFloor.md) gives the two endpoint powers and logarithmic factors of [W2651 (4)](https://research-crafter.com/p/collatz/docs/W2651) at a finite deadline linear in the bit lengths. It uses the [translated pair count](TranslatedBarrier.md). The transfers to the first-site law and the specific $4.86K$ date have additional project inputs.
+* [Exact minimum records](MinimumRecords.md) retain the first date and odd count at the minimum for both true and long finite trajectories. This reaches the critical exponent in [W2614 (3)](https://research-crafter.com/p/collatz/docs/W2614). The finite version here allows a longer deadline of order $b\log b$. [Lean](Relaunch/MinimumRecord.lean) verifies the last cut and record transfer when it starts no later than the minimum. The earlier-minimum estimate and the asymptotic bounds are written proofs for review.
+* [A separate conditional improvement](LongMinima.md) gives exponent $.07348964$ and a linear deadline even with records under W2555's long-path input. It does not independently certify the numerical operator bounds.
+
+The four new replays test [translated prefixes](check_translated_barrier.py), [cuts and constants](check_critical_floor.py), [lost and preserved dates](check_minimum_records.py), and [the integer rank test](check_rank_floor.py).
+
+## How often can strict-lead blocks approach their ceiling?
+
+These are conditional limiting results for independent review on the same sample. Always let $K$ grow at a fixed tolerance $\delta$ first.
+
+* [The original box](CornerFrequency.md) has a comparison with one sorted list using three labels. If even one permanent failure exists, the frequency of blocks with a signed $101$ excess within $\delta$ of the ceiling divided by the frequency with less than $\delta$ prediction error tends to a constant between $.9371477$ and $.9371482$. The numerator can also count $101$ alone with the same cutoff.
+* [The last-quarter test](RankPrecision.md) would have error below $\delta$ with frequency $o(\delta)$ but larger than any fixed power $\delta^{1+\eta}$ with $\eta>0$ as $\delta$ shrinks. The exact small-error rate gives a comparison to the strict-lead excess outside the box restriction.
+* [The probability calculation](BoundaryLaw.md) distinguishes a meeting boundary from a visible color change, bounds extra nearby boundaries, and compares locations of changes with both outer colors fixed on long intervals. It uses [FitzGerald, Tribe and Zaboronski, Corollary 7](https://arxiv.org/pdf/2107.14504#page=18) for the one-color rate.
+
+Finite checks cover [boundary counts](check_boundary_law.py), [the corner ratio](check_corner_frequency.py) and [the cutoff and ceiling](check_rank_precision.py). The gap is a stronger opposing inequality for the actual integer counts. The limiting frequency calculations by themselves allow failure.
+
+## Can the two unsigned visit counts be checked on fewer sites?
+
+[VisitWindows](VisitWindows.md) keeps the original intervals of N5588 and accounts for repeated visits. The comparison with the two actual counts works up to $n^{6.804}$ in place of $n^{10}$ on the stated project inputs. The bound with $U^{12.608}$ in place of $U^{19}$ first uses the separate low test to exclude cycles. A fixed escaping site would still make a contribution.
+
+* [VisitCost](Relaunch/VisitCost.lean) and [VisitSites](Relaunch/VisitSites.lean) bound the correction at first entry, including an arrival in the table.
+* [VisitTransfer](Relaunch/VisitTransfer.lean) keeps the original history on a qualifying drop. [VisitCharge](Relaunch/VisitCharge.lean) accounts for merges given an incoming weight bound. The asymptotic estimate of that weight is a written proof.
+* The replays check [entry and intervals](check_visit_sites.py) and [transfer with exact rational costs](check_visit_charge.py).
+
+## At which integers would opposing changes cancel?
+
+[MeetingLaw](MeetingLaw.md) measures the difference of weighted endpoint counts on two adjacent dates. At the next step, opposite signs at the two predecessors of a common destination cancel. Under the stated project inputs the new cancellations at a **single prescribed step** have a limiting distribution over all cycle entrances, with absolute errors summed over all targets. The separate distribution of the remaining positive amounts gives a moving contribution on each escaping trajectory. A matching lower for arrivals at 4 in (5) remains open.
+
+* [MeetingRecords](MeetingRecords.md) proves the time approximation to the precision needed for one step. It uses quadratic interpolation of the adjacent counts. [Exact checks](check_meeting_records.py) cover the interpolation, rotation and summation.
+* [FirstCancellation](Relaunch/FirstCancellation.lean) proves the finite identities on the actual shortcut map. The [replay](check_first_cancellation.py) checks integer weights, fresh matches and cumulative matches. The limiting laws are written proofs for review.
+
+## How accurately can short runs measure the missing mass at 4?
+
+[StrictCount](StrictCount.md) assigns every failure to a fixed integer prime to three with more than 6309 odd departures per 10000 steps in the sense of **every** prefix. [VerifiedFloor](Relaunch/VerifiedFloor.lean) checks the small interval by kernel reduction. [StrictLabel](Relaunch/StrictLabel.lean) proves the reduction and a finite test for which starts to keep. Whether all of those starts eventually reach 4 is still open.
+
+* An unconditional positive sum vanishes in the limit precisely if every start reaches 1. [The finite checks](check_strict_count.py) include the exceptional last gap at a multiple of three and the central counts through index 12.
+* Under the stated joint seed estimate, a second signed sum recovers the shortfall of W2777 to an error small even relative to the shortfall plus $1/n$. [StrictSampling](StrictSampling.md) gives the randomized costs. [Rank and sampling checks](check_strict_sampling.py) include an independent scan of two entire octaves.
+* [The small replay](strict_score.py) runs with `python3 -I -B strict_score.py` from this directory. Its example sizes and arithmetic serve to check the formulas only.
+
+## Can a comparison separate late successes from permanent failures?
+
+[PeakComparison](PeakComparison.md) relates the adjacent dates at 4 to the central odd count. Under the stated inputs a difference of these two measurements detects a weighted sum of finite delays. Its absolute values are summable at doubling indices. A permanent failure would contribute equally to both shortfalls and disappear from the difference. The [rational replay](check_peak_comparison.py) compares the formula with actual arrivals, including the exceptional last gap.
+
+## Can one loss test include both types of failure?
+
+[FirstLoss](FirstLoss.md) retains $1/x$ until an actual drop below $x$. A second version retains it until meeting any smaller start, allowing different arrival times. Either test would retain the minimum of a failed component forever. [Lean](Relaunch/FirstLoss.lean) checks the finite reductions, correction bound and first loss alternatives. [Exact checks](check_first_loss.py) bound all future additions at several depths.
+
+[AgedLoss](AgedLoss.md) compares present and lost weights at each selection age up to a quarter of the binary log of the depth on almost all large depths. It retains all but a logarithmic number of initial gaps and also groups starts by odd moduli. The [replay](check_aged_loss.py) checks both the calendar and the congruence. The covered ages still exclude any fixed permanent entry at late dates. Proving the divergence in FirstLoss (2) remains open.
+
+## Can a few extra steps reduce the possible starts?
+
+[ParityExtension](ParityExtension.md) tests a single endpoint after $b+L$ steps on $[2^b,2^{b+1})$. On a dyadic block $B\le b<2B$, one choice of $L$ a little larger than $\log_2 B$ gives an upper $O_M(2^{p b}B^{-M})$ for every fixed $M$, outside $O_\epsilon(B^\epsilon)$ lengths. Here $p=H_2(1/\log_2 3)$. [Lean](Relaunch/PhaseCode.lean) checks the integer implication that identifies the exceptional powers of three. The [replay](check_phase_code.py) also verifies the pair swaps.
+
+[RecordGain](RecordGain.md) keeps all bit lengths. Summing the $p$th powers of the full minimum records over $b\ge B$ now costs $O_\epsilon(B^{-3/2+\epsilon})$. Even when admission is delayed just to $b+64\lfloor\log_2 b\rfloor$, the critical weights of all entries remain summable after multiplying by any log power below $3/2$.
+
+[LossThreshold](LossThreshold.md) uses the original rows with an explicit rational threshold, and delayed rows with the following date's weight. Both divergence tests include a possible single missed minimum. [Lean](Relaunch/LossThreshold.lean) verifies the finite loss accounting. The [replay](check_loss_threshold.py) checks the recurrence and finite lists. Proving that the retained losses suffice to make the series diverge remains open.
+
+## Which losses have to come from older starts?
+
+[ParityComparison](ParityComparison.md) estimates both sides of the count after any fixed logarithmic number of extra steps, at almost every length. It keeps the early history and input residues. The [arithmetic proof](ShiftedFractions.md) handles a common shift and an odd multiplier. The [check](check_shifted_fractions.py) exercises the shift, restrictions on pairs, arithmetic progressions and examples requiring a quadratic relation.
+
+[LongerAges](LongerAges.md) shows that most present weight and most departing weight at almost all large depths come from starts selected more than any fixed multiple of the log of the depth ago. Every younger departure can be omitted from the divergence test, including at exceptional dates. This works also when testing partners up to an increasing size, leaving one minimum per missed component in the limit. [Lean](Relaunch/LateEntries.lean) checks the finite congruence and partner reductions. [The replay](check_longer_ages.py) reconstructs the entries from binary words. No lower for the required sum of relative losses has been proved.
+
+### Estimates with no exceptional lengths
+
+[PhaseChanges](PhaseChanges.md) compares two earlier counts on the same word. It gives decay to any inverse power for the frequencies in its stated range at every length. The proof uses Schlickewei's Subspace Theorem. [Lean](Relaunch/PhaseChanges.lean) verifies the divisibility and size argument for two changes, and the [replay](check_phase_changes.py) includes temporary returns and conditional parity signs.
+
+[UniformIntervals](UniformIntervals.md) gives an upper on the original signed time sums even after putting absolute values inside the sum. For frequencies prime to three it works at every exponential base below four in the odd count. The **exponential rate** in the signed problem remains open. In the two-sided interval counts we can now keep any fixed initial fraction less than one of the word with no exceptional lengths.
+
+[LinearRecords](LinearRecords.md) combines N2710 with a single cut to bound the number of distinct full minimum records for **all** starts in one octave. The exponent falls below the critical entropy and the observation time is linear in the number of bits. [UniformLoss](UniformLoss.md) gives a test on the original rows with exact rational cutoffs using the current total. For either the height test or the growing partner list, arbitrarily late accepted departures would rule out a single missed component. [The row replay](check_uniform_rows.py) includes six early examples and 15,250 retained minimum records. The limiting claim on departures is open.
+
+### Adding Fourier errors and testing older departures
+
+[SignedEnergy](SignedEnergy.md) bounds the number of frequencies with small total squared distance from the integers. Independent signs in a list of samples let us pay for the hidden contributions using their second moment. Fixing the count in each block and applying Hölder combines those bounds across blocks. [Lean](Relaunch/SignedEnergy.lean) checks the square and distance identities and a spacing lemma. The [replay](check_signed_energy.py) also tests the probability and conditioning steps.
+
+[WideParity](WideParity.md) gives a two-sided comparison at every length. At the critical probability $1/\log_2 3$ it allows $2^{c\log n/\log\log n}$ extra bits, exceeding every fixed power of $\log n$. With fair bits and the pairs near the beginning we get $n^c$ extra bits for some $c>0$. [SparseCounts](SparseCounts.md) obtains a power at critical probability with a sparse exception in the **final odd count**. [LinearEnergy](LinearEnergy.md) gives a one-sided estimate with explicit length proportional to the input length, using the Subspace Theorem.
+
+[OlderLoss](OlderLoss.md) uses those estimates to strengthen the current-row test. It is enough to force arbitrarily late departures of age above a fixed positive power of the depth that pass the size comparison in (1). Conversely full convergence would force such events, even allowing the exceptional depths. The proof chooses a last crossing of a level whose nearby depths are all good. The displayed power is extremely small. The [integer checks](check_older_loss.py) cover the cutoff, the numerical margins and 1,661 finite last crossings. **Forcing the events remains open.**
+
+## Which part of a hit can still carry a failure?
+
+[LateImages](LateImages.md) bounds the number of exceptional targets in $[Y,2Y)$ by $O(Y^{.973})$ at the original one-bit-length deadline of W3041. For the remaining targets it controls every incoming path. A longer deadline gives a smaller exceptional set.
+
+[EarlierVisits](EarlierVisits.md) bounds the probability of arriving before a strict $.60$ landing by $O(v^{-.12255})$ at **every** destination $v$, even with periodic returns. It also controls a moment above one. Such a moment for **all** first hits would exclude a single escaping orbit. The [short test](LandingWindow.md) gains a larger exponent, $.7402$, by admitting more labels. Its finite-list approximation uses the mark on the first visit to each target even if a return is possible.
+
+[IncomingWords](IncomingWords.md) uses the stationary law on ternary residues to give a tail $O(K^{-2})$ for the normalized incoming counts before the short landing, uniformly over all cutoffs. [PostLanding](PostLanding.md) determines the order of the remaining mass on odd shells outside a sparse exceptional set. It also improves the error for the original landing on those shells. These written proofs use the project inputs specified there. A path from one small seed can stay entirely in the exceptional sets at large heights.
+
+[SparseEncounters](SparseEncounters.md) applies the same count to starts reaching 4 at one prescribed date. It gives the square-root dependence on the fraction of marked targets and removes a logarithmic loss for encounters far from arrival.
+
+[Lean](Relaunch/IncomingWindow.lean) verifies the score budgets, the rational deadline, and a disjointness argument after changing the last gap. The finite checks cover [incoming paths](check_incoming_window.py), [reverse words and returns](check_incoming_words.py) and [the short labels](check_post_landing.py).
+
+## How far is the square average from an individual integer?
+
+[ReturnPowers](ReturnPowers.md) proves a uniform $L^2$ operator bound for the inverse returns of W3136. The terminal input can change at every depth. The proof uses the separation theorem of W2877. [ReturnClocks](ReturnClocks.md) retains both the odd count and elapsed time in each arm of the square. It gives a joint local estimate with a summable error over all clock pairs. The [replay](check_return_powers.py) checks every root at the indicated precision for both signs.
+
+[LongTriggerSupport](LongTriggerSupport.md) reduces the exponent for the unchanged long test from $.934351$ to $.926516$ on the specified project inputs. A projection can have several preimages. The extra odd departures in the 47 selected pieces pay for this multiplicity. [Lean](Relaunch/ReturnSlots.lean) checks the selection and accounting. The [rational checks](check_long_trigger.py) cover the constants.
+
+[PositiveSample](PositiveSample.md) evaluates a different square at one distinguished positive representative per word. With an exponentially varying coefficient of the affine correction, its first moment converges to the squared reciprocal mass of **all** permanent failures. The largest weighted contribution recovers the least failure. Every fixed positive moment below one tends to zero regardless of that mass. The sharp upper at one is open. [Lean](Relaunch/PositiveSample.lean) checks the integer separation and its equivalent simultaneous test. The [replay](check_positive_sample.py) includes genuine cycles for the other sign.
+
+## How much mass arrives near slope two?
+
+[SlopeTwo](SlopeTwo.md) gives the second term of the inverse mass uniformly over every root, conditional on W3188 and the inputs in N2989. The proof keeps the fractional remainder of the first crossing. At the critical boundary the expected extra contribution from the following independent gaps is zero. [Lean](Relaunch/MovingBoundary.lean) checks the crossing and delay rules on rational grids. The [replay](check_moving_boundary.py) includes exact equality at the boundary.
+
+[SlopeTwoArrivals](SlopeTwoArrivals.md) transfers both terms to actual first arrivals, including at $4$, keeping up to $d^{-1/8}$ inverse gaps when the boundary slope is $2-d$. The density counts paths satisfying the restriction at every suffix. It leaves open the size of the full basin.
+
 ## Could even one landing value fail?
 
 The landing value is the first integer $v\le H$ on a shortcut trajectory coming down from above $H$. In the class considered here it satisfies $H/2<v\le H$ and $3\nmid v$. The following are tests and lower bounds. Whether any label permanently avoids one remains open.
@@ -197,7 +362,7 @@ lake exe cache get
 lake env sh experiments/restart-transfer/check.sh
 ```
 
-[check.sh](check.sh) builds the 78 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 70 exact-arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
+[check.sh](check.sh) builds the 98 modules with warnings treated as errors in a fresh directory under `.lake`, prints the axiom dependencies of the main results via [Audit](Audit.lean), and runs the 120 arithmetic scripts. The numerical examples test the formulas independently of the proofs. The Lean files use the same definitions throughout. In particular `Tiny` means strictly below $1/24$ and `Gentle` means strictly below $7/100$.
 
 The standard checks use small versions of the sieve. To reproduce the full finite ranges, including the two long trajectories that determine the cutoff, also run
 
