@@ -30,6 +30,7 @@ python3 -B -m unittest discover -q
 | 24 | `dyadic.py` checks the integer inequalities, path bounds and repeated comparisons. `test_dyadic.py` checks parity counts and the first-entry convention. |
 | 25 | `crossings.py` checks the crossing constants, exponents, delay threshold, five supplying-label bounds and two selected-quota bounds. `test_crossings.py` checks collisions, first-entry clocks, finite peaks and retained parity words. |
 | 26 | `contacts.py` checks the upper bounds and signed comparisons. `test_contacts.py` checks the finite optimizations against first entry, subset and tree enumeration. `outlets.py` checks the recurrence, contraction and two 72-bit examples with integers or rational numbers. |
+| Appendix C | `verify.py` checks the example at 19, the disjoint partition, signed residue counts and transitions at one fewer odd step. It also checks two omitted inputs and the fourteen heights in a scalar cap obstruction. |
 
 The tests for Section 27 and Appendix A are in `check_windows.py`. The functions `lag_shares` and `persistence_shares` use the values of the two trajectories at time b and the number of steps H minus b. The first takes an odd lag as its last argument. The second takes the first lag of each disjoint block. The fractions refer to the correction on the first trajectory. A visit to the same value at another time is counted separately.
 
