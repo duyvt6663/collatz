@@ -7555,7 +7555,8 @@ The same conclusions hold on restricting to those ages.
 $Z$, the piece containing $n$ consists exactly of $z_0,\ldots,z_f$.
 With candidate $C=1$ the estimates $U_H,V_H,B_H$ all equal one,
 for either branch, either frequency test and either $L$ in
-Theorem~\ref{crossquota}. The parent $n$ can also be required to
+Theorem~\ref{crossquota}. The count $F_H(D,A)$ is one for all
+$D\ge1$, $A>1$. The parent $n$ can also be required to
 pass \eqref{crossrule} at every length through $q$.
 \end{enumerate}
 \end{thm}
@@ -7814,6 +7815,138 @@ binary trees on five labeled leaves. The script \texttt{outlets.py}
 checks the two numerical bounds in Theorem~\ref{contactlong} and
 the two integer examples. Neither a stopped list nor an isolated
 piece certifies membership in a permanent component.
+
+\subsection{Initial halvings on both labels}
+
+An image restriction can accompany the signed comparison. Write
+$F_H(D,A,r)$ for the calculation in Proposition~\ref{contactcount}
+with one further exclusion. Give a class zero score if any member
+of its pooled image list through $Z$ is divisible by $2^r$.
+Unfavorable members count in this exclusion. When restricting to
+an earlier graph the list can only shrink. Thus the same proof
+gives monotonicity and eventual equality with the count of
+unexposed supplying labels meeting this additional condition.
+
+\begin{prop}\label{contactboth}
+Use Theorem~\ref{crossquota} and require $l_\lambda\ge16/33$.
+In each row the last column is a strict lower bound for the number
+of unexposed supplying labels divided by $C$, even after excluding
+every label whose image label contains a multiple of $2^r$ at
+\emph{any} height. It is also a strict lower bound on
+$F_H(D,A,r)/C$ at every horizon.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$M$ at most & $L$ & $D$ & $A$ & $r$ & Lower bound\\
+\midrule
+$2$ & 8 & 4 & 24 & 5 & $0.0002114$\\
+$2.05$ & 16 & 6 & 96 & 6 & $0.00000175$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{prop}
+\begin{proof}
+For each excluded image label choose a multiple $v$ through a
+bound $V$ and take $v/2^r$. Its label determines the image label
+by the fixed-word equivalence of Theorem~\ref{dycomponent}, even
+if these halvings pass through entry. The image label determines
+the source. Thus for such witnesses the cost in labels is at most
+$C(V/(2^r X))^3$. Since one member of the image label lies through
+$Y$, every member is at most $\rho Y\le1.542001 X$ by
+Lemma~\ref{dypath}. Subtract
+$E+(1.542001/2^r)^3$ from the supplying bounds of
+Theorem~\ref{crossquota}.
+\end{proof}
+
+Before entry, or at any date on escape, a competitor reaching the
+same state as the image belongs to its image label. The exclusion
+therefore applies at every such date. At and after entry one must
+keep the first-entry label in the key.
+
+\begin{lem}\label{contacteight}
+Under the component hypotheses of Theorem~\ref{contactsigned},
+let $d$ be the size of an image label through $Z$, and $n$ the
+number of its favorable members through $Y_i$, $0\le i\le2$.
+Write $s_d=(4d-d^2)_+/3$. If any member through $Z$ is divisible
+by four then
+\[
+                  8n+s_d-d^2\le8 .
+\]
+Moreover, if $d>1$ and the label has at most one unfavorable
+member through $Z$, it has no multiple of $16$ through $1.500016X$.
+\end{lem}
+\begin{proof}
+Suppose $d=n>1$. Write the multiple as $v=2^e w$ with $w$ odd
+and $e\ge2$. Its first odd departure is in the testing segment,
+since an all-even segment forces a singleton. Moving two initial
+halvings past this odd departure gives
+\[
+ v'=v+2^{e-2}=2^{e-2}(4w+1).
+\]
+Both reach $(3w+1)/2$ at time $e+1$ with one odd step. This
+endpoint is off the cycle in the entry case. Thus $v'$ is in the
+same label. It is through $Z$ because $v\le Y$ and
+$w\ge2^{71}$. The two residues modulo three differ, contradicting
+$d=n$. For $d=1$ or $n<d$ the displayed inequality follows by
+substitution, using $8d-d^2\le16$ for $d\ge4$.
+
+For the second assertion take $e\ge4$ and make the move twice.
+The third member $v''=v'+2^{e-4}$ also has the prescribed state
+at time $e+1$. The three residues are distinct. All three fit
+through $Z$ since
+\[
+ v''/v=1+5/(16w),\qquad
+ 1.500016(1+5/(16\cdot2^{71}))<1.503.
+\]
+This forces two unfavorable members.
+\end{proof}
+
+\paragraph{A conditional comparison with per-label charges.}
+Suppose nonnegative charges $J_{i,\lambda}$ are supported on
+sources satisfying $l_\lambda\ge16/33$ with an odd member through
+$X_i$. Assume $J_{i,\lambda}\le(8n+s_d-d^2)_+$ in the notation
+of Lemma~\ref{contacteight}. Suppose also, with $a=6/7$ and
+$S_a=1+a+a^2$, that
+\[
+ \frac1{S_a}\sum_{i=0}^2 a^i\sum_\lambda J_{i,\lambda}>q_* C.
+\]
+Each charge is at most $16$. Remove exposed sources using
+\eqref{contactdebit}. By Lemma~\ref{contacteight} a source whose
+image label contains a multiple of $2^r$ through $Z$ costs at most
+eight for $r\ge2$. Use $V=Z\le1.503001X$ at the first level, and
+$V=\rho Y_i\le1.542001 X/2^i$ at the two others. The proof of
+Proposition~\ref{contactboth} now gives
+\[
+ 16 F_H(D,A,r)/C >
+ q_*-\frac{877}{127}E
+ -\frac{8}{8^r S_a}
+ \left[1.503001^3+1.542001^3\big(a/8+(a/8)^2\big)\right].
+\]
+For example, the following numbers are conditional on the indicated
+charge inputs. The last column is a strict lower bound.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$L$ & $q_*$ & $D$ & $A$ & $r$ & $F_H(D,A,r)/C$\\
+\midrule
+8  & $0.0401798$ & 3 & 24 & 3 & $0.00012145$\\
+16 & $0.0023598$ & 4 & 48 & 5 & $0.00000661$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row excludes multiples of eight anywhere in the source
+label and through $Z$ in its image label. The second excludes
+multiples of $16$ and $32$ respectively. The lower bounds in
+Proposition~\ref{contactboth} require no charge input.
+
+For a finite check use the ordinary-cycle example of
+Proposition~\ref{contactcount}. The two conditional table choices
+of $(L,D,A,r)$ reduce the respective counts from $33$ to $32$
+and from $45$ to $44$. The additional exclusions are precisely
+the singleton image lists $\{8\}$ and $\{32\}$. Their entry times
+are $2$ and $4$, shorter than the respective numbers of halvings.
+The scripts \texttt{contacts.py} and \texttt{test\_contacts.py}
+check the four comparisons and this boundary case.
 
 \section{Limitations and computational checks}\label{audit}
 \subsection{What entropy alone can establish}
