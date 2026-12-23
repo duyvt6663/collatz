@@ -14,6 +14,7 @@ Duy Khanh Le (corresponding author, [duyvt6663@gmail.com](mailto:duyvt6663@gmail
 | What can be verified on an ordinary finite sample? | [Theorem 2.1](preprint.pdf#page=4) accounts for arrivals in the trivial cycle. The first example in [Section 5](preprint.pdf#page=8) gives a positive bound. |
 | Can a high overall fraction hide complete failure? | [Section 5.2](preprint.pdf#page=9) exhibits a list with 6 of 16 favorable members. All four favorable singletons fail. Proposition 5.1 extends both examples to arbitrarily late times at other cutoffs. |
 | Can better estimates in large classes settle the comparison? | [Section 6](preprint.pdf#page=10) gives the sharp cutoff bound and shows how little original weight those classes can carry under the same survival hypotheses. |
+| What can a density estimate for consecutive starts tell us? | [Proposition 7.2](preprint.pdf#page=13) measures the loss in restricting a full period to marked neighboring starts through the chosen cutoff. |
 
 Run these commands here with Python 3.9 or later. The first command needs only the standard library and the standalone script.
 

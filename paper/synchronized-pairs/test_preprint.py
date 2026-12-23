@@ -141,6 +141,30 @@ class PreprintTests(unittest.TestCase):
         self.assertGreater(totals['d'], without)
         self.assertLessEqual(totals['d'], without+totals['arrivals'])
 
+    def test_adjacent_pairs_over_full_and_partial_periods(self):
+        for t in (10, 11, 12):
+            period = 2**t
+            labels = [None]
+            for x in range(1, 2*period+3):
+                z, word = forward(x, t)
+                labels.append((z, word.count('O')))
+            bad = [a != b for a, b in zip(labels[1:], labels[2:])]
+            self.assertEqual(bad[:period], bad[period:2*period])
+            failures = sum(bad[:period])
+            n = pairs = mismatches = 0
+            sizes = defaultdict(int)
+            for x, key in enumerate(labels[1:], 1):
+                if x > 1 and labels[x-1][0] > 2 and labels[x-1] != key:
+                    mismatches += 1
+                last = int(key[0] > 2)
+                if last:
+                    n += 1
+                    pairs += 2*sizes[key]+1
+                    sizes[key] += 1
+                k, r = divmod(x-1, period)
+                self.assertGreaterEqual(2*mismatches, 3*n-pairs-2*last)
+                self.assertLessEqual(mismatches, k*failures+min(r, failures))
+
     def test_inverse_trees_after_appending_odd_steps(self):
         for t0, x0, z, b, D, E, good in c.EXAMPLES:
             self.assertEqual(inverse_rows(z, t0-1, b, x0), (D, E))

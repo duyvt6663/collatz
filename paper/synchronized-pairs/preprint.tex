@@ -252,8 +252,8 @@ Beale \cite{Beale} studies first meetings with a minimum number of pure
 halvings. A related manuscript \cite{CM} treats synchronization at fixed
 displacements and in consecutive blocks. Here we sum over displacements,
 exclude trajectories that have entered $\{1,2\}$, and compare the same
-endpoint and odd count at two different starting heights. Our question
-concerns the persistence of one residue in the resulting lists.
+endpoint and odd count at two heights. Section~\ref{adjacent} compares
+the result with estimates on consecutive integers \cite{SD,Leen}.
 
 \section{A comparison at two heights}\label{comparison}
 
@@ -949,6 +949,43 @@ sit inside $D_\lambda(Y)$ can improve the estimate for $K$ on just the
 labels with no passing singleton. Separate frequencies evaluated on
 different sets of starts would not answer this question.
 
+\subsection{Comparison with consecutive starts}\label{adjacent}
+
+Let $b_t$ count the integers $1\le x\le 2^t$ with
+$\lambda_t(x)\ne\lambda_t(x+1)$, without a marking condition.
+Said Duran \cite[Corollary C]{SD} gives $b_t/2^t\to0$.
+Leen \cite[Theorem A]{Leen} gives an asymptotic of order $t^{-1/2}$
+for this proportion. The next estimate explains what is lost when
+only the total $b_t$ is known.
+
+\begin{prop}\label{neighbors}
+For any cutoff $X$ with $C>0$ let $A_t(X)$ count marked $x<X$
+with $\lambda_t(x)\ne\lambda_t(x+1)$. Write
+$X-1=k2^t+r$, $0\le r<2^t$, and $\epsilon=\1_{\{T^t X>2\}}$.
+Then
+\[
+ \frac{(3-M)N}{2}-\epsilon\ \le\ A_t(X)
+ \le\ k b_t+\min(r,b_t).
+\]
+\end{prop}
+\begin{proof}
+Each of the $N-\epsilon-A_t(X)$ marked starts $x<X$ whose label
+agrees with that of $x+1$ gives two ordered off-diagonal pairs. Thus
+$C\ge N+2(N-\epsilon-A_t(X))$. For the other bound, translating
+each start $x$ by $2^t$ fixes its parities and adds $3^{J_t(x)}$ to its
+endpoint. If the odd counts agree, endpoint equality is unchanged.
+If they differ, the labels already differ. Hence failure is periodic
+modulo $2^t$, which gives the bound on the final partial block.
+It also identifies $b_t/2^t$ with the probability of failure by time
+$t$ for a uniform $2$-adic start, as in \cite{Leen}.
+\end{proof}
+
+At $t=17$, $X=67$ the lower bound is $8$, the observed count is $10$
+and $b_t=79967$. If a permanent miss exists, $X_t$ stays bounded by
+the proof of Corollary~\ref{criterion}. As soon as $b_t\ge X_t-1$ and
+$2^t>X_t$, the upper bound is simply $X_t-1$. A small proportion in a
+full period can therefore leave all the relevant positions uncovered.
+
 \subsection{Computational details}\label{checks}
 The ancillary file \texttt{certify.py} uses only the Python standard
 library. Running \texttt{python3 -I -B certify.py} checks the finite
@@ -963,8 +1000,7 @@ trajectory is needed.
 The authors used OpenAI Codex for mathematical exploration, drafting
 and computational checks.
 
-\clearpage
-\begin{thebibliography}{9}
+\begin{thebibliography}{11}
 
 \bibitem{AL} D. Applegate and J. C. Lagarias.
 \emph{The distribution of $3x+1$ trees}.
@@ -988,11 +1024,20 @@ Experimental Mathematics \textbf{4} (1995), 193--209.
 American Mathematical Monthly \textbf{92} (1985), 3--23.
 \href{https://doi.org/10.1080/00029890.1985.11971528}{doi:10.1080/00029890.1985.11971528}.
 
+\bibitem{Leen} D. Leen.
+\emph{Exact rates in Collatz synchronization}.
+\href{https://doi.org/10.5281/zenodo.23268751}{Zenodo preprint 23268751}, 2026.
+
 \bibitem{Monks} K. Monks, K. G. Monks, K. M. Monks and M. Monks. \emph{Strongly sufficient sets and the distribution of arithmetic sequences in the $3x+1$ graph}. \href{https://arxiv.org/abs/1204.3904}{arXiv:1204.3904}, 2012.
 
 \bibitem{PT} A. Petojevi\'c and S. Tamura.
 \emph{Coalescence of orbits, natural density of invariant sets and primes for Collatz-type maps}.
 \href{https://arxiv.org/abs/2611.39424}{arXiv:2611.39424}, 2026.
+
+\bibitem{SD} O. J. Said Duran.
+\emph{Consecutive integers coalesce with density one under the Collatz map:
+a formally verified proof of a conjecture of Gao}.
+\href{https://doi.org/10.5281/zenodo.23003524}{Zenodo preprint 23003524}, 2026.
 
 \bibitem{Tao} T. Tao. \emph{Almost all orbits of the Collatz map attain almost bounded values}. Forum of Mathematics, Pi \textbf{10} (2022), e12. \href{https://arxiv.org/abs/1909.03562}{arXiv:1909.03562}.
 \end{thebibliography}

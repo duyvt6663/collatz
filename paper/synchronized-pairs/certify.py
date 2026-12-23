@@ -336,6 +336,23 @@ def descents():
     return largest
 
 
+def adjacent_example():
+    """Proposition 7.2, the full period and the marked interval at time 17."""
+    t, x = 17, 67
+    failures = marked = 0
+    left = label(1, t)
+    for v in range(1, (1 << t)+1):
+        right = label(v+1, t)
+        if left != right:
+            failures += 1
+            marked += int(v < x and left[0] > 2)
+        left = right
+    sizes = counts(t, x)
+    twice_lower = 3*sum(sizes.values())-square(sizes)-2*int(label(x, t)[0] > 2)
+    check((twice_lower, marked, failures) == (16, 10, 79967))
+    return twice_lower//2, marked, failures
+
+
 def certify():
     for q, count in [(P, 7315), (Q34, 27405)]:
         factor, checked, minima = price_certificate(q)
@@ -355,6 +372,7 @@ def certify():
                                          E=3, R=1, W=0, arrivals=25, Cplus=plus))
             check(case['finite_rhs'] == expected, h, q)
             print("Finite example", h, q, case["totals"], "rhs", case["finite_rhs"])
+    print("Adjacent lower bound, marked failures, full-period failures", adjacent_example())
     limit = descents()
     check(limit == 183, "maximum first descent", limit)
     print("Maximum first descent time through 2^20", limit)
