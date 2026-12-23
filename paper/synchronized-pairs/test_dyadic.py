@@ -140,6 +140,42 @@ class DyadicTests(TestCase):
         self.assertFalse(singleton(runs(44, 3)))
         self.assertEqual(sorted(inverses(4, 4, 1)), [20, 21])
 
+    def test_three_members(self):
+        # A genuine first-entry label with one even member. Its only
+        # favorable image passes since it is isolated at the first parity.
+        triple = sorted(inverses(4, 15, 7))
+        self.assertEqual(triple, [49, 50, 51])
+        self.assertEqual({first_entry(x) for x in triple}, {(2, 16, 7)})
+        self.assertEqual([x for x in triple if x % 3 == 2], [50])
+        self.assertEqual([x for x in triple if x % 2 == 0], [50])
+        self.assertTrue(singleton(runs(50, 15)))
+        # At 4096 check the halving assignment on all labels with a unique
+        # even member divisible by four, regardless of label size.
+        groups = defaultdict(list)
+        for x in range(1, 4097):
+            groups[first_entry(x)].append(x)
+        charged = set()
+        for starts in groups.values():
+            even = [x for x in starts if x % 2 == 0]
+            if len(even) != 1 or even[0] % 4:
+                continue
+            half = even[0] // 2
+            key = first_entry(half)
+            self.assertNotIn(key, charged)
+            charged.add(key)
+            self.assertEqual([x for x in groups[key] if x <= 2048], [half])
+            self.assertEqual(half % 2, 0)
+        self.assertTrue(charged)
+
+    def test_triple_coefficient(self):
+        e, r, lost = 18, 10, 17
+        k = e+r+lost
+        even = Q('2.34')*(Q('4.75')*e**2 + Q('5.5')*e)
+        d = 2*r+dy.list_cost(dy.STRICT, lost)
+        base = even+d*d - Q('4.5')*k*k - Q('5.5')*k
+        self.assertEqual(base + Q('6.27')*r*r, -Q(2, 25))
+        self.assertGreater(base + Q('6.28')*r*r, 0)
+
     def test_rounded_prefix_averages(self):
         # Visit all short words directly with rational arithmetic and round
         # by the grid spacing, independently of the continuation recurrence.

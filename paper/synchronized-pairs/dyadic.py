@@ -5,6 +5,7 @@ The bound assumes a height floor. It does not verify convergence up to it.
 """
 from bisect import bisect_left
 from fractions import Fraction as Q
+from math import isqrt
 
 
 STRICT = Q(17, 50)
@@ -16,11 +17,12 @@ ROWS = {
 }
 TAU = Q(5, 2)
 RHO = Q(103, 100)
+PATH_RATIO = Q('1.028')
 FLOOR = 2**71
 HEIGHT = 640
 PRICE = Q(10, 3) + Q(1, 10**7)
-WIDTH = 128
-BINS = 64
+WIDTH = 512
+BINS = 128
 
 
 def integer_moves(orbit):
@@ -165,30 +167,42 @@ def prefix_means(height):
     return means
 
 
-def check_one_element_labels(q):
-    """Pay for k = 1 with an odd start, using missing images or eight new pairs."""
-    if q == STRICT:
+def check_small_labels(q, rho):
+    """Use one odd start and, in the refined strict row, two odd and one even."""
+    refined = rho == PATH_RATIO
+    assert refined or rho == RHO
+    if refined and q == STRICT:
+        a, tau, f, first = Q('4.5'), Q('2.34'), Q('6.28'), 29
+        bounds = [(2, '4', '.00236'), (3, '5', '.000262'), (5, '5.5', '.000002')]
+    elif q == STRICT:
         a, tau, f, first = Q('4.737'), Q('2.48'), Q('8.33'), 20
         bounds = [(2, '4', '.001819'), (4, '5', '.0000519'), (6, '5.22', '.00000038')]
     elif q == WEAK:
         a, tau, f, first = Q('3.635'), Q('2.19'), Q(5), 23
         bounds = [(1, '3', '.00648'), (4, '4', '.0000593'), (6, '4.08', '.000001')]
+        if refined:
+            bounds = [(6, '4.11', '.00000003')]
     else:
         raise ValueError("unknown frequency test")
-    c, b = Q(1, 8), 10-a
+    debit = int(refined and q == STRICT)
+    triple = debit*Q(7, 4)
+    c, b = Q(1+debit, 8), 10-a
     outer = a + c
     h = 1 / ((1 - 2*q)**2/f + q*q)
     d = tau*outer - a
     assert a <= 5 and d >= a
+    assert 8*c >= 1 and 7*c >= triple and tau*debit >= triple
+    assert (2*a-10)*3-1 <= -triple  # adding passes can remove the triple
     margin = h - tau*outer*a/d
     assert margin*first**2 >= tau*c*b*first/d + (tau-1)**2*b*b/(4*d)
     checks = 0
     minimum = None
     for n in range(first):
-        for e in range(n+1):
+        for e in range(n+1+debit):
             k = n+e
             even = tau*(outer*e*e + b*e)
             base = even + int(k == 1 and e == 0) - a*k*k - b*k
+            base += triple*(k == 3 and e == 1) - debit*(k == 1 and e == 1)
             for r in range(n+1):
                 length = 2*r + list_cost(q, n-r)
                 slack = base + f*r*r + length**2
@@ -199,21 +213,24 @@ def check_one_element_labels(q):
     assert minimum == 0
 
     # Round z^(3/2) up on a rational grid. The paper needs only X >= 2^20.
-    from math import isqrt
     scale = 10**14
     subtotal = 0
     for i in range(7):
         v = Q(3, 2) + Q(2**i, 2**21)
-        z = max(v + Q(128 * 2**i, 2**20), (RHO if i else 1)*v)
+        z = max(v + Q(128 * 2**i, 2**20), (rho if i else 1)*v)
         root = Q(1 + isqrt(int(scale**2 * z**3)), scale)
         assert root**2 > z**3
-        price = (root + Q(1, 32768))**2 + f*v**3/64 + c*RHO**3
+        price = (root + Q(1, 32768))**2 + f*v**3/64 + c*rho**3
         subtotal += (tau/8)**i * price
-        cap = subtotal + (outer+b)*(tau/8)**(i+1)
+        cap = subtotal + (outer+b+debit)*(tau/8)**(i+1)
         for depth, mean, mass in bounds:
             if depth == i:
-                assert outer + b/Q(mean) - cap > 11*Q(mass)*sum(tau**j for j in range(i+1))
-    assert cap < Q('5.868583' if q == STRICT else '5.317767')
+                multiplier = (11+debit)*sum(tau**j for j in range(i+1))
+                assert outer + b/Q(mean) - cap > multiplier*Q(mass)
+    if refined:
+        assert cap < Q('5.744751' if q == STRICT else '5.308594')
+    else:
+        assert cap < Q('5.868583' if q == STRICT else '5.317767')
     return checks
 
 
@@ -234,9 +251,9 @@ def check_path_bound():
     assert 4*rate**3 > 2 and (4*rate**3 - 2)**2 > 3
     tail = 2*PRICE*(Q(HEIGHT + 2, 2**HEIGHT) + scale*rate**(HEIGHT+1)/(1-rate))
     edge = ((HEIGHT + 1)*PRICE + 8) / FLOOR
-    assert main < Q('.085664') and tail < Q('.000161')
-    assert main + tail + edge < Q('.086')
-    assert 1 / (1 - Q('.086')/3) < RHO
+    assert main < Q('.080691') and tail < Q('.000161')
+    assert main + tail + edge < Q('.081')
+    assert 1 / (1 - Q('.081')/3) < PATH_RATIO < RHO
     return main, tail, edge
 
 
@@ -247,10 +264,13 @@ if __name__ == "__main__":
         checked = check_integer_cost(threshold)
         print(f"{threshold}   {checked:,} integer cases   minimum slack 0")
     main, tail, edge = check_path_bound()
-    print(f"Odd reciprocal upper {float(main + tail + edge):.12f}   product < {RHO}")
+    print(f"Odd reciprocal upper {float(main + tail + edge):.12f}   product < {PATH_RATIO}")
     check_comparison()
     print("Peak bounds and chain estimates checked.")
     for threshold in ROWS:
-        checked = check_one_element_labels(threshold)
+        checked = check_small_labels(threshold, RHO)
         print(f"{threshold}   {checked:,} cases with one-element labels   minimum slack 0")
-    print("Component thresholds 5.22 and 4.08.")
+    print("Component thresholds at 1.03 are 5.22 and 4.08.")
+    checked = check_small_labels(STRICT, PATH_RATIO)
+    check_small_labels(WEAK, PATH_RATIO)
+    print(f"{checked:,} mixed cases   minimum slack 0   thresholds at 1.028 are 5.5 and 4.11.")

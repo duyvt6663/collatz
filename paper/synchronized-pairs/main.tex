@@ -4474,8 +4474,8 @@ upper bound. We give the details and finite computation here.
 Consider a finite segment of $T$ whose inputs are distinct and at least
 $F=2^{71}$. The last output is unrestricted. Over the odd inputs $v$,
 \[
- \sum_v\frac1v<0.086,\qquad
- \prod_v\left(1+\frac1{3v}\right)<1.03 .
+ \sum_v\frac1v<0.081,\qquad
+ \prod_v\left(1+\frac1{3v}\right)<1.028 .
 \]
 \end{lem}
 
@@ -4500,7 +4500,7 @@ term from the balance, these exceptions cost at most
 $((H+1)U+8)/F$. An empty segment is immediate.
 
 \paragraph{Counting prefixes.}
-For $s=iU/64$, $0\le i<64$, start $V=7-s$. For an even input update
+For $s=iU/128$, $0\le i<128$, start $V=7-s$. For an even input update
 to $V/2$ and for an odd input $v$ update to $(V+1)(3+1/v)/2$.
 Induction gives the exact identity
 \[
@@ -4510,9 +4510,9 @@ For an upper bound use $F$ in place of $v$ in the update. Discard a
 threshold if the result is below $7$. Otherwise round up to the first
 grid point at least that large, on the grid
 \[
- 7(1+j/128)2^a,\qquad 0\le j<128,\qquad 0\le a<32.
+ 7(1+j/512)2^a,\qquad 0\le j<512,\qquad 0\le a<32.
 \]
-An overflow survives every continuation. Write $f_m$ for $U/64$
+An overflow survives every continuation. Write $f_m$ for $U/128$
 times the number of thresholds surviving $m$ steps, zero for a word
 starting with an even step. It decreases weakly with $m$. By
 monotonicity of the updates, every threshold below the minimum of
@@ -4530,7 +4530,7 @@ the count at a point is the sum of the previous counts at its even
 and odd successors, using zero for a discarded threshold. Overflow
 has $2^r$ continuations of length $r$. To get $E_m$, add the
 length-$(m-1)$ counts after the first odd update over all thresholds
-and multiply by $U/(64\cdot2^m)$.
+and multiply by $U/(128\cdot2^m)$.
 
 \paragraph{Summing the reciprocal weights.}
 In one residue modulo $2^m$, scale the reciprocal sum by $2^m$.
@@ -4555,7 +4555,7 @@ $f_{m-1}-f_m\ge0$ at the lower price on each residue modulo $2^m$.
 The mean of this difference is $E_{m-1}-E_m$. Collecting terms gives
 \[
  \sum_{\substack{F\le x<2^H\\3\nmid x}}\frac{f_H(x)}x
- \le (2^{-9}+2c)E_{61}+c\sum_{m=71}^{H-3} E_m <0.085664 .
+ \le (2^{-9}+2c)E_{61}+c\sum_{m=71}^{H-3} E_m <0.080691 .
 \]
 The last inequality uses the integer continuation counts above and
 $\log 2<0.693148$. For the logarithm use
@@ -4585,7 +4585,7 @@ The total for $x\ge2^H$ is at most
 \]
 Combining the three contributions gives the first assertion. The
 product is at most the geometric sum with ratio $\sum_v 1/(3v)$,
-so it is below $(1-0.086/3)^{-1}<1.03$.
+so it is below $(1-0.081/3)^{-1}<1.028$.
 \end{proof}
 
 \begin{cor}\label{dyfinite}
@@ -4746,8 +4746,10 @@ labels missed by the image lists. We work on the same component and
 keep the original tests throughout. Write $\rho=1.03$. Any two members
 of the same complete label have ratio less than $\rho$, by applying
 Lemma~\ref{dypath} up to their common meeting date on escape or their
-first entry date on a cycle. This also bounds all members of that
-label before imposing a cutoff.
+first entry date on a cycle. In particular, a complete label is
+finite. On escape choose the testing segment long enough for all
+members of the finitely many complete labels used below to have
+synchronized within each label and to see every first run violation.
 
 \begin{thm}\label{dyunit}
 Under the assumptions of Theorem~\ref{dycomponent} the following
@@ -4928,6 +4930,93 @@ Iteration and $N_{J+1}\le C_{J+1}\le 8^{-J-1}C$ give
 At $J=6$ the two total costs subtracted from $A+b/M$ are below
 $5.868583$ and $5.317767$ respectively. Substitution at the indicated
 levels gives the table.
+\end{proof}
+
+\subsection{Labels with three members and exactly one even start}
+
+The middle case of a three-member label can be paid for at the next
+halving. In this subsection take $\rho=1.028$, using the full bound
+from Lemma~\ref{dypath}.
+
+\begin{cor}\label{dytriple}
+On the component of Theorem~\ref{dycomponent}, the following are
+strict lower bounds at the same peak.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Test $q$ & Upper bound on $M$ & Last level $J$ & Lower bound on $m_q$\\
+\midrule
+$17/50$ & $4$ & 2 & $0.00236$\\
+        & $5$ & 3 & $0.000262$\\
+        & $5.5$ & 5 & $0.000002$\\
+$3/8$   & $4.11$ & 6 & $0.00000003$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{cor}
+\begin{proof}
+Keep $B_i,H_i$ from Lemma~\ref{dyone}. At $X_i$ let $T_i$ count
+labels with three members exactly one of which is even. Let $E_i'$
+count labels with one member which is even. Put $\gamma=7/4$. We claim
+\begin{equation}\label{dythreecount}
+ B_i+\gamma T_i\le H_i+\tfrac14(C(\rho X_i)-C_i)
+              +\gamma\sum_\lambda g_{i,\lambda}+\gamma E_{i+1}' .
+\end{equation}
+For $B_i$ apply the proof of Lemma~\ref{dyone}. A label in $T_i$
+which is missing as a target contributes nine to $H_i$. If it has
+at least four members in the complete label, they contribute at
+least $16-9=7$ additional pairs by $\rho X_i$.
+
+It remains to consider a target with exactly three members in the
+complete label. There is a favorable image through $Y_i$. If it is
+a gap singleton, it passes since every tested cell fixes the first
+parity and therefore contains at most two members. Otherwise the
+complete label has a multiple of four, by the run moves in
+Lemma~\ref{dycharge}. This must be the unique even start. Halving it
+gives an even start alone in its label through $X_{i+1}$, since
+another member could be doubled to give a second even start through
+$X_i$. The assignment is injective by the fixed-parity equivalence.
+The labels in $B_i$ and $T_i$ are disjoint, proving \eqref{dythreecount}.
+
+For the strict test take
+\[
+ a=4.5,\quad c=1/4,\quad A=4.75,\quad b=5.5,\quad
+ \tau=2.34,\quad f=6.28 .
+\]
+In \eqref{dyunitcost} replace the indicator on the right by
+\[
+ \1_{\{k=1,\ e=0\}}+\gamma\1_{\{k=3,\ e=1\}}
+                         -\1_{\{k=1,\ e=1\}} .
+\]
+The same quadratic bound applies for $n'\ge29$. For smaller $n'$
+check $0\le e\le n'+1$ and $0\le r\le n'$, $l=n'-r$, for $g=0$.
+The $8{,}990$ cases have minimum slack zero. The quadratic increases
+past this range of $e$ and the indicator sum there is zero, at least
+its value at $e=n'+1$. For $g>0$ the extra slack needed before the
+indicators is at most $-(k_0+1)g$ with $k_0=e+r+l$. This covers the
+loss of $1$ at $k_0=1$ or $\gamma$ at $k_0=3$. The coefficient $f$
+matters even at larger sizes. Reducing it to $6.27$ would fail by
+$2/25$ at $(e,r,l,g)=(18,10,17,0)$.
+
+With $d_i^*$ as above for the new coefficients, define
+$U_i=AC_i+bN_i+E_i'$. Summing with \eqref{dythreecount} gives
+\[
+ U_i\le \tau U_{i+1}+8^{-i}C d_i^*+12 C m_{17/50} .
+\]
+Indeed the negative indicator supplies $E_i'$ on the left and
+$\gamma\le\tau$ pays for the next level on the right. The coefficient
+of the passing mass is at most $10+\gamma<12$.
+Now $U_0/C\ge A+b/M$ and
+$U_{J+1}/C\le(A+b+1)8^{-J-1}$. Iterating gives
+\[
+ 12m_{17/50}\sum_{i=0}^J\tau^i
+ \ge A+b/M-\sum_{i=0}^J(\tau/8)^i d_i^*-
+       (A+b+1)(\tau/8)^{J+1}.
+\]
+Use the levels in the table. For the weak test use the estimate of
+Theorem~\ref{dyunit} with just the change in $\rho$. At $J=6$ the
+total costs in the two comparisons are below $5.744751$ and
+$5.308594$ respectively.
 \end{proof}
 
 The program \texttt{dyadic.py} checks the finite integer cases,
