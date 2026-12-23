@@ -1,10 +1,57 @@
 # Synchronized pairs in the Collatz map
 
-[Paper](main.pdf) · [TeX source](main.tex) · [Example program](pairs.py) · [Verification](verify.py) · [Inverse group example](mergers.py) · [Visit tests](visits.py) · [Uniform loss](transfer.py)
+[Full submission manuscript](main.pdf) · [TeX](main.tex) · [Review checklist](REVIEW.md) · [Joint comparison](framework.py) · [Computational guide](ancillary.md)
 
 Duy Khanh Le (corresponding author, [duyvt6663@gmail.com](mailto:duyvt6663@gmail.com)), Khanh Linh Nguyen and Tu Phan Manh Nguyen.
 
-Working draft 0.6, 23 December 2026. The manuscript contains its own definitions, proofs and examples. The research history below is for contributors. The mathematical arguments await independent review.
+**Version 1.0, review candidate 2, 23 December 2026.** The proposed submission is the full 76-page framework. The mathematical arguments await independent review and author approval. No submission has been made. The sufficient conditions for convergence are proved as implications. The upper bounds needed to apply them at arbitrarily late times remain open.
+
+## Read and check the preprint
+
+Start with [the introduction and four constraints](main.pdf#page=3). The central question is how many synchronized pairs one population can supply while each start remains subject to all earlier restrictions. For a quick test of the method read [the two worked examples](main.pdf#page=70) and then [Theorem 23.1](main.pdf#page=69).
+
+| Question | Results in the full manuscript |
+|---|---|
+| How much dispersion is required by synchronization? | [Sections 2–4](main.pdf#page=5) define the quadratic count, compare the displacement entropy with accumulated correction, and bound the first meetings. |
+| Which partners and repeated visits can the same integers supply? | [Sections 5–11](main.pdf#page=13) bound partners from both sides and [Sections 12–16](main.pdf#page=28) impose one allocation across visits. Theorem 16.5 states when a finite improvement gives a uniform one. |
+| What can a signed comparison or a cutoff prove? | [Sections 17–20](main.pdf#page=44) treat fixed deletions, signed comparisons, residue counts and the twelve-word test. |
+| How much weight must persist across finer parity classes? | [Sections 21–22](main.pdf#page=59) distinguish four singleton words from twelve words, allow arrivals in the trivial cycle and give examples at arbitrarily late times. |
+| Can the same starts pass and retain enough partners? | [Section 23](main.pdf#page=68) combines the earlier tests. Theorem 23.3 charges the lists that require a large correction. Problem 23.5 states the open upper bound. |
+
+The [14-page short paper](preprint.pdf) and [its source](preprint.tex) preserve the narrower treatment of residue persistence from candidate 1. This is an alternative reading aid. The full paper includes its arguments and is the only manuscript in the submission archive. Unless specified otherwise the numbers in this guide refer to the full manuscript.
+
+## Test the joint inequality
+
+For a selection of images, $m$ measures the original pairs whose second start supplies a selected image. The fraction $p$ counts all original pairs in labels where at least one image was selected. Theorem 23.1 gives
+
+$$
+m\le d+\sqrt{pJ}.
+$$
+
+Here $d$ allows for weight lost on the selected images, and $J$ bounds their surviving pair weight divided by $C$. The weight of a start depends on the original groups at all earlier times. Taking a subset for a later test never changes those denominators.
+
+- At $t=17$, $X=67$, restricting the possible partners lowers the upper bound on the selected pair weight from $7748/1089$ to $6692/1089$. The latter equals the observed value.
+- At $t=72$, $X=199$, the early group containing 293 has zero quota. That fact raises the lower bound on the same selection from $25/121$ to the exact $256/121$.
+- At $t=28$, $V=501$, two labels merge in the last step. Theorem 23.3 gives $650\le656$. Omitting the correction term would require $699\le656$.
+
+Run these commands locally with Python 3.9 or newer.
+
+```sh
+python3 -B framework.py
+python3 -B framework.py --sample 17 67
+python3 -B framework.py --sample 72 199 --test 3/8
+python3 -B framework.py --sample 38 4882 --test twelve
+python3 -I -B certify.py --sample 17 67 --height 3
+python3 -B -m unittest -q test_framework
+make check
+make bundle
+```
+
+The sample output uses **integer or rational numerators**. The [computational guide](ancillary.md) explains the fields. In `certify.py`, divide `m`, `s`, `support` and `inner` in `totals` by `C`. The per-label counts are $E,F,L,W,G$. The entry `W` in `totals` is the sum of squares of the upper bounds $U$. The sample command makes no claim of maximality.
+
+`make bundle` builds `main.pdf` and `.build/synchronized-pairs-source.zip`. The ZIP has one TeX document at its root, plus the source of the checks in `anc/`. Use `make short-bundle` only to reproduce the smaller reading copy. Both builds require pdfLaTeX.
+
+[Example program](pairs.py) · [Verification](verify.py) · [Inverse groups](mergers.py) · [Visit tests](visits.py) · [Uniform loss](transfer.py) · [Signed comparisons](trits.py) · [Cutoff counts](gaps.py) · [Two heights](certify.py)
 
 ## What has been proved in the draft?
 
@@ -13,6 +60,99 @@ Corollary 2.2 gives a sufficient condition for convergence. At a deadline $t$, c
 Section 2 assigns weights to starts in a slightly larger interval. A group has positive quota only if more than 34% of its members belong to the specified residue class within the cutoff. A start that loses all its weight cannot regain it. Let $R$ be the total final weight of the synchronized ordered pairs.
 
 If $R\le 0.0009C$ at arbitrarily large deadlines, every positive start reaches $1$. A counterexample would force $R>0.0009C$ at every sufficiently large deadline. **Problem 10.4 asks whether the upper bound holds often enough.** That remains open. The same argument covers nontrivial cycles and escape.
+
+## A test using twelve parity words
+
+[Section 20](main.pdf#page=54) gives a new sufficient condition at the same cubic maximum. Take the second list for each marked label at time $t$ by removing one step and one odd count. Keep its original cutoff $Y=\lfloor(3X+1)/2\rfloor$. Write $e_0$ for the initial even run and $e_1$ for the one after the first odd step.
+
+**Select the words ending at the second odd step with $\lfloor e_0/2\rfloor+\lfloor e_1/2\rfloor<2$.** There are twelve words of length at most six. Score each selected integer by its indicator of residue two modulo three minus 0.34. Multiply each list's signed sum by the original multiplicity of its label. Divide the total by $C$ to obtain (20.2).
+
+An upper bound of **0.00288** at arbitrarily late deadlines would imply convergence. The lower bound under survival follows by charging every omitted class of related words to its least integer, a multiple of 16. Proposition 20.2 reduces that charge further using the binary digits of the cutoff. The full terminal labels, the maximizing property and the late deadlines are essential. The finite words alone do not decide the upper bound.
+
+Theorem 20.3 gives two more targets. Count the selected integers in residue two whose share in **every** later parity cell stays above 0.34, beginning at the second odd step. Use the original list in every denominator. After odd step $i\ge2$, require fewer than $2\cdot3^{i-1}$ consecutive even steps through the list's deadline. Write $G_\lambda$ for the count passing both requirements. Either $\sum u_\lambda G_\lambda\le0.000777C$ or $\sum G_\lambda^2\le0.000000603729C$ at arbitrarily late deadlines would also suffice. These are open problems.
+
+### Test two upper bounds together
+
+[Theorem 20.6 and Corollary 20.7](main.pdf#page=58) quantify the trade-off between the surviving mass and the number of original pairs in labels that support it. Use the same cubic maximum and the twelve words for both quantities.
+
+- **Mass** $m=\sum_\lambda u_\lambda G_\lambda/C$ counts ordered pairs whose second parent passes both tests, divided by $C$.
+- **Support** $p=\sum_{G_\lambda>0}u_\lambda^2/C$ counts every original pair in a label with at least one passing parent, divided by $C$. A label containing 100 starts contributes 10,000 to this numerator even if only one passes.
+
+A permanent miss would force the following strict lower bounds at all sufficiently late deadlines. If the surviving mass is close to its minimum, the passing starts must occur across most of the original squared weight.
+
+| Upper bound on mass | Required support exceeds |
+|---:|---:|
+| 0.00077724 | 98.713% |
+| 0.000778 | 20.764% |
+| 0.0008 | 0.919% |
+| 1 | 0.115975% |
+
+```sh
+python3 -B gaps.py --coverage .000778 .20
+python3 -B gaps.py --coverage .000778 .21 --json
+python3 -B gaps.py --sample 72 199 1 2 .34 --json
+```
+
+The arguments to `--coverage` are upper bounds on $m$ and $p$ as fractions. The first pair would exclude a counterexample if proved together at arbitrarily late deadlines. For the second pair the two bounds allow enough weight in the relaxed model. The constant-share example on page 57 proves sharpness for arbitrary weights. Whether actual trajectories can realize those shares is open.
+
+For a **finite cutoff with arrivals**, (20.8) uses only counts at earlier dates to give a lower bound for each label. In the third command all marked starts enter the trivial cycle within seven more steps. Earlier counts force at least 11 ordered pairs, 5 pairs with both parents passing and support of at least 25/28. The observed counts are 21, 16 and 28/28. In the JSON output `forced_support` and `actual_support` are numerators. Divide by `square` to obtain fractions. No maximizing property is needed for this finite check.
+
+### Check a height cutoff
+
+A gap class fixes the label and all the even runs $e_i$ with $i>r$, keeping the runs $e_0,\ldots,e_r$ modulo the periods in (19.1). Theorem 19.2 shows that **once at least 52 members of one class remain at or below a cutoff, at most 19/54 lie in any one residue**. This is slightly below the cubic fraction $0.35188096\ldots$. The result applies separately to each class. A large label can contain many small classes. Removing arbitrary integers or restricting to a later parity cell can destroy the bound.
+
+```sh
+python3 -B gaps.py --example
+python3 -B gaps.py --member 107374182400 35 2 110714712320
+python3 -B gaps.py --member 107374182400 35 2 110714712404
+python3 -B gaps.py --bound 3/2 1 2 .34
+python3 -B gaps.py --bound 23/16 2 7 .35217
+python3 -B gaps.py --sample 9 200 1 2 .34 --json
+python3 -B gaps.py --certificate
+```
+
+- `--member START TIME R UPPER` finds the class of a single known member. It computes counts by whole blocks, without enumerating the full inverse list. The two cutoffs above give 18 favorable members out of 51 and 19 out of 54. With `--low L` the interval count is a difference of prefixes. Check `prefix_cap_applies` before using the fraction bound.
+- `--bound S R K C` uses exponent $2s$ in the maximum, rank $r$, gap budget $K$ and threshold $c$. The last argument is the fraction, distinct from the pair count $C$. It assumes $X\ge2^{20}$, sufficient word length and the survival hypotheses of §20. A change of exponent can change the maximizing population. The report gives the number of words, the signed lower bound, the cost of long later runs, and the surviving ordered and squared masses as fractions of the original square.
+- `--sample TIME X R K C` enumerates a small fixed cutoff and reports **unnormalized** counts. At time 9 and cutoff 200 the original square is 449. The prefix test retains 149 ordered pairs. Removing the six partners of 227 leaves 143. The squared count of the surviving choices is 87. This sample has arrivals and makes no maximizing claim.
+- `--certificate` checks 131,124 abstract prefixes and the six conditional numerical estimates. Use `--json` for the rational bounds. The command keeps `needs_transfer` because the opposing upper bound at arbitrarily late deadlines remains open.
+
+## What can frequent high trit fractions prove?
+
+Start with [trits.py](trits.py) or the constraint engine's `trits` command. A trit is a base-three digit. Inverting an odd step keeps the current integers congruent to 2 modulo 3. The counts $n_0,\ldots,n_a$ give the sizes before testing and after each successive odd test. Each step contributes $(3n_j-n_{j-1})/2$ to the unweighted signed sum.
+
+**Keep the same deletion throughout a word.** In the group $(7,3,1)$ every fixed deletion of at most one rival leaves a step with fraction above 0.3522. Changing the deletion between tests can eliminate both steps. Theorem 17.1 turns a lower bound after deletions into an absolute surplus before deletion. Proposition 17.2 gives the exact minimum over fixed sets of singletons. If whole groups may be deleted, this minimum tests only the singleton choices.
+
+**Check whether the requested weights cancel.** With prices $1,3,9,\ldots$, equation (17.6) gives $(3^a n_a-n_0)/2$. No intermediate count remains. With any other nonnegative prices Theorem 17.3 gives the sharp range from endpoint counts. Requiring every step except one to stay high after every deletion leaves both endpoints of this range attainable in the abstract model. For the actual group of 53 starts, the integer span lowers the unit-price upper bound from $271/2$ to $169/2$. The actual signed sum is $-1/2$.
+
+```sh
+python3 -B trits.py --example
+python3 -B trits.py --counts 7 3 1 --remove 1 --q .3522
+python3 -B trits.py --group 17 11 5 4425 6 --prices 1 1 1 1 --json
+python3 -B trits.py --shift 62 31 3
+python3 -B trits.py --certificate
+```
+
+Use `--group T Z B X H` for the complete group with endpoint $Z$ and odd count $B$ at time $T$. Its distinguished point is the image of $X$ after $H$ steps. The command checks the inversions directly, records one minimizing deletion, and uses the exact span of the enumerated group. The default prices are geometric. With `--counts` the supplied profile has no verified arithmetic origin.
+
+Use `--shift T X H` for a small deadline, cutoff and depth. It enumerates every occurrence of each shift, reconstructs it by following the later parities, and checks (18.3) and (18.6). It assumes no maximizing property of $X$. Both this and `--group` can take exponential time. In the depth-three example the inner sum contributes $11/26$ and the outer sum $1/2$, even though the excess from the child radii in (18.3) vanishes. For depth 500, `--certificate` counts word types, rounds leaf contributions upwards and checks first descents through $2^{20}$.
+
+## Test a signed comparison
+
+Corollary 18.2 proves convergence if the signed average (18.2) is at most **0.15749** at arbitrarily late cubic maxima. The average includes negative contributions, and the mass in it can exceed one. Problem 18.6 remains open.
+
+1. Identify the target masses on the integers **at the instant their residues are tested**. For a statement about an individual shift or label, keep that restriction on both sides. With a second population use repeated `--match STATE TARGET PROXY` to check the signed cost of changing masses and the best common scale from (18.8).
+2. For several bounds give `--target STATE MASS` and `--support NAME STATE MASS` entries. Each `--bound NAME DEMAND PRICE` supplies a lower bound on mass outside residue two and a nonnegative multiplier in (18.9). The program checks each demand against the given integers. It sums the loads at a state before subtracting the excess. Supply one optional `--witness STATE FRACTION` per state to bound what any choice of prices could achieve.
+3. Record both bounds on the required outside mass. A witness below the target proves the chosen inequalities insufficient even when the actual indicators would pass. A fractional witness only tests those inequalities. It need not give the true residue pattern. The report keeps `needs_transfer` because it does not prove the target masses, hypotheses or late deadlines.
+
+```sh
+python3 -B trits.py --match 2 1 2 --match 3 2 1
+python3 -B trits.py --target 2 1/10 --target 3 9/20 --target 6 9/20 \
+  --support all 2 1 --support all 3 1 --support all 6 1 --bound all 2 1/10 \
+  --support part 3 1 --support part 6 1 --bound part 1 7/20 \
+  --witness 2 1 --witness 3 1/2 --witness 6 1/2 --json
+```
+
+The second command uses §18.4 with the smaller demand equal to 1. The exact lower bound on outside mass is $11/20$, below the required $84251/150000$. The signed upper bound is $7/40$. Run `--example` to check the first demand that suffices, $54251/52500$. These masses are illustrative.
 
 ## Which starts can supply several visits?
 
@@ -131,7 +271,14 @@ Theorem 4.5 uses a cumulative distance restriction. One initial gap can supply a
 | When do two bit lengths interact? | §16 | The finite budgets are examples. Prove the budgets separately on the intended support. |
 | Can a finite loss persist? | Theorem 16.5 and Corollary 16.6 | Prove coverage in squared weight and include the discarded norm. |
 | Can a nearly unchanged allocation pass? | Proposition 16.7 | The deficit must include any gap between the old bounds and that allocation. |
-| How are the examples obtained? | §17 | Finite computations cannot settle Problem 10.4. |
+| Can the same deletion suppress many high fractions? | §17.2 | Changing the deleted set between steps changes the problem. |
+| Can frequency improve a signed sum? | §§17.3–17.4 | Report the endpoint counts and prices. For an improvement identify which actual integers are available. |
+| How do trits enter the signed comparison? | §§18.1–18.2 | The inner contribution depends only on endpoints. Changes in cutoff still matter. |
+| How much can several signed bounds force? | §§18.3–18.4 | Compare (18.9) with a feasible fractional vector using the same states. |
+| How much bias can survive a height cutoff? | Theorem 19.2 | Count one gap class at a time, with all members through the cutoff. |
+| Can one charge a whole class to one member? | Theorem 20.1 and Proposition 20.2 | The smallest member is a multiple of a prescribed power of four. A partial class can still have a singleton. |
+| Can the same starts pass every later prefix test? | Theorem 20.3 and Corollary 20.4 | Keep the original denominators and pay for the later even runs. |
+| How are the examples obtained? | §21 | Finite computations cannot settle the late-deadline upper bounds. |
 
 ### Incoming weights at a fixed larger start
 
@@ -155,6 +302,8 @@ python3 -B mergers.py
 python3 -B visits.py --check
 python3 -B -m unittest -q test_saving
 python3 -B -m unittest -q test_transfer
+python3 -B -m unittest -q test_trits
+python3 -B -m unittest -q test_gaps
 python3 -B visits.py --compare --test 1 22 --test 2 24
 python3 -B visits.py --test 2 24
 python3 -B visits.py --group 13 5318 6 --test 1 1 --test 2 1
@@ -184,7 +333,7 @@ python3 -B pairs.py --deadline 32 --through 2017 --anchor 1814
 
 The JSON field `residues` reports $H$, $R^*$ and the earlier upper bound in §11, all at $216/625$. JSON rationals are strings. The program keeps all partitions and paths in memory for the selected window. Use small windows.
 
-`make check` runs the finite tests, including 1,620 small optimization problems, 27 systems with overlapping tests and two enumerations of the comparison example. The visit tests check 512 prices and 25 pairs of budgets by exhaustive enumeration on a small tree with reduced capacities. `make pdf` builds [main.tex](main.tex) twice with pdfLaTeX and checks the log. `make` runs both. The paper uses the standard article class, AMS mathematics packages, geometry, booktabs, microtype and hyperref. The repository's Lean check covers the Lean library. It does not verify these proofs.
+`make check` runs the finite tests, including 1,620 small optimization problems, 27 systems with overlapping tests and two enumerations of the comparison example. The visit tests check 512 prices and 25 pairs of budgets by exhaustive enumeration on a small tree with reduced capacities. `make pdf` builds [main.tex](main.tex) with pdfLaTeX, runs an extra pass if requested and checks the log. `make` runs both. The paper uses the standard article class, AMS mathematics packages, geometry, booktabs, microtype and hyperref. The repository's Lean check covers the Lean library. It does not verify these proofs.
 
 ## Research history and open work
 
@@ -203,8 +352,23 @@ The following project documents give the origins of the arguments and the proble
 | Residues fixed by the start | [W4263](https://research-crafter.com/p/collatz/docs/W4263), [W4264](https://research-crafter.com/p/collatz/docs/W4264), [W4265](https://research-crafter.com/p/collatz/docs/W4265) | Apply (14.3) and (14.5) on the original branches and the specified intervals. Distinct final choices do not imply disjoint earlier groups. The team results have additional hypotheses, including large mean and pure escape. |
 | Removal at small cost | [W4282](https://research-crafter.com/p/collatz/docs/W4282), [W4286](https://research-crafter.com/p/collatz/docs/W4286) | Test an optimizer before pursuing a uniform saving. Keep both the norm lost to deletion and the slack in the original bound. |
 | Changing the weights or cutoff | [W4192](https://research-crafter.com/p/collatz/docs/W4192) | Compare both measures on common labels, including omitted pairs and arrivals. |
+| High fractions after exclusions | [W4392](https://research-crafter.com/p/collatz/docs/W4392), [W4393](https://research-crafter.com/p/collatz/docs/W4393), [W4394](https://research-crafter.com/p/collatz/docs/W4394) | Keep the stated alignment, range of lengths, peak and exceptional weight. Section 17 assumes a frequency bound when it uses one. It does not prove the project drafts' frequency estimates. |
+| Signed comparison and changing cutoffs | [W4374](https://research-crafter.com/p/collatz/docs/W4374), [W4361](https://research-crafter.com/p/collatz/docs/W4361) | Section 18 retains the depth of each leaf in W4374 at the cubic maximum. Test the actual overlap and the changing terms of (18.6). A single inverse group cannot certify the required average. |
+| Moving odd steps within a label | [W4440](https://research-crafter.com/p/collatz/docs/W4440), [W4441](https://research-crafter.com/p/collatz/docs/W4441), [W4443](https://research-crafter.com/p/collatz/docs/W4443) | Section 19 uses the complete-class phase calculation of W4441. The order lemma gives the exact cut through a class. Record the smallest member and compare the charge with (20.4) before estimating a boundary loss. |
+| Forward shares on the same starts | [W4413](https://research-crafter.com/p/collatz/docs/W4413), [W4447](https://research-crafter.com/p/collatz/docs/W4447), [W4448](https://research-crafter.com/p/collatz/docs/W4448) | Section 20 works at one maximizing cutoff. The project documents also study integrated weights and stronger fractions under other hypotheses. Give an explicit change of measure before combining the results. |
+| Concentration and arrivals | [N6889](https://research-crafter.com/p/collatz/map?step=N6889), [N7051](https://research-crafter.com/p/collatz/map?step=N7051), [N7356](https://research-crafter.com/p/collatz/map?step=N7356), [N7525](https://research-crafter.com/p/collatz/map?step=N7525) | Theorem 20.6 uses earlier counts directly, allowing bounded populations and arrivals in (20.8). Its support is measured in the squared weights of the original labels. A result on a separated tuple, a shifted pair population or an allocation after deletion needs its own comparison. |
+
+The joint estimates in Section 23 use [the exact two-height lists](https://research-crafter.com/p/collatz/map?step=N7570) and the original merger quotas. Theorem 23.3 adapts the path argument of Solver 11 in [N7581](https://research-crafter.com/p/collatz/map?step=N7581), [N7578](https://research-crafter.com/p/collatz/map?step=N7578) and [N7587](https://research-crafter.com/p/collatz/map?step=N7587) to a fixed common time. It allows labels to merge and records both arrivals and the exceptional correction explicitly. The first-entry estimates on separate components are not assumed. For the broader twelve-word statistics see [N7562](https://research-crafter.com/p/collatz/map?step=N7562) through [N7564](https://research-crafter.com/p/collatz/map?step=N7564). Their population includes the second term of (21.6).
 
 ## Contribute a result
+
+For Theorems 23.1 and 23.3 report the parent and image labels separately. Give $t,X,Y,Z$, the selection, the original denominators, the diagonal and both orientations of distinct pairs. Specify the contribution from every source removed in the comparison. Check the earlier quotas before discarding any supplier. If a width assumption is used, report the cost of each omitted list as a **square** and give the stopping time. For a reproducible example, extend [test_framework.py](test_framework.py).
+
+For the parity tests state whether equality passes, which words are eligible and whether maximality and survival were verified. Keep the four and twelve words distinct. Include an example in [test_preprint.py](test_preprint.py) or [test_gaps.py](test_gaps.py). Add new proofs to [main.tex](main.tex) with all assumptions stated. The short paper is a separate, stable reading copy. Rebuild with `make bundle`.
+
+For a gap class give one member, age, rank, cutoff and the counts in all three residues. Include a [replay](#check-a-height-cutoff). For a proposed bound on the twelve words, report the full signed score, the score on the selected words, and the two counts before and after the later run test. Specify which maximum was used and which survival hypotheses were verified.
+
+For inverse trits, include the [fixed deletion check](#what-can-frequent-high-trit-fractions-prove) and the signed prices. For a [signed comparison](#test-a-signed-comparison), give the actual shifts, states, cutoffs and normalization, plus the excess charged in (18.9). Include the best fractional obstruction you found or identify the missing inputs. Add replayable examples to [test_trits.py](test_trits.py).
 
 For a proposed finite saving, include the [three checks](#review-a-proposed-saving) and the source of each input. A failed comparison is useful when it identifies which assumption would need to improve.
 

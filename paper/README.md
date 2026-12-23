@@ -4,7 +4,7 @@ These drafts collect arguments that can be checked outside the [live research ma
 
 | Paper | Question | Start here |
 |---|---|---|
-| [Synchronized pairs in the Collatz map](synchronized-pairs/main.pdf) | How much residue bias can the same integers sustain across heights and first meetings? | [Guide, open problems and checks](synchronized-pairs/README.md) · [TeX](synchronized-pairs/main.tex) |
+| [Synchronized pairs in the Collatz map](synchronized-pairs/main.pdf) | How do heights, mergers and residue constraints limit the same population of pairs? | [Full manuscript and checks](synchronized-pairs/README.md) · [TeX](synchronized-pairs/main.tex) · [Review](synchronized-pairs/REVIEW.md) · [Short reading copy](synchronized-pairs/preprint.pdf) |
 | [Cycle-length bounds](cycle-bounds/main.pdf) | How long would a nontrivial cycle have to be? | [Plain-language summary](cycle-bounds/SUMMARY.md) · [TeX](cycle-bounds/main.tex) |
 
 ## Contributing
