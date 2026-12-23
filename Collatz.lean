@@ -6,3 +6,8 @@ import Collatz.CyclesSieve
 import Collatz.CyclesWhole
 import Collatz.OpenPath
 import Collatz.E04Equivalence
+import Collatz.ResidueSieve
+import Collatz.MCycles
+import Collatz.UniversalPredecessors
+import Collatz.LogTimePredecessors
+import Collatz.PolylogDescent
