@@ -8693,6 +8693,370 @@ are in \texttt{outlets.py} and \texttt{test\_contacts.py}.
 The trajectory drops below $x$ at step 313 and reaches one at
 step 512. The example gives no permanent component.
 
+\subsection{How many classes can score in an interval?}\label{contactwidth}
+
+A positive score in any of the five comparisons in
+Theorem~\ref{contactintervalgain} requires at least one eligible odd
+parent. Choose one from each scoring class. These parents are
+distinct, since the classes partition the source fragments. We
+bound their number in an arbitrary interval before the observed
+pieces have stabilized.
+
+\begin{prop}\label{widthbound}
+Let $1\le n\le H$. Use $q_i=2^i/3^{J_i}$, $w_j$ and $c_i$
+as in Theorem~\ref{crosslabels}, with $c_i=i+1$ for first
+entry. Put
+\[
+ R=\lceil L(w_nc_n)^{1/3}\rceil .
+\]
+Let $P_n$ count binary words starting with a one whose prefix
+counts $J_i$ satisfy
+\begin{equation}\label{widthrule}
+ 8^i n^3 < 27^{J_i}(n+1)^3 L^3 w_{J_i}c_i \qquad(1\le i\le n).
+\end{equation}
+In any interval of $2^n$ consecutive integers there are at most
+$\lceil n^2R/2\rceil+P_n$ chosen parents. If $X\le2^n$ the same
+bound holds for $F_H(D,A,r,u,v)$.
+\end{prop}
+\begin{proof}
+For a chosen parent $x$, let $j$ be the first date on its path
+with $T^jx=T^ix$. The inputs before $j$ are distinct, so the
+observed multiplier test applies at $j$ when $j>0$. At $j=0$
+use $q_0=1$. Thus at every date $i\le n$,
+$T^ix\ge x/q_j>x/R$. If $x>n^2R$, the product on the repeated
+part gives
+\[
+ \frac{q_i}{q_j}
+ =\prod_{\substack{j\le k<i\\ T^kx\ \mathrm{odd}}}
+     \left(1+\frac1{3T^kx}\right)
+ \le \exp\left(\frac{nR}{3x}\right)<1+1/n .
+\]
+Use $e^t\le 1/(1-t)$ for $0\le t<1$. Monotonicity of the
+weights gives \eqref{widthrule}. This argument allows the
+multiplier to increase over a lap even when the value repeats.
+
+There are at most $\lceil n^2R/2\rceil$ smaller odd inputs.
+For the others use the bijection between parity words of length
+$n$ and residues modulo $2^n$. Indeed shifting the start by $2^j$
+keeps the first $j$ parities and shifts the next state by the odd
+integer $3^{J_j}$. This proves both assertions.
+\end{proof}
+
+For the word count start with one at $(1,1)$. At $(i,j)$ add
+the counts at $(i-1,j)$ and $(i-1,j-1)$ when \eqref{widthrule}
+holds with $J_i=j$, and use zero otherwise. Sum the last row.
+The table gives strict upper bounds for the proposition's total
+divided by $2^n$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Escape} & \multicolumn{2}{c}{First entry}\\
+$n$ & $L=8$ & $L=16$ & $L=8$ & $L=16$\\
+\midrule
+72  & .033422 & .047993 & .060825 & .083835\\
+128 & .003338 & .005023 & .007683 & .010325\\
+256 & .000022525 & .000033451 & .000059704 & .000090650\\
+512 & $1.476\cdot10^{-9}$ & $2.427\cdot10^{-9}$
+    & $4.992\cdot10^{-9}$ & $7.780\cdot10^{-9}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The denominator matters. The lower bounds in
+Theorem~\ref{contactintervalgain} are in units of $C$, which
+may be much smaller than $2^n$.
+
+\paragraph{A conditional transfer to longer observations.}
+Suppose that for fixed $K\ge1$ and $0<\delta<1$ each interval
+of $2^b$ positive integers contains $O(2^{\delta b})$ starts
+satisfying $q_i<1$ for $1\le i\le\lceil Kb\rceil$. Fix
+$\delta<\theta<1$. At horizon $H\ge n=\lceil Kb\rceil$
+the chosen parents in any such interval then number
+$O(2^{\theta b})$.
+
+Indeed $R$ grows at most polynomially in $b$. Omit
+$x\le n^2R$ and choose $a$ least with
+$(3/2)^a>(1+1/n)R$. For each remaining $x$ take the unique
+$0\le t<3^a$ with $3^a\mid x+1+2^nt$. Then
+\[
+ z=2^a(x+1+2^nt)/3^a-1
+\]
+is a positive integer with $a$ initial odd steps leading to
+$x+2^nt$. Its next $n$ parities are those of $x$. The proof of
+Proposition~\ref{widthbound} gives $q_i(x)<(1+1/n)R$ for the
+whole length $n$, so $q_i(z)<1$ at all positive dates through
+$a+n$. At fixed $t$ this is an injection shrinking the diameter.
+Apply the hypothesis at each of the polynomially many $t$ and
+absorb this factor using $\theta>\delta$.
+
+Under this additional hypothesis and the component assumptions
+of Theorem~\ref{contactintervalgain} with $M\le2.05$, take
+$b=\lceil\log_2 X\rceil$. The positive supply gives
+$C=O(X^\theta)$. More generally any cover of the chosen parents
+of a maximizing choice by intervals of lengths $D_j$ in
+$[1,X]$ must satisfy $\sum_j D_j^\theta\gg C$, by applying
+the interval estimate at the respective rounded widths. This
+leaves open whether enough parents can survive in a spread-out
+population.
+
+\subsection{An explicit bound on the maximizing cutoff}\label{contactpeakscale}
+
+We now use the actual component and its cubic maximum. We need
+no hypothesis on counts in translated intervals. The first
+step is to reduce the number of possible earlier labels when
+a path has already entered a cycle.
+
+\begin{lem}\label{entrymultiplicity}
+At a fixed $t$, odd count $j$ and destination $z$, at most
+$1+\fl{(t+j)/2}$ source labels are possible. One suffices when
+$z$ is off the cycle or on escape.
+\end{lem}
+\begin{proof}
+Off a cycle we may continue the paths together. On a cycle each
+entry time $h\le t$ determines the periodic suffix by going back
+from $z$. This fixes the entry vertex and the odd count at entry.
+Take $t>0$. Among $h=0,1$ there is at most one label altogether,
+since the state at time one and the first parity are prescribed
+by the suffix and $j$, and the parent of a given parity is unique.
+
+For a nonempty list let $u$ be the larger of one and the earliest
+entry time represented. At most one label has entered by $u$.
+In the $t-u$ remaining cyclic edges let $o$ be odd and $e$ even.
+We have $o\le j$ by the earliest representative. Each new entry
+needs a second parent. At an even edge this requires the landing
+to be two modulo three. Consecutive halvings cannot both land
+there, and the first halving after an odd edge lands at residue
+one. Thus among the runs of even edges only the initial run can
+round up when counting half its length. The number of later
+entries is at most $o+\lceil e/2\rceil\le\fl{(t+j)/2}$.
+\end{proof}
+
+\begin{thm}\label{peakcertificate}
+Let $m$ be the least member of a component and use its labels
+and cubic maximum as in Theorem~\ref{dycomponent}. Then
+\[
+ M\le 2.05,\quad m\le2^{72}\qquad\Longrightarrow\qquad X<2^{105}.
+\]
+The implication does not require the lower bound on $m$.
+\end{thm}
+\begin{proof}
+Suppose $X\ge2^{105}$. For all starting integers of the component
+through $X$, require $J_i\ge k_i$ at each date through $n$,
+where $k_0=0$ and the increases are zero or one. Let
+\[
+ A_*=\frac13\sum_{h<n}2^h3^{-k_h},\qquad
+ \rho\ge 1+A_*/X .
+\]
+At a first failure $i$ the threshold has increased and
+$J_i=k_{i-1}=j$. Let $t$ denote the date of the previous
+increase, or zero if none. All steps after date $t$ through
+date $i$ have been even. Thus $y=T^ix$ determines
+$T^t x=2^{i-t}y$ and $J_t=j$. By \eqref{corr},
+$q_i y-x\le A_*$, so $y\le\rho X3^j/2^i$.
+
+The diagonal and maximality bound the number of such $y$.
+Apply Lemma~\ref{entrymultiplicity} at $t$. Summing over
+the possible first failures touches at most $\eta C$ source
+labels, where
+\[
+ \eta=\rho^3\sum_{i:\,k_i>k_{i-1}}
+   (1+\fl{(t+k_{i-1})/2})27^{k_{i-1}}8^{-i}.
+\]
+Discard every member of every touched label. For a label of
+size $a$ through $X$, the integer inequality
+$(a-5)(a-6)\ge0$ gives $a\le a(a-1)/10+3$. Since the sum
+of $a(a-1)$ over all labels is $C-N$, at least $\Gamma C$
+starting integers survive, with
+\[
+ \Gamma=20/41-21/410-3\eta .
+\]
+
+Set $\rho=1.000001$, $n=104$. Use the following increases,
+read in order across the four lines, keeping the leading zeros.
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\texttt{00100011010110110011101011}\\
+\texttt{01011011010110101101101100}\\
+\texttt{11101011011011001110101110}\\
+\texttt{01110101110011101101101110}
+\end{tabular}
+\end{center}
+Direct substitution gives $A_*<951$, so $\rho$ suffices,
+$\eta<0.018483$ and $\Gamma>0.3811$. Count words as above,
+now starting with one at $(0,0)$ and retaining $J_i\ge k_i$.
+The result is
+\[
+ W=162202708832699892071740723488<0.008\cdot 2^{104}.
+\]
+Each interval of $2^{104}$ consecutive integers contains at most
+$W$ survivors.
+
+Write $s=X/2^{105}\ge1$. Comparison at $m$ gives
+$C\ge(X/m)^3\ge 2^{104}s^3/32$. For $1\le s\le3/2$ the
+diagonal and maximality bound the number of starting integers
+through $X-2^{104}$ by $C(1-1/(2s))^3$. The last interval
+therefore contains more than
+\[
+ \frac{2^{104}}{32}\left(0.3811s^3-(s-1/2)^3\right)
+\]
+survivors. The bracket has its minimum at an endpoint, since
+its derivative can only change sign from positive to negative.
+Both endpoint values exceed $0.256$, contradicting the bound
+on $W$. For $s\ge3/2$, cover the whole range by
+$\lceil 2s\rceil\le(8/3)s$ intervals. In units of $2^{104}$
+this gives at most $0.008(8/3)s<0.3811s^3/32$ survivors,
+again a contradiction.
+\end{proof}
+
+The exact calculations are in \texttt{scale.py}. The tests in
+\texttt{test\_scale.py} include a second count subtracting the
+words at their first failure. Neither the cutoff bound nor the
+interval estimates establish that all starts through a given
+height converge.
+
+\subsection{The earliest arrival through a later smaller start}\label{contactlift}
+
+The argument of Proposition~\ref{contactodd} starts with a
+run of odd steps. When the run occurs later, its smaller start
+may already exceed the original cutoff. We compute exactly how
+soon an inverse path through that smaller start can reach below
+the original input in one family. Other branches may arrive
+earlier. In fact the first run of this family already has its
+own smaller start.
+
+Let $x=2^a u-1$, where $u$ is positive and odd, $a\ge7$.
+Suppose the initial run is followed by exactly two halvings.
+The odd state at date $a+2$ and the new comparison start are
+\[
+ y=(3^au-1)/4,\qquad v=(y-1)/2=(3^au-5)/8 .
+\]
+Suppose the $b\ge1$ odd steps from $y$ are followed by at
+least two halvings. Then $T^{b+1}v=T^{b+2}y$ with $b$ odd
+departures on each segment, by the calculation in
+Proposition~\ref{contactodd}. Put $B=\lceil a/2\rceil$ and
+$c=5$ for even $a$, $c=7$ for odd $a$.
+
+\begin{thm}\label{earliestlift}
+Consider a positive integer $z$ reaching $v$. Measure its age
+at $v$. For $z<x$ the age is at least $a+3+B+d$, where
+\[
+ d=\min\{j\ge1:3^j>2^{j+B}\}.
+\]
+If instead the two paths from $x$ and $z$ to the displayed
+common value must pass \eqref{contactshift}, use the same
+age bound with
+\[
+ d=\min\{j\ge1:27^j\ge8^{j+B} A^3 w_j\},\qquad A>8,\quad D\ge1 .
+\]
+For each test, equality is attainable at the specified $x$
+if and only if
+\begin{equation}\label{liftcong}
+  2^{a+B}u\equiv c-1\pmod {3^d}.
+\end{equation}
+At equality the unique competitor satisfies
+$z+1=2^d(2^{a+B}u-c+1)/3^d$. It reaches the common value
+$B+d$ steps later than $x$.
+\end{thm}
+Here the second test compares the two indicated time and count
+differences. These give the label comparison on escape or if the
+paths meet by first entry on both sides. A meeting after entry
+alone does not give that comparison.
+
+\begin{proof}
+Work backwards from $v$. After $k\le a$ odd inverses and $e$
+doublings the integer has the form
+\[
+             2^{e+k}3^{a-k}u/8-C'.
+\]
+Initially $C'=5/8$. A doubling sends $C'$ to $2C'$. Before
+$k=a$, an odd inverse is possible precisely for
+$C'\equiv1\pmod3$, by inverting the power of two in its
+denominator. It sends $C'$ to $(2C'+1)/3$.
+
+To use two or more odd inverses one must start with two
+doublings. An initial odd inverse gives $3/4$, after which
+no odd inverse is possible. After one doubling the offset
+$5/4$ has the wrong residue. The third move gives $5$ or $2$.
+From $2$ one must double to $4$. The odd inverse at $4$ gives
+$3$, ending the odd inverses at count two. Thus for $k\ge3$
+one passes through $5$ at $(k,e)=(0,3)$ or through $8$ at
+$(1,4)$.
+
+The integer offset now stays at least five. Doubling multiplies
+$C'-1$ by at most $9/4$ and the odd inverse by $2/3$. Consequently
+\[
+ 4\le C'-1\le
+ \begin{cases}
+  4(9/4)^{e-3}(2/3)^k &\text{from }5,\\
+  7(9/4)^{e-4}(2/3)^{k-1} &\text{from }8 .
+ \end{cases}
+\]
+In both cases $e\ge3+\lceil k/2\rceil$. In the second case
+$e\le 5/2+k/2$ would give at most $28/9$.
+
+At the minimum number of doublings the second case would
+end in $[5,8]$ after leaving $8$. This is impossible. For the
+integer offsets the forward rule is halving on evens and
+$(3j-1)/2$ on odds, and none of $5,6,7,8$ reaches $8$ in
+positive time under that rule. From $5$ the final offset
+must be in $[5,7]$. Only $5$ and $7$ there reach $5$.
+Hence the inverse cycle
+$5\longrightarrow10\longrightarrow7\longrightarrow5$
+specifies the entire continuation. It realizes the minimum
+with final offset $5$ for even $k$, $7$ for odd $k$.
+At $k=0,1,2$ the minimum numbers of doublings are $0,0,3$,
+with offsets $5/8,3/4,3$ respectively.
+
+At fixed $k\le a$ these shortest words also give the smallest
+integers. The leading term per $2^e$ is
+$S_k=2^k3^{a-k}u/8\ge16$, and $C'\le2^e$ by induction.
+One more doubling would give a lower bound
+$2^{e+1}(S_k-1)>2^e S_k$. Substituting the minima shows that
+all these integers exceed $x$. For $k=0,1$ the leading
+terms divided by $x+1$ are $(3/2)^{a-k}/8>1$.
+For $k=2$ the ratio is $(3/2)^{a-2}$ and for $k\ge3$ it is
+$2^{\lceil k/2\rceil}(3/2)^{a-k}\ge4$.
+
+In particular the smallest integer after $a$ odd inverses is
+$r=2^{a+B}u-c$. A smaller competitor requires $k=a+j$ with
+$j>0$. Since $T(w)+1\le3(w+1)/2$ on odds and halving
+decreases a positive input, the extra odd steps require
+\[
+  (3/2)^j(z+1)\ge r+1>2^B x.
+\]
+This forces the first threshold. For the second, the time
+and odd count differences are $a+3-k-e$ and $a-k$.
+When $k<a$ the ratio $2^{3-e}(2/3)^{a-k}$ is at most eight,
+and when $k=a$ the time difference is negative. For $k=a+j>a$
+the ratio is at most $(3/2)^j2^{-B}$, forcing the second threshold.
+
+Equality in either age bound leaves no spare doubling before
+the shortest suffix from $r$. The first $d$ steps from $z$
+must all be odd. Inverting them gives \eqref{liftcong} and the
+stated integer, which conversely works whenever the congruence
+holds. For fixed $a,b$ the run requirements amount to
+$3^au\equiv 2^{b+2}3^b-3\pmod{2^{b+4}}$. Thus \eqref{liftcong}
+selects one in every $3^d$ members of this progression.
+\end{proof}
+
+For $a=7,b=1$ the following examples attain equality.
+Ages end at $v$, two steps before the common value on that path.
+The three rows use different original inputs.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Test & $d$ & Age & $x$ & $v$ & $z$\\
+\midrule
+$z<x$ & 7 & 21 & 1580927 & 3376454 & 1480447\\
+$A=24$ & 20 & 34 & 4873217048447 & 10407935239214 & 23448256511\\
+$A=96$ & 24 & 38 & 818939744718719 & 1749044161816250 & 778362159103\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{lifts.py} constructs the progressions.
+The tests in \texttt{test\_scale.py} enumerate full inverse lists
+up to the smaller-start threshold for $7\le a\le14$ and
+$1\le b\le4$.
+
 \section{Growth over a prescribed number of odd steps}\label{lagsection}
 
 How can two trajectories supply the correction required by
@@ -9309,6 +9673,8 @@ python3 -I -B dyadic.py
 python3 -I -B crossings.py
 python3 -I -B contacts.py
 python3 -I -B outlets.py
+python3 -I -B scale.py
+python3 -I -B lifts.py
 python3 -I -B check_windows.py
 python3 -B -m unittest discover -q
 \end{verbatim}

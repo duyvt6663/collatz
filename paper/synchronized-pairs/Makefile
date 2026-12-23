@@ -1,7 +1,7 @@
 .PHONY: all check pdf preprint bundle short-bundle
 PYTHON ?= python3
 TEX = pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=.build
-ANCILLARY = check_windows.py test_illustrations.py certify.py contacts.py outlets.py crossings.py dyadic.py framework.py gaps.py mergers.py pairs.py saving.py transfer.py trits.py verify.py visits.py \
+ANCILLARY = check_windows.py test_illustrations.py certify.py contacts.py outlets.py scale.py lifts.py test_scale.py crossings.py dyadic.py framework.py gaps.py mergers.py pairs.py saving.py transfer.py trits.py verify.py visits.py \
 	test_contacts.py test_crossings.py test_dyadic.py test_framework.py test_gaps.py test_preprint.py test_saving.py test_transfer.py test_trits.py
 WARN = Overfull|undefined references|undefined citations|multiply defined|Rerun to get|LaTeX Warning|Package .* Warning
 
@@ -11,6 +11,8 @@ check:
 	$(PYTHON) -I -B check_windows.py
 	$(PYTHON) -I -B contacts.py
 	$(PYTHON) -I -B outlets.py
+	$(PYTHON) -I -B scale.py
+	$(PYTHON) -I -B lifts.py
 	$(PYTHON) -I -B certify.py
 	$(PYTHON) -I -B crossings.py
 	$(PYTHON) -I -B dyadic.py
