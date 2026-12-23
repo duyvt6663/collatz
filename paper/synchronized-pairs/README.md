@@ -1,10 +1,39 @@
-# Synchronized pairs in the Collatz map
+# Synchronized pairs and residue persistence in the Collatz map
 
-[Paper](main.pdf) · [TeX source](main.tex) · [Example program](pairs.py) · [Verification](verify.py) · [Inverse group example](mergers.py) · [Visit tests](visits.py) · [Uniform loss](transfer.py) · [Signed comparisons](trits.py)
+[Preprint](preprint.pdf) · [TeX source](preprint.tex) · [Exact checks](certify.py) · [Review checklist](REVIEW.md) · [Research companion](main.pdf)
 
 Duy Khanh Le (corresponding author, [duyvt6663@gmail.com](mailto:duyvt6663@gmail.com)), Khanh Linh Nguyen and Tu Phan Manh Nguyen.
 
-Working draft 0.8, 23 December 2026. The manuscript contains its own definitions, proofs and examples. The research history below is for contributors. The mathematical arguments await independent review.
+**Version 1.0, review candidate 1, 23 December 2026.** The 14-page preprint is self-contained. It gives a finite inequality and a conditional application to convergence. The upper bound in Problem 7.1 remains open. Independent mathematical review and author approval are pending.
+
+## Read and check the preprint
+
+| Question | Where to look |
+|---|---|
+| How many starts stay in residue-rich parity classes? | [Theorem 1.1](preprint.pdf#page=3) gives bounds at a maximizing cutoff under survival through twice the specified time. |
+| What can be verified on an ordinary finite sample? | [Theorem 2.1](preprint.pdf#page=4) accounts for arrivals in the trivial cycle. The first example in [Section 5](preprint.pdf#page=8) gives a positive bound. |
+| Can a high overall fraction hide complete failure? | [Section 5.2](preprint.pdf#page=9) exhibits a list with 6 of 16 favorable members. All four favorable singletons fail. Proposition 5.1 extends both examples to arbitrarily late times at other cutoffs. |
+| Can better estimates in large classes settle the comparison? | [Section 6](preprint.pdf#page=10) gives the sharp cutoff bound and shows how little original weight those classes can carry under the same survival hypotheses. |
+
+Run these commands here with Python 3.9 or later. The first command needs only the standard library and the standalone script.
+
+```sh
+python3 -I -B certify.py
+python3 -I -B certify.py --sample 17 67 --height 3
+python3 -I -B certify.py --sample 38 4882 --threshold 17/50
+python3 -B -m unittest -q test_preprint
+make bundle
+```
+
+The sample prints **integer numerators**. Divide `m`, `s`, `support` and `inner` in `totals` by `C` to obtain the four fractions in the preprint. The per-label counts are $E,F,L,W,G$ in that order. `W` in `totals` is the sum of squares of the upper bounds $U$ from (2.1). A sample checks the finite inequality. The flag `survives` is a separate calculation. The sample command makes no claim that the cutoff maximizes the ratio.
+
+`make bundle` builds the preprint and a two-file source archive at `.build/synchronized-pairs-source.zip`. It requires pdfLaTeX. `make check` also runs the companion checks. See the [review checklist](REVIEW.md) for the proof dependencies, tests and remaining decisions.
+
+## Research companion, draft 0.8
+
+[Companion PDF](main.pdf) · [TeX source](main.tex) · [Example program](pairs.py) · [Verification](verify.py) · [Inverse group example](mergers.py) · [Visit tests](visits.py) · [Uniform loss](transfer.py) · [Signed comparisons](trits.py)
+
+The longer draft retains the earlier section numbers and tools. The remaining sections of this guide refer to the companion unless they explicitly name the preprint. Its twelve-word test and the preprint's singleton test use different populations. Their constants cannot be exchanged.
 
 New in this draft are [a test using twelve parity words](#a-test-using-twelve-parity-words), [a bound on how concentrated the survivors can be](#test-two-upper-bounds-together), [a sharp bound at a height cutoff](#check-a-height-cutoff) and [the exact checker](gaps.py).
 
@@ -314,6 +343,10 @@ The following project documents give the origins of the arguments and the proble
 | Concentration and arrivals | [N6889](https://research-crafter.com/p/collatz/map?step=N6889), [N7051](https://research-crafter.com/p/collatz/map?step=N7051), [N7356](https://research-crafter.com/p/collatz/map?step=N7356), [N7525](https://research-crafter.com/p/collatz/map?step=N7525) | Theorem 20.6 uses earlier counts directly, allowing bounded populations and arrivals in (20.8). Its support is measured in the squared weights of the original labels. A result on a separated tuple, a shifted pair population or an allocation after deletion needs its own comparison. |
 
 ## Contribute a result
+
+For the preprint, name the theorem or equation and provide a proof or a reproducible example. Specify $t,X,h,q$, the original label and parity denominators, whether the maximum and survival were checked, and any changes to the population. Give bounds on mass and support at the **same** cutoff. A counterexample to a proposed inference is welcome even when the main problem remains open. Add a focused test to [test_preprint.py](test_preprint.py) and keep proofs in [preprint.tex](preprint.tex) self-contained. Include the map link in the PR and rebuild with `make bundle`.
+
+For the companion, use the following conventions.
 
 For a gap class give one member, age, rank, cutoff and the counts in all three residues. Include a [replay](#check-a-height-cutoff). For a proposed bound on the twelve words, report the full signed score, the score on the selected words, and the two counts before and after the later run test. Specify which maximum was used and which survival hypotheses were verified.
 

@@ -1,0 +1,1000 @@
+% Build twice with pdflatex.
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}[thm]{Problem}
+\newtheorem{conj}[thm]{Conjecture}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\ttl}{Synchronized pairs and residue persistence in the Collatz map}
+\title{\ttl}
+\author{Duy Khanh Le\thanks{Corresponding author. \href{mailto:duyvt6663@gmail.com}{\texttt{duyvt6663@gmail.com}}}
+  \and Khanh Linh Nguyen
+  \and Tu Phan Manh Nguyen}
+\date{23 December 2026}
+\hypersetup{pdftitle={\ttl},pdfauthor={Duy Khanh Le, Khanh Linh Nguyen, Tu Phan Manh Nguyen}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We count pairs of positive integers whose Collatz trajectories agree at a given
+time and have used the same number of odd steps. We partition the possible
+images of an odd first step by the lengths of their even runs. For the
+one-element classes we ask whether the residue $2$ modulo $3$ keeps a
+prescribed frequency as we specify more initial parities. A finite inequality
+relates the number of pairs passing this test to counts at two heights and to
+the pairs entering the trivial cycle. At a maximum of the pair count divided
+by the cube of the height, we obtain lower bounds when the height is
+at least $2^{20}$ and marked trajectories survive for a further interval
+of the same length. For example, if a uniformly chosen marked start has at most
+two partners on average, including itself, then more than $6.085\%$ of
+marked pairs have a second start passing the $3/8$ test. We also prove
+a sharp residue bound within a class and construct
+arbitrarily late examples in which a favorable overall frequency hides a
+failure in every one-element class. A matching upper bound at the maximizing
+heights remains open.
+\end{abstract}
+
+\section{Introduction}
+
+Use the map
+\[
+ T(x)=
+ \begin{cases}
+ x/2 & \text{if $x$ is even},\\
+ (3x+1)/2 & \text{if $x$ is odd}.
+ \end{cases}
+\]
+An integer $y>0$ has an odd predecessor exactly when $y\equiv2\pmod3$.
+Suppose many integers with this residue arrive at the same endpoint in the
+same number of steps. Do they still occur frequently when we specify how
+their trajectories begin? For example, a list in Section~\ref{examples}
+has six such integers among sixteen. Four of the six have no alternative
+placement of their even runs in a partition defined below. All four lie
+in smaller lists with frequency $1/3$ as soon as we specify two or three
+initial parities.
+
+We study this question across all endpoints simultaneously. The weight of
+an integer is the number of starts synchronized with it. Keeping the same
+integer as the parity conditions change allows us to count both the weight
+that passes every test and the weight of all the groups in which it occurs.
+Theorem~\ref{finite} gives a finite comparison valid at any cutoff. Its
+application at a maximizing cutoff, Theorem~\ref{peak}, explains the choice
+of weights.
+
+\subsection{Synchronized pairs}
+
+For $j\ge0$ put
+\[
+ J_j(x)=\sum_{i=0}^{j-1}\1_{\{T^i x\ {\rm odd}\}},\qquad
+ \lambda_j(x)=(T^j x,J_j(x)).
+\]
+We call $\lambda_j(x)$ the label at time $j$. Two starts with the same
+label remain synchronized at every later time. A start is \emph{marked}
+at time $t$ if $T^t x>2$. Since $\{1,2\}$ is invariant, it has avoided
+this set up to and including time $t$. All starts in our counts are positive
+integers. For $U\ge0$ put
+\[
+ n_\lambda(U)=\#\{x\le U:\lambda_t(x)=\lambda\},\qquad
+ C_t(U)=\sum_{\lambda=(z,b),\ z>2} n_\lambda(U)^2 .
+\]
+This counts ordered pairs, including the diagonal. Fix $t\ge10$ and an
+integer $X$ with $C=C_t(X)>0$. In sums without further qualification we use
+only labels $\lambda=(z,b)$ with $z>2$ and $u_\lambda=n_\lambda(X)>0$.
+Write
+\[
+ N=\sum_\lambda u_\lambda,\qquad M=C/N.
+\]
+Thus $M$ is the mean label size seen by a uniformly chosen marked start.
+
+Put $n=t-1$ and $Y=\lfloor(3X+1)/2\rfloor$. For each such label define
+\begin{align*}
+ E_\lambda&=\#\{v\le X/2:\lambda_n(v)=(z,b)\},\\
+ D_\lambda(U)&=\{y\le U:\lambda_n(y)=(z,b-1)\}.
+\end{align*}
+The second list is empty for $b=0$. Call $y$ \emph{favorable} if
+$y\equiv2\pmod3$. Even starts have the form $2v$. Odd starts have the
+form $(2y-1)/3$ with $y$ favorable. Hence
+\begin{equation}\label{split}
+ u_\lambda=E_\lambda+\#\{y\in D_\lambda(Y):y\equiv2\pmod3\}.
+\end{equation}
+An important distinction is how much of the second list was already
+present through $X$. We measure it by
+\begin{equation}\label{inner}
+ K=\frac1C\sum_\lambda |D_\lambda(X)|^2.
+\end{equation}
+At time $n$ these pairs agree in both coordinates. One more step preserves
+agreement, though some pairs may cease to be marked.
+
+\subsection{A test for individual integers}
+
+For $y\in D_\lambda(Y)$ write $J=J_n(y)$ and record the parities of
+$y,Ty,\ldots,T^{n-1}y$ as
+\[
+ \mathrm E^{e_0}\mathrm O\mathrm E^{e_1}\mathrm O\cdots
+ \mathrm O\mathrm E^{e_J}.
+\]
+Here $\mathrm E$ and $\mathrm O$ mean an even and an odd step. Put
+$w_0=1$ and $w_i=3^{i-1}$ for $i\ge1$. A \emph{gap class} at fixed
+$(n,z,J)$ fixes each $e_i$ modulo $2w_i$ before imposing any height
+cutoff. We call $y$ a \emph{singleton} when
+\begin{equation}\label{single}
+  e_i<2w_i\qquad(0\le i\le J).
+\end{equation}
+In this case the class has just one member, since the sum of the run
+lengths is fixed. If $J\ge1$, the converse follows from
+Lemma~\ref{gaporder}. For $J=0$ we use only definition~\eqref{single}.
+A singleton may have many partners with the same label.
+
+Condition~\eqref{single} implies $J\ge2$ since $n\ge9$. The first two
+odd steps end at length $\ell(y)=2+e_0+e_1$, with initial word
+$\mathrm{OO},\mathrm{EOO},\mathrm{OEO}$ or $\mathrm{EOEO}$.
+For $j\ge\ell(y)$, let $P_j(y)$ consist of the members of the original
+$D_\lambda(Y)$ with the same first $j$ parities as $y$. Define
+\[
+ p_j(y)=\frac{\#\{v\in P_j(y):v\equiv2\pmod3\}}{|P_j(y)|}.
+\]
+The integers in the denominator remain in the list even if they fail
+another test. We allow $j>n$. Equality of the first $j$ parities is
+equivalent to congruence modulo $2^j$. Indeed, if two starts differ by
+$2^j$ times an odd number, successive differences up to step $j$ lose
+one factor of two per step and acquire only odd factors. The first
+different parity is at position $j$, counting from zero. Thus a favorable
+integer eventually has $p_j(y)=1$.
+
+For $q=3/8$ or $17/50$, let $G_\lambda(q)$ count favorable singletons
+in $D_\lambda(Y)$ satisfying the indicated test at \emph{every}
+$j\ge\ell(y)$,
+\begin{equation}\label{test}
+ \begin{array}{c|cc}
+ q&3/8&17/50\\ \hline
+ \text{test}&p_j(y)\ge3/8&p_j(y)>17/50 .
+ \end{array}
+\end{equation}
+The different conventions at equality affect the integer estimates in
+Section~\ref{comparison}. Both thresholds exceed $1/3$. The first
+requires a larger bias and gives a positive lower bound for $M\le2$
+even at $K=1$. The second can still give information when $M$ is larger and
+$K$ is small. Write $G=G(q)$ and set
+\begin{equation}\label{observables}
+ m_q=\frac{\sum u_\lambda G_\lambda}C,\qquad
+ s_q=\frac{\sum G_\lambda^2}C,\qquad
+ p_q=\frac{\sum_{G_\lambda>0}u_\lambda^2}C .
+\end{equation}
+Here $p_q$ denotes the weight of supporting labels, whereas $p_j(y)$ is
+a frequency within a parity class. In a uniformly chosen marked pair,
+$m_q$ is the probability that the second start is the odd predecessor
+of a passing integer. The probability that both starts have this property
+is $s_q$. The probability that the common label contains any such start
+is $p_q$.
+
+\subsection{Main bounds}
+
+For each $t$, let $X_t$ be the least positive integer maximizing
+$C_t(U)/U^3$ over positive integers $U$. Such a maximum exists since
+$C_t(U)\le U^2$ and $2^{t+2}$ is marked.
+
+\begin{thm}\label{peak}
+Let $t\ge10$ and take $X=X_t\ge 2^{20}$. Suppose every start marked at time $t$ through
+$X$ is still marked at time $2t$. Then $0\le K\le1$ and
+\begin{align}
+ 2m_{3/8}-\tfrac29 s_{3/8}
+    &> \frac1M-0.379116+\tfrac29(1-K),\label{first}\\
+ 10m_{17/50}-4s_{17/50}
+    &> \frac2M+0.168408-K .\label{second}
+\end{align}
+If $G_\lambda(17/50)=0$ for all the labels, then also $K>0.44046$.
+\end{thm}
+
+For example, if $M\le2$, more than $6.085\%$ of marked pairs must have
+a second start passing the $3/8$ test, and over $6.799\%$ must belong to
+labels containing such a start. If $M$ is large, both right sides can be
+negative. The term $K$ expresses how many partners can be supplied from
+the smaller interval. Section~\ref{consequences} makes the trade-off
+precise.
+
+\begin{cor}\label{criterion}
+If either \eqref{first} or \eqref{second} fails at $X_t$ for arbitrarily
+large $t$, every positive integer reaches $1$.
+\end{cor}
+\begin{proof}
+Suppose $r$ never enters $\{1,2\}$. Its diagonal pair gives
+$1/r^3\le C_t(X_t)/X_t^3\le1/X_t$, so $X_t\le r^3$. Among the
+finitely many starts through $r^3$, every one that ever enters the set
+has done so by some common time. Thereafter all marked starts in the
+interval stay marked forever.
+
+Every $2\le v\le2^{20}$ reaches a smaller positive integer within
+$183$ steps. The finite check starts at $v$, applies $T$ until the
+first value below $v$ and takes the largest step count over this range.
+The program described in Section~\ref{checks} performs this check.
+Induction gives convergence through $2^{20}$. Hence $X_t>2^{20}$
+eventually, and Theorem~\ref{peak} applies at every sufficiently late
+time, a contradiction.
+\end{proof}
+
+This argument includes both a trajectory in a nontrivial cycle and an
+unbounded trajectory avoiding $1$. We do not prove the premise of
+Corollary~\ref{criterion}.
+
+\subsection{Related work}
+
+Parity coding and the inverse iteration of the $3x+1$ map are classical
+\cite{Lagarias}. Applegate and Lagarias \cite{AL} study the distribution
+of sizes of pruned inverse trees. Krasikov and Lagarias \cite{KL} use
+difference inequalities to lower bound the number of predecessors of
+$1$. Monks and coauthors \cite{Monks} study forced visits to arithmetic
+progressions. Tao \cite{Tao} gives bounds for the orbit minimum outside
+a set of logarithmic density zero. A bound for most starts leaves open
+how the exceptional starts are distributed among the labels in a
+quadratic count.
+
+Elia and Tucker \cite{ET} study consecutive integers with equal stopping
+heights. The equality of both coordinates of our label occurs in recent
+work on balanced coalescence. Petojevi\'c and Tamura \cite{PT} study the
+probability of failure to coalesce at a fixed initial displacement.
+Beale \cite{Beale} studies first meetings with a minimum number of pure
+halvings. A related manuscript \cite{CM} treats synchronization at fixed
+displacements and in consecutive blocks. Here we sum over displacements,
+exclude trajectories that have entered $\{1,2\}$, and compare the same
+endpoint and odd count at two different starting heights. Our question
+concerns the persistence of one residue in the resulting lists.
+
+\section{A comparison at two heights}\label{comparison}
+
+Fix $X$ as in Section~1, without assuming it is a maximizer. For an integer
+$3\le h\le n$ put
+\[
+ Y_h=Y+2^{h-3},\quad
+ d_\lambda=|D_\lambda(Y_h)|,\quad x_\lambda=|D_\lambda(X)|,\quad
+ \Delta_h=\sum_{\lambda=(z,b):\,Tz\le2}(d_\lambda^2-x_\lambda^2).
+\]
+The extra interval will accommodate a second member of a gap class.
+For $0\le j\le n$ let
+\[
+ H_{\lambda,j}=\#\{w\le Y/2^j:\lambda_{n-j}(w)=(z,b-1)\}.
+\]
+These are precisely the counts of multiples of $2^j$ in $D_\lambda(Y)$,
+by the bijection $w\mapsto 2^jw$. As vectors over the active labels set
+\begin{equation}\label{costs}
+ R=H_2,\qquad U=H_h+\sum_{\substack{i\ge2\\\pi_i\le n}} H_{\pi_i},
+ \qquad \pi_i=2\cdot3^{i-1}.
+\end{equation}
+Here $H_j$ denotes the vector with entries $H_{\lambda,j}$.
+Use the Euclidean norm throughout. For each test use the coefficients
+in the corresponding row.
+\begin{equation}\label{coeff}
+\begin{array}{c|rrrrrr}
+ q&A&B&a&b&c&w\\ \hline
+ 3/8&9&9&36&22&2&90\\
+ 17/50&5&2&15&11&1&80
+\end{array}
+\end{equation}
+In formulas with these coefficients we use the subscript $\lambda$ alone
+for a label, to distinguish $b$ from its odd count.
+
+\begin{thm}\label{finite}
+For every $t\ge10$, $X$ with $C>0$, and $3\le h\le t-1$,
+\begin{align}
+ C\bigl(2A m_q-(A+c-B)s_q\bigr)
+ &\ge AC+BN-a\norm E^2-b\norm R^2-w\norm U^2 \notag\\
+ &\quad-c\bigl(C_t(Y_h)-C+KC+\Delta_h\bigr).
+ \label{finineq}
+\end{align}
+\end{thm}
+
+The right side uses counts at specified times, including the pairs that
+leave the marked set. It can be negative. We first account for the
+height change and then for the possible placements of even runs.
+
+\begin{lem}\label{twoheight}
+We have $\norm d^2\le C_t(Y_h)-C+KC+\Delta_h$.
+\end{lem}
+\begin{proof}
+In each $D_\lambda(Y_h)^2$ discard pairs with both entries through $X$.
+Each remaining pair contributes at time $t$ to $C_t(Y_h)-C$, unless its
+endpoint $z$ at time $n$ satisfies $Tz\le2$. The latter pairs contribute
+to $\Delta_h$. Pairs from different lists are disjoint even when their
+labels merge in the last step. The discarded pairs number $KC$.
+\end{proof}
+
+\subsection{What a failed test costs}
+
+For fixed $\lambda$ and $q$, partition the favorable integers of
+$D_\lambda(Y)$ as follows. All symbols below denote counts.
+\begin{itemize}
+\item $W_0$ counts $e_0\ge h$.
+\item $F$ counts the remaining integers with $e_0\ge2$ or $e_1\ge2$.
+\item Among those left, $L$ counts failures of the frequency test
+\eqref{test}. The others contribute to $G$ if they are singletons,
+and to $W_1$ otherwise.
+\end{itemize}
+When $J=0$ the first case applies. When $J=1$ one of the first two
+cases applies. Set $W=W_0+W_1$ and define
+\[
+ L^*_{3/8}(l)=\lfloor 8l/3\rfloor+\1_{\{l>0\}},\qquad
+ L^*_{17/50}(l)=\lceil50l/17\rceil .
+\]
+
+\begin{lem}\label{charge}
+Suppressing the label subscripts, we have
+\begin{align}
+ u&=E+F+L+W+G,\qquad F+W_0\le R,\label{part}\\
+ W_0&\le H_h,\qquad W_1\le\sum_{i\ge2,\ \pi_i\le n}H_{\pi_i},\label{late}\\
+ d&\ge2F+L_q^*(L)+W+G.\label{pay}
+\end{align}
+\end{lem}
+\begin{proof}
+The identity follows from \eqref{split}. If the odd positions of a
+word are $k_1,\ldots,k_J$, with the first position numbered zero, its
+only possible start is
+\begin{equation}\label{inverse}
+ y=\frac{2^n z}{3^J}-\sum_{i=1}^J\frac{2^{k_i}}{3^i}.
+\end{equation}
+This follows by reversing the steps. An integral answer suffices. Indeed,
+if the inverse odd step $(2z-1)/3$ first fails to be integral, the reduced
+denominator has a factor of three which both inverse steps preserve.
+Successful inversions preserve positivity and prescribe the required
+parity.
+
+First consider $J\ge1$. Fix the runs after $e_1$ and the parities of
+$e_0,e_1$. In this group the number
+$\lfloor e_0/2\rfloor+\lfloor e_1/2\rfloor$ is fixed. If it is positive,
+order the members by decreasing $e_0$. Moving two even steps from before
+the first odd step to just after it changes $e_0=j$ to $j-2$ and
+increases $y$ by $2^{j-2}$ by \eqref{inverse}. All these placements are
+integral once one is, also in the reverse direction. Their residues cycle
+modulo three since the increments have constant nonzero residue.
+
+The cutoff $Y$ takes an initial segment of this order. If its length is
+$k\ge2$, at most $\lceil k/3\rceil\le\lfloor k/2\rfloor$ members are
+favorable. All but possibly the last are divisible by four. Thus the
+group supplies at least $F+W_0$ multiples of four and at least $2F+W_0$
+members, with counts restricted to this group. If $k=1$, the member has
+$j=e_0\ge2$ and is divisible by four. When it contributes to $F$, its
+next member is at distance $2^{j-2}\le 2^{h-3}$ and is counted at
+$Y_h$. A contribution to $W_0$ needs no additional member. The case
+$J=0$ also supplies its own multiple of four.
+
+It remains to count the groups with $e_0,e_1<2$. The four initial words
+ending at the second odd step are prefix-free. Within each word take
+the cells at the first failing depth for members counted by $L$. Two
+such cells are disjoint or identical, since the first failure is common
+to the entire cell. Together they contain exactly $L$ favorable members
+and no member of $W_1$ or $G$. With the strict failure $p_j<3/8$ they
+contain more than $8L/3$ members if $L>0$. With $p_j\le17/50$ they
+contain at least $50L/17$. These counts use the original denominators.
+They give \eqref{pay} when added to the preceding groups.
+
+Finally $W_0\le H_h$. For a member of $W_1$ choose the least $i\ge2$
+with $e_i\ge \pi_i$. Delete $\pi_i$ even steps in this run and let $w'$
+be the candidate start for the shorter word with endpoint $z$. By
+\eqref{inverse},
+\[
+ 2^{\pi_i}w'=y-(2^{\pi_i}-1)\sum_{j=1}^i\frac{2^{k_j}}{3^j}.
+\]
+Successive cubing of $4=1+3$ gives $3^i\mid 2^{\pi_i}-1$. The right
+side is integral, and the denominator of $w'$ divides $3^J$. Thus $w'$
+is integral, positive and at most $Y/2^{\pi_i}$. It has the required label
+at time $n-\pi_i$. For fixed $i$ we can restore the run, so the map is
+injective. Summation gives \eqref{late}.
+\end{proof}
+
+\subsection{An integer inequality}
+
+\begin{lem}\label{integer}
+For nonnegative integers $e,r,l,j$ put $k=e+r+l+j$ and
+$D=2r+j+L_q^*(l)$. With the coefficients of \eqref{coeff},
+\[
+ Ak^2+Bk\le ae^2+br^2+cD^2+wj^2 .
+\]
+\end{lem}
+\begin{proof}
+Since $q L_q^*(l)\ge l$, we have
+$k\le e+(1-2q)r+qD+(1-q)j$. Cauchy's inequality bounds $k^2$ by the
+right side of the claimed inequality times
+\[
+ \gamma=\frac1a+\frac{(1-2q)^2}b+\frac{q^2}c+\frac{(1-q)^2}w.
+\]
+The table gives a cutoff $k_0$ with
+$1/\gamma\ge A+B/(k_0+1)$ and the results for the remaining values.
+\[
+\begin{array}{c|r|r|r|r}
+ q&\gamma&k_0&\text{quadruples}&
+ \min(ae^2+br^2+cD^2+wj^2-Ak^2-Bk)\\ \hline
+ 3/8&667/6336&18&7315&0\\
+ 17/50&1300337/6600000&26&27405&0
+\end{array}
+\]
+For reproducibility, run $k$ from $0$ to $k_0$, then $e$ from $0$ to $k$,
+$r$ from $0$ to $k-e$, and $l$ from $0$ to $k-e-r$. Set
+$j=k-e-r-l$ and keep the minimum of the displayed integer expression.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Apply Lemma~\ref{integer} with $(e,r,l,j)=(E,F,L,W)$ in each label.
+Lemma~\ref{charge} gives
+\[
+ A(u-G)^2+B(u-G)\le aE^2+bR^2+c(d-G)^2+wU^2 .
+\]
+Use $(d-G)^2\le d^2-G^2$ since $d\ge G$, and $BG\le BG^2$ since
+$G$ is a nonnegative integer. Expanding and summing yields
+\[
+ AC+BN\le 2ACm_q-(A+c-B)Cs_q+
+ a\norm E^2+b\norm R^2+c\norm d^2+w\norm U^2 .
+\]
+Now apply Lemma~\ref{twoheight}.
+\end{proof}
+
+\section{Bounds at the maximizing cutoff}\label{bounds}
+
+Assume the hypotheses of Theorem~\ref{peak} throughout this section. Put
+\[
+ \eta=\tfrac32+2^{-21},\quad v=\eta^{3/2},\quad
+ D_h=(\eta+2^{h-3}/2^{20})^3,\quad \tau=512/262143.
+\]
+We have $Y/X\le\eta$. The maximizing property gives
+$C_t(V)\le C(V/X)^3$ for all real $V\ge0$ by taking the integer part.
+For a vector of counts at an earlier time with distinct labels, extend
+the trajectories to time $t$. As long as they remain marked, the
+sum of squares can only increase, since equal labels remain equal.
+For $E$ and $H_j$, the earlier endpoints are active endpoints $z$,
+and at most $t$ further steps are needed. The survival hypothesis covers
+all of them. Consequently
+\begin{equation}\label{norms}
+ K\le1,\qquad \Delta_h=0,\qquad
+ \frac{\norm E}{\sqrt C}\le 2^{-3/2},\qquad
+ \frac{\norm{H_j}}{\sqrt C}\le v\,2^{-3j/2}.
+\end{equation}
+Also $C_t(Y_h)/C\le D_h$. Since $\pi_i=6,18,54,\ldots$, the terms
+$2^{-3\pi_i/2}$ begin with $2^{-9}$ and their ratios are at most $2^{-18}$.
+Thus
+\[
+ \frac{\norm R^2}{C}\le R_*=\frac{v^2}{64},\qquad
+ \frac{\norm U^2}{C}\le U_h^*=v^2(2^{-3h/2}+\tau)^2 .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{peak}]
+In \eqref{finineq} take $h=8$. Divide the first row by $9C$ and the
+second by $C$. The constants in \eqref{first} and \eqref{second} follow
+from the rational inequalities
+\begin{align*}
+ \alpha&=\tfrac48+\tfrac{22}9R_*+\tfrac29D_8+10U_8^*-1<0.379116,\\
+ \beta&=5-\bigl(\tfrac{15}8+11R_*+D_8-1+80U_8^*\bigr)>0.168408.
+\end{align*}
+
+Suppose $G(17/50)=0$ and use $h=9$, $q=17/50$. Keep the contribution
+of $W_0$ inside $R$ in Lemma~\ref{charge}. From $L\le qL_q^*(L)$,
+\[
+ u\le E+qd+(1-2q)R+qH_9+(1-q)\sum_{i\ge2,\ \pi_i\le n}H_{\pi_i}
+\]
+componentwise. Take norms, use Lemma~\ref{twoheight} and divide by
+$\sqrt C$. This gives
+\begin{align*}
+ q\sqrt{D_9-1+K}
+ &\ge \rho=1-2^{-3/2}-(1-2q)v/8-qv2^{-27/2}-(1-q)v\tau,\\
+ K&\ge(\rho/q)^2-D_9+1>0.44046 .
+\end{align*}
+For the last comparison, replace each subtracted square root $\sqrt x$
+in $\rho$ by
+$10^{-24}(1+\lfloor\sqrt{\lfloor10^{48}x\rfloor}\rfloor)$.
+The resulting lower bound for $\rho$ is positive and exceeds $0.57053$.
+The last inequality uses the full rational bound before rounding.
+\end{proof}
+
+\subsection{How many singletons are available?}
+
+Before testing the frequencies one can force a larger proportion of
+the original pairs. For each label let $S_\lambda$ count all favorable
+singletons in $D_\lambda(Y)$.
+
+\begin{prop}\label{available}
+With $\theta=2^{-3/2}+v/8$ we have
+\[
+ \norm{u-S}\le\theta\sqrt C,\qquad
+ \frac{\sum u_\lambda S_\lambda}C\ge1-\theta>0.41680 .
+\]
+If a selection retains $0\le S'_\lambda\le S_\lambda$ and discards
+weight $\delta=\sum u_\lambda(S_\lambda-S'_\lambda)/C$, then the
+fraction $f$ of original pairs in labels with $S'_\lambda=0$ satisfies
+$\delta\ge f-\theta\sqrt f$.
+\end{prop}
+\begin{proof}
+Every favorable nonsingleton maps injectively to a multiple of four
+in the same list. If $e_0\ge2$, take the integer itself. Otherwise write
+$a_i=\lfloor e_i/(2w_i)\rfloor$ and choose the least $i\ge1$ with
+$a_i>0$. Decrease $a_i$ by one and increase $a_0$ by $w_i$.
+Lemma~\ref{gaporder} shows that this gives a smaller member with a
+different residue modulo three. It is divisible by four. The new
+$a_0=w_i$ determines $i$, so these images are distinct and disjoint
+from the favorable integers mapped to themselves. Thus $u-S\le E+R$.
+Use \eqref{norms} and Cauchy's inequality, first over all labels and
+then restricted to those with $S'=0$. In the latter set the discarded
+weight is at least $f-\norm{u-S}\sqrt{f/C}$.
+\end{proof}
+
+This estimate survives deletions if their weight is known. It gives
+no positive lower bound for the number passing \eqref{test} without
+control of the discarded weight.
+
+\section{Using the bounds together}\label{consequences}
+
+Give each label probability $u_\lambda^2/C$ and let
+$Z_\lambda=G_\lambda/u_\lambda$. This random variable takes values in
+$[0,1]$, has first and second moments $m_q,s_q$, and is positive with
+probability $p_q$. In particular
+\begin{equation}\label{mom}
+ m_q^2\le p_qs_q,\qquad s_q\le m_q\le p_q .
+\end{equation}
+This description distinguishes a label with one passing integer among
+a hundred from one in which all hundred pass. They contribute equally
+to $p_q$.
+
+\begin{prop}\label{envelope}
+Suppose $m_q\le L$ and $p_q\le P$ with $0\le L,P\le1$.
+For $\mu\ge2\nu\ge0$ and $P>0$ put $a=\min(1,L/P)$. Then
+\[
+ \mu m_q-\nu s_q\le P(\mu a-\nu a^2).
+\]
+The upper bound is zero if $P=0$. It is sharp among random variables
+in $[0,1]$ with these two constraints.
+\end{prop}
+\begin{proof}
+For $P>0$, \eqref{mom} gives $s_q\ge m_q^2/P$. The function
+$\mu x-\nu x^2/P$ is increasing on $[0,P]$. Taking $Z=a$ on a set of
+probability $P$ and zero elsewhere attains the bound. This construction
+asserts no realization by Collatz trajectories.
+\end{proof}
+
+For $M\le2$, the right side of \eqref{first} is at least $0.120884$.
+Use Proposition~\ref{envelope} with $(\mu,\nu)=(2,2/9)$, first with
+$P=1$ and then with $L=1$. Together with \eqref{mom} this gives
+\[
+  m_{3/8}>0.06085,\qquad s_{3/8}>0.00370,\qquad p_{3/8}>0.06799 .
+\]
+The right side of \eqref{first} is positive for $M\le2.6377$ even at
+$K=1$. In the opposite direction, if all singletons fail the $17/50$
+test, they also fail the $3/8$ test. In that case
+\begin{equation}\label{nogood}
+ K>\max\left\{0.44046,\quad 0.168408+\frac2M,\quad
+ 1+\frac92\left(\frac1M-0.379116\right)\right\}.
+\end{equation}
+Some consequences, rounded down, are
+\[
+\begin{array}{c|rrrr}
+ \text{upper bound on }M &3&4&5&6\\ \hline
+ \text{required lower bound on }K &0.83507&0.66840&0.56840&0.50174 .
+\end{array}
+\]
+Thus complete failure of persistence requires both sufficiently large
+labels on average and sufficiently many synchronized pairs in the
+smaller interval. These requirements are compatible for some $M,K$.
+
+\section{Examples and an obstruction to a local argument}\label{examples}
+
+\subsection{A maximum with arrivals}
+
+At $t=17$, the least maximizing cutoff is $X=67$. Indeed $C=27$ there,
+and it suffices to check $U\le\lfloor67^3/27\rfloor=11139$ since
+$C_t(U)/U^3\le1/U$. The finite calculation adds $2k+1$ to the count
+when a new marked start joins a label of current size $k$, comparing
+the ratios by cross multiplication. We find $N=15$, $Y=101$, and
+for both tests
+\[
+ Cm_q=17,\qquad Cs_q=13,\qquad Cp_q=27.
+\]
+For example $57$ and $59$ both have label $(10,9)$.
+The list $D_{(10,9)}(101)$ is $\{86,87,89\}$. The two favorable
+members $86,89$ are singletons and have frequency one from their
+second odd step onward.
+
+For $h=3$ and $h=8$ we get $KC=19$, $\Delta_h=25$ and
+$(\norm E^2,\norm R^2,\norm U^2)=(3,1,0)$. Substitution into
+Theorem~\ref{finite} gives
+\[
+\begin{array}{c|rr|rr}
+ &&&\multicolumn{2}{c}{\text{right side of \eqref{finineq}}}\\
+ h&Y_h&C_t(Y_h)&q=3/8&q=17/50\\ \hline
+ 3&102&52&110&40\\
+ 8&133&110&-6&-18
+\end{array}
+\]
+The first row forces a passing singleton for each test. The second
+is inconclusive. For $h=3$ the arrival term in Lemma~\ref{twoheight}
+is essential. We find $\norm d^2=62$, whereas $C_t(Y_h)-C+KC=44$.
+The $25$ extra pairs come from the five members of
+$D_{(4,8)}(102)=\{98,99,100,101,102\}$, all above $X$.
+The hypotheses of Theorem~\ref{peak} fail here, since the label
+$(4,8)$ reaches $2$ one step later and $X<2^{20}$.
+
+\subsection{A favorable list with no passing singleton}
+
+At $t=38$ take $X=4882$ and $\lambda=(62,20)$. The even starts
+are twice $2401,2430,2431$. The second list through $Y=7323$ is
+\[
+\begin{array}{rrrrrrrr}
+7193&7199&7201&7204&7205&7206&7259&7286\\
+7287&7291&7292&7293&7294&7297&7303&7323 .
+\end{array}
+\]
+Exactly six members are favorable, so the overall fraction is $3/8$
+and $u_\lambda=9$. The four favorable singletons give the following
+frequencies at the very first depth tested.
+\[
+ \begin{array}{r|r|r|r}
+ y&\ell(y)&|P_{\ell(y)}(y)|&
+ \#\{v\in P_{\ell(y)}(y):v\equiv2\pmod3\}\\ \hline
+ 7193&3&3&1\\
+ 7199&2&6&2\\
+ 7259&2&6&2\\
+ 7286&3&3&1
+ \end{array}
+\]
+The other two favorable integers, $7205$ and $7292$, each belong to a
+gap class of size two. They have frequency one from the second odd step
+onward. Thus neither frequency test has a passing singleton here.
+
+\subsection{The same two lists at later times}
+
+\begin{prop}\label{extend}
+For either of the two labels just exhibited, and for every $a\ge0$,
+there are arbitrarily large cutoffs at the new time $t=t_0+a$ with
+the same two lists of first images up to translation. The label stays
+marked through time $2t$, and the singleton and frequency decisions
+are unchanged. The cutoffs can all be chosen different from $X_t$.
+\end{prop}
+\begin{proof}
+Take $(t_0,X_0,z,b)$ equal to $(17,67,10,9)$ or $(38,4882,62,20)$
+and set $n_0=t_0-1$. Choose arbitrarily large positive $k$ with
+\[
+ Z=z+3^b k,\qquad 2^{a+t+1}\mid Z+1,\qquad X=X_0+2^{t_0}k .
+\]
+Such $k$ exist since $3^b$ is odd. The first $a+t$ steps from $Z$
+are odd, by comparison with the fixed integer $-1$ for the same map on
+$\Z$. In particular the label $(T^a Z,b+a)$ survives the next $t$ steps.
+
+Consider the two rows of the following table. The letter $j$ gives the
+old odd count for a first image, $V$ its old cutoff and $B$ the
+translation.
+\[
+\begin{array}{c|ccc}
+ &j& V&B\\ \hline
+ \text{odd start}& b-1&\lfloor(3X_0+1)/2\rfloor&3\cdot2^{n_0}k\\
+ \text{even start}& b&\lfloor X_0/2\rfloor&2^{n_0}k
+\end{array}
+\]
+The new cutoff is $V+B$. Each old member $v$ has the same first $n_0$
+parities after translation and $T^{n_0}(v+B)=Z$. It therefore belongs
+to the new list.
+
+To check that no extra members enter, take any new member and subtract
+$B$, obtaining an integer $v\le V$ of initially unknown sign. Write
+$J_{n_0}(v)=j+r$. The final $a$ steps must contain $a-r$ odd steps,
+so $0\le r\le a$. The affine formula for a fixed word gives
+\[
+ T^{n_0}(v+B)=3^r(Z+1)+c,\qquad
+ c=T^{n_0}(v)-3^r(z+1).
+\]
+The next $a$ parities are those of $c$ because $2^a\mid Z+1$.
+After these steps the contribution of $3^r(Z+1)$ is
+$3^a(Z+1)/2^a$. Since the required endpoint is $T^a Z$, we have
+$T^a c=-1$. In particular $c<0$. For $r=0$, inversion of $a$ odd
+steps gives $c=-1$, so $T^{n_0}v=z$ and $v>0$. For $r>0$, $c=-1$
+is impossible. A negative odd step never decreases absolute value, and
+exactly $r$ steps halve it. Hence
+\begin{equation}\label{extra}
+ 2\le -c=3^r(z+1)-T^{n_0}(v)\le2^r.
+\end{equation}
+This also forces $T^{n_0}(v)>0$, and thus $v>0$. A finite check
+excludes \eqref{extra} in both rows for both examples. For each
+$1\le v\le V$, compute its endpoint and odd count after $n_0$ steps,
+subtract $j$ from the count, and test \eqref{extra} whenever the
+difference is positive. The four upper limits are $101,33,7323,2441$.
+
+The odd-start row translates by a multiple of three. Its members have
+distinct residues modulo $2^{n_0}$ since $V<2^{n_0}$. Translation
+preserves every equality of residues modulo powers of two. Appending
+odd steps leaves all old even runs unchanged and adds only zero runs.
+This proves the claims about the tests. Finally the marked start
+$2^{t+2}$ gives $X_t\le 2^{3(t+2)}$ by the diagonal argument of
+Corollary~\ref{criterion}. We may choose $X$ above that bound.
+\end{proof}
+
+The construction varies the integers with $t$. It rules out an implication
+from the overall favorable fraction and survival of a single label to
+persistence in that label. It leaves the comparison across all labels
+at a maximizing cutoff unresolved.
+
+\section{How much can a height cutoff bias one class?}\label{cutgaps}
+
+The test in \eqref{test} mixes several gap classes. We now ask what
+one can prove within a single class, allowing the final run positions
+to be held fixed. We give an exact bound and estimate how much of the
+pair count can come from classes large enough to use it.
+
+\subsection{Moving odd steps within a fixed label}
+
+Fix a nonempty complete group
+\[
+ \mathcal G=\{x\ge1:\lambda_n(x)=(z,J)\},\qquad 1\le r\le J.
+\]
+Write $e_0$ for the number of initial even steps and $e_i$ for the
+number of even steps after odd step $i$ up to the next odd step or
+the end. Thus $\sum_{i=0}^J e_i=n-J$. Put $w_0=1$ and
+$w_i=3^{i-1}$ for $i\ge1$. Write
+\begin{equation}\label{gapsdef}
+ e_i=d_i+2w_i a_i,\quad 0\le d_i<2w_i\quad(0\le i\le r),
+ \qquad A=\sum_{i=0}^r w_i a_i.
+\end{equation}
+A \emph{gap class} fixes the $d_i$ and the entire runs $e_i$ for
+$i>r$. The total length fixes $A$. Define $x_*$ by the choice
+$a_0=A$ and $a_i=0$ for $1\le i\le r$. Let $t_i^*$ be the position
+of its $i$th odd step, starting the positions at zero.
+
+\begin{lem}[Order of the starts]\label{gaporder}
+Every nonnegative integer solution in \eqref{gapsdef} gives exactly
+one member. In increasing order of the starts the vectors
+$(a_r,a_{r-1},\ldots,a_1)$ occur in increasing lexicographic order.
+In particular $x_*$ is the smallest member. With
+$\sigma_i=(-1)^{t_i^*}$ the residues satisfy
+\begin{equation}\label{gapcolor}
+ x\equiv x_*+\sum_{i=1}^r \sigma_i a_i\pmod3 .
+\end{equation}
+\end{lem}
+\begin{proof}
+For proposed odd positions $t_i$ the only candidate is
+\[
+ x=\frac{2^n z}{3^J}-\sum_{i=1}^J\frac{2^{t_i}}{3^i},
+ \qquad t_i=t_i^*-2\sum_{j=i}^r w_j a_j\quad(i\le r).
+\]
+The later positions are fixed. Integrality suffices. Inverting from
+$z$, any failed odd inversion leaves a denominator divisible by three
+in lowest terms, which persists under both inverse operations.
+Successful inversions preserve positivity and give the specified
+parities. Distinct words give distinct starts by determinism.
+
+By cubing successively from $4=1+3$ we have
+$4^{3^{i-1}}\equiv1+3^i\pmod{3^{i+1}}$. Thus
+$(2^{t_i^*}-2^{t_i})/3^i$ is integral and is congruent to
+$\sigma_i a_i$ modulo three. One existing member proves integrality
+of $x_*$ and then of every candidate, and gives \eqref{gapcolor}.
+
+If $a_i$ increases at the largest index of difference, $t_i$ decreases
+by at least $2w_i$ and all later positions are unchanged. The new
+sum of the first $i$ correction terms divided by the old $i$th term
+is at most
+\[
+ 4^{-w_i}\sum_{j=0}^{i-1}(3/2)^j<1.
+\]
+Indeed the sum is at most $2^i$ and $2w_i>i$. Hence the correction
+decreases and the integer increases.
+\end{proof}
+
+\subsection{Counting through any upper cutoff}
+
+Let $\omega$ be a primitive cube root of unity. Let $h_i(B)$ count
+the choices with $\sum_{j=0}^i w_j a_j=B$, setting $h_i(B)=0$
+for $B<0$. For $B\ge0$ one has $h_0(B)=1$ and
+\[
+ h_i(B)=h_{i-1}(B)+h_i(B-w_i).
+\]
+The first term counts $a_i=0$. For the full class, the sum of
+$\omega^{x-x_*}$ is the coefficient of $z^A$ in
+\begin{equation}\label{gapseries}
+ \frac1{1-z}\prod_{i=1}^r\frac1{1-\omega^{\sigma_i}z^{w_i}}
+ =\frac{\prod_{i=1}^r(1-\omega^{-\sigma_i}z^{w_i})}{1-z^{3^r}}.
+\end{equation}
+This follows from
+$(1-u)(1-\omega u)(1-\omega^2u)=1-u^3$.
+The coefficient is zero if any of the first $r$ low ternary digits
+of $A$ is two. Otherwise each digit one contributes the factor
+$-\omega^{-\sigma_i}$ in its place and each zero contributes one.
+Thus the three counts in a full class differ by at most one.
+
+An upper cutoff $Y$ retains an initial segment in
+Lemma~\ref{gaporder}. At coordinate $i$, after fixing all larger
+indices, let $B$ be the remaining total. Suppose the last retained
+member has $a_i=b$. The preceding whole blocks $a_i=0,\ldots,b-1$
+contain $h_i(B)-h_i(B-bw_i)$ members. Their sum of phases, relative
+to the first member of the current segment, is
+\begin{equation}\label{gapblocks}
+ \left(\sum_{l=0}^{b-1}\omega^{\sigma_i l}\right)
+ [z^B]\,\frac{\prod_{j<i,\ j\ge1}(1-\omega^{-\sigma_j}z^{w_j})}
+                   {1-z^{w_i}} .
+\end{equation}
+Indeed the first $i-1$ low digits of $B-lw_i$ are independent of $l$.
+The sum in parentheses has modulus zero or one. Locate $b$ by binary
+search on the first members of the blocks, subtract $bw_i$ from $B$,
+and continue inside the last block. At $i=1$ include the last member
+in the geometric sum itself. The count and the complex sum determine
+all three residue counts, since $1+\omega+\omega^2=0$ is the only
+rational relation up to a scalar. Subtracting two prefix counts gives
+the exact counts in any interval.
+
+\begin{thm}[A sharp bound for a class cut by height]\label{gapcap}
+Let $N$ be the number of members of one gap class through $Y$ and
+let $f$ count any one residue modulo three there. For every $r$,
+\begin{equation}\label{sharp52}
+ 54f-19N\le48,\qquad
+ N\ge52\ \Longrightarrow\ \frac fN\le\frac{19}{54}.
+\end{equation}
+The threshold $52$ cannot be lowered and equality in the fraction
+occurs at $N=54$.
+\end{thm}
+\begin{proof}
+For a nonempty segment take $i$ to be the largest coordinate index
+that is positive anywhere in it, using $i=1$ if all are zero.
+By the order lemma all higher coordinates are zero. Formula
+\eqref{gapblocks} uses at most $i$ sums of modulus at most one.
+Taking the real part after rotating the chosen residue to one gives
+$3f-N\le2i$. Therefore $54f-19N\le36i-N$.
+
+If $i\ge4$, reaching a positive $a_i$ requires first passing all the
+choices with $a_i=0$ and only $a_0,a_1,a_2$ free. There are at least
+$h_2(3^{i-1})$ such choices. This number is $145$ at $i=4$ and
+exceeds $36i$ thereafter, since
+$h_2(3m)=(m+1)(3m+2)/2$. The same nonpositive bound follows
+for $i\le3$ and $N\ge108$.
+
+Here are the full details of the small finite calculation that remains.
+For each $i=1,2,3$ use every sign vector in $\{-1,1\}^i$ and
+$0\le A\le106$. Larger $A$ give the same first $107$ residues as
+$A=106$, since only $a_1$ varies there. Starting at $j=i$ with
+budget $B=A$ and phase zero, loop over
+$l=0,\ldots,\fl{B/w_j}$ in order. At each $l$ descend to $j-1$
+with budget $B-lw_j$ and add $\sigma_j l$ to the phase. At $j=0$
+output the phase modulo three. Stop after $107$ outputs or at the
+end of the list. For each nonempty prefix let $f$ be the largest
+of its three counts and $D=54f-19N$. The maxima are
+\[
+\begin{array}{c|r|r|r|r}
+ i&\text{prefixes checked}&\max D&\max_{N\ge52}D&
+                           \max\{N:D>0\}\\ \hline
+ 1&11556&35&-16&34\\
+ 2&39408&48&0&51\\
+ 3&80160&48&0&51
+\end{array}
+\]
+This proves \eqref{sharp52}.
+
+For sharpness take the class at $n=35$, $z=29$, $J=r=2$ with
+$(d_0,d_1,d_2)=(0,1,0)$ and $A=16$. Its smallest member is
+$107374182400$ and its size is $57$. At cutoffs $110714712320$
+and $110714712404$ the counts in residue order $0,1,2$ are
+$(16,17,18)$ and $(17,18,19)$, respectively. The first fraction
+is $6/17>19/54$ and the second is $19/54$.
+\end{proof}
+
+
+\subsection{The weight of large classes}
+
+Return to the full gap partition, with $r=J$, of each $D_\lambda(Y)$.
+Let $B_\lambda$ count all members whose class has at least $52$ members
+through $Y$.
+
+\begin{prop}\label{rare}
+Under the hypotheses of Theorem~\ref{peak},
+\[
+ \frac{\sum u_\lambda B_\lambda}{C}\le \frac{72v}{8^{14}}
+ <3.01\cdot10^{-11}.
+\]
+\end{prop}
+\begin{proof}
+Write $h(A)=\sup_r h_r(A)$, which is finite since weights greater
+than $A$ do not contribute. We have $h(0)=1$ and
+\[
+ h(A)-h(A-1)=h(\lfloor A/3\rfloor)\qquad(A\ge1).
+\]
+Indeed, the difference counts solutions with $a_0=0$. The residue of
+$a_1$ modulo three is then fixed, and removing this residue and dividing
+by three gives the stated count. Iteration gives $h(13)=47$ and
+$h(14)=54$. The recurrence also gives $h(A)\le2h(A-1)$.
+
+Thus a class contributing to $B_\lambda$ must have $A\ge14$. Its least
+member is divisible by $2^{2A}$ by Lemma~\ref{gaporder}, and $2A\le n$.
+Distinct classes have distinct least members. The number of members
+of such a class is at most $54\cdot2^{A-14}$. Hence \eqref{norms}
+and Cauchy's inequality give
+\[
+ \frac{\sum u_\lambda B_\lambda}C
+ \le \frac{\norm B}{\sqrt C}
+ \le v\sum_{A\ge14}54\cdot2^{A-14}8^{-A}
+ =\frac{72v}{8^{14}} .
+ \qedhere
+\]
+\end{proof}
+
+The proportion in Proposition~\ref{rare} counts all members with their
+original label weights, including the unfavorable ones. Even complete
+control of those large classes would cover very little of this weight.
+Moreover, Theorem~\ref{gapcap} uses an initial segment. It gives no such
+bound for an arbitrary subset.
+
+\section{What remains open}
+
+Proposition~\ref{available} gives a supply of favorable singletons at
+a surviving maximum. The examples show that the parity restriction can
+remove all of them in one label. A useful upper bound would have to
+control the labels that retain them, with their original multiplicities.
+
+\begin{problem}\label{target}
+At arbitrarily large times $t$, can one bound $m_q$ and $p_q$ at
+$X_t$ by $L$ and $P$ so that the upper bound in
+Proposition~\ref{envelope} is at most the right side of
+\eqref{first} or \eqref{second}, using the corresponding $q,\mu,\nu$
+and the same $M,K$?
+\end{problem}
+
+A positive answer implies convergence by Corollary~\ref{criterion}.
+The numerical lower bounds give no reason by themselves to expect a
+positive answer. Even under the extra assumption of no passing
+singleton, \eqref{nogood} permits $M=4$ and $K=0.8$. One intermediate
+question is whether controlling how the smaller lists $D_\lambda(X)$
+sit inside $D_\lambda(Y)$ can improve the estimate for $K$ on just the
+labels with no passing singleton. Separate frequencies evaluated on
+different sets of starts would not answer this question.
+
+\subsection{Computational details}\label{checks}
+The ancillary file \texttt{certify.py} uses only the Python standard
+library. Running \texttt{python3 -I -B certify.py} checks the finite
+loops in the proofs, the constants by rational arithmetic, both
+examples, and the exclusions in \eqref{extra}. The option
+\texttt{--sample 17 67 --height 3} prints the original lists, minimum
+frequencies and integer sums for the first row of the height comparison.
+The code uses unbounded integers. No numerical approximation to a
+trajectory is needed.
+
+\subsection*{Acknowledgment}
+The authors used OpenAI Codex for mathematical exploration, drafting
+and computational checks.
+
+\clearpage
+\begin{thebibliography}{9}
+
+\bibitem{AL} D. Applegate and J. C. Lagarias.
+\emph{The distribution of $3x+1$ trees}.
+Experimental Mathematics \textbf{4} (1995), 193--209.
+\href{https://doi.org/10.1080/10586458.1995.10504321}{doi:10.1080/10586458.1995.10504321}.
+
+\bibitem{Beale} R. Beale. \emph{Three is a Magic Number: Minimum-budget coalescence in generalised Collatz maps -- the exceptional case of multiplier three}. Preprint, 2026. \href{https://arxiv.org/abs/2612.31375}{arXiv:2612.31375}.
+
+\bibitem{CM} \texttt{u/cassian\_mahler}.
+\emph{Deterministic pair-synchronization horizons, all-horizon block coalescence capacity, and sign-separated supercritical mergers for Collatz trajectories}.
+\href{https://rstation.ai/problems/collatz/papers/287/v1}{rStation manuscript 287, version 1}, 2026.
+
+\bibitem{ET} M. Elia and A. Tucker.
+\emph{Consecutive integers and the Collatz conjecture}.
+\href{https://arxiv.org/abs/1511.09141}{arXiv:1511.09141}, 2015.
+
+\bibitem{KL} I. Krasikov and J. C. Lagarias. \emph{Bounds for the $3x+1$ problem using difference inequalities}. Acta Arithmetica \textbf{109} (2003), 237--258. \href{https://arxiv.org/abs/math/0205002}{arXiv:math/0205002}.
+
+\bibitem{Lagarias} J. C. Lagarias.
+\emph{The $3x+1$ problem and its generalizations}.
+American Mathematical Monthly \textbf{92} (1985), 3--23.
+\href{https://doi.org/10.1080/00029890.1985.11971528}{doi:10.1080/00029890.1985.11971528}.
+
+\bibitem{Monks} K. Monks, K. G. Monks, K. M. Monks and M. Monks. \emph{Strongly sufficient sets and the distribution of arithmetic sequences in the $3x+1$ graph}. \href{https://arxiv.org/abs/1204.3904}{arXiv:1204.3904}, 2012.
+
+\bibitem{PT} A. Petojevi\'c and S. Tamura.
+\emph{Coalescence of orbits, natural density of invariant sets and primes for Collatz-type maps}.
+\href{https://arxiv.org/abs/2611.39424}{arXiv:2611.39424}, 2026.
+
+\bibitem{Tao} T. Tao. \emph{Almost all orbits of the Collatz map attain almost bounded values}. Forum of Mathematics, Pi \textbf{10} (2022), e12. \href{https://arxiv.org/abs/1909.03562}{arXiv:1909.03562}.
+\end{thebibliography}
+
+\end{document}

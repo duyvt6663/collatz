@@ -4,7 +4,7 @@ These drafts collect arguments that can be checked outside the [live research ma
 
 | Paper | Question | Start here |
 |---|---|---|
-| [Synchronized pairs in the Collatz map](synchronized-pairs/main.pdf) | How much residue bias can the same integers sustain across heights and first meetings? | [Guide, open problems and checks](synchronized-pairs/README.md) · [TeX](synchronized-pairs/main.tex) |
+| [Synchronized pairs and residue persistence in the Collatz map](synchronized-pairs/preprint.pdf) | Can the same starts retain a residue bias across parity classes while supplying enough synchronized pairs? | [Guide and checks](synchronized-pairs/README.md) · [TeX](synchronized-pairs/preprint.tex) · [Review](synchronized-pairs/REVIEW.md) · [Research companion](synchronized-pairs/main.pdf) |
 | [Cycle-length bounds](cycle-bounds/main.pdf) | How long would a nontrivial cycle have to be? | [Plain-language summary](cycle-bounds/SUMMARY.md) · [TeX](cycle-bounds/main.tex) |
 
 ## Contributing
