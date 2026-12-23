@@ -1,34 +1,45 @@
 # Synchronized pairs in the Collatz map
 
-[Full submission manuscript](main.pdf) · [TeX](main.tex) · [Review checklist](REVIEW.md) · [Joint comparison](framework.py) · [Computational guide](ancillary.md)
+Duy Khanh Le, Tu Phan Manh Nguyen, Khanh Linh Nguyen, Hai Nam Duong
 
-Duy Khanh Le (corresponding author, [duyvt6663@gmail.com](mailto:duyvt6663@gmail.com)), Khanh Linh Nguyen and Tu Phan Manh Nguyen.
+Correspondence to Duy Khanh Le at [duyvt6663@gmail.com](mailto:duyvt6663@gmail.com).
 
-**Version 1.0, review candidate 2, 23 December 2026.** The proposed submission is the full framework with proposed extensions in Sections 24–26. The mathematical arguments await independent review and author approval. No submission has been made. The sufficient conditions for convergence are proved as implications. The upper bounds needed to apply them at arbitrarily late times remain open.
+Version 1.0, review candidate 3, 23 December 2026
 
-## Read and check the preprint
+[Full paper](main.pdf) · [TeX source](main.tex) · [Review checklist](REVIEW.md) · [Computational guide](ancillary.md)
 
-Start with [the introduction and four constraints](main.pdf#page=3). The central question is how many synchronized pairs one population can supply while each start remains subject to all earlier restrictions. For a quick test of the method read [the two worked examples](main.pdf#page=70) and then [Theorem 23.1](main.pdf#page=69).
+The proposed submission is the complete paper, with 125 pages and 15 figures. It awaits independent mathematical review and approval from all four authors. It has not been submitted.
 
-| Question | Results in the full manuscript |
-|---|---|
-| How much dispersion is required by synchronization? | [Sections 2–4](main.pdf#page=5) define the quadratic count, compare the displacement entropy with accumulated correction, and bound the first meetings. |
-| Which partners and repeated visits can the same integers supply? | [Sections 5–11](main.pdf#page=13) bound partners from both sides and [Sections 12–16](main.pdf#page=28) impose one allocation across visits. Theorem 16.5 states when a finite improvement gives a uniform one. |
-| What can a signed comparison or a cutoff prove? | [Sections 17–20](main.pdf#page=44) treat fixed deletions, signed comparisons, residue counts and the twelve-word test. |
-| How much weight must persist across finer parity classes? | [Sections 21–22](main.pdf#page=59) distinguish four singleton words from twelve words, allow arrivals in the trivial cycle and give examples at arbitrarily late times. |
-| Can the same starts pass and retain enough partners? | [Section 23](main.pdf#page=68) combines the earlier tests. Theorem 23.3 charges the lists that require a large correction. Problem 23.5 states the open upper bound. |
+## Reading guide
 
-The [14-page short paper](preprint.pdf) and [its source](preprint.tex) preserve the narrower treatment of residue persistence from candidate 1. This is an alternative reading aid. The full paper includes its arguments and is the only manuscript in the submission archive. Unless specified otherwise the numbers in this guide refer to the full manuscript.
+Take two positive integers and apply the same Collatz rule to each for three steps. The paths from 12 and 13 both end at 5. Each path uses the odd rule once. We say that two paths **synchronize** if their values and their numbers of odd steps agree at the same time. [Figure 1](main.pdf#page=5) shows the two paths, and [Figure 2](main.pdf#page=6) shows how to count all such ordered pairs in a small interval.
+
+A **starting integer** is the input before any step. An **odd step** is a step whose input is odd. A **time** counts completed steps. [Page 4](main.pdf#page=4) defines the labels, weights and cutoffs used to compare a whole population.
+
+| Part | Question | Where to look |
+|---|---|---|
+| I | What would a sufficient bound for convergence say? | [Introduction](main.pdf#page=5) and [Corollary 2.2](main.pdf#page=10) |
+| II | What does a meeting require of the two paths? | [The population](main.pdf#page=9), [initial gaps and correction](main.pdf#page=11), [first meetings](main.pdf#page=13) and [possible partners](main.pdf#page=17) |
+| II | Can the same integers supply several comparisons? | [The allocation problem](main.pdf#page=33), [starting residues](main.pdf#page=38), [a complete group of 638 integers](main.pdf#page=44) and [the condition for a uniform improvement](main.pdf#page=48) |
+| III | What happens if some integers are removed or the cutoff changes? | [Fixed deletions](main.pdf#page=51), [short parity sequences](main.pdf#page=61), [two cutoffs](main.pdf#page=66) and [a local obstruction](main.pdf#page=73) |
+| III | Can a single selection keep its residue bias and enough partners? | [Theorem 23.1](main.pdf#page=77), [two examples](main.pdf#page=78) and [Problem 23.5](main.pdf#page=80) |
+| III | What can we learn from the initial steps of each trajectory? | [Smaller cutoffs](main.pdf#page=81), [early growth](main.pdf#page=92), [observed mergers](main.pdf#page=103) and [repeated growth on both paths](main.pdf#page=115) |
+| IV | What further estimate would imply convergence? | [Open questions](main.pdf#page=119) |
+| Appendices | How are short intervals measured and the computations reproduced? | [Appendix A](main.pdf#page=120) and [Appendix B](main.pdf#page=123) |
+
+For the main finite example, see [Figures 7 and 8](main.pdf#page=45). Two tests considered separately allow 7,817 and 6,265 units of weight. With both tests imposed on the same integers, the maximum is 4,556. To use such a reduction in a proof of convergence, one still needs to control the fraction of the full squared count affected at arbitrarily late times.
+
+The [14-page reading copy](preprint.pdf) and [its source](preprint.tex) focus on persistence of residue bias. Only the full paper goes into the submission archive. All section references below refer to the full paper.
 
 ## Test the joint inequality
 
-For a selection of images, $m$ measures the original pairs whose second start supplies a selected image. The fraction $p$ counts all original pairs in labels where at least one image was selected. Theorem 23.1 gives
+For a selection of images, $m$ measures the original pairs whose second member supplies a selected image. The fraction $p$ counts all original pairs in labels where at least one image was selected. Theorem 23.1 gives
 
 $$
 m\le d+\sqrt{pJ}.
 $$
 
-Here $d$ allows for weight lost on the selected images, and $J$ bounds their surviving pair weight divided by $C$. The weight of a start depends on the original groups at all earlier times. Taking a subset for a later test never changes those denominators.
+Here $d$ allows for weight lost on the selected images, and $J$ bounds their surviving pair weight divided by $C$. The weight of an integer depends on the original groups at all earlier times. Taking a subset for a later test never changes those denominators.
 
 - At $t=17$, $X=67$, restricting the possible partners lowers the upper bound on the selected pair weight from $7748/1089$ to $6692/1089$. The latter equals the observed value.
 - At $t=72$, $X=199$, the early group containing 293 has zero quota. That fact raises the lower bound on the same selection from $25/121$ to the exact $256/121$.
@@ -53,17 +64,17 @@ The sample output uses **integer or rational numerators**. The [computational gu
 
 [Example program](pairs.py) · [Verification](verify.py) · [Inverse groups](mergers.py) · [Visit tests](visits.py) · [Uniform loss](transfer.py) · [Signed comparisons](trits.py) · [Cutoff counts](gaps.py) · [Two heights](certify.py)
 
-## What has been proved in the draft?
+## What bounds would imply convergence?
 
-Corollary 2.2 gives a sufficient condition for convergence. At a deadline $t$, count ordered pairs of starts that have the same endpoint and odd count and are still outside the trivial cycle. Include equal starts. Choose the least cutoff $X$ maximizing this count divided by $X^3$. Write $C$ for the count at $X$, $N$ for the number of marked starts there, and $M=C/N$.
+Corollary 2.2 gives a sufficient condition for convergence. At a deadline $t$, count ordered pairs of starting integers that have the same endpoint and odd count and are still outside the trivial cycle. Include equal starting integers. Choose the least cutoff $X$ maximizing this count divided by $X^3$. Write $C$ for the count at $X$, $N$ for the number of marked starting integers there, and $M=C/N$.
 
-Section 2 assigns weights to starts in a slightly larger interval. A group has positive quota only if more than 34% of its members belong to the specified residue class within the cutoff. A start that loses all its weight cannot regain it. Let $R$ be the total final weight of the synchronized ordered pairs.
+Section 2 assigns weights to starting integers in a slightly larger interval. A group has positive quota only if more than 34% of its members belong to the specified residue class within the cutoff. A starting integer that loses all its weight cannot regain it. Let $R$ be the total final weight of the synchronized ordered pairs.
 
-If $R\le 0.0009C$ at arbitrarily large deadlines, every positive start reaches $1$. A counterexample would force $R>0.0009C$ at every sufficiently large deadline. **Problem 10.4 asks whether the upper bound holds often enough.** That remains open. The same argument covers nontrivial cycles and escape.
+If $R\le 0.0009C$ at arbitrarily large deadlines, every positive starting integer reaches $1$. A counterexample would force $R>0.0009C$ at every sufficiently large deadline. **Problem 10.4 asks whether the upper bound holds often enough.** That remains open. The same argument covers nontrivial cycles and escape.
 
 ## A test using twelve parity words
 
-[Section 20](main.pdf#page=54) gives a new sufficient condition at the same cubic maximum. Take the second list for each marked label at time $t$ by removing one step and one odd count. Keep its original cutoff $Y=\lfloor(3X+1)/2\rfloor$. Write $e_0$ for the initial even run and $e_1$ for the one after the first odd step.
+[Section 20](main.pdf#page=61) gives a new sufficient condition at the same cubic maximum. Take the second list for each marked label at time $t$ by removing one step and one odd count. Keep its original cutoff $Y=\lfloor(3X+1)/2\rfloor$. Write $e_0$ for the initial even run and $e_1$ for the one after the first odd step.
 
 **Select the words ending at the second odd step with $\lfloor e_0/2\rfloor+\lfloor e_1/2\rfloor<2$.** There are twelve words of length at most six. Score each selected integer by its indicator of residue two modulo three minus 0.34. Multiply each list's signed sum by the original multiplicity of its label. Divide the total by $C$ to obtain (20.2).
 
@@ -73,12 +84,12 @@ Theorem 20.3 gives two more targets. Count the selected integers in residue two 
 
 ### Test two upper bounds together
 
-[Theorem 20.6 and Corollary 20.7](main.pdf#page=58) quantify the trade-off between the surviving mass and the number of original pairs in labels that support it. Use the same cubic maximum and the twelve words for both quantities.
+[Theorem 20.6 and Corollary 20.7](main.pdf#page=65) quantify the trade-off between the surviving mass and the number of original pairs in labels that support it. Use the same cubic maximum and the twelve words for both quantities.
 
 - **Mass** $m=\sum_\lambda u_\lambda G_\lambda/C$ counts ordered pairs whose second parent passes both tests, divided by $C$.
-- **Support** $p=\sum_{G_\lambda>0}u_\lambda^2/C$ counts every original pair in a label with at least one passing parent, divided by $C$. A label containing 100 starts contributes 10,000 to this numerator even if only one passes.
+- **Support** $p=\sum_{G_\lambda>0}u_\lambda^2/C$ counts every original pair in a label with at least one passing parent, divided by $C$. A label containing 100 starting integers contributes 10,000 to this numerator even if only one passes.
 
-A permanent miss would force the following strict lower bounds at all sufficiently late deadlines. If the surviving mass is close to its minimum, the passing starts must occur across most of the original squared weight.
+A permanent miss would force the following strict lower bounds at all sufficiently late deadlines. If the surviving mass is close to its minimum, the passing starting integers must occur across most of the original squared weight.
 
 | Upper bound on mass | Required support exceeds |
 |---:|---:|
@@ -95,7 +106,7 @@ python3 -B gaps.py --sample 72 199 1 2 .34 --json
 
 The arguments to `--coverage` are upper bounds on $m$ and $p$ as fractions. The first pair would exclude a counterexample if proved together at arbitrarily late deadlines. For the second pair the two bounds allow enough weight in the relaxed model. The constant-share example on page 57 proves sharpness for arbitrary weights. Whether actual trajectories can realize those shares is open.
 
-For a **finite cutoff with arrivals**, (20.8) uses only counts at earlier dates to give a lower bound for each label. In the third command all marked starts enter the trivial cycle within seven more steps. Earlier counts force at least 11 ordered pairs, 5 pairs with both parents passing and support of at least 25/28. The observed counts are 21, 16 and 28/28. In the JSON output `forced_support` and `actual_support` are numerators. Divide by `square` to obtain fractions. No maximizing property is needed for this finite check.
+For a **finite cutoff with arrivals**, (20.8) uses only counts at earlier times to give a lower bound for each label. In the third command all marked starting integers enter the trivial cycle within seven more steps. Earlier counts force at least 11 ordered pairs, 5 pairs with both parents passing and support of at least 25/28. The observed counts are 21, 16 and 28/28. In the JSON output `forced_support` and `actual_support` are numerators. Divide by `square` to obtain fractions. No maximizing property is needed for this finite check.
 
 ### Check a height cutoff
 
@@ -122,7 +133,7 @@ Start with [trits.py](trits.py) or the constraint engine's `trits` command. A tr
 
 **Keep the same deletion throughout a word.** In the group $(7,3,1)$ every fixed deletion of at most one rival leaves a step with fraction above 0.3522. Changing the deletion between tests can eliminate both steps. Theorem 17.1 turns a lower bound after deletions into an absolute surplus before deletion. Proposition 17.2 gives the exact minimum over fixed sets of singletons. If whole groups may be deleted, this minimum tests only the singleton choices.
 
-**Check whether the requested weights cancel.** With prices $1,3,9,\ldots$, equation (17.6) gives $(3^a n_a-n_0)/2$. No intermediate count remains. With any other nonnegative prices Theorem 17.3 gives the sharp range from endpoint counts. Requiring every step except one to stay high after every deletion leaves both endpoints of this range attainable in the abstract model. For the actual group of 53 starts, the integer span lowers the unit-price upper bound from $271/2$ to $169/2$. The actual signed sum is $-1/2$.
+**Check whether the requested weights cancel.** With prices $1,3,9,\ldots$, equation (17.6) gives $(3^a n_a-n_0)/2$. No intermediate count remains. With any other nonnegative prices Theorem 17.3 gives the sharp range from endpoint counts. Requiring every step except one to stay high after every deletion leaves both endpoints of this range attainable in the abstract model. For the actual group of 53 starting integers, the integer span lowers the unit-price upper bound from $271/2$ to $169/2$. The actual signed sum is $-1/2$.
 
 ```sh
 python3 -B trits.py --example
@@ -154,9 +165,9 @@ python3 -B trits.py --target 2 1/10 --target 3 9/20 --target 6 9/20 \
 
 The second command uses §18.4 with the smaller demand equal to 1. The exact lower bound on outside mass is $11/20$, below the required $84251/150000$. The signed upper bound is $7/40$. Run `--example` to check the first demand that suffices, $54251/52500$. These masses are illustrative.
 
-## Which starts can supply several visits?
+## Which starting integers can supply several visits?
 
-Sections 14–16 use the complete inverse group of 638 starts in §12.2. A visit by $x$ at date $i$ can require mass from starts with its exact state, odd count and low $k$ binary digits. Denote that mass by $s_i^k(x)$. A budget $L_k$ limits the sum of $Q_i(x)/s_i^k(x)$ over all departures, where $Q_i=2^i/3^{J_i}$. The maxima below use integer units and illustrative budgets. The endpoint reaches 1.
+Sections 14–16 use the complete inverse group of 638 starting integers in §12.2. A visit by $x$ at time $i$ can require mass from starting integers with its exact state, odd count and low $k$ binary digits. Denote that mass by $s_i^k(x)$. A budget $L_k$ limits the sum of $Q_i(x)/s_i^k(x)$ over all departures, where $Q_i=2^i/3^{J_i}$. The maxima below use integer units and illustrative budgets. The endpoint reaches 1.
 
 | Required budgets | After testing paths separately | Exact maximum with one allocation |
 |---|---:|---:|
@@ -164,16 +175,16 @@ Sections 14–16 use the complete inverse group of 638 starts in §12.2. A visit
 | Two bits, 24 | 7,138 | 6,265 |
 | Both | 7,138 | 4,556 |
 
-**A test that looks redundant can become decisive after exclusions.** The last two rows leave exactly the same 34 starts at first. At time 33, starts 58913 and 58919 would need 113 and 381 units from disjoint residue classes in a group with only 450. One must go. Removing either one initially leaves 7,138 units possible. Repeat the path tests on each alternative. In the alternative omitting 58919, all five possible suppliers of at least 178 units needed by 57485 from the opposite next bit disappear. This is where the one-bit restriction takes effect.
+**A test that looks redundant can become decisive after exclusions.** The last two rows leave exactly the same 34 starting integers at first. At time 33, starting integers 58913 and 58919 would need 113 and 381 units from disjoint residue classes in a group with only 450. One must go. Removing either one initially leaves 7,138 units possible. Repeat the path tests on each alternative. In the alternative omitting 58919, all five possible suppliers of at least 178 units needed by 57485 from the opposite next bit disappear. This is where the one-bit restriction takes effect.
 
-Theorem 14.3 shows why counting all possible splits of the residues misses the loss. On these same 34 starts those count inequalities permit 7,138 units. The upper bound in §16 uses the identities of the excluded starts. Neither the percentage saved nor the budgets transfer to the full population without further proof.
+Theorem 14.3 shows why counting all possible splits of the residues misses the loss. On these same 34 starting integers those count inequalities permit 7,138 units. The upper bound in §16 uses the identities of the excluded starting integers. Neither the percentage saved nor the budgets transfer to the full population without further proof.
 
 ### How to test a proposed restriction
 
-1. Record the original group, the allowed starts, the date, the initial digits and any interval of starting values. Keep the capacity of each original group unchanged when removing leaves.
-2. State what must be shared. If a unit can be used again, two requests can count their intersection twice. For separate portions assigned within one family, count that intersection once. A different date alone gives no disjointness. Theorem 15.1 gives the exact test for fixed requests and real masses.
-3. Evaluate each condition by itself and together with the others. For a start under pressure, use (14.3) for its own residue and (14.5) for the opposite next bit. Test the resulting demands against the capacity of the same starts using (15.2).
-4. When two starts cannot coexist, remove each in turn and recompute both budgets until nothing changes. Keep the larger upper bound. Report the surviving sets, the loss in each alternative and an allocation if the upper bound is attained.
+1. Record the original group, the allowed starting integers, the time, the initial digits and any interval of starting values. Keep the capacity of each original group unchanged when removing leaves.
+2. State what must be shared. If a unit can be used again, two requests can count their intersection twice. For separate portions assigned within one family, count that intersection once. A different time alone gives no disjointness. Theorem 15.1 gives the exact test for fixed requests and real masses.
+3. Evaluate each condition by itself and together with the others. For a starting integer under pressure, use (14.3) for its own residue and (14.5) for the opposite next bit. Test the resulting demands against the capacity of the same starting integers using (15.2).
+4. When two starting integers cannot coexist, remove each in turn and recompute both budgets until nothing changes. Keep the larger upper bound. Report the surviving sets, the loss in each alternative and an allocation if the upper bound is attained.
 5. For the convergence question, sum the remaining masses within each label before squaring. Include discarded mass in (11.5). Equation (16.1) states the required saving. Problem 16.2 remains open.
 
 
@@ -181,7 +192,7 @@ Theorem 14.3 shows why counting all possible splits of the residues misses the l
 
 Before relying on a finite improvement, run [saving.py](saving.py) or the constraint engine's `saving` command. Include the replay and its three results in the handoff.
 
-1. **Budget sensitivity.** Report the loss at the trial budgets and the loss guaranteed over the range the argument permits. State why those budgets hold for the intended starts.
+1. **Budget sensitivity.** Report the loss at the trial budgets and the loss guaranteed over the range the argument permits. State why those budgets hold for the intended starting integers.
 2. **Coverage.** Include the unchanged groups. Report the fraction of the old squared weight that improves and compare it with the required fraction at the same threshold.
 3. **One common allocation.** Test how much mass can still pass at the largest budgets. Supply the allocation or state which check is missing. Include the slack in the old bound.
 
@@ -195,7 +206,7 @@ python3 -B saving.py --part A 6265 4556 6164 6164 --part B 752 752 752 752 \
 
 These examples use two labels and hypothetical scale bounds. Including the second label leaves 46.45% of the old square saved at the trial budgets. Over independent increases of up to 1%, the guaranteed saving falls to 3.15%. A checked allocation attains the new upper bound at the largest budgets, so a larger saving cannot hold throughout this range. The assumed inputs require 39.056%. Try `--example --relax 1.0001` to see a range that stays below the first jump.
 
-Use `--group TIME VALUE ODDS` for small, distinct complete inverse groups at one date, with real upper bounds and integer witnesses. Earlier groups in different terminal labels are disjoint, so the tested witnesses combine. Each budget can grow independently from the value in `--test` up to that value times `--relax`. Use factor 1 for a single point. The old maximum for a label is the least of the individual maxima. If its value is uncertain, the program uses a lower bound to count absolute losses and an upper bound to normalize them. This can understate the improvement. The JSON includes each checked witness and the interval for the original sum of squares.
+Use `--group TIME VALUE ODDS` for small, distinct complete inverse groups at one time, with real upper bounds and integer witnesses. Earlier groups in different terminal labels are disjoint, so the tested witnesses combine. Each budget can grow independently from the value in `--test` up to that value times `--relax`. Use factor 1 for a single point. The old maximum for a label is the least of the individual maxima. If its value is uncertain, the program uses a lower bound to count absolute losses and an upper bound to normalize them. This can understate the improvement. The JSON includes each checked witness and the interval for the original sum of squares.
 
 For other methods use `--part LABEL OLD TRIAL LIMIT PASSING` for each disjoint part. Supply a fixed old upper bound, a trial upper bound, an upper bound valid across the justified range, and the mass assigned at the largest budgets by one common feasible allocation. Use `'?'` for a missing mass. Repeat the label for parts that must be added before squaring. The program checks the arithmetic of supplied totals. Their feasibility, the range of budgets and the disjointness of the parts need separate evidence.
 
@@ -203,7 +214,7 @@ The report keeps `needs_transfer` even when the arithmetic succeeds. The require
 
 ## When does a finite loss give a uniform saving?
 
-First check whether the example still works at the budgets you can prove. In Proposition 16.3, allowing real weights leaves the maximum at 4,556. Increasing the parity budget by about 0.01648% admits start 57545 and raises the maximum to 6,164. The two-bit budget can independently increase by up to 1%. Lemma 16.4 explains how to compare a different group with the finite calculation. Check the capacity of each preimage, which starts can supply each visit and the sum of its normalized costs.
+First check whether the example still works at the budgets you can prove. In Proposition 16.3, allowing real weights leaves the maximum at 4,556. Increasing the parity budget by about 0.01648% admits starting integer 57545 and raises the maximum to 6,164. The two-bit budget can independently increase by up to 1%. Lemma 16.4 explains how to compare a different group with the finite calculation. Check the capacity of each preimage, which starting integers can supply each visit and the sum of its normalized costs.
 
 Then measure **how much of the squared weight** improves. For each terminal label, sum the old bounds on its disjoint parts to obtain $U_i$. Do the same for the new bounds $V_i$. Include the parts whose bounds stay unchanged. Set $S=\sum_i U_i^2$. A label with $V_i\le (1-a)U_i$ loses at least the fraction $a(2-a)$ of its square. If all such labels account for a fraction $p$ of $S$, the total saving is at least $p a(2-a)$. Theorem 16.5 proves a converse. A uniform relative saving requires a fixed positive loss on a fixed positive share, even if the affected labels change with the deadline. For individual parts, weight each old bound by its label total as in (16.3).
 
@@ -227,26 +238,26 @@ Finally, look for one allocation that passes all the new tests. If its shortfall
 
 **A second sufficient condition uses ordinary counts.** In §11 count groups through $Y$ alone. In marked group $i$ let $n_i$ count all members and $g_i$ the members congruent to $2$ modulo three. Count $g_i^2$ ordered pairs whenever $625g_i>216n_i$. Let $H$ be their sum. Corollary 11.2 proves that $H\le 0.01679C$ at arbitrarily large deadlines implies convergence. Conjecture 11.3 asks whether this happens. The number 0.01679 applies to a different count from the 0.0009 in Problem 10.4. Converting to that problem via (11.3) requires a stronger estimate, for example $H\le 0.00056C$.
 
-**The equality case in an average can be tested.** For selected ordered pairs, Theorem 12.1 identifies exactly when the average of the early and late bounds equals the weight. A later group that cannot hold the sum of its early bounds forces a loss. Equation (12.3) combines such losses without charging the same pair twice. Proposition 12.2 computes the best upper bound available from those inequalities. In §12.2 two actual starts give an average of 197,607 squared units and a sharp joint bound of 74,498. They are diagonal pairs chosen to test the averaging step.
+**The equality case in an average can be tested.** For selected ordered pairs, Theorem 12.1 identifies exactly when the average of the early and late bounds equals the weight. A later group that cannot hold the sum of its early bounds forces a loss. Equation (12.3) combines such losses without charging the same pair twice. Proposition 12.2 computes the best upper bound available from those inequalities. In §12.2 two actual starting integers give an average of 197,607 squared units and a sharp joint bound of 74,498. They are diagonal pairs chosen to test the averaging step.
 
-**An individual group can invalidate every choice of partners.** In §13.4 the full inverse group has 638 starts. Testing earlier groups separately permits threshold 680. A single group of capacity 427 at time 35 rules out threshold 428 for the whole example. One allocation attains 427 with 43 positive starts and 99 ordered mates. This finite comparison uses two illustrative coefficients and an endpoint that reaches 1.
+**An individual group can invalidate every choice of partners.** In §13.4 the full inverse group has 638 starting integers. Testing earlier groups separately permits threshold 680. A single group of capacity 427 at time 35 rules out threshold 428 for the whole example. One allocation attains 427 with 43 positive starting integers and 99 ordered mates. This finite comparison uses two illustrative coefficients and an endpoint that reaches 1.
 
 ### Questions for the next proof
 
 1. For the selected pairs in [W4165 §1](https://research-crafter.com/p/collatz/docs/W4165), compute the difference in (12.2) or exhibit coefficients in (12.5). The required upper bound is on those same pairs, with the stated normalization. Neither the selection nor the saving is proved here.
-2. For the large-mean escape argument in [W4248 §§5–6](https://research-crafter.com/p/collatz/docs/W4248), replace each local maximum by (13.3). Use (13.5) on starts required by the same comparison. A saving must persist across the disjoint groups in the same labels. The number 427 applies only to the finite example.
-3. For the full population, bound the sum of the squared remaining capacities and the discarded norm in (11.5). Theorem 11.4 gives at most one possible survivor per group before the second odd departure. At deadline 70 this early test alone still overestimates the final weight. Controlling later mergers and covering bounded mean group sizes remain necessary for this approach.
+2. For the large-mean escape argument in [W4248 §§5–6](https://research-crafter.com/p/collatz/docs/W4248), replace each local maximum by (13.3). Use (13.5) on starting integers required by the same comparison. A saving must persist across the disjoint groups in the same labels. The number 427 applies only to the finite example.
+3. For the full population, bound the sum of the squared remaining capacities and the discarded norm in (11.5). Theorem 11.4 gives at most one possible survivor per group before the second odd step. At deadline 70 this early test alone still overestimates the final weight. Controlling later mergers and covering bounded mean group sizes remain necessary for this approach.
 
 ## Where the four constraints meet
 
-For a first meeting at time $h$ between $a<b$, the two histories share all changes in weight from time $h$ onwards. Theorem 4.2 counts those changes twice in the pair weight. It uses the smaller start's correction and the joining group's residue excess at the same meeting.
+For a first meeting at time $h$ between $a<b$, the two histories share all changes in weight from time $h$ onwards. Theorem 4.2 counts those changes twice in the pair weight. It uses the smaller starting integer's correction and the joining group's residue excess at the same meeting.
 
 | Constraint | Quantity to control | Result |
 |---|---|---|
-| Synchronization and dispersion | Number and distribution of first meeting times for each smaller start | Theorem 4.2 and equation (5.3) |
-| Height and accumulated correction | Sum of reciprocal heights at odd departures before meeting | Equations (3.3)–(3.7) and Corollary 4.3 |
+| Synchronization and dispersion | Number and distribution of first meeting times for each smaller starting integer | Theorem 4.2 and equation (5.3) |
+| Height and accumulated correction | Sum of reciprocal heights at odd steps before meeting | Equations (3.3)–(3.7) and Corollary 4.3 |
 | Residue bias and merger frequency | Signed excess of each joining group relative to the previous quota | Lemma 4.1 bounds mergers of both signs above a specified relative size |
-| Concentration and persistence | Fraction of smaller starts carrying the weight and how much they lose over time | Corollary 4.4 retains the diagonal and allows several families of pairs |
+| Concentration and persistence | Fraction of smaller starting integers carrying the weight and how much they lose over time | Corollary 4.4 retains the diagonal and allows several families of pairs |
 
 Equation (4.9) gives a necessary inequality for the entire population. When arrivals are small and $M\ge10^4$, the sum of the contributions from the increasing-pair families must exceed $0.0004M$. The example after Corollary 4.4 gives four simultaneous bounds that violate this requirement. Proving such bounds on the actual population is a separate problem.
 
@@ -257,15 +268,15 @@ Theorem 4.5 uses a cumulative distance restriction. One initial gap can supply a
 | Research question | Read | Main limitation |
 |---|---|---|
 | How does next-step overlap affect the lower bound? | §§2 and 6.1–6.3 | Keep the cutoff fixed when changing the deadline. |
-| What if the mean stays small? | §§6.4–6.6 | Equal starts can carry all the weight. The last meeting time contributes a boundary term. |
+| What if the mean stays small? | §§6.4–6.6 | Equal starting integers can carry all the weight. The last meeting time contributes a boundary term. |
 | How do signed losses enter the count? | §6.7 | The signed changes and the products of final weights give two ways to compute the same quantity. |
-| How many partners can enter one larger start? | §7 | Periodic endpoints require the repetition factor $L_b$. |
-| How many nearby starts can contribute? | §8 | Charge early descents and the arrival count $E_n$ before applying the parity estimate. |
-| Can a later merger replace many earlier products? | §9 | Four starts give a counterexample with ratio $539/160$. |
+| How many partners can enter one larger starting integer? | §7 | Periodic endpoints require the repetition factor $L_b$. |
+| How many nearby starting integers can contribute? | §8 | Charge early descents and the arrival count $E_n$ before applying the parity estimate. |
+| Can a later merger replace many earlier products? | §9 | Four starting integers give a counterexample with ratio $539/160$. |
 | How can different bounds be combined? | §10 | Theorem 10.2 identifies which pairs still need a cover. Overlapping tests need the correct quantifiers. |
 | When is the large favorable fraction rare enough? | §11 | A single successful deadline is insufficient. |
-| When is the average exact? | §12 | An optimum over pair weights need not come from weights on individual starts. |
-| Can the same starts support all comparisons? | §13 | Only required leaves can be included in the lower bound on path costs. |
+| When is the average exact? | §12 | An optimum over pair weights need not come from weights on individual starting integers. |
+| Can the same starting integers support all comparisons? | §13 | Only required leaves can be included in the lower bound on path costs. |
 | What can one residue class provide at a visit? | §14 | The exact path minimum allows a different allocation for each path. |
 | Can the same allocation support all the visits? | §15 | For general integer data the test for real masses is necessary. Additional restrictions may apply. |
 | When do two bit lengths interact? | §16 | The finite budgets are examples. Prove the budgets separately on the intended support. |
@@ -277,12 +288,12 @@ Theorem 4.5 uses a cumulative distance restriction. One initial gap can supply a
 | How much can several signed bounds force? | §§18.3–18.4 | Compare (18.9) with a feasible fractional vector using the same states. |
 | How much bias can survive a height cutoff? | Theorem 19.2 | Count one gap class at a time, with all members through the cutoff. |
 | Can one charge a whole class to one member? | Theorem 20.1 and Proposition 20.2 | The smallest member is a multiple of a prescribed power of four. A partial class can still have a singleton. |
-| Can the same starts pass every later prefix test? | Theorem 20.3 and Corollary 20.4 | Keep the original denominators and pay for the later even runs. |
+| Can the same starting integers pass every later prefix test? | Theorem 20.3 and Corollary 20.4 | Keep the original denominators and pay for the later even runs. |
 | How are the examples obtained? | §21 | Finite computations cannot settle the late-deadline upper bounds. |
 
-### Incoming weights at a fixed larger start
+### Incoming weights at a fixed larger starting integer
 
-Suppose $M$ grows, $X\ll M^\xi$ and the endpoints in §7 are nonperiodic. Fix $s=0.95$. For every fixed $\varepsilon>0$, the pairs with incoming weight $u_{bh}\le M^{p-\varepsilon}$ at their time $h$ and larger start $b$ have total weight $o(C)$ for the exponents in the table. The last column also requires $E_n=o(C)$ and is rounded down.
+Suppose $M$ grows, $X\ll M^\xi$ and the endpoints in §7 are nonperiodic. Fix $s=0.95$. For every fixed $\varepsilon>0$, the pairs with incoming weight $u_{bh}\le M^{p-\varepsilon}$ at their time $h$ and larger starting integer $b$ have total weight $o(C)$ for the exponents in the table. The last column also requires $E_n=o(C)$ and is rounded down.
 
 | Assumed $\xi$ | Direct $p$ in §7 | After removing early descents in §8 |
 |---|---:|---:|
@@ -318,18 +329,18 @@ python3 -B pairs.py --deadline 32 --through 2017 --anchor 1814
 |---|---|
 | Comparing 1 and 2 bits | The individual maxima are 7,817 and 6,265. The joint maximum is 4,556. The output lists the suppliers lost in each alternative. |
 | Small standalone group | Age 13, state 5318, odd count 6. Both budgets equal 1 and the maximum is 1,204. Later capacities outside the chosen group are absent. |
-| Smaller start 1265 | Separate upper bound $13724/9801$, cumulative upper bound $94/99$, actual weight $4418/9801$ |
-| Deadline 14 | $X=81$, $C=69$. Of 143 ordered pairs in the larger interval, 99 touch a removed start. |
-| Deadline 70 | $X=110$, $C=11$, $H=R=0$ despite two favorable marks. The upper bound before the second odd departure is positive. |
-| Complete group at time 41 | 233 favorable starts, 200 candidates before the second odd departure and 64 after the quota tests. The program prints all 43 positive weights at threshold 427. |
+| Smaller starting integer 1265 | Separate upper bound $13724/9801$, cumulative upper bound $94/99$, actual weight $4418/9801$ |
+| Deadline 14 | $X=81$, $C=69$. Of 143 ordered pairs in the larger interval, 99 touch a removed starting integer. |
+| Deadline 70 | $X=110$, $C=11$, $H=R=0$ despite two favorable marks. The upper bound before the second odd step is positive. |
+| Complete group at time 41 | 233 favorable starting integers, 200 candidates before the second odd step and 64 after the quota tests. The program prints all 43 positive weights at threshold 427. |
 | Deadline 72 | $X=199$, $C=28$, $R=256/121$. Start 293 has lost all its weight by time five. |
-| Larger start 1814 | The first meetings with surviving smaller partners occur at times 16, 25 and 28. Only time 28 has an earlier upper bound above one half. |
+| Larger starting integer 1814 | The first meetings with surviving smaller partners occur at times 16, 25 and 28. Only time 28 has an earlier upper bound above one half. |
 
-`visits.py` takes `--group TIME VALUE ODDS` and repeated `--test BITS BUDGET` options. It enumerates all positive inverse starts, so use small groups. It always uses the integer capacity (11.4), the full time range and one common allocation. The search computes individual minima and examines pairs of incompatible starts. It tries several greedy orders and checks each proposed witness directly. When the two bounds differ, the output is an interval. `--compare` reports how exclusions affect the supply of the other value of the next bit. The program does not solve the full optimization in Theorem 15.1 or impose all the comparison rules of §13.
+`visits.py` takes `--group TIME VALUE ODDS` and repeated `--test BITS BUDGET` options. It enumerates all positive inverse starting integers, so use small groups. It always uses the integer capacity (11.4), the full time range and one common allocation. The search computes individual minima and examines pairs of incompatible starting integers. It tries several greedy orders and checks each proposed witness directly. When the two bounds differ, the output is an interval. `--compare` reports how exclusions affect the supply of the other value of the next bit. The program does not solve the full optimization in Theorem 15.1 or impose all the comparison rules of §13.
 
 `--trial` supplies a starting point for the exhaustive search. A trial must include at least one mark. The search refuses to certify a cutoff if the required scan exceeds `--limit` (default 500,000). `--through` fixes $Y=Z$ with no maximizing claim.
 
-`--smaller` shows the relative excess, partner weight and optimizing allocation at each merger. `--anchor` fixes the larger start and lists the smaller partners. `--screen N Q` counts the pairs affected by the first crossing of $Q$ by time $N$ and the separate arrival count. The two sets may overlap.
+`--smaller` shows the relative excess, partner weight and optimizing allocation at each merger. `--anchor` fixes the larger starting integer and lists the smaller partners. `--screen N Q` counts the pairs affected by the first crossing of $Q$ by time $N$ and the separate arrival count. The two sets may overlap.
 
 The JSON field `residues` reports $H$, $R^*$ and the earlier upper bound in §11, all at $216/625$. JSON rationals are strings. The program keeps all partitions and paths in memory for the selected window. Use small windows.
 
@@ -349,32 +360,32 @@ The following project documents give the origins of the arguments and the proble
 | Comparison of early and late bounds | [W4007](https://research-crafter.com/p/collatz/docs/W4007), [W4165](https://research-crafter.com/p/collatz/docs/W4165) | Find a saving for the selected cells in their actual later groups. |
 | Integer allocations on complete groups | [W4239](https://research-crafter.com/p/collatz/docs/W4239), [W4241](https://research-crafter.com/p/collatz/docs/W4241), [W4248](https://research-crafter.com/p/collatz/docs/W4248) | Extend the calculation of §13.4 to the actual spacing and signed comparisons. The coefficients 7 and 13 and the original local test come from W4248 §6. |
 | Separate or shared supplies | [W4256](https://research-crafter.com/p/collatz/docs/W4256), [W4257](https://research-crafter.com/p/collatz/docs/W4257) | Freely chosen disjoint residues can still supply enough weight. Specify which residues each request can use and which portions can be reused. |
-| Residues fixed by the start | [W4263](https://research-crafter.com/p/collatz/docs/W4263), [W4264](https://research-crafter.com/p/collatz/docs/W4264), [W4265](https://research-crafter.com/p/collatz/docs/W4265) | Apply (14.3) and (14.5) on the original branches and the specified intervals. Distinct final choices do not imply disjoint earlier groups. The team results have additional hypotheses, including large mean and pure escape. |
+| Residues fixed by the starting integer | [W4263](https://research-crafter.com/p/collatz/docs/W4263), [W4264](https://research-crafter.com/p/collatz/docs/W4264), [W4265](https://research-crafter.com/p/collatz/docs/W4265) | Apply (14.3) and (14.5) on the original branches and the specified intervals. Distinct final choices do not imply disjoint earlier groups. The team results have additional hypotheses, including large mean and pure escape. |
 | Removal at small cost | [W4282](https://research-crafter.com/p/collatz/docs/W4282), [W4286](https://research-crafter.com/p/collatz/docs/W4286) | Test an optimizer before pursuing a uniform saving. Keep both the norm lost to deletion and the slack in the original bound. |
 | Changing the weights or cutoff | [W4192](https://research-crafter.com/p/collatz/docs/W4192) | Compare both measures on common labels, including omitted pairs and arrivals. |
 | High fractions after exclusions | [W4392](https://research-crafter.com/p/collatz/docs/W4392), [W4393](https://research-crafter.com/p/collatz/docs/W4393), [W4394](https://research-crafter.com/p/collatz/docs/W4394) | Keep the stated alignment, range of lengths, peak and exceptional weight. Section 17 assumes a frequency bound when it uses one. It does not prove the project drafts' frequency estimates. |
 | Signed comparison and changing cutoffs | [W4374](https://research-crafter.com/p/collatz/docs/W4374), [W4361](https://research-crafter.com/p/collatz/docs/W4361) | Section 18 retains the depth of each leaf in W4374 at the cubic maximum. Test the actual overlap and the changing terms of (18.6). A single inverse group cannot certify the required average. |
 | Moving odd steps within a label | [W4440](https://research-crafter.com/p/collatz/docs/W4440), [W4441](https://research-crafter.com/p/collatz/docs/W4441), [W4443](https://research-crafter.com/p/collatz/docs/W4443) | Section 19 uses the complete-class phase calculation of W4441. The order lemma gives the exact cut through a class. Record the smallest member and compare the charge with (20.4) before estimating a boundary loss. |
-| Forward shares on the same starts | [W4413](https://research-crafter.com/p/collatz/docs/W4413), [W4447](https://research-crafter.com/p/collatz/docs/W4447), [W4448](https://research-crafter.com/p/collatz/docs/W4448) | Section 20 works at one maximizing cutoff. The project documents also study integrated weights and stronger fractions under other hypotheses. Give an explicit change of measure before combining the results. |
+| Forward shares on the same starting integers | [W4413](https://research-crafter.com/p/collatz/docs/W4413), [W4447](https://research-crafter.com/p/collatz/docs/W4447), [W4448](https://research-crafter.com/p/collatz/docs/W4448) | Section 20 works at one maximizing cutoff. The project documents also study integrated weights and stronger fractions under other hypotheses. Give an explicit change of measure before combining the results. |
 | Concentration and arrivals | [N6889](https://research-crafter.com/p/collatz/map?step=N6889), [N7051](https://research-crafter.com/p/collatz/map?step=N7051), [N7356](https://research-crafter.com/p/collatz/map?step=N7356), [N7525](https://research-crafter.com/p/collatz/map?step=N7525) | Theorem 20.6 uses earlier counts directly, allowing bounded populations and arrivals in (20.8). Its support is measured in the squared weights of the original labels. A result on a separated tuple, a shifted pair population or an allocation after deletion needs its own comparison. |
 
 The joint estimates in Section 23 use [the exact two-height lists](https://research-crafter.com/p/collatz/map?step=N7570) and the original merger quotas. Theorem 23.3 adapts the path argument of Solver 11 in [N7581](https://research-crafter.com/p/collatz/map?step=N7581), [N7578](https://research-crafter.com/p/collatz/map?step=N7578) and [N7587](https://research-crafter.com/p/collatz/map?step=N7587) to a fixed common time. It allows labels to merge and records both arrivals and the exceptional correction explicitly. The first-entry estimates on separate components are not assumed. For the broader twelve-word statistics see [N7562](https://research-crafter.com/p/collatz/map?step=N7562) through [N7564](https://research-crafter.com/p/collatz/map?step=N7564). Their population includes the second term of (21.6).
 
 ## Keeping the original test at smaller cutoffs
 
-The [full paper](main.pdf), §24, gives a repeated comparison for the four-word singleton test in [Theorem 1.1 of the preprint](https://github.com/duyvt6663/collatz/blob/9e8f8de59f03ff64afde7e6b6fe9a8908875eecb/paper/synchronized-pairs/preprint.pdf). It uses the least maximum of $C(U)/U^3$, $t\ge10$, $X\ge2^{20}$ and survival of the marks through $X$ to time $2t$. Count every ordered pair, including equal starts. Test each favorable gap singleton in its original image list through $Y=\lfloor(3X+1)/2\rfloor$, from its second odd departure onward, even when the cutoff on its parent is halved. This uses all four original parity words. The twelve-word estimates count a different population.
+The [full paper](main.pdf), §24, gives a repeated comparison for the four-word singleton test in [Theorem 1.1 of the preprint](https://github.com/duyvt6663/collatz/blob/9e8f8de59f03ff64afde7e6b6fe9a8908875eecb/paper/synchronized-pairs/preprint.pdf). It uses the least maximum of $C(U)/U^3$, $t\ge10$, $X\ge2^{20}$ and survival of the marks through $X$ to time $2t$. Count every ordered pair, including equal starting integers. Test each favorable gap singleton in its original image list through $Y=\lfloor(3X+1)/2\rfloor$, from its second odd step onward, even when the cutoff on its parent is halved. This uses all four original parity words. The twelve-word estimates count a different population.
 
-| Hypotheses in addition to the finite peak assumptions | Consequence for the fraction of pairs whose second start passes |
+| Hypotheses in addition to the finite peak assumptions | Consequence for the fraction of pairs whose second starting integer passes |
 |---|---|
-| $M\le4$, $K\le0.8$ | At $17/50$ the passing fraction plus the weighted deficit in §24.2 exceeds $0.001838$. A positive deficit requires unfavorable rivals over 4% higher than a failing start. |
+| $M\le4$, $K\le0.8$ | At $17/50$ the passing fraction plus the weighted deficit in §24.2 exceeds $0.001838$. A positive deficit requires unfavorable rivals over 4% higher than a failing starting integer. |
 | Every path in the relevant first failed cells has distinct inputs at least $2^{71}$, $M\le4$ | The fraction passing the strict $17/50$ test exceeds $0.000259$. With $K\le0.8$ it exceeds $0.002408$. |
 | Same condition on paths, $M\le3$ | The fraction passing the weak $3/8$ test exceeds $0.000623$. |
 
-Here $K$ is the squared size of the image lists through $X$, summed and divided by $C$. At the same peak the supporting labels have at least the passing fraction in squared weight, and the fraction with both starts passing is at least its square.
+Here $K$ is the squared size of the image lists through $X$, summed and divided by $C$. At the same peak the supporting labels have at least the passing fraction in squared weight, and the fraction with both starting integers passing is at least its square.
 
 **Separate component result.** For a whole hypothetical nonconvergent component with minimum at least $2^{71}$, maximize using its own labels. On escape use eventual synchronization. On a cycle use first entry and include the short singletons specified in §24.4. The first comparison in §24.4 gives positive passing mass through $M=4.375$ at $17/50$ and through $M=3.335$ at $3/8$. Theorem 24.8 raises these thresholds to 5.22 and 4.08. Corollary 24.10 reaches **5.5 and 4.11** respectively. The height floor is a hypothesis. Transfer to a common late deadline after repeated laps, a uniform upper bound on $M$ and the opposing estimate needed for Problem 23.5 remain open. The arguments await independent review.
 
-[N7591](https://research-crafter.com/p/collatz/map?step=N7591) builds on [W4520](https://research-crafter.com/p/collatz/docs/W4520) and [W4511](https://research-crafter.com/p/collatz/docs/W4511). At a smaller cutoff, consider a label containing just one start, which is odd. Either no odd start maps into that label, a favorable singleton passes, or at least three members occur by 1.03 times the cutoff. In the last case the label has gained at least eight ordered pairs. The exact replay checks 2,870 and 4,324 more integer cases. The list $44,45$ at length three, endpoint 17 and one odd step shows why the one start must be odd. The favorable 44 violates the initial run limit.
+[N7591](https://research-crafter.com/p/collatz/map?step=N7591) builds on [W4520](https://research-crafter.com/p/collatz/docs/W4520) and [W4511](https://research-crafter.com/p/collatz/docs/W4511). At a smaller cutoff, consider a label containing just one starting integer, which is odd. Either no odd starting integer maps into that label, a favorable singleton passes, or at least three members occur by 1.03 times the cutoff. In the last case the label has gained at least eight ordered pairs. The exact replay checks 2,870 and 4,324 more integer cases. The list $44,45$ at length three, endpoint 17 and one odd step shows why the one starting integer must be odd. The favorable 44 violates the initial run limit.
 
 [N7594](https://research-crafter.com/p/collatz/map?step=N7594) uses the finer ratio $1.028$ and labels of size three with exactly one even member. A multiple of four then gives a single even member at the next halving. The proof pays for that assignment at the next level. The replay checks another 8,990 cases. At $(e,r,l,g)=(18,10,17,0)$, lowering the coefficient $6.28$ to $6.27$ would fail by $2/25$.
 
@@ -399,20 +410,20 @@ python3 -I -B ../../tools/kill_test.py --test dyadic.py:integer_moves --on cycle
 
 ## Early drops and delayed meetings
 
-Section 25 in the [paper](main.pdf) estimates the one-parent mass at the same least cubic maximum. All pairs are ordered, including equal starts. Choose the original odd parents through $X$ of the singletons passing the strict $17/50$ or weak $3/8$ test. Keep the full image list through $Y=\lfloor(3X+1)/2\rfloor$ for every frequency. A label supplies a pass if at least one such parent belongs to it.
+Section 25 in the [paper](main.pdf) estimates the one-parent mass at the same least cubic maximum. All pairs are ordered, including equal starting integers. Choose the original odd parents through $X$ of the singletons passing the strict $17/50$ or weak $3/8$ test. Keep the full image list through $Y=\lfloor(3X+1)/2\rfloor$ for every frequency. A label supplies a pass if at least one such parent belongs to it.
 
 | Result | What it controls |
 |---|---|
 | [Proposition 25.1](https://research-crafter.com/p/collatz/map?step=N7609) | First crossings before $n$ steps cost $O(n^{4/3}/\sqrt Q)$ outside arrivals when $W=Qn^{1/3}\le X$. Proposition 8.1 gives a quadratic time factor. For $X=2^{71}, n=64, Q=2^{28}$ and zero arrivals through $X$, the two formulas for either orientation give less than $0.0441$ and more than $0.2539$ respectively. These compare upper estimates. |
-| [Theorem 25.2](https://research-crafter.com/p/collatz/map?step=N7613) and [Corollary 25.3](https://research-crafter.com/p/collatz/map?step=N7614) | Count distinct supplying labels. With the floor $2^{71}$, both tests force passes avoiding the stated drops at every date through mean 1.95 at the stable common deadline, through 2 with $K\le0.8$, and through 2.4 on a component. At mean at most 2 on a component, more than $0.0022 C$ labels supply a pass meeting the bound with $L=4$. |
-| [Lemma 25.4](https://research-crafter.com/p/collatz/map?step=N7615) and [Theorem 25.5](https://research-crafter.com/p/collatz/map?step=N7617) | A parity count in each interval controls the original squared measure. The upper bound on $m$ uses the number of different labels at the earlier date among the selected starts. If a fixed positive fraction of all pairs have met by $n$ after paying for arrivals, $M\ll n^{2.590578\ldots}/(1+\log n)^{4.090578\ldots}$. |
+| [Theorem 25.2](https://research-crafter.com/p/collatz/map?step=N7613) and [Corollary 25.3](https://research-crafter.com/p/collatz/map?step=N7614) | Count distinct supplying labels. With the floor $2^{71}$, both tests force passes avoiding the stated drops at every time through mean 1.95 at the stable common deadline, through 2 with $K\le0.8$, and through 2.4 on a component. At mean at most 2 on a component, more than $0.0022 C$ labels supply a pass meeting the bound with $L=4$. |
+| [Lemma 25.4](https://research-crafter.com/p/collatz/map?step=N7615) and [Theorem 25.5](https://research-crafter.com/p/collatz/map?step=N7617) | A parity count in each interval controls the original squared measure. The upper bound on $m$ uses the number of different labels at the earlier time among the selected starting integers. If a fixed positive fraction of all pairs have met by $n$ after paying for arrivals, $M\ll n^{2.590578\ldots}/(1+\log n)^{4.090578\ldots}$. |
 | [Theorem 25.7](https://research-crafter.com/p/collatz/map?step=N7620) | On one component, $M\ll X^{0.923839\ldots}/(1+\log X)^{2.994372\ldots}$ using escape or first entry. The proof uses the actual cubic maximum also above $X$. |
-| [Proposition 25.8](https://research-crafter.com/p/collatz/map?step=N7622) | In the late common population with $M\le4$ and $K\le0.8$, zero strict passing mass requires $D(n_0)+D(n_1)>0.00046154 C$. Count both orientations of still-separated pairs in the original image lists at each date. The same pair can contribute twice. |
+| [Proposition 25.8](https://research-crafter.com/p/collatz/map?step=N7622) | In the late common population with $M\le4$ and $K\le0.8$, zero strict passing mass requires $D(n_0)+D(n_1)>0.00046154 C$. Count both orientations of still-separated pairs in the original image lists at each time. The same pair can contribute twice. |
 | [Theorem 25.9](https://research-crafter.com/p/collatz/map?step=N7625) | On the component, at mean at most 2 and $L=8$ the selected image groups have total squared quota above $0.000155 C$. At mean at most 2.05 and $L=16$ it exceeds $0.0000049 C$. Both results use the original selection, final quota threshold $17/50$ and the diagonal. |
 
 The all-time estimate uses $w_b=2^k(k+1)(k+2)$ for $k=\lfloor\log_2 b\rfloor$ and $b=J_i(x)$. The required inequality is $T^i x>x/(L(w_b c_i)^{1/3})$. Use $c_i=1$ at the stable common deadline or on escape and $c_i=i+1$ for first-entry labels continued past entry. A late label may include several first-entry labels. The bound on their mean at the component peak does not transfer automatically. The result leaves [the late pair count](https://research-crafter.com/p/collatz/map?step=N7597) and an opposing estimate small enough for convergence open. The count comparison and the selected quota calculation use the component partition of [W4536 §4](https://research-crafter.com/p/collatz/docs/W4536) and the preprint reviewer’s suggestion in project note 22703. The statements await independent review.
 
-The parity argument extends the individual-count calculation of [W3638](https://research-crafter.com/p/collatz/docs/W3638) and [W3629](https://research-crafter.com/p/collatz/docs/W3629) by grouping dates before taking norms. Related estimates for full inverse groups appear in [W4007](https://research-crafter.com/p/collatz/docs/W4007) and [W4105](https://research-crafter.com/p/collatz/docs/W4105). The two-date calculation uses the original rectangles of [W4536](https://research-crafter.com/p/collatz/docs/W4536). The [collision examples](https://research-crafter.com/p/collatz/map?step=N7607) test multiplicity at one clock and reuse across clocks. In the first, four passing starts reach the same integer at date 77. In the second, four different labels through a common deadline of 56 share a landing at dates 56, 53, 47 and 55. Both examples are at fixed cutoffs, with no assertion of maximality or permanence.
+The parity argument extends the individual-count calculation of [W3638](https://research-crafter.com/p/collatz/docs/W3638) and [W3629](https://research-crafter.com/p/collatz/docs/W3629) by grouping times before taking norms. Related estimates for full inverse groups appear in [W4007](https://research-crafter.com/p/collatz/docs/W4007) and [W4105](https://research-crafter.com/p/collatz/docs/W4105). The two-time calculation uses the original rectangles of [W4536](https://research-crafter.com/p/collatz/docs/W4536). The [collision examples](https://research-crafter.com/p/collatz/map?step=N7607) test multiplicity at one clock and reuse across clocks. In the first, four passing starting integers reach the same integer at time 77. In the second, four different labels through a common deadline of 56 share a landing at times 56, 53, 47 and 55. Both examples are at fixed cutoffs, with no assertion of maximality or permanence.
 
 ```sh
 python3 -I -B crossings.py
@@ -423,15 +434,15 @@ The [exact replay](crossings.py) checks the crossing constants, exponents and fi
 
 ## Upper bounds from observed contacts
 
-[Section 26](main.pdf#page=96) keeps the population and selected square $R_P$ of [Theorem 25.9](https://research-crafter.com/p/collatz/map?step=N7625). A contact is a common integer at possibly different dates. Observe $H$ steps from all positive starts through $Z$. A connected piece must be kept or omitted as a whole, with the piece of $X$ required. Each piece uses one path of proposed cycle vertices for every start, count and cutoff. Include the diagonal and keep the original two frequency tests separate. The quota rate is $17/50$ in both.
+[Section 26](main.pdf#page=103) keeps the population and selected square $R_P$ of [Theorem 25.9](https://research-crafter.com/p/collatz/map?step=N7625). A contact is a common integer at possibly different times. Observe $H$ steps from all positive starting integers through $Z$. A connected piece must be kept or omitted as a whole, with the piece of $X$ required. Each piece uses one path of proposed cycle vertices for every starting integer, count and cutoff. Include the diagonal and keep the original two frequency tests separate. The quota rate is $17/50$ in both.
 
 | Result | What the calculation retains |
 |---|---|
 | [Lemma 26.1](https://research-crafter.com/p/collatz/map?step=N7642) and [Theorem 26.2](https://research-crafter.com/p/collatz/map?step=N7645) | Bound $U_H$ uses the exact number of ordered pairs across pieces. [Bound $V_H$](https://research-crafter.com/p/collatz/map?step=N7656) charges missing squares using just the piece of $X$. Both allow missing favorable images in the original parity cells. |
-| [Theorem 26.3](https://research-crafter.com/p/collatz/map?step=N7663) | Require a single partition of source labels. The trees used in $B_H$ must preserve all observed mergers, even those forced after $H$. At each fixed actual instance $R_P\le B_H\le\min(U_H,V_H)$ with all three upper bounds nonincreasing to equality. There is no uniform date in the proof. |
-| [Theorem 26.4 and Corollary 26.5](https://research-crafter.com/p/collatz/map?step=N7652) | Charge a whole label if any aligned start has a sufficiently large time advantage at any signed difference in odd counts. The product bound assumes the component minimum is at least $2^{71}$. On first entry both paths must have the same first cycle vertex. |
+| [Theorem 26.3](https://research-crafter.com/p/collatz/map?step=N7663) | Require a single partition of source labels. The trees used in $B_H$ must preserve all observed mergers, even those forced after $H$. At each fixed actual instance $R_P\le B_H\le\min(U_H,V_H)$ with all three upper bounds nonincreasing to equality. There is no uniform time in the proof. |
+| [Theorem 26.4 and Corollary 26.5](https://research-crafter.com/p/collatz/map?step=N7652) | Charge a whole label if any aligned starting integer has a sufficiently large time advantage at any signed difference in odd counts. The product bound assumes the component minimum is at least $2^{71}$. On first entry both paths must have the same first cycle vertex. |
 | [Proposition 26.6](https://research-crafter.com/p/collatz/map?step=N7664) | $F_H(D,A)$ bounds the number of unexposed original source labels with $g-17U/33\ge16/33$. It uses the same partition, excluding a class if any fragment has a witness. At $X=500$, $C=2684$, $H=300$, strict test, $L=8$, the threshold $(D,A)=(4,16)$ removes the label of 327 from 33 supplying labels on the ordinary cycle. |
-| [Theorem 26.7](https://research-crafter.com/p/collatz/map?step=N7650) and [the two 72-bit checks](https://research-crafter.com/p/collatz/map?step=N7659) | A complete list of arrivals at a specified vertex through age $1.046q+O(1)$ can retain a singleton cubic maximum for arbitrarily large bit lengths $q$. The observed piece is isolated through $\lfloor0.523q\rfloor$. The separate integer $2^{72}-1$ has no other contact through step 72, then meets the path of $2^{71}-1$ in the observed graph at horizon 73. The two explicit 72-bit starts reach one at steps 477 and 600. |
+| [Theorem 26.7](https://research-crafter.com/p/collatz/map?step=N7650) and [the two 72-bit checks](https://research-crafter.com/p/collatz/map?step=N7659) | A complete list of arrivals at a specified vertex through age $1.046q+O(1)$ can retain a singleton cubic maximum for arbitrarily large bit lengths $q$. The observed piece is isolated through $\lfloor0.523q\rfloor$. The separate integer $2^{72}-1$ has no other contact through step 72, then meets the path of $2^{71}-1$ in the observed graph at horizon 73. The two explicit 72-bit starting integers reach one at steps 477 and 600. |
 
 **The remaining comparison.** Under the component hypotheses the first two rows below are proved in the paper as strict lower bounds on $F_H/C$ for every $H$. The last two use the additional price estimates proposed in [W4547 §10](https://research-crafter.com/p/collatz/docs/W4547) and [W4552 §7](https://research-crafter.com/p/collatz/docs/W4552#block-34408db17144). Subtract $(877/127)E$ from their normalized prices $0.0401798$ and $0.0023598$ and divide by 16. The remaining suppliers have $g\ge1$ and $U\le1$. The script checks this last arithmetic conditionally on those inputs. The extra parity thresholds in that comparison are separate from $D$.
 
@@ -454,11 +465,28 @@ python3 -B saving.py --part y2 1 1 1 1 --part y5 1 1 1 1 --part y8 1 1 1 1 \
   --part y11 1 1 1 1 --part y14 1 16/33 16/33 16/33 --part y17 1 1 1 1
 ```
 
-At $X=14,C=16,H=1$ the three bounds in order are $12,15,6$. From date six the image 14, after meeting 15 at $(20,4)$, has weight $16/33$. The last command uses those six selected groups, with the proportional rule fixed and no adjustable budgets. One sixth of the earlier square changes, and the resulting relative loss $833/6534$ is attained by the displayed weights. No coverage at a component peak is inferred. At $X=157,H=2,L=16$ the joins of $228,229,230,236$ at dates 3, 5 and 14 leave zero selected weight despite a positive final quota. Both checks concern ordinary first entry at fixed cutoffs.
+At $X=14,C=16,H=1$ the three bounds in order are $12,15,6$. From time six the image 14, after meeting 15 at $(20,4)$, has weight $16/33$. The last command uses those six selected groups, with the proportional rule fixed and no adjustable budgets. One sixth of the earlier square changes, and the resulting relative loss $833/6534$ is attained by the displayed weights. No coverage at a component peak is inferred. At $X=157,H=2,L=16$ the joins of $228,229,230,236$ at times 3, 5 and 14 leave zero selected weight despite a positive final quota. Both checks concern ordinary first entry at fixed cutoffs.
 
 [contacts.py](contacts.py) includes the small exhaustive searches. They may take exponential time. The local inverse search raises an error if its node limit is exceeded. [test_contacts.py](test_contacts.py) checks the projection, cell counts, trees, first entries and visible comparisons independently. [outlets.py](outlets.py) includes the outward integer calculations, the inverse search through age 75 and the second search through the full bit length. The inverse bases and short-string estimate adapt [W3905 §§2–3](https://research-crafter.com/p/collatz/docs/W3905), which treats a shorter opening with a different closure in time. The smaller contact uses [N307](https://research-crafter.com/p/collatz/map?step=N307). The single-path calculation benefits from [the five-step review](https://research-crafter.com/p/collatz/map?step=N7642). These arguments await independent review.
 
+## Testing growth on a pair
+
+[Section 27](main.pdf#page=115) compares two trajectories up to the first time either accumulated correction reaches the initial gap. The lag counts odd steps. Figure 15 explains why this can differ from the number of iterations. Record each occurrence of a value separately, including any return to a value seen before.
+
+For the numerical example in Corollary 27.2, run
+
+```sh
+python3 -I -B check_windows.py
+python3 -B -c 'from check_windows import required_intervals; print(required_intervals(10**10, 10**18, 1, 30, 1))'
+```
+
+The output `(17, 235)` means that the selected lag is 17 and at least 235 disjoint intervals of joint growth are necessary under the assumptions of that example. The calculation does not produce a pair satisfying those assumptions. See [the checks](check_windows.py) and [the figure examples](test_illustrations.py).
+
 ## Contribute a result
+
+For Section 27 include the population, its cubic bound, the two starting integers and the exact stopping rule. Identify the first path that reaches the required correction, then give the number of parity disagreements and the maximum number of occurrences of any one value. State which of the two inequalities in (27.3) the proposed estimate would violate. A conclusion about a pair needs a separate argument showing that this population contains such a pair.
+
+For a figure, include its numerical data in [test_illustrations.py](test_illustrations.py) and check the caption against the computed values. Run `make check` and `make bundle` before requesting review.
 
 For Theorems 23.1 and 23.3 report the parent and image labels separately. Give $t,X,Y,Z$, the selection, the original denominators, the diagonal and both orientations of distinct pairs. Specify the contribution from every source removed in the comparison. Check the earlier quotas before discarding any supplier. If a width assumption is used, report the cost of each omitted list as a **square** and give the stopping time. For a reproducible example, extend [test_framework.py](test_framework.py).
 
@@ -473,7 +501,7 @@ For a proposed finite saving, include the [three checks](#review-a-proposed-savi
 A corrected inequality, a failed inference or a small integer example can be useful. Follow the [project convention](https://research-crafter.com/p/collatz/docs/W1244#block-7c3b32da9acc). Include these details in a contribution.
 
 1. Identify the affected result or equation.
-2. Specify the starts, weights, cutoff, deadline and first meeting times.
+2. Specify the starting integers, weights, cutoff, deadline and first meeting times.
 3. State what improves or fails, by how much, and under which assumptions.
 4. Supply a proof or replay command with the expected output and the strongest counterexample tested.
 5. Link the map evidence and state which cases and reviews remain open.
