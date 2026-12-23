@@ -8,7 +8,7 @@ check:
 	$(PYTHON) -B verify.py
 	$(PYTHON) -B mergers.py
 	$(PYTHON) -B visits.py --check
-	$(PYTHON) -B -m unittest -q test_transfer test_saving test_trits
+	$(PYTHON) -B -m unittest -q test_transfer test_saving test_trits test_gaps
 
 pdf:
 	mkdir -p .build

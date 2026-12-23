@@ -50,8 +50,11 @@ For a signed comparison along inverse paths, we show that a high
 residue fraction at all but one step, even after deletions, leaves
 both extrema unchanged if only the initial and final counts are fixed.
 We give sharper bounds using the available integers and identify
-the contribution of changes in the height cutoff. These comparisons
-give sufficient conditions for convergence.
+the contribution of changes in the height cutoff. Within a class of
+related parity words we prove a sharp residue bound for every upper
+cutoff retaining at least $52$ members. We obtain a sufficient
+condition for convergence using the signed contribution of twelve
+initial words and the full endpoint labels.
 Whether the sufficient bounds hold at arbitrarily large times remains open.
 \end{abstract}
 
@@ -152,6 +155,15 @@ Theorem~\ref{suffix} separates the terms that depend only on endpoint
 counts from those that involve a changing cutoff.
 Theorem~\ref{commonoutside} tests how much several comparisons can
 prove together when they use the same integers.
+
+Sections~\ref{cutgaps} and \ref{gaptest} use the numbers of even
+steps before and between odd steps. Changing these runs in prescribed
+multiples gives classes of starts within a single label.
+Theorem~\ref{gapcap} bounds the residue bias when the cutoff divides
+a class. Charging the whole class to its smallest member gives
+a signed comparison involving only twelve initial words of length at
+most six. Theorem~\ref{gappersist} keeps the same starts through all
+later parity tests and bounds the lengths of their later even runs.
 
 \subsection{Related work}
 
@@ -3488,6 +3500,477 @@ zero. This example measures the information in two inequalities.
 The masses are illustrative and need not arise at a maximizing cutoff.
 In general $\sum_v\mu_v$ in Problem~\ref{signedproblem} need not be one.
 
+\section{Residue counts when a height cutoff divides a group}\label{cutgaps}
+
+The signs in Section~\ref{signedshifts} depend on the original
+integers in a list. We now partition one such list by the positions
+of its odd steps. Within each part we can order the starts explicitly
+and bound the residue bias at every upper cutoff. The distinction
+between a part and a full label matters. A label can contain many
+small parts, all with a bias in the same direction.
+
+\subsection{Moving odd steps within a fixed label}
+
+Fix a nonempty complete group
+\[
+ \mathcal G=\{x\ge1:\lambda_n(x)=(z,J)\},\qquad 1\le r\le J.
+\]
+Write $e_0$ for the number of initial even steps and $e_i$ for the
+number of even steps after odd step $i$ up to the next odd step or
+the end. Thus $\sum_{i=0}^J e_i=n-J$. Put $w_0=1$ and
+$w_i=3^{i-1}$ for $i\ge1$. Write
+\begin{equation}\label{gapsdef}
+ e_i=d_i+2w_i a_i,\quad 0\le d_i<2w_i\quad(0\le i\le r),
+ \qquad A=\sum_{i=0}^r w_i a_i.
+\end{equation}
+A \emph{gap class} fixes the $d_i$ and the entire runs $e_i$ for
+$i>r$. The total length fixes $A$. Define $x_*$ by the choice
+$a_0=A$ and $a_i=0$ for $1\le i\le r$. Let $t_i^*$ be the position
+of its $i$th odd step, starting the positions at zero.
+
+\begin{lem}[Order of the starts]\label{gaporder}
+Every nonnegative integer solution in \eqref{gapsdef} gives exactly
+one member. In increasing order of the starts the vectors
+$(a_r,a_{r-1},\ldots,a_1)$ occur in increasing lexicographic order.
+In particular $x_*$ is the smallest member. With
+$\sigma_i=(-1)^{t_i^*}$ the residues satisfy
+\begin{equation}\label{gapcolor}
+ x\equiv x_*+\sum_{i=1}^r \sigma_i a_i\pmod3 .
+\end{equation}
+\end{lem}
+\begin{proof}
+For proposed odd positions $t_i$ the only candidate is
+\[
+ x=\frac{2^n z}{3^J}-\sum_{i=1}^J\frac{2^{t_i}}{3^i},
+ \qquad t_i=t_i^*-2\sum_{j=i}^r w_j a_j\quad(i\le r).
+\]
+The later positions are fixed. Integrality suffices. Inverting from
+$z$, any failed odd inversion leaves a denominator divisible by three
+in lowest terms, which persists under both inverse operations.
+Successful inversions preserve positivity and give the specified
+parities. Distinct words give distinct starts by determinism.
+
+By cubing successively from $4=1+3$ we have
+$4^{3^{i-1}}\equiv1+3^i\pmod{3^{i+1}}$. Thus
+$(2^{t_i^*}-2^{t_i})/3^i$ is integral and is congruent to
+$\sigma_i a_i$ modulo three. One existing member proves integrality
+of $x_*$ and then of every candidate, and gives \eqref{gapcolor}.
+
+If $a_i$ increases at the largest index of difference, $t_i$ decreases
+by at least $2w_i$ and all later positions are unchanged. The new
+sum of the first $i$ correction terms divided by the old $i$th term
+is at most
+\[
+ 4^{-w_i}\sum_{j=0}^{i-1}(3/2)^j<1.
+\]
+Indeed the sum is at most $2^i$ and $2w_i>i$. Hence the correction
+decreases and the integer increases.
+\end{proof}
+
+\subsection{Counting through any upper cutoff}
+
+Let $\omega$ be a primitive cube root of unity. Let $h_i(B)$ count
+the choices with $\sum_{j=0}^i w_j a_j=B$, setting $h_i(B)=0$
+for $B<0$. For $B\ge0$ one has $h_0(B)=1$ and
+\[
+ h_i(B)=h_{i-1}(B)+h_i(B-w_i).
+\]
+The first term counts $a_i=0$. For the full class, the sum of
+$\omega^{x-x_*}$ is the coefficient of $z^A$ in
+\begin{equation}\label{gapseries}
+ \frac1{1-z}\prod_{i=1}^r\frac1{1-\omega^{\sigma_i}z^{w_i}}
+ =\frac{\prod_{i=1}^r(1-\omega^{-\sigma_i}z^{w_i})}{1-z^{3^r}}.
+\end{equation}
+This follows from
+$(1-u)(1-\omega u)(1-\omega^2u)=1-u^3$.
+The coefficient is zero if any of the first $r$ low ternary digits
+of $A$ is two. Otherwise each digit one contributes the factor
+$-\omega^{-\sigma_i}$ in its place and each zero contributes one.
+Thus the three counts in a full class differ by at most one.
+
+An upper cutoff $Y$ retains an initial segment in
+Lemma~\ref{gaporder}. At coordinate $i$, after fixing all larger
+indices, let $B$ be the remaining total. Suppose the last retained
+member has $a_i=b$. The preceding whole blocks $a_i=0,\ldots,b-1$
+contain $h_i(B)-h_i(B-bw_i)$ members. Their sum of phases, relative
+to the first member of the current segment, is
+\begin{equation}\label{gapblocks}
+ \left(\sum_{l=0}^{b-1}\omega^{\sigma_i l}\right)
+ [z^B]\,\frac{\prod_{j<i,\ j\ge1}(1-\omega^{-\sigma_j}z^{w_j})}
+                   {1-z^{w_i}} .
+\end{equation}
+Indeed the first $i-1$ low digits of $B-lw_i$ are independent of $l$.
+The sum in parentheses has modulus zero or one. Locate $b$ by binary
+search on the first members of the blocks, subtract $bw_i$ from $B$,
+and continue inside the last block. At $i=1$ include the last member
+in the geometric sum itself. The count and the complex sum determine
+all three residue counts, since $1+\omega+\omega^2=0$ is the only
+rational relation up to a scalar. Subtracting two prefix counts gives
+the exact counts in any interval.
+
+\begin{thm}[A sharp bound for a class cut by height]\label{gapcap}
+Let $N$ be the number of members of one gap class through $Y$ and
+let $f$ count any one residue modulo three there. For every $r$,
+\begin{equation}\label{sharp52}
+ 54f-19N\le48,\qquad
+ N\ge52\ \Longrightarrow\ \frac fN\le\frac{19}{54}.
+\end{equation}
+The threshold $52$ cannot be lowered and equality in the fraction
+occurs at $N=54$. For $1/3\le c\le2/5$ we will use the following
+bounds, with the additional restriction shown in the last case.
+\begin{equation}\label{gapcharge}
+ f-cN\le B_r(c),\qquad
+ B_1(c)=1-c,\quad B_2(c)=3-6c,\quad
+ B_r(c)=8/9\quad(r\ge3,\ c\ge19/54).
+\end{equation}
+\end{thm}
+\begin{proof}
+For a nonempty segment take $i$ to be the largest coordinate index
+that is positive anywhere in it, using $i=1$ if all are zero.
+By the order lemma all higher coordinates are zero. Formula
+\eqref{gapblocks} uses at most $i$ sums of modulus at most one.
+Taking the real part after rotating the chosen residue to one gives
+$3f-N\le2i$. Therefore $54f-19N\le36i-N$.
+
+If $i\ge4$, reaching a positive $a_i$ requires first passing all the
+choices with $a_i=0$ and only $a_0,a_1,a_2$ free. There are at least
+$h_2(3^{i-1})$ such choices. This number is $145$ at $i=4$ and
+exceeds $36i$ thereafter, since
+$h_2(3m)=(m+1)(3m+2)/2$. The same nonpositive bound follows
+for $i\le3$ and $N\ge108$.
+
+Here are the full details of the small finite calculation that remains.
+For each $i=1,2,3$ use every sign vector in $\{-1,1\}^i$ and
+$0\le A\le106$. Larger $A$ give the same first $107$ residues as
+$A=106$, since only $a_1$ varies there. Starting at $j=i$ with
+budget $B=A$ and phase zero, loop over
+$l=0,\ldots,\fl{B/w_j}$ in order. At each $l$ descend to $j-1$
+with budget $B-lw_j$ and add $\sigma_j l$ to the phase. At $j=0$
+output the phase modulo three. Stop after $107$ outputs or at the
+end of the list. For each nonempty prefix let $f$ be the largest
+of its three counts and $D=54f-19N$. The maxima are
+\[
+\begin{array}{c|r|r|r|r}
+ i&\text{prefixes checked}&\max D&\max_{N\ge52}D&
+                           \max\{N:D>0\}\\ \hline
+ 1&11556&35&-16&34\\
+ 2&39408&48&0&51\\
+ 3&80160&48&0&51
+\end{array}
+\]
+This proves \eqref{sharp52} and the last case of \eqref{gapcharge}.
+
+For $r=1$ the residues cycle, so the greatest possible score is
+at the first member. For $r=2$ a prefix consists of some whole
+$a_2$ blocks and one possibly incomplete block. The whole block
+lengths decrease by three. With $s=\sigma_1$, $h=\sigma_2$,
+the phases in block $l$ are $lh+js$ for successive $j$ starting
+at zero. Remove triples inside each whole block and then triples
+of whole blocks. If a whole block leaves $d$ terms, $b$ whole
+blocks remain and the last block leaves $e$ terms, the remaining
+phases are
+\[
+ \{lh+js:0\le l<b,\ 0\le j<d\}
+ \quad\text{and}\quad \{bh+js:0\le j<e\}
+\]
+with multiplicities, where $b,d,e\in\{0,1,2\}$. Counting these
+$108$ possibilities including both signs gives $3f-N\le3$.
+Equality requires $3\mid N$ and cannot occur at $N=3$, since the
+first three terms then have distinct residues. Thus if $3f-N=3$
+the score is at most $3-6c$. Otherwise it is at most $1-c\le3-6c$.
+
+For sharpness take the class at $n=35$, $z=29$, $J=r=2$ with
+$(d_0,d_1,d_2)=(0,1,0)$ and $A=16$. Its smallest member is
+$107374182400$ and its size is $57$. At cutoffs $110714712320$
+and $110714712404$ the counts in residue order $0,1,2$ are
+$(16,17,18)$ and $(17,18,19)$, respectively. The first fraction
+is $6/17>19/54$ and the second is $19/54$.
+\end{proof}
+
+This bound concerns one class through a height cutoff. It can fail
+after arbitrary exclusions. For example, at $n=65$, $z=29$, $J=r=2$
+the class of $25\cdot2^{62}$ contains $187$ starts, including $63$
+in residue two. Selecting $52$ of these gives fraction one. A large
+number of choices within a parity cell also need not give a large
+gap class. Fixing the first odd position already fixes $a_0$.
+
+\section{A signed test on short parity words}\label{gaptest}
+
+We apply the class bounds to the original list of odd images through
+$Y$. For the cubic maximum one consequence uses twelve words. Each
+ends at the second odd step, by time six. A positive comparison on
+these words forces many of the same starts to pass every later
+parity test and to have bounded runs of even steps.
+
+\subsection{The list and the test}
+
+Fix $s>1$. In this section choose the least $X$ maximizing
+$C(U)/U^{2s}$ and set $C=C(X)$, $u_\lambda=n_X(\lambda)$.
+The proof of \eqref{every} gives
+$\|n_U\|_2\le\sqrt C(U/X)^s$. The choice $s=3/2$ is exactly
+\eqref{peak}. Other choices may give different starts and weights.
+
+Use $Y=\fl{(3X+1)/2}$. For $\lambda=(z,b)$ with $u_\lambda>0$
+put
+\[
+ D_\lambda=\{y\le Y:\lambda_{t-1}(y)=(z,b-1)\},\qquad
+ E_\lambda=\#\{v\le X/2:\lambda_{t-1}(v)=(z,b)\}.
+\]
+Write $f_\lambda$ for the number of members of $D_\lambda$ congruent
+to two modulo three. Each such $y$ has exactly one odd parent
+$(2y-1)/3$ through $X$. Thus $u_\lambda=E_\lambda+f_\lambda$.
+
+Take positive integers $r,K$ and a threshold $c$ in the range of
+\eqref{gapcharge} for $r$. We use $1/3\le c\le2/5$ throughout.
+Set
+\[
+ B=3^r+2K-1,\qquad t-1\ge B .
+\]
+For $y$ with $J=J_{t-1}(y)$ use its even runs through time $t-1$.
+For $0\le i\le J$ write
+\[
+ A_i(y)=\fl{e_0/2}+\sum_{j=1}^i 3^{j-1}\fl{e_j/(2\cdot3^{j-1})}.
+\]
+Let $D'_\lambda$ consist of the members with $J\ge r+1$ and
+$A_r(y)<K$. This choice is determined by the word ending at odd
+step $r+1$. Its length is at most $B$, since the sum of the largest
+possible $d_0,\ldots,d_r$ in \eqref{gapsdef} is $3^r-r$.
+The number of allowed words is
+\begin{equation}\label{gapwords}
+ 2^{r+1}3^{r(r-1)/2}\sum_{A=0}^{K-1}h_r(A).
+\end{equation}
+Indeed the factor counts the choices of the remainders $d_i$.
+No word is a proper prefix of another, as each ends at the same
+number of odd steps.
+
+Define the signed test and three constants by
+\begin{align}
+ Z_{r,K}(c)&=\frac1C\sum_\lambda u_\lambda
+          \sum_{y\in D'_\lambda}(\1_{\{y\equiv2\bmod3\}}-c),
+          \label{gapZ}\\
+ u&=2^{-s},\qquad v=(Y/X)^s,\qquad
+ \delta=1-u-v\big(c+B_r(c)u^{2K}\big). \notag
+\end{align}
+
+\begin{thm}[Charging a class to its smallest start]\label{gapstar}
+If the marked starts through $X$ survive the next $2K+1$ steps,
+then $Z_{r,K}(c)\ge\delta$.
+\end{thm}
+\begin{proof}
+Let $R_\lambda$ count all $y\in D_\lambda$ divisible by $4^K$.
+We first show at each label that
+\begin{equation}\label{gapreserve}
+ f_\lambda-c|D_\lambda|\le
+ \sum_{y\in D'_\lambda}(\1_{\{y\equiv2\bmod3\}}-c)
+                    +B_r(c)R_\lambda .
+\end{equation}
+For $J\ge r+1$ each omitted gap class has $A_r\ge K$.
+For $1\le J\le r$ use all $J$ positions. Then $A_J<K$ would
+give $t-1\le3^J+2(K-1)<B$, which is impossible.
+The bound $B_r(c)$ also covers ranks smaller than $r$. For $r\ge3$
+this follows from $c\ge19/54$, and $B_1(c)\le B_2(c)$ for $c\le2/5$.
+Each nonempty omitted class contains its smallest start, which has
+$e_0=d_0+2A\ge2K$. It contributes one distinct member to
+$R_\lambda$. Its entire class costs at most $B_r(c)$ by
+Theorem~\ref{gapcap}. A list with $J=0$ consists of at most one
+start divisible by $2^{t-1}$ and satisfies the same inequality.
+An impossible count gives an empty list.
+
+Here is the norm estimate used for this and later charges. For a
+fixed $0\le j\le t-1$ consider distinct positive integers through
+$Y/2^j$ with label $(z,b-1)$ at time $t-1-j$ for each $\lambda$.
+If $T^{j+1}z>2$ the integers are marked at $t$. The sets for
+different $\lambda$ are disjoint at the earlier time and each has
+a single later label. Combining counts cannot decrease the sum of
+squares. Thus their count vector has norm at most
+$v u^j\sqrt C$. The same argument with cutoff $X/2$ and label
+$(z,b)$ at time $t-1$ gives $\|E\|_2\le u\sqrt C$.
+Use $j=0$ for $D_\lambda$ and $j=2K$ for $R_\lambda$ after
+dividing its members by $4^K$. Pair \eqref{gapreserve} with
+$u_\lambda$, use $f_\lambda=u_\lambda-E_\lambda$ and apply
+Cauchy--Schwarz to the three count vectors.
+\end{proof}
+
+For $r=1$ we can read part of the error directly from $Y$.
+For any counts $P_\lambda$ let $[P]=\sum_\lambda u_\lambda
+P_\lambda$. Put $U=\max_\lambda u_\lambda$.
+For $2K\le h\le t-1$ let $R^{(h)}_\lambda$ count members of
+$D_\lambda$ divisible by $2^h$ and put
+\[
+ b_h(Y)=\#\{j:2K\le j<h,\ \fl{Y/2^{j-2}}\equiv4\pmod8\}.
+\]
+
+\begin{prop}[Exceptional singletons at the cutoff]\label{gapedge}
+For $r=1$, after summing \eqref{gapreserve} against $u_\lambda$,
+the term $(1-c)[R]$ can be replaced by
+\begin{equation}\label{gapedgebound}
+ (2-4c)[R]+(3c-1)\min\{[R],[R^{(h)}]+U b_h(Y)\}.
+\end{equation}
+This replacement requires no survival window.
+\end{prop}
+\begin{proof}
+For two or more retained members of a class the cyclic order gives
+a score at most $2-4c$. Indeed the best scores for sizes two,
+three and four are $1-2c,1-3c,2-4c$, and each additional triple
+has nonpositive score. A singleton costs at most $1-c$.
+If its first odd position $j$ is less than $h$, the next member
+of its complete class is $y+2^{j-2}$ by moving that odd step
+two places earlier. Here $j\ge2K$ and $A\ge K$, so the move
+exists. For an isolated first member we must have
+\[
+ y\le Y<y+2^{j-2},\qquad y\equiv2^j\pmod{2^{j+1}} .
+\]
+These inequalities force the three binary digits counted by $b_h(Y)$
+and determine at most one $y$ for each such $j$ across all labels.
+All remaining singletons are counted by $R^{(h)}$.
+\end{proof}
+
+\subsection{Keeping the same integers during later tests}
+
+For $y\in D_\lambda$, let $p_j(y)$ be the fraction in residue two
+among \emph{all} members of $D_\lambda$ with the first $j$ parities
+of $y$. The residue is that of the starting integer in $D_\lambda$.
+Use the original list for every $j$, even beyond the deadline.
+For $y\in D'_\lambda$ let $l(y)$ be the length of its word ending
+at odd step $r+1$. Let $G_\lambda$ count the $y\in D'_\lambda$
+that satisfy both conditions below.
+\begin{align}
+ y&\equiv2\pmod3,\qquad p_j(y)>c\quad\text{for all }j\ge l(y),
+ \label{gapgood}\\
+ e_i(y)&<2\cdot3^{i-1}\quad(r<i\le J_{t-1}(y)).\label{gaplater}
+\end{align}
+The last run in \eqref{gaplater} ends at time $t-1$.
+In particular $A_{J_{t-1}(y)}(y)=A_r(y)<K$ on these starts.
+
+\begin{thm}[Persistence and later even runs]\label{gappersist}
+Suppose every marked start through $X$ survives the next $t$ steps.
+Set $a=u^{2\cdot3^r}$ and $\eta=\delta/(1-c)-va/(1-a^2)$.
+Then
+\begin{equation}\label{gappair}
+ \frac1C\sum_\lambda u_\lambda G_\lambda\ge\eta,\qquad
+ \frac1C\sum_\lambda G_\lambda^2\ge(\eta_+)^2 .
+\end{equation}
+The second sum counts ordered pairs of odd parents through $X$,
+including equal parents. Both images satisfy \eqref{gapgood}
+and \eqref{gaplater}.
+\end{thm}
+\begin{proof}
+Begin at each of the disjoint words of \eqref{gapwords}.
+Within the full list, stop at the first descendant with fraction
+at most $c$, including the initial cell itself. These stopped cells
+are disjoint and each has nonpositive signed sum. A parity word of
+length $j$ fixes the start modulo $2^j$, so the partition separates
+all the integers after finitely many steps. Each unstopped member
+is in residue two and contributes $1-c$. Theorem~\ref{gapstar}
+therefore gives at least $\delta C/(1-c)$ ordered weight satisfying
+\eqref{gapgood} in the selected words. No member was removed from
+a denominator in this argument.
+
+Fix $i>r$ and put $P_i=2\cdot3^{i-1}$. For a violation of
+\eqref{gaplater} remove $P_i$ even steps from the run after odd
+step $i$. We claim this gives an injection into integers $w$ with
+\[
+ \lambda_{t-1-P_i}(w)=(z,b-1),\qquad w\le y/2^{P_i}.
+\]
+In fact if $t_j$ are the odd positions of $y$, the inverse formula
+in Lemma~\ref{gaporder} gives the candidate
+\[
+ 2^{P_i}w=y-(2^{P_i}-1)\sum_{j=1}^i 2^{t_j}/3^j .
+\]
+The right side is integral since $3^i\mid 2^{P_i}-1$.
+The inverse expression for $w$ has denominator a power of three,
+so $w$ is integral. It is positive and has the desired word by
+the inversion argument of Lemma~\ref{gaporder}. Inserting the even
+steps back in the specified run recovers $y$. The displayed formula
+also gives the cutoff.
+
+Apply the norm estimate in Theorem~\ref{gapstar} with $j=P_i$.
+Only $P_i\le t-1$ can occur, so the assumed survival suffices.
+The ordered weight removed, divided by $C$, is at most
+\[
+ v\sum_{i>r}u^{P_i}=v(a+a^3+a^9+\cdots)\le\frac{va}{1-a^2}.
+\]
+This proves the first inequality. The second follows by
+Cauchy--Schwarz. Each counted $y$ has a unique odd parent in the
+original label through $X$, giving the stated interpretation.
+\end{proof}
+
+\subsection{Numerical consequences and a sufficient condition}
+
+For $X\ge2^{20}$ the following bounds are strict. The columns
+labelled $Z$ and $G$ are lower bounds for \eqref{gapZ} and the
+first quantity in \eqref{gappair}, under their respective survival
+hypotheses. The last two columns have been rounded down.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$s$ & $r$ & $K$ & $c$ & words & $B$ & $Z$ & $G$\\
+\midrule
+$3/2$   &1&2&$0.34$  &12 &6 &$0.00288$    &$0.000777$\\
+$3/2$   &2&3&$0.35$  &144&14&$0.000225$   &$0.000347$\\
+$3/2$   &2&5&$19/54$ &432&18&$0.00000333$ &$0.00000513$\\
+$23/16$ &2&4&$19/54$ &264&16&$0.0000251$  &$0.0000387$\\
+$23/16$ &2&5&$0.3521$&432&18&$0.0000555$  &$0.0000857$\\
+$23/16$ &2&7&$0.35217$&936&22&$0.00000361$&$0.00000554$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For verification substitute $v\le(3/2+2^{-21})^s$.
+Round this upper bound and $2^{-s}$ upwards to multiples of
+$10^{-24}$ by raising the comparison to the denominator of $s$.
+All remaining operations are rational. The entries for different
+$s$ concern separately chosen maximizing cutoffs.
+
+\begin{cor}[Twelve words at the cubic maximum]\label{twelve}
+Take $s=3/2$, $r=1$, $K=2$, $c=0.34$. Each of the following
+inequalities, if valid at arbitrarily large deadlines, implies that
+all positive starts reach $1$:
+\[
+ Z_{1,2}(0.34)\le0.00288,\qquad
+ \sum_\lambda u_\lambda G_\lambda\le0.000777C,\qquad
+ \sum_\lambda G_\lambda^2\le0.000000603729C .
+\]
+\end{cor}
+\begin{proof}
+A permanent miss $m$ would imply $X\le m^3$ as in
+Corollary~\ref{signedcriterion}. Eventually every mark through that
+bound is permanent, so both survival hypotheses hold even though
+one window grows with $t$. The finite descent check gives
+$X>2^{20}$ eventually. The first row and \eqref{gappair} contradict
+each proposed upper bound. The same reasoning applies to each
+row of the table with $X\le m^{s/(s-1)}$ at the corresponding peak.
+\end{proof}
+
+The twelve words are $E^{e_0}OE^{e_1}O$, where $E$ denotes an even
+step and $O$ an odd step, with
+$\fl{e_0/2}+\fl{e_1/2}<2$. The weight in \eqref{gapZ} still uses
+the full terminal label and cutoff. The short words specify which
+entries to keep. They do not decide which starts have the same
+future label. For the entry $19/54$, Theorem~\ref{gapcap} also
+allows us to discard classes with $52$ or more members when seeking
+a lower bound on a signed sum over whole classes cut by height.
+It does not impose this upper bound on class size inside the
+forward parity cells in \eqref{gapgood}.
+
+\begin{problem}\label{gapopen}
+Does any one of the three upper bounds in Corollary~\ref{twelve}
+hold at arbitrarily large deadlines?
+\end{problem}
+
+Here is a finite example showing the difference between the two
+requirements on a start. Take $t=9$ and the fixed cutoff $X=200$,
+so $Y=300$ and $C(X)=449$. For the twelve words the numerator in
+\eqref{gapZ} is $1177/50$. The weight passing \eqref{gapgood} is
+$149$, and imposing \eqref{gaplater} leaves $143$. In fact the
+second list for $\lambda=(8,3)$ is
+$\{192,208,212,213,226,227\}$. Its member $227$ starts with two
+odd steps and then makes six even steps. It passes every prefix
+test starting at the second odd step, but violates \eqref{gaplater}
+at $i=2$. There are six first partners, accounting for the entire
+loss. The sum of the squared remaining counts is $87$. This example
+uses a prescribed cutoff and has arrivals.
+
 \section{Limitations and computational checks}\label{audit}
 \subsection{What entropy alone can establish}
 Take an abstract list $a_i=a_1+3(i-1)$ for $1\le i\le k$, with unit weights and all $k^2$
@@ -3551,6 +4034,16 @@ all subsets of four rivals for one to five odd steps. They check
 $90{,}083$ cases of Theorem~\ref{tritsurplus} using seven rivals,
 one to eight odd steps and budgets one to seven.
 
+The program \texttt{gaps.py} counts gap classes by
+\eqref{gapblocks} and checks the two tables in
+Sections~\ref{cutgaps} and \ref{gaptest}. The tests in
+\texttt{test\_gaps.py} compare these counts with complete inverse
+lists just below and at each member. For \eqref{gapgood} the program
+groups by residues modulo powers of two and the tests also use the
+actual forward parities. The example at $t=9$ uses both counts
+before and after imposing \eqref{gaplater}.
+
+\clearpage
 \begin{thebibliography}{9}
 
 \bibitem{Beale} R. Beale. \emph{Three is a Magic Number: Minimum-budget coalescence in generalised Collatz maps -- the exceptional case of multiplier three}. Preprint, 2026. \href{https://arxiv.org/abs/2612.31375}{arXiv:2612.31375}.
