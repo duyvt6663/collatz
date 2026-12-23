@@ -24,10 +24,10 @@
 \newcommand{\ttl}{Synchronized pairs and residue persistence in the Collatz map}
 \title{\ttl}
 \author{Duy Khanh Le\thanks{Corresponding author. \href{mailto:duyvt6663@gmail.com}{\texttt{duyvt6663@gmail.com}}}
-  \and Khanh Linh Nguyen
-  \and Tu Phan Manh Nguyen}
+  \qquad Tu Phan Manh Nguyen\\[4pt]
+  Khanh Linh Nguyen\qquad Hai Nam Duong}
 \date{23 December 2026}
-\hypersetup{pdftitle={\ttl},pdfauthor={Duy Khanh Le, Khanh Linh Nguyen, Tu Phan Manh Nguyen}}
+\hypersetup{pdftitle={\ttl},pdfauthor={Duy Khanh Le, Tu Phan Manh Nguyen, Khanh Linh Nguyen, Hai Nam Duong}}
 
 \begin{document}
 \maketitle
@@ -41,9 +41,9 @@ relates the number of pairs passing this test to counts at two heights and to
 the pairs entering the trivial cycle. At a maximum of the pair count divided
 by the cube of the height, we obtain lower bounds when the height is
 at least $2^{20}$ and marked trajectories survive for a further interval
-of the same length. For example, if a uniformly chosen marked start has at most
+of the same length. For example, if a uniformly chosen marked starting integer has at most
 two partners on average, including itself, then more than $6.085\%$ of
-marked pairs have a second start passing the $3/8$ test. We also prove
+marked pairs have a second starting integer passing the $3/8$ test. We also prove
 a sharp residue bound within a class and construct
 arbitrarily late examples in which a favorable overall frequency hides a
 failure in every one-element class. A matching upper bound at the maximizing
@@ -70,7 +70,7 @@ in smaller lists with frequency $1/3$ as soon as we specify two or three
 initial parities.
 
 We study this question across all endpoints simultaneously. The weight of
-an integer is the number of starts synchronized with it. Keeping the same
+an integer is the number of starting integers synchronized with it. Keeping the same
 integer as the parity conditions change allows us to count both the weight
 that passes every test and the weight of all the groups in which it occurs.
 Theorem~\ref{finite} gives a finite comparison valid at any cutoff. Its
@@ -84,11 +84,10 @@ For $j\ge0$ put
  J_j(x)=\sum_{i=0}^{j-1}\1_{\{T^i x\ {\rm odd}\}},\qquad
  \lambda_j(x)=(T^j x,J_j(x)).
 \]
-We call $\lambda_j(x)$ the label at time $j$. Two starts with the same
-label remain synchronized at every later time. A start is \emph{marked}
+We call $\lambda_j(x)$ the label at time $j$. Two starting integers with the same
+label remain synchronized at every later time. A starting integer is \emph{marked}
 at time $t$ if $T^t x>2$. Since $\{1,2\}$ is invariant, it has avoided
-this set up to and including time $t$. All starts in our counts are positive
-integers. For $U\ge0$ put
+this set up to and including time $t$. We count only positive integers. For $U\ge0$ put
 \[
  n_\lambda(U)=\#\{x\le U:\lambda_t(x)=\lambda\},\qquad
  C_t(U)=\sum_{\lambda=(z,b),\ z>2} n_\lambda(U)^2 .
@@ -100,7 +99,7 @@ Write
 \[
  N=\sum_\lambda u_\lambda,\qquad M=C/N.
 \]
-Thus $M$ is the mean label size seen by a uniformly chosen marked start.
+Thus $M$ is the mean label size seen by a uniformly chosen marked starting integer.
 
 Put $n=t-1$ and $Y=\lfloor(3X+1)/2\rfloor$. For each such label define
 \begin{align*}
@@ -108,7 +107,7 @@ Put $n=t-1$ and $Y=\lfloor(3X+1)/2\rfloor$. For each such label define
  D_\lambda(U)&=\{y\le U:\lambda_n(y)=(z,b-1)\}.
 \end{align*}
 The second list is empty for $b=0$. Call $y$ \emph{favorable} if
-$y\equiv2\pmod3$. Even starts have the form $2v$. Odd starts have the
+$y\equiv2\pmod3$. Even starting integers have the form $2v$. Odd starting integers have the
 form $(2y-1)/3$ with $y$ favorable. Hence
 \begin{equation}\label{split}
  u_\lambda=E_\lambda+\#\{y\in D_\lambda(Y):y\equiv2\pmod3\}.
@@ -151,7 +150,7 @@ $D_\lambda(Y)$ with the same first $j$ parities as $y$. Define
 \]
 The integers in the denominator remain in the list even if they fail
 another test. We allow $j>n$. Equality of the first $j$ parities is
-equivalent to congruence modulo $2^j$. Indeed, if two starts differ by
+equivalent to congruence modulo $2^j$. Indeed, if two starting integers differ by
 $2^j$ times an odd number, successive differences up to step $j$ lose
 one factor of two per step and acquire only odd factors. The first
 different parity is at position $j$, counting from zero. Thus a favorable
@@ -178,9 +177,9 @@ $K$ is small. Write $G=G(q)$ and set
 \end{equation}
 Here $p_q$ denotes the weight of supporting labels, whereas $p_j(y)$ is
 a frequency within a parity class. In a uniformly chosen marked pair,
-$m_q$ is the probability that the second start is the odd predecessor
-of a passing integer. The probability that both starts have this property
-is $s_q$. The probability that the common label contains any such start
+$m_q$ is the probability that the second starting integer is the odd predecessor
+of a passing integer. The probability that both starting integers have this property
+is $s_q$. The probability that the common label contains any such starting integer
 is $p_q$.
 
 \subsection{Main bounds}
@@ -190,7 +189,7 @@ $C_t(U)/U^3$ over positive integers $U$. Such a maximum exists since
 $C_t(U)\le U^2$ and $2^{t+2}$ is marked.
 
 \begin{thm}\label{peak}
-Let $t\ge10$ and take $X=X_t\ge 2^{20}$. Suppose every start marked at time $t$ through
+Let $t\ge10$ and take $X=X_t\ge 2^{20}$. Suppose every starting integer marked at time $t$ through
 $X$ is still marked at time $2t$. Then $0\le K\le1$ and
 \begin{align}
  2m_{3/8}-\tfrac29 s_{3/8}
@@ -202,8 +201,8 @@ If $G_\lambda(17/50)=0$ for all the labels, then also $K>0.44046$.
 \end{thm}
 
 For example, if $M\le2$, more than $6.085\%$ of marked pairs must have
-a second start passing the $3/8$ test, and over $6.799\%$ must belong to
-labels containing such a start. If $M$ is large, both right sides can be
+a second starting integer passing the $3/8$ test, and over $6.799\%$ must belong to
+labels containing such a starting integer. If $M$ is large, both right sides can be
 negative. The term $K$ expresses how many partners can be supplied from
 the smaller interval. Section~\ref{consequences} makes the trade-off
 precise.
@@ -215,12 +214,12 @@ large $t$, every positive integer reaches $1$.
 \begin{proof}
 Suppose $r$ never enters $\{1,2\}$. Its diagonal pair gives
 $1/r^3\le C_t(X_t)/X_t^3\le1/X_t$, so $X_t\le r^3$. Among the
-finitely many starts through $r^3$, every one that ever enters the set
-has done so by some common time. Thereafter all marked starts in the
+finitely many starting integers through $r^3$, every one that ever enters the set
+has done so by some common time. Thereafter all marked starting integers in the
 interval stay marked forever.
 
 Every $2\le v\le2^{20}$ reaches a smaller positive integer within
-$183$ steps. The finite check starts at $v$, applies $T$ until the
+$183$ steps. The finite check begins at $v$, applies $T$ until the
 first value below $v$ and takes the largest step count over this range.
 The program described in Section~\ref{checks} performs this check.
 Induction gives convergence through $2^{20}$. Hence $X_t>2^{20}$
@@ -240,8 +239,8 @@ of sizes of pruned inverse trees. Krasikov and Lagarias \cite{KL} use
 difference inequalities to lower bound the number of predecessors of
 $1$. Monks and coauthors \cite{Monks} study forced visits to arithmetic
 progressions. Tao \cite{Tao} gives bounds for the orbit minimum outside
-a set of logarithmic density zero. A bound for most starts leaves open
-how the exceptional starts are distributed among the labels in a
+a set of logarithmic density zero. A bound for most starting integers leaves open
+how the exceptional starting integers are distributed among the labels in a
 quadratic count.
 
 Elia and Tucker \cite{ET} study consecutive integers with equal stopping
@@ -342,7 +341,7 @@ Suppressing the label subscripts, we have
 \begin{proof}
 The identity follows from \eqref{split}. If the odd positions of a
 word are $k_1,\ldots,k_J$, with the first position numbered zero, its
-only possible start is
+only possible starting integer is
 \begin{equation}\label{inverse}
  y=\frac{2^n z}{3^J}-\sum_{i=1}^J\frac{2^{k_i}}{3^i}.
 \end{equation}
@@ -383,7 +382,7 @@ They give \eqref{pay} when added to the preceding groups.
 
 Finally $W_0\le H_h$. For a member of $W_1$ choose the least $i\ge2$
 with $e_i\ge \pi_i$. Delete $\pi_i$ even steps in this run and let $w'$
-be the candidate start for the shorter word with endpoint $z$. By
+be the candidate starting integer for the shorter word with endpoint $z$. By
 \eqref{inverse},
 \[
  2^{\pi_i}w'=y-(2^{\pi_i}-1)\sum_{j=1}^i\frac{2^{k_j}}{3^j}.
@@ -592,7 +591,7 @@ smaller interval. These requirements are compatible for some $M,K$.
 At $t=17$, the least maximizing cutoff is $X=67$. Indeed $C=27$ there,
 and it suffices to check $U\le\lfloor67^3/27\rfloor=11139$ since
 $C_t(U)/U^3\le1/U$. The finite calculation adds $2k+1$ to the count
-when a new marked start joins a label of current size $k$, comparing
+when a new marked starting integer joins a label of current size $k$, comparing
 the ratios by cross multiplication. We find $N=15$, $Y=101$, and
 for both tests
 \[
@@ -624,7 +623,7 @@ $(4,8)$ reaches $2$ one step later and $X<2^{20}$.
 
 \subsection{A favorable list with no passing singleton}
 
-At $t=38$ take $X=4882$ and $\lambda=(62,20)$. The even starts
+At $t=38$ take $X=4882$ and $\lambda=(62,20)$. The even starting integers
 are twice $2401,2430,2431$. The second list through $Y=7323$ is
 \[
 \begin{array}{rrrrrrrr}
@@ -674,8 +673,8 @@ translation.
 \[
 \begin{array}{c|ccc}
  &j& V&B\\ \hline
- \text{odd start}& b-1&\lfloor(3X_0+1)/2\rfloor&3\cdot2^{n_0}k\\
- \text{even start}& b&\lfloor X_0/2\rfloor&2^{n_0}k
+ \text{odd starting integer}& b-1&\lfloor(3X_0+1)/2\rfloor&3\cdot2^{n_0}k\\
+ \text{even starting integer}& b&\lfloor X_0/2\rfloor&2^{n_0}k
 \end{array}
 \]
 The new cutoff is $V+B$. Each old member $v$ has the same first $n_0$
@@ -706,11 +705,11 @@ $1\le v\le V$, compute its endpoint and odd count after $n_0$ steps,
 subtract $j$ from the count, and test \eqref{extra} whenever the
 difference is positive. The four upper limits are $101,33,7323,2441$.
 
-The odd-start row translates by a multiple of three. Its members have
+The odd-starting integer row translates by a multiple of three. Its members have
 distinct residues modulo $2^{n_0}$ since $V<2^{n_0}$. Translation
 preserves every equality of residues modulo powers of two. Appending
 odd steps leaves all old even runs unchanged and adds only zero runs.
-This proves the claims about the tests. Finally the marked start
+This proves the claims about the tests. Finally the marked starting integer
 $2^{t+2}$ gives $X_t\le 2^{3(t+2)}$ by the diagonal argument of
 Corollary~\ref{criterion}. We may choose $X$ above that bound.
 \end{proof}
@@ -746,9 +745,9 @@ $i>r$. The total length fixes $A$. Define $x_*$ by the choice
 $a_0=A$ and $a_i=0$ for $1\le i\le r$. Let $t_i^*$ be the position
 of its $i$th odd step, starting the positions at zero.
 
-\begin{lem}[Order of the starts]\label{gaporder}
+\begin{lem}[Order of the starting integers]\label{gaporder}
 Every nonnegative integer solution in \eqref{gapsdef} gives exactly
-one member. In increasing order of the starts the vectors
+one member. In increasing order of the starting integers the vectors
 $(a_r,a_{r-1},\ldots,a_1)$ occur in increasing lexicographic order.
 In particular $x_*$ is the smallest member. With
 $\sigma_i=(-1)^{t_i^*}$ the residues satisfy
@@ -766,7 +765,7 @@ The later positions are fixed. Integrality suffices. Inverting from
 $z$, any failed odd inversion leaves a denominator divisible by three
 in lowest terms, which persists under both inverse operations.
 Successful inversions preserve positivity and give the specified
-parities. Distinct words give distinct starts by determinism.
+parities. Distinct words give distinct starting integers by determinism.
 
 By cubing successively from $4=1+3$ we have
 $4^{3^{i-1}}\equiv1+3^i\pmod{3^{i+1}}$. Thus
@@ -947,9 +946,9 @@ singleton, \eqref{nogood} permits $M=4$ and $K=0.8$. One intermediate
 question is whether controlling how the smaller lists $D_\lambda(X)$
 sit inside $D_\lambda(Y)$ can improve the estimate for $K$ on just the
 labels with no passing singleton. Separate frequencies evaluated on
-different sets of starts would not answer this question.
+different sets of starting integers would not answer this question.
 
-\subsection{Comparison with consecutive starts}\label{adjacent}
+\subsection{Comparison with consecutive starting integers}\label{adjacent}
 
 Let $b_t$ count the integers $1\le x\le 2^t$ with
 $\lambda_t(x)\ne\lambda_t(x+1)$, without a marking condition.
@@ -969,15 +968,15 @@ Then
 \]
 \end{prop}
 \begin{proof}
-Each of the $N-\epsilon-A_t(X)$ marked starts $x<X$ whose label
+Each of the $N-\epsilon-A_t(X)$ marked starting integers $x<X$ whose label
 agrees with that of $x+1$ gives two ordered off-diagonal pairs. Thus
 $C\ge N+2(N-\epsilon-A_t(X))$. For the other bound, translating
-each start $x$ by $2^t$ fixes its parities and adds $3^{J_t(x)}$ to its
+each starting integer $x$ by $2^t$ fixes its parities and adds $3^{J_t(x)}$ to its
 endpoint. If the odd counts agree, endpoint equality is unchanged.
 If they differ, the labels already differ. Hence failure is periodic
 modulo $2^t$, which gives the bound on the final partial block.
 It also identifies $b_t/2^t$ with the probability of failure by time
-$t$ for a uniform $2$-adic start, as in \cite{Leen}.
+$t$ for a uniform $2$-adic starting integer, as in \cite{Leen}.
 \end{proof}
 
 At $t=17$, $X=67$ the lower bound is $8$, the observed count is $10$
