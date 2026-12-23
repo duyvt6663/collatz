@@ -743,6 +743,94 @@ def check_later_competitors():
     print(f"v=7  origins={counts}  equal ages={len(aligned)}")
 
 
+def check_pre_entry_dates():
+    """A periodic deadline can assign multiple dates to a simple vertex."""
+    dates = defaultdict(set)
+    starts = [y for y in range(2, (2 << 36)//3**15 + 1, 3)
+              if label(y, 36) == (2, 15)]
+    assert len(starts) == 233 and {5783, 7697} <= set(starts)
+    for y in starts:
+        x = y
+        for i in range(36):
+            if x <= 2:
+                break
+            if i >= 20:
+                dates[x].add(i)
+            x = advance(x)
+    many = sum(len(d) > 1 for d in dates.values())
+    assert (len(dates), many) == (115, 70) and dates[37] == {20, 22}
+
+    def count(t, r):
+        return sum(label(x, t) == (37, r) for x in range(1, (37 << t)//3**r + 1))
+
+    for y, t, r, signed in ((5783, 20, 8, 14436), (7697, 22, 9, 16654)):
+        assert label(y, t) == (37, r)
+        f = count(t+1, r+1) - count(t, r+1)
+        assert (10000*f - 3413*count(t, r) - 13000*count(t-6, r)
+                - 3400*count(t-5, r+1)) == signed
+    print(f"v=37  dates={sorted(dates[37])}  sites with multiple dates={many}/{len(dates)}")
+
+
+def check_shifted_sources():
+    """Enumerate two adjacent complete rows at five ordinary endpoints."""
+    examples = [
+        # w, z, age and rank of the mixed pair, new sizes.
+        (7, 10, 7, 4, 3, 5), (27, 46, 59, 37, 3, 4),
+        (703, 1256, 81, 51, 4, 5), (1791, 2422, 18, 11, 3, 4),
+        (2559, 3946, 40, 25, 3, 4),
+    ]
+    for w, z, t, r, K, P in examples:
+        def row(n, j):
+            return [x for x in range(1, (z << n)//3**j+1)
+                    if label(x, n) == (z, j)]
+        assert row(t, r) == [2*w, 2*w+1] and row(t-1, r) == [w]
+        n, j = (t+3, r+1) if w%3 == 0 else (t+5, r+2)
+        source, image = row(n, j), row(n-1, j-1)
+        assert (len(source), len(image)) == (K, P)
+        assert [x for x in source if x%2] == [(2*y-1)//3 for y in image if y%3 == 2]
+        if w == 703:
+            assert source == [4996, 4997, 4998, 5003]
+            assert image == [7496, 7498, 7500, 7501, 7505]
+            assert F(64, 9)**700 < 2**1987
+            print(f"z=1256  source={source}  image={image}")
+
+
+def check_unpaid_intervals():
+    cases = (
+        (9, 27568, 1468610, 43563, 7, 4, ((4, 19), (4, 20))),
+        (10, 8081, 143495, 3591, 2, 2, ((3, 20),)),
+        (10, 16274, 288962, 8571, 7, 5, ((4, 20),)),
+    )
+
+    def reverse(z, n, r):
+        if r < 0 or r > n:
+            return
+        if n == 0:
+            yield z
+            return
+        yield from reverse(2 * z, n - 1, r)
+        if z % 3 == 2:
+            yield from reverse((2 * z - 1) // 3, n - 1, r - 1)
+
+    checks = 0
+    for r, z, y, w, n, k, intervals in cases:
+        for i in range(2):
+            target = z + i * 3 ** (r + 1)
+            image = y + i * 3 * 2**20
+            supplier = w + i * 2**n * 3 ** (r + 1 - k)
+            assert label(image, 20) == (target, r) and image % 3 == 2
+            assert label(supplier, n) == (target, k) and supplier % 12 == 3
+            for a, b in intervals:
+                end, odds = label(image, b)
+                # Same first a bits, same exact state and odd count at b.
+                choices = [x for x in reverse(end, b, odds)
+                           if (x - image) % 2**a == 0]
+                assert image in choices
+                assert sorted(x % 3 for x in choices) == [0, 1, 2]
+                checks += 1
+    print("Age-20 comparison, three cells, tied interval counts", checks)
+
+
 def check_offsets():
     # Include true two-cycle endpoints here, even though these are unmarked.
     pop = model.Population(22,150,150)
@@ -782,5 +870,8 @@ if __name__ == "__main__":
     check_independent_arrivals()
     check_observed_branches()
     check_later_competitors()
+    check_pre_entry_dates()
+    check_shifted_sources()
+    check_unpaid_intervals()
     for deadline, candidate in [(0, 4), (14, 81), (70, 110), (72, 199)]:
         audit(deadline, candidate)
