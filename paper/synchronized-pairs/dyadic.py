@@ -165,6 +165,58 @@ def prefix_means(height):
     return means
 
 
+def check_one_element_labels(q):
+    """Pay for k = 1 with an odd start, using missing images or eight new pairs."""
+    if q == STRICT:
+        a, tau, f, first = Q('4.737'), Q('2.48'), Q('8.33'), 20
+        bounds = [(2, '4', '.001819'), (4, '5', '.0000519'), (6, '5.22', '.00000038')]
+    elif q == WEAK:
+        a, tau, f, first = Q('3.635'), Q('2.19'), Q(5), 23
+        bounds = [(1, '3', '.00648'), (4, '4', '.0000593'), (6, '4.08', '.000001')]
+    else:
+        raise ValueError("unknown frequency test")
+    c, b = Q(1, 8), 10-a
+    outer = a + c
+    h = 1 / ((1 - 2*q)**2/f + q*q)
+    d = tau*outer - a
+    assert a <= 5 and d >= a
+    margin = h - tau*outer*a/d
+    assert margin*first**2 >= tau*c*b*first/d + (tau-1)**2*b*b/(4*d)
+    checks = 0
+    minimum = None
+    for n in range(first):
+        for e in range(n+1):
+            k = n+e
+            even = tau*(outer*e*e + b*e)
+            base = even + int(k == 1 and e == 0) - a*k*k - b*k
+            for r in range(n+1):
+                length = 2*r + list_cost(q, n-r)
+                slack = base + f*r*r + length**2
+                assert slack >= 0, (q, n, e, r)
+                if k:
+                    minimum = slack if minimum is None else min(minimum, slack)
+                checks += 1
+    assert minimum == 0
+
+    # Round z^(3/2) up on a rational grid. The paper needs only X >= 2^20.
+    from math import isqrt
+    scale = 10**14
+    subtotal = 0
+    for i in range(7):
+        v = Q(3, 2) + Q(2**i, 2**21)
+        z = max(v + Q(128 * 2**i, 2**20), (RHO if i else 1)*v)
+        root = Q(1 + isqrt(int(scale**2 * z**3)), scale)
+        assert root**2 > z**3
+        price = (root + Q(1, 32768))**2 + f*v**3/64 + c*RHO**3
+        subtotal += (tau/8)**i * price
+        cap = subtotal + (outer+b)*(tau/8)**(i+1)
+        for depth, mean, mass in bounds:
+            if depth == i:
+                assert outer + b/Q(mean) - cap > 11*Q(mass)*sum(tau**j for j in range(i+1))
+    assert cap < Q('5.868583' if q == STRICT else '5.317767')
+    return checks
+
+
 def check_path_bound():
     assert 8 - Q(14*FLOOR, 3*FLOOR + 1) < PRICE
     # Positive series for log(2) with the remaining terms bounded geometrically.
@@ -197,4 +249,8 @@ if __name__ == "__main__":
     main, tail, edge = check_path_bound()
     print(f"Odd reciprocal upper {float(main + tail + edge):.12f}   product < {RHO}")
     check_comparison()
-    print("Peak bounds checked. Component thresholds 4.375 and 3.335.")
+    print("Peak bounds and chain estimates checked.")
+    for threshold in ROWS:
+        checked = check_one_element_labels(threshold)
+        print(f"{threshold}   {checked:,} cases with one-element labels   minimum slack 0")
+    print("Component thresholds 5.22 and 4.08.")

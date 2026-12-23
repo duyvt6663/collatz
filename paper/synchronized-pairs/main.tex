@@ -4739,12 +4739,204 @@ $L/C\ge(1-R)/((1+R)M^2)>0.274/M^2$. Apply \eqref{dylower} with
 $J=6$ and the table in Corollary~\ref{dyfinite}.
 \end{proof}
 
+\subsection{One odd start and the cost of its image label}
+
+We can strengthen Theorem~\ref{dycomponent} by counting particular
+labels missed by the image lists. We work on the same component and
+keep the original tests throughout. Write $\rho=1.03$. Any two members
+of the same complete label have ratio less than $\rho$, by applying
+Lemma~\ref{dypath} up to their common meeting date on escape or their
+first entry date on a cycle. This also bounds all members of that
+label before imposing a cutoff.
+
+\begin{thm}\label{dyunit}
+Under the assumptions of Theorem~\ref{dycomponent} the following
+bounds hold. The last column is a strict lower bound.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Test $q$ & Upper bound on $M$ & Last level $J$ & Lower bound on $m_q$\\
+\midrule
+$17/50$ & $4$ & 2 & $0.001819$\\
+        & $5$ & 4 & $0.0000519$\\
+        & $5.22$ & 6 & $0.00000038$\\
+$3/8$   & $3$ & 1 & $0.00648$\\
+        & $4$ & 4 & $0.0000593$\\
+        & $4.08$ & 6 & $0.000001$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{thm}
+
+At each level $i$ keep a source label's image list if the source
+has an odd start through $X_i$. Put the other lists equal to the
+empty set at this level, retaining all sources in $u_i$.
+Write $H_i$ for the sum of squared sizes through $X_i$ of labels
+missing as targets of the retained lists. Let $B_i$ count labels
+with exactly one start through $X_i$, that start odd. This condition
+counts a whole label at one cutoff. The gap condition on an
+individual word is a separate test.
+
+\begin{lem}\label{dyone}
+With $C_i=C(X_i)$,
+\[
+ B_i\le H_i+\tfrac18\bigl(C(\rho X_i)-C_i\bigr)
+             +\sum_\lambda g_{i,\lambda}.
+\]
+\end{lem}
+\begin{proof}
+A label counted by $B_i$ which is a target contains a favorable
+image through $Y_i$. If the complete label has at least three
+members, they occur by $\rho X_i$, costing at least $3^2-1=8$
+additional ordered pairs.
+
+Otherwise the complete label has size at most two and its minimum
+is odd. It cannot contain a multiple of four. Indeed if there is
+any odd step on the testing segment, moving two initial evens past
+the first odd would give a strictly larger member, leaving three
+members including the odd minimum. An all-even list already consists
+of one member. Any nonsingleton would yield a multiple of four,
+either itself or by moving a full period of evens from a later run
+to the beginning as in Lemma~\ref{dycharge}. Thus the favorable
+image is a gap singleton. Every frequency for it is at least $1/2$,
+so it contributes to $g_i$. Distinct targets give distinct charges.
+\end{proof}
+
+The parity condition is important for the assertion about small
+complete lists. For example, the full inverse list to $17$ at length
+three with one odd departure is $\{44,45\}$. Only $44$ occurs through
+$44$, and $45<1.03\cdot44$. The favorable member $44$ has two initial
+evens and fails the gap condition. This example concerns the local
+count alone.
+
+\begin{proof}[Proof of Theorem~\ref{dyunit}]
+Fix a source label and put $k=u_i$. Let $e$ be its number of even
+starts, $r$ its number of favorable nonsingleton images through $Y_i$,
+$g=g_i$ and $l=k-e-r-g$. Write $R$ for the multiples of four in the
+retained list through $Y_i$ and $F'$ for its favorable multiples of
+$1024$, using counts for both. Let $d$ be the retained list size
+through
+\[
+ V_i=\max\{Y_i+128,\min(Y,\fl{\rho Y_i})\}.
+\]
+We first show
+\begin{equation}\label{dyomit}
+ r\le R,\qquad d+F'\ge 2r+L_q(l)+g .
+\end{equation}
+
+\paragraph{Counting the nonsingletons.}
+For words with at least one odd departure group the placements as
+in Lemma~\ref{dycharge}, fixing the runs after $e_1$ and the first
+two run parities. Write $P=\fl{e_0/2}+\fl{e_1/2}$.
+Each group with $P\ge1$ has $P+1$ placements. We use these groups
+to pay for all of $r$, including later run violations on the four
+words.
+
+For a favorable nonsingleton with $P=0$ choose the first $s\ge2$
+with $e_s\ge\pi_s$ and move $\pi_s$ evens to the beginning.
+The new word is the minimum in a group with $P=3^{s-1}$. The group
+receives at most one assignment, since $P$ determines $s$ and the
+move from the minimum is reversible. The entire group lies below
+the original start. Indeed the distance from minimum to maximum is
+$2^{e_0}(2^{\pi_s}-1)/3$, using the original $e_0$. This is just the
+first summand of the decrease in Lemma~\ref{dycharge}. The minimum
+is unfavorable. The decrease is nonzero modulo three since $2^{\pi_s}-1$
+has exactly $s$ factors of three, and the last summand of
+$\sum_{j=1}^s 2^{k_j}/3^j$ has strictly largest denominator. The
+factor count follows by cubing successively from $4=1+3$.
+
+For $P=3$ the four placements therefore contain just one favorable
+member. For $P\ge9$ there are at most $\lceil(P+1)/3\rceil$.
+In either case the favorable count plus one is at most $P$ and
+at most $(P+1)/2$. The group has $P$ multiples of four, so pays
+for both its favorable members and the assigned start in both
+inequalities. In each unassigned group with $P\ge1$ use the
+initial segment argument in Lemma~\ref{dycharge}. For a sole
+favorable member with $e_0\le9$ the next placement is within $128$.
+For $e_0\ge10$ the additional unit comes from $F'$.
+
+The $l+g$ favorable singletons are separate. Their first failed cells
+for the $l$ failures supply at least $L_q(l)-l$ unfavorable members
+in the four words, all by $V_i$ by the ratio bound. A favorable
+short singleton always passes. This proves \eqref{dyomit}, including
+empty lists where $k=e$.
+
+\paragraph{Using the one-start count.}
+Put $c=1/8$, $A=a+c$, $b=10-a$, $\Phi(k)=Ak^2+bk$.
+In this proof take
+\[
+ \begin{array}{c|ccc}
+ q & a & \tau & f\\ \hline
+ 17/50 & 4.737 & 2.48 & 8.33\\
+ 3/8   & 3.635 & 2.19 & 5
+ \end{array}
+\]
+For $k=e+r+l+g$ the integer comparison is
+\begin{equation}\label{dyunitcost}
+ ak^2+bk\le\tau\Phi(e)+fr^2+(2r+L_q(l)+g)^2+
+       \1_{\{k=1,\ e=0\}}+10kg.
+\end{equation}
+First take $g=0$. Write $n'=r+l$, $H^{-1}=(1-2q)^2/f+q^2$ and
+$d_0=\tau A-a$. As in Lemma~\ref{dyinteger}, Cauchy's inequality
+bounds $fr^2+(2r+L_q(l))^2$ below by $H(n')^2$. Completing the
+square in $e$ bounds the slack below by
+\[
+ (H-\tau A a/d_0)(n')^2-\frac{\tau c b}{d_0}n'
+                 -\frac{(\tau-1)^2 b^2}{4d_0}.
+\]
+This suffices for $n'\ge20$ and $n'\ge23$ respectively. For smaller
+$n'$ take $0\le r,e\le n'$ and $l=n'-r$. The quadratic has its
+vertex at most $n'$ since $d_0\ge a$, and the indicator changes
+only $e=0$ at $n'=1$. The $2{,}870$ and $4{,}324$ cases give
+minimum slack zero. Adding $g>0$ to $k_0=e+r+l$ needs additional
+slack at most
+\[
+ (2a-10)k_0g+(a-11)g^2+bg\le-g
+\]
+before the indicator is included, covering its possible loss.
+
+\paragraph{Summing over the original labels.}
+Use $v_i,\rho_i$ as in Theorem~\ref{dycompare}, now with
+$z_i=\max(v_i+128\cdot2^{i-20},\rho_i v_i)$. The squares counted
+by $d$ omit $H_i$ through $X_i$, giving
+$\|d\|_2^2\le 8^{-i}C z_i^3-H_i$.
+Dividing a favorable multiple of $1024$ by $1024$ preserves
+its residue modulo three. Its odd parent after division is at
+most $X_i/1024$. These operations preserve distinct labels by the
+fixed-parity equivalence. Thus $\|F'\|_2\le \sqrt{8^{-i}C}/32768$.
+Bounding the cross term by Cauchy's inequality gives
+\[
+ \|d+F'\|_2^2\le 8^{-i}C(z_i^{3/2}+1/32768)^2-H_i,
+ \qquad \|R\|_2^2\le 8^{-i}C v_i^3/64 .
+\]
+Sum \eqref{dyunitcost} using \eqref{dyomit}. The indicator sums
+to $B_i$, so Lemma~\ref{dyone} cancels $H_i$ and supplies the
+term $-cC_i$ on the right. Use $C(\rho X_i)\le8^{-i}\rho^3 C$
+and $\sum_\lambda g_{i,\lambda}\le\langle u_i,g_i\rangle\le C m_q$.
+We obtain
+\begin{align*}
+ A C_i+bN_i &\le\tau(A C_{i+1}+bN_{i+1})
+              +8^{-i}C d_i^*+11 C m_q,\\
+ d_i^*&=(z_i^{3/2}+1/32768)^2+fv_i^3/64+c\rho^3 .
+\end{align*}
+Iteration and $N_{J+1}\le C_{J+1}\le 8^{-J-1}C$ give
+\[
+ 11m_q\sum_{i=0}^J \tau^i
+ \ge A+b/M-\sum_{i=0}^J(\tau/8)^i d_i^*
+               -(A+b)(\tau/8)^{J+1}.
+\]
+At $J=6$ the two total costs subtracted from $A+b/M$ are below
+$5.868583$ and $5.317767$ respectively. Substitution at the indicated
+levels gives the table.
+\end{proof}
+
 The program \texttt{dyadic.py} checks the finite integer cases,
 the rounded continuation counts and the numerical comparisons with
 rational arithmetic. The example at $473$ is checked by
 \texttt{verify.py}. The tests in \texttt{test\_dyadic.py} also check
-short prefixes by direct enumeration and first entry on the ordinary
-cycle by forward and inverse calculations.
+short prefixes by direct enumeration, verify first entry on the
+ordinary cycle by forward and inverse calculations and compare
+\eqref{dyomit} against complete inverse lists at successive cutoffs.
 
 The estimates are necessary lower bounds. They give no upper bound
 on the mean in a hypothetical permanent component, and the existence

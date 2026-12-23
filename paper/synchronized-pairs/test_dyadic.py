@@ -40,6 +40,12 @@ def inverses(z, length, odds):
         yield from inverses((2*z-1)//3, length-1, odds-1)
 
 
+def singleton(gaps):
+    if len(gaps) == 1:
+        return True  # All-even list in the component convention.
+    return gaps[0] < 2 and all(e < 2*3**i for i, e in enumerate(gaps[1:]))
+
+
 class DyadicTests(TestCase):
     def test_frequency_endpoints(self):
         for q in dy.ROWS:
@@ -95,6 +101,44 @@ class DyadicTests(TestCase):
                 self.assertEqual(starts, expected)
         self.assertEqual(groups[2, 4, 0], {32})  # three evens to the parent
         self.assertEqual(groups[2, 0, 0], {2})
+
+    def test_odd_minimum_and_omitted_classes(self):
+        # Full inverse lists, including runs ending at the last position.
+        # Check the two inequalities at each entry and just before it.
+        saw_later = saw_pair = saw_long = False
+        for z in range(1, 24):
+            for n in range(1, 16):
+                for odds in range(1, n+1):
+                    rows = {x: runs(x, n) for x in inverses(z, n, odds)}
+                    if not rows:
+                        continue
+                    if len(rows) <= 2 and min(rows) % 2:
+                        saw_pair |= len(rows) == 2
+                        self.assertFalse(any(x % 4 == 0 for x in rows))
+                        self.assertTrue(all(singleton(g) for g in rows.values()))
+                    omitted = {x for x, g in rows.items() if max(g[:2]) >= 2}
+                    nonsingle = {x for x, g in rows.items()
+                                 if x % 3 == 2 and not singleton(g)}
+                    saw_later |= bool(nonsingle - omitted)
+                    saw_long |= any(x % 1024 == 0 for x in nonsingle)
+                    for cutoff in {y-d for y in rows for d in (0, 1)}:
+                        r = sum(x <= cutoff for x in nonsingle)
+                        multiples = sum(x <= cutoff and x % 4 == 0 for x in rows)
+                        extension = sum(x <= cutoff+128 for x in omitted)
+                        long = sum(x <= cutoff and x % 1024 == 0 for x in nonsingle)
+                        self.assertLessEqual(r, multiples)
+                        self.assertLessEqual(2*r, extension+long)
+        self.assertTrue(saw_later and saw_pair and saw_long)
+
+    def test_even_minimum_can_fail(self):
+        # The only start through 44 is even. The favorable 44 is a
+        # nonsingleton despite the complete list having size two.
+        pair = sorted(inverses(17, 3, 1))
+        self.assertEqual(pair, [44, 45])
+        self.assertEqual(44 % 3, 2)
+        self.assertLess(45, 44*dy.RHO)
+        self.assertFalse(singleton(runs(44, 3)))
+        self.assertEqual(sorted(inverses(4, 4, 1)), [20, 21])
 
     def test_rounded_prefix_averages(self):
         # Visit all short words directly with rational arithmetic and round
