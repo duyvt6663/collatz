@@ -29,15 +29,15 @@
 
 \title{Machine-checked lower bounds on the length of nontrivial Collatz cycles\\from a computational verification range}
 \author{[authors to be decided]}
-\date{Draft of 14 December 2026}
+\date{Draft of 24 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Let $\Ver(X)$ be the statement that every positive integer below $X$ reaches $1$ under the Collatz map. We prove, in Lean~4 with Mathlib and using only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, two implications for the shortcut map $T_1$. First, $\Ver(2159\cdot 2^{60})$ implies that every cycle of $T_1$ other than $\{1,2\}$ has length at least $\LA$. Second, $\Ver(25529\cdot 2^{60})$ implies that every such cycle has length at least $\LB$. No search hypothesis is assumed; all finite counts are discharged inside the Lean kernel by $87$ certificates. They were recomputed by a separate script of the collaborator who wrote the Lean proof, and all $87$ cells were recounted independently by a referee with its own program.
+Let $\Ver(X)$ be the statement that every positive integer below $X$ reaches $1$ under the Collatz map. We prove, in Lean~4 with Mathlib and using only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, two implications for the shortcut map $T_1$. First, $\Ver(2151\cdot 2^{60})$ implies that every cycle of $T_1$ other than $\{1,2\}$ has length at least $\LA$ (at least $355{,}504{,}839{,}929$ ordinary Collatz steps), refining our earlier refereed level $2159\cdot 2^{60}$. Second, $\Ver(25505\cdot 2^{60})$ implies that every such cycle has length at least $\LB$ (at least $2{,}302{,}268{,}119{,}908$ ordinary Collatz steps), refining $25529\cdot 2^{60}$. No search hypothesis is assumed; all finite counts are discharged inside the Lean kernel by $87$ cell certificates at each round. For the round-4 levels ($2{,}159$ and $25{,}529$), all $87$ cells were recomputed by a separate forward script and independently recounted to the unit by a referee with its own program; round~5 ($2{,}151$ and $25{,}505$) adds window-entry mod-$3$ predecessor pruning and a finer integer price scale ($S=1020$, $\tau=637$, $\mathrm{top}=8160$) inside the same kernel evaluator. We also prove in Lean an impossibility barrier (\lean{c08\_entry\_deletion\_continuous\_floor\_gt\_2077}): even under idealized continuous capacities with $100\%$ deletion of all height-$0$ and height-$1$ window starts across every cell-target vector on the $42$ canonical Row~A cells, closing the single-window Row~A budget requires a verification level strictly exceeding $2077.728\cdot 2^{60}$.
 
-Neither level is reached by the current verification range, $2075\cdot 2^{60}$ (Ba\v{r}ina), so \emph{no new cycle-length record follows}. The first conclusion is already known: Hercher's computer-assisted Corollary~29 gives it from $1536\cdot 2^{60}$. Our first result is a search-free, machine-checked implication that improves on the analytic level $2836$ of Hercher's Theorem~27. For the second conclusion the lowest level we found in the literature is about $31{,}917$ (classical balanced-word reasoning) to $33{,}185$ (Hercher's Theorem~27). As far as we know, $25{,}529$ is new. The method bounds the mean of $\min/x$ over the odd members of a putative cycle. It combines a phase grid, a count of distinct low-cost windows with integer capacities, and exclusions from verified predecessors (the merge idea of Hercher). Here the exclusions are used inside the window count. The results concern cycles only. They say nothing about divergent orbits and do not prove the Collatz conjecture.
+Neither level is reached by the current verification range, $2075\cdot 2^{60}$ (Ba\v{r}ina), so \emph{no new cycle-length record follows}. The first conclusion is already known: Hercher's computer-assisted Corollary~29 gives it from $1536\cdot 2^{60}$. Our first result is a search-free, machine-checked implication that improves on the analytic level $2836$ of Hercher's Theorem~27. For the second conclusion the lowest level we found in the literature is about $31{,}917$ (classical balanced-word reasoning) to $33{,}185$ (Hercher's Theorem~27). As far as we know, $25{,}529$ and its refinement to $25{,}505$ are new. The method bounds the mean of $\min/x$ over the odd members of a putative cycle. It combines a phase grid, a count of distinct low-cost windows with integer capacities, and exclusions from verified predecessors (the merge idea of Hercher). Here the exclusions are used inside the window count, and because they rely only on forward determinism and avoidance of~$1$, the same $2{,}151$ and $25{,}505$ thresholds yield unconditional open-path descent theorems up to $\LA$ and $\LB$ shortcut steps. They do not exclude unbounded divergent orbits and do not prove the Collatz conjecture.
 \end{abstract}
 
 \section{Introduction}
@@ -77,7 +77,8 @@ Project residue-location draft \citep{refgap} & 2{,}187 & 26{,}320 & refereed, c
 \midrule
 This paper: W27 count in Lean & 2{,}323 & --- & Lean\\
 This paper: merge sieve & 2{,}177 & 26{,}142 & Lean; refereed\\
-This paper: deeper merge sieve, whole windows & \textbf{2{,}159} & \textbf{25{,}529} & Lean; refereed\\
+This paper: deeper merge sieve, whole windows & 2{,}159 & 25{,}529 & Lean; refereed\\
+This paper: entry-predecessor pruning, refined scale & \textbf{2{,}151} & \textbf{25{,}505} & Lean\\
 \midrule
 Verified range: published / live page \citep{barina2025,barinalive} & \multicolumn{2}{c}{2{,}048 / 2{,}075} & computation\\
 \bottomrule
@@ -88,26 +89,26 @@ Verified range: published / live page \citep{barina2025,barinalive} & \multicolu
 
 \paragraph{Results.} Here $\lean{VerifiedBelow}$ concerns the ordinary map $T$, and the return time is counted in steps of $T_1$. It may be any positive return time, not only the least period.
 
-\begin{theorem}[\lean{period\_ge\_of\_verified\_2159}]\label{thm:A}
-If every positive integer below $2159\cdot 2^{60}$ reaches $1$ under $T$, then every $n>2$ and $p>0$ with $T_1^{p}(n)=n$ satisfy $p\ge \LA$.
+\begin{theorem}[\lean{period\_ge\_of\_verified\_2151}]\label{thm:A}
+If every positive integer below $2151\cdot 2^{60}$ reaches $1$ under $T$, then every $n>2$ and $p>0$ with $T_1^{p}(n)=n$ satisfy $p\ge \LA$ (and every nontrivial full $T$-cycle $T^{k}(n)=n$ satisfies $k\ge 355{,}504{,}839{,}929$).
 \end{theorem}
 
-\begin{theorem}[\lean{period\_ge\_of\_verified\_25529}]\label{thm:B}
-If every positive integer below $25529\cdot 2^{60}$ reaches $1$ under $T$, then every $n>2$ and $p>0$ with $T_1^{p}(n)=n$ satisfy $p\ge \LB$.
+\begin{theorem}[\lean{period\_ge\_of\_verified\_25505}]\label{thm:B}
+If every positive integer below $25505\cdot 2^{60}$ reaches $1$ under $T$, then every $n>2$ and $p>0$ with $T_1^{p}(n)=n$ satisfy $p\ge \LB$ (and every nontrivial full $T$-cycle $T^{k}(n)=n$ satisfies $k\ge 2{,}302{,}268{,}119{,}908$).
 \end{theorem}
 
-By monotonicity of $\Ver$, each statement also holds at every higher level. In ASCII (\texttt{Nat} for $\mathbb{N}$, \texttt{<=} for $\le$, \texttt{T1} for $T_1$), the Lean statements in \texttt{Collatz/CyclesWhole.lean} are
+By monotonicity of $\Ver$, each statement also holds at every higher level (in particular at the round-4 refereed levels $2{,}159$ and $25{,}529$ in \texttt{Collatz/CyclesWhole.lean}). In ASCII (\texttt{Nat} for $\mathbb{N}$, \texttt{<=} for $\le$, \texttt{T1} for $T_1$), the Lean statements in \texttt{Collatz/WindowCeilingRefined.lean} are
 \begin{Verbatim}[fontsize=\small,frame=single]
-theorem period_ge_of_verified_2159 (hV : VerifiedBelow (2159 * 2 ^ 60))
+theorem period_ge_of_verified_2151 (hV : VerifiedBelow (2151 * 2 ^ 60))
     {n p : Nat} (hn : 2 < n) (hp : 0 < p) (hper : T1^[p] n = n) :
     217976794617 <= p
-theorem period_ge_of_verified_25529 (hV : VerifiedBelow (25529 * 2 ^ 60))
+theorem period_ge_of_verified_25505 (hV : VerifiedBelow (25505 * 2 ^ 60))
     {n p : Nat} (hn : 2 < n) (hp : 0 < p) (hper : T1^[p] n = n) :
     1411629234715 <= p
 \end{Verbatim}
 Here \lean{VerifiedBelow B} means $\forall n,\ 0<n\to n<B\to \exists k,\ T^{k}(n)=1$. The definitions of $T$, $T_1$ and \lean{VerifiedBelow} are in \texttt{Collatz/Statements.lean}, a file of fixed target statements that the proofs do not modify.
 
-\paragraph{What is and is not new.} Level 2,159 is $84$ units ($4.05\%$) beyond the live verification range. Level 25,529 is $23{,}454$ units beyond it, about $3.6$ further doublings. Target~A already follows unconditionally from Hercher's Corollary~29 \citep{hercher2023} and $2^{71}$ \citep{barina2025}. That is the current record of $\LA$ shortcut steps. Theorem~\ref{thm:A} adds a search-free, kernel-checked route at a level below Hercher's analytic $2{,}836$. For target~B we found no unrestricted result from a level below about $31{,}917$ (Section~\ref{sec:related}). The idea that a verified smaller start merging into a cycle constrains the cycle is Hercher's \citep{hercher2018,hercher2023}. The step we believe is new is to use such merge exclusions \emph{inside a count of how many distinct low-cost windows a cycle can contain}, and to check the resulting finite counts in the kernel. All priority judgments are conjectural and rest on the searches in \citep{priorart1,priorart2}.
+\paragraph{What is and is not new.} Level 2,151 is $76$ units ($3.66\%$) beyond the live verification range (down from $84$ units at level 2,159). Level 25,505 is $23{,}430$ units beyond it (down from $23{,}454$ at level 25,529), about $3.6$ further doublings. Target~A already follows unconditionally from Hercher's Corollary~29 \citep{hercher2023} and $2^{71}$ \citep{barina2025}. That is the current record of $\LA$ shortcut steps. Theorem~\ref{thm:A} adds a search-free, kernel-checked route at a level below Hercher's analytic $2{,}836$. For target~B we found no unrestricted result from a level below about $31{,}917$ (Section~\ref{sec:related}). The idea that a verified smaller start merging into a cycle constrains the cycle is Hercher's \citep{hercher2018,hercher2023}. The step we believe is new is to use such merge exclusions \emph{inside a count of how many distinct low-cost windows a cycle can contain}---both along interior transitions and at window entry modulo~$3$---and to check the resulting finite counts in the kernel. All priority judgments are conjectural and rest on the searches in \citep{priorart1,priorart2}.
 
 \section{Setup and notation}\label{sec:setup}
 
@@ -222,7 +223,14 @@ Assume $\Ver(D)$ and let $2^{a}y=3x+1$ for consecutive odd cycle values $x,y$, w
 \end{enumerate}
 \end{lemma}
 
-Items (i)--(iii) are the round-3 sieve (Lean levels 2,177 and 26,142). Items (iv) and (v) were added for Theorems~\ref{thm:A} and~\ref{thm:B}. In the count, a window starts unmarked. The state is (height, mark). Excluded transitions are deleted and marks are propagated. Forgetting marks at window boundaries only weakens the count, so it is safe. The identity in (iii) is the classical fact that $4m+1$ merges with $m$, and its use against cycles is Hercher's Lemma~9 \citep{hercher2023}. Section~\ref{sec:related} gives the history.
+Items (i)--(iii) are the round-3 sieve (Lean levels 2,177 and 26,142). Items (iv) and (v) were added in round~4 (levels 2,159 and 25,529). In rounds~3--4, a window starts unmarked; the state is (height, mark), excluded transitions are deleted and marks are propagated. Forgetting marks at window boundaries only weakens the count, so it is safe. The identity in (iii) is the classical fact that $4m+1$ merges with $m$, and its use against cycles is Hercher's Lemma~9 \citep{hercher2023}. Section~\ref{sec:related} gives the history.
+
+\paragraph{Window-entry mod-$3$ pruning (round 5).} Round~5 (\texttt{WindowCeilingRefined.lean}, levels $2{,}151$ and $25{,}505$) refines the entry state $j=0$ on each cell $[z,w)$ using the upper phase bound $x\le x_{\max}(w,h_0)=\lfloor D\cdot 2^{h_0}\cdot 10^{21}/\mathrm{lo}(w)\rfloor$ (\lean{le\_xUpper}). Because $3\nmid x$, every odd path value satisfies $x\bmod 3\in\{1,2\}$, and when $x\equiv 2\pmod 3$ the integer $v=(2x-1)/3$ is odd with $T^{2}(v)=x$:
+\begin{itemize}[leftmargin=2em]
+\item When $h_0=0$ and $2x_{\max}(w,0)<3D$, $v<D$ is already verified, so $x\equiv 2\pmod 3$ is impossible (\lean{entry\_exclude\_mod3\_two}). Only $x\equiv 1\pmod 3$ survives, reducing the terminal capacity from $m-\lfloor m/3\rfloor$ to $\mathrm{capCeil3}=\lceil m/3\rceil=\lfloor(m+2)/3\rfloor$.
+\item When $h_0=1$ and $2x_{\max}(w,1)<6D$, $\lfloor v/2\rfloor<D$ is verified, so every $x\equiv 2\pmod 3$ is marked from entry $j=0$ (\lean{entry\_mark\_mod3\_two}). Splitting the fiber into unmarked $x\equiv 1\pmod 3$ (charged at $\mathrm{capCeil3}=\lfloor(m+2)/3\rfloor$) and marked $x\equiv 2\pmod 3$ (charged at $\mathrm{capFloor3}=\lfloor(m+1)/3\rfloor$) preserves the exact partition identity $\mathrm{capCeil3}+\mathrm{capFloor3}=m-\lfloor m/3\rfloor$ (\lean{capCeil3\_add\_capFloor3}) with zero per-class $+1$ rounding inflation.
+\end{itemize}
+Because both lemmas use only forward determinism of $T$ and avoidance of~$1$ (never periodicity), the refined covers transfer verbatim to nonconvergent open paths (\lean{descent\_before\_217B\_of\_verified\_2151}, \lean{descent\_before\_1411B\_of\_verified\_25505}).
 
 \paragraph{Sign test.} For $3x-1$ every item has an exact mirror with ceilings in place of floors. So the sieve does not by itself select the sign. The sign enters through the verification hypothesis, which fails for $3x-1$ because of its cycles through $5$ and $17$, and through the positive correction in \eqref{eq:cycle} that selects the upper Farey neighbour. The mirror cycles $(K,L)=(1,1),(2,3),(7,11)$ all have $2^{L}<3^{K}$ \citep{refsieve}.
 
@@ -258,9 +266,11 @@ Level & Row & Transitions $N$ & Prices per window & $S$ & $\tau$ & top & cut\\
 2{,}177 / 26{,}142 (sieve) & A / B & 41 & 41 & 256 & 64 & 1792 & 16\\
 2{,}159 (deeper sieve) & A & 41 & 42 & 576 & 360 & 4608 & 18\\
 25{,}529 (deeper sieve) & B & 44 & 45 & 576 & 360 & 4608 & 18\\
+2{,}151 (entry mod-3 + refined) & A & 41 & 42 & 1020 & 637 & 8160 & 18\\
+25{,}505 (entry mod-3 + refined) & B & 44 & 45 & 1020 & 637 & 8160 & 18\\
 \bottomrule
 \end{tabular}
-\caption{Parameters of the three Lean-checked counting schemes (Lean structure \lean{Scheme}). Round 3 charges only destinations. Round 4 also charges the start of each window and uses the larger sieve of Lemma~\ref{lem:sieve}(iv)--(v).}
+\caption{Parameters of the four Lean-checked counting schemes (Lean structure \lean{Scheme}). Round 3 charges only destinations. Round 4 also charges the start of each window and uses the larger sieve of Lemma~\ref{lem:sieve}(iv)--(v). Round 5 adds window-entry mod-$3$ predecessor pruning and refines the integer price scale to $S=1020$, $\tau=637$, $\mathrm{top}=8160<8192$.}
 \label{tab:params}
 \end{table}
 
@@ -278,13 +288,15 @@ A 2{,}177 & 118{,}912{,}522{,}154{,}812 & 8{,}708{,}926{,}523{,}262 & 110{,}203{
 B 26{,}142 & 204{,}060{,}464{,}542{,}913 & 15{,}648{,}306{,}332{,}274 & 188{,}412{,}158{,}061{,}071 & 0.590822483 & 0.590828540\\
 A 2{,}159 & 282{,}691{,}232{,}190{,}123 & 20{,}709{,}956{,}056{,}377 & 261{,}981{,}275{,}741{,}130 & 0.571061116 & 0.571105846\\
 B 25{,}529 & 553{,}820{,}927{,}995{,}293 & 39{,}107{,}436{,}896{,}571 & 514{,}713{,}490{,}677{,}378 & 0.576956802 & 0.576974286\\
+A 2{,}151 & 507{,}025{,}852{,}804{,}382 & 36{,}696{,}085{,}359{,}324 & 470{,}329{,}766{,}749{,}821 & 0.568986378 & 0.568989660\\
+B 25{,}505 & 984{,}308{,}291{,}164{,}809 & 69{,}488{,}559{,}335{,}384 & 914{,}819{,}731{,}083{,}317 & 0.576426440 & 0.576431870\\
 \bottomrule
 \end{tabular}
 \caption{Exact totals of the kernel certificates \citep{notes}. \emph{Mean bound} is the upper bound on $\frac1q\sum D/x_i$, rounded up. \emph{Required} is $3D\delta/q$ from rational log bounds, rounded down. Each level is proved because the mean bound is below the required value. For 2,323 the credit is the unshifted-target total reported in round 2, and the need column is the lower bound after the boundary allowances.}
 \label{tab:totals}
 \end{table}
 
-Table~\ref{tab:chain} gives the full chain of Lean theorems in the repository. All of them have the form $\Ver(C\cdot2^{60})\Rightarrow p\ge$ target for every $n>2$ and positive return time $p$. Each depends on exactly the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. We re-ran \lean{\#print axioms} on all nine for this draft against the built project.
+Table~\ref{tab:chain} gives the full chain of Lean theorems in the repository. All of them have the form $\Ver(C\cdot2^{60})\Rightarrow p\ge$ target for every $n>2$ and positive return time $p$. Each depends on exactly the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. We re-ran \lean{\#print axioms} on all eleven for this draft against the built project.
 
 \begin{table}[t]
 \centering\footnotesize
@@ -301,6 +313,8 @@ Level & Target & Lean theorem (file) & Method\\
 26{,}142 & B & \lean{period\_ge\_of\_verified\_26142} (CyclesSieve) & same\\
 2{,}159 & A & \lean{period\_ge\_of\_verified\_2159} (CyclesWhole) & sieve (i)--(v), whole windows, 87 cert.\\
 25{,}529 & B & \lean{period\_ge\_of\_verified\_25529} (CyclesWhole) & same\\
+2{,}151 & A & \lean{period\_ge\_of\_verified\_2151} (WindowCeilingRefined) & entry mod-3 split, $S=1020$, 87 cert.\\
+25{,}505 & B & \lean{period\_ge\_of\_verified\_25505} (WindowCeilingRefined) & same\\
 \bottomrule
 \end{tabular}
 \caption{Lean-checked chain. The levels 2,187 and 26,320 of the residue-location draft also follow, by monotonicity (\lean{\_2187}, \lean{\_26320}). The files also contain the classical $p\ge 114{,}208{,}327{,}604$ from $2^{71}$ and a form of target~A with Hercher's Corollary~29 as an explicit hypothesis \citep{projW17}.}
@@ -333,7 +347,7 @@ Adopted, $S=576$, $\tau=360$ (the Lean scheme) & 2157.515049 & 25528.226319\\
 
 \paragraph{Toolchain.} Lean \texttt{v4.33.1} with Mathlib at commit \texttt{0df444a360ea} (full hash in \texttt{lake-manifest.json}). No \lean{sorry}, \lean{native\_decide}, \lean{implemented\_by}, \lean{extern} or new \lean{axiom} occurs in \texttt{Collatz/} (we searched the sources). All finite checks use \lean{decide +kernel}, so the kernel itself evaluates them. The trusted base is the Lean kernel and the statements in \texttt{Statements.lean}. The verification range is a \emph{hypothesis} of each theorem. Ba\v{r}ina's computation is not formalized.
 
-\begin{sloppypar}\noindent\textbf{File map.} The files and line counts are \texttt{Cycles.lean} (632: cycle identity, minimum under verification, log enclosures, Farey selection, F1--F6), \texttt{CyclesGrid.lean} (283: grid-only bounds), \texttt{CyclesWindow.lean} (163: level 2,323), \texttt{CyclesSieve.lean} (318: levels 2,177 and 26,142) and \texttt{CyclesWhole.lean} (318: levels 2,159 and 25,529). The window library consists of \texttt{WindowPath} (265: distinct odd points, phase permutation, band), \texttt{WindowPrice} (124), \texttt{WindowCapacity} (178), \texttt{WindowSieve} (123: Lemma~\ref{lem:sieve}), \texttt{WindowCount} (358: schemes, potential, credits, recursion), \texttt{WindowSum} (171: Lemma~\ref{lem:window}), \texttt{WindowMean} (86: Lemma~\ref{lem:mean}), \texttt{WindowPacked} (50), \texttt{WindowDigits} (118), \texttt{WindowEvaluate} (190: packed evaluation), \texttt{WindowCover} (128: chaining and the final contradiction) and the certificate files \texttt{WindowCells} (137), \texttt{WindowSieveCells} (268) and \texttt{WindowWholeCells} (278). In total there are 4,188 lines. Two pieces of \texttt{Cycles.lean}, the series \lean{logSum} and the lemma \lean{farey\_den\_bound}, are adapted from J.~Alick's Apache-2.0 repository \citep{alick}. \texttt{THIRD\_PARTY\_NOTICES.md} records this.\end{sloppypar}
+\begin{sloppypar}\noindent\textbf{File map.} The files and line counts are \texttt{Cycles.lean} (632: cycle identity, minimum under verification, log enclosures, Farey selection, F1--F6), \texttt{CyclesGrid.lean} (283: grid-only bounds), \texttt{CyclesWindow.lean} (163: level 2,323), \texttt{CyclesSieve.lean} (318: levels 2,177 and 26,142), \texttt{CyclesWhole.lean} (318: levels 2,159 and 25,529) and \texttt{WindowCeilingRefined.lean} (3,213: entry-predecessor pruning at levels 2,151 and 25,505, the \texttt{C08} continuous barrier $>2077.728\cdot 2^{60}$, open-path descent and full $T$-cycle period bounds). The window library consists of \texttt{WindowPath} (265: distinct odd points, phase permutation, band), \texttt{WindowPrice} (124), \texttt{WindowCapacity} (178), \texttt{WindowSieve} (123: Lemma~\ref{lem:sieve}), \texttt{WindowCount} (358: schemes, potential, credits, recursion), \texttt{WindowSum} (171: Lemma~\ref{lem:window}), \texttt{WindowMean} (86: Lemma~\ref{lem:mean}), \texttt{WindowPacked} (50), \texttt{WindowDigits} (118), \texttt{WindowEvaluate} (190: packed evaluation), \texttt{WindowCover} (128: chaining and the final contradiction) and the certificate files \texttt{WindowCells} (137), \texttt{WindowSieveCells} (268), \texttt{WindowWholeCells} (278) and \texttt{WindowRefined/Defs} plus \texttt{Cells01..10} (87 refined cell certificates and 42 exact 192-bit counterfactual \texttt{C08} certificates). Two pieces of \texttt{Cycles.lean}, the series \lean{logSum} and the lemma \lean{farey\_den\_bound}, are adapted from J.~Alick's Apache-2.0 repository \citep{alick}. \texttt{THIRD\_PARTY\_NOTICES.md} records this.\end{sloppypar}
 
 \paragraph{Build cost.} On arm64 macOS with dependencies cached, the round-4 collaborator reported a fresh project build of $2{,}179$ jobs in $308.21$\,s, with peak per-process resident memory $5{,}266{,}538{,}496$ bytes ($\approx 4.9$\,GiB). The certificate module \texttt{WindowWholeCells} took $271$\,s of that time. The round-3 build took $127.41$\,s and $3.64$\,GB. For this draft we confirmed on an Apple M4 Pro that \verb|lake build --no-build| reports all $2{,}179$ targets up to date, and that the axiom audit file runs in $2.9$\,s with $2.3$\,GB peak memory. An independent kernel replay with \texttt{leanchecker} was reported for the round-2 modules ($331$\,s summed). For the round-3 and round-4 certificate modules it has not been reported.
 
@@ -353,15 +367,21 @@ A 2{,}177 & 2{,}176.127 & 2.006\% & referee\\
 B 26{,}142 & 26{,}141.732 & 0.056\% & referee\\
 A 2{,}159 & 2{,}158.8309 & 0.377\% & referee\\
 B 25{,}529 & 25{,}528.2263 & 0.159\% & referee\\
+A 2{,}151 & 2{,}150.9876 & 0.028\% & kernel totals\\
+B 25{,}505 & 25{,}504.7597 & 0.049\% & kernel totals\\
 \bottomrule
 \end{tabular}
-\caption{Margins at fixed parameters. Relative to the required mean, the gap in the mean is $0.0078\%$ for 2,159 and $0.0030\%$ for 25,529 (Table~\ref{tab:totals}).}
+\caption{Margins at fixed parameters. Relative to the required mean, the gap in the mean is $0.0078\%$ for 2,159, $0.0030\%$ for 25,529, $0.00058\%$ for 2,151 and $0.00094\%$ for 25,505 (Table~\ref{tab:totals}).}
 \label{tab:margins}
 \end{table}
 
 \paragraph{Structural floor.} The round-3 proof applied the per-block spacing hypothesis $q/(3D)<d$ to both rows. This hypothesis needs $D>q^2/(3\log 2)$, that is $2{,}165.76$ units in row A and $7{,}889.26$ in row B. The referee pointed out that the round-3 formalization of row A therefore could not go below about $2{,}166$ units, whatever the count \citep[\S 6]{refsieve}. The round-4 proof removes this floor for row A. With $t=1$ the whole return is one block, and its correction is exactly $\delta<d$ (\lean{WindowCover.exclude}). Level 2,159 lies below the old floor. In row B the floor at $7{,}889$ remains but is far away.
 
-\paragraph{Distance to 2,075.} The present scheme cannot reach the verified range. At input $2{,}075$ and the fixed targets of row A, even a zero deficit would leave the mean bound at $0.558820139$, above the required $0.548885887$, so the targets themselves would have to rise \citep[NOTES-round4]{notes}. Counterfactual controls point the same way. Deleting \emph{every} exponent $a\ge 3$, which is not justified, gives the coefficient $2{,}089.03$ at input $2{,}075$ in row A, so even this unjustified deletion fails at $2{,}075$. Excluding the runs ruled out by the project's separate descent searches (N64, N65) would save less than $0.003$ units in row A and $0.013$ units in row B. A higher-resolution trial ($S=640$) suggests a few more units in row B. In short, the merge tests remove very cheap words near the minimum, while most of the deficit comes from words near the filling price. Reaching $2{,}075$ would need control over many more of those words.
+\paragraph{Distance to 2,075 and the \texttt{C08} single-table barrier.} The present single-window scheme cannot reach the verified range, and in round~5 this obstruction is formalized as an unconditional Lean theorem (\lean{c08\_entry\_deletion\_barrier} and \lean{c08\_entry\_deletion\_continuous\_floor\_gt\_2077} in \texttt{Collatz/WindowCeilingRefined.lean}). Specifically, consider the canonical $42$-cell Row~A cover under \emph{idealized continuous terminal density} $\mathrm{capUnitReal}=(W_c\cdot 2^{H})/2^{f_N+1}$ (removing every discrete $+1$ progression and mod-$3$ ceiling slack) and \textbf{100\% deletion of all height-$0$ and height-$1$ window starts} (\lean{weightsZeroH01}; by monotonicity this also dominates every nonnegative survival profile with unmarked weight $\ge 2/3$ on $h\ge 2$, including depth-$d$ $1/3$ survival \lean{weightsThirdH01}). Using exact $192$-bit packed polynomial extraction (\lean{HoldsExact.extract\_eq}) on $42$ counterfactual certificates together with discrete convexity of the backward walk in each cell target $t_c$ (\lean{walkSeed\_sub\_le}), Lean proves that \emph{uniformly over every choice of cell targets $(t_c)$ on the $42$ canonical Row~A cells}, any $B\ge 2075\cdot 2^{60}$ closing even the unattenuated exact-$\log 2$ continuous Row~A budget satisfies
+\[
+  1000\,B\ >\ 2{,}077{,}728\cdot 2^{60}\qquad\bigl(B>2077.728\cdot 2^{60}>2075\cdot 2^{60}\bigr).
+\]
+In particular, both the unattenuated and attenuated Row~A budgets fail strictly for every $B\in[2075\cdot 2^{60},2077\cdot 2^{60}]$ (\lean{c08\_entry\_zero\_h01\_barrier\_2075}), so no single-table entry-deletion refinement can reach Ba\v{r}ina's $2{,}075\cdot 2^{60}$ (or cross $2{,}000\cdot 2^{60}$) without multi-lag compatibility pruning across overlapping windows. Arithmetic controls outside Lean point the same way: deleting every exponent $a\ge 3$ (unjustified) still needs $2{,}089.03$ at input $2{,}075$, and excluding the runs from separate descent searches (N64, N65) saves under $0.003$ units in row~A and $0.013$ in row~B. In short, local merge and entry tests remove cheap words near the minimum, whereas closing the remaining gap to $2{,}075$ requires cross-window multi-lag pruning of words near the filling price.
 
 \paragraph{Independence.} The round-3 results (2,177 and 26,142) were checked by an independent AI referee. That referee read the Lean statements, found no invalid step in the prose and recounted every certificate \citep{refsieve}. The round-4 results (2,159 and 25,529) were checked the same way by a second independent AI referee. It confirmed that the Lean statements prove the two implications, found no wrong theorem statement in Sections~\ref{sec:method}--\ref{sec:results}, and recounted all 87 certificate cells with its own program, matching every deficit to the unit. So the finite counts of both rounds have been recounted independently, in addition to the collaborator's own forward scripts.
 
@@ -375,7 +395,7 @@ B 25{,}529 & 25{,}528.2263 & 0.159\% & referee\\
 
 \paragraph{Counting and window precedents.} The closest precedent we found for the window count is an rStation manuscript \citep{rstation210}. It counts levels by terminal congruences and sums deficits over overlapping windows. It also states $M<0.995661\,M_{\rm bal}$, from which our audit derives, without auditing it, a level of about $31{,}779$ for target~B \citep{priorart2}. Specializing Alick's Lean inequality with denominator $665$ gives $32{,}017$ \citep{priorart2}.
 
-\paragraph{Formalizations.} Donahue \citep{donahue} proves $L\ge 114{,}208{,}327{,}604$ from $2^{71}$ in Lean. He also proves target~A from $2^{72}$ ($4{,}096$ units), and target~B for one-circuit cycles only. Alick \citep{alick}, Norfleet \citep{norfleet} and Musson \citep{musson} formalize the merge lemma and related bounds. Google DeepMind's \texttt{formal-conjectures} \citep{formalconjectures} states target~A with \lean{sorry}. Our audit found no earlier unrestricted machine-checked derivation of either target from a verification hypothesis alone at these levels \citep{priorart2}.
+\paragraph{Formalizations.} Donahue \citep{donahue} proves $L\ge 114{,}208{,}327{,}604$ from $2^{71}$ in Lean. He also proves target~A from $2^{72}$ ($4{,}096$ units), and target~B for one-circuit cycles only. Alick \citep{alick}, Norfleet \citep{norfleet} and Musson \citep{musson} formalize the merge lemma and related bounds. Google DeepMind's \texttt{formal-conjectures} \citep{formalconjectures} states target~A with \lean{sorry}. Our audit found no earlier unrestricted machine-checked derivation of either target from a verification hypothesis alone at these levels \citep{priorart2}. In a companion unconditional track in the same Lean repository (\texttt{Collatz/MCycles/}), combining Rhin's linear form in two logarithms with an in-kernel verification below $2^{26}$ (\texttt{Collatz/ResidueSieve.lean}, zero external verification hypotheses) excludes nontrivial $m$-cycles unconditionally through $m\le 42$ (\lean{noMCyclesUpTo\_42}), extended to $m\le 51$ with four- and seven-rise bounds (\lean{noMCyclesUpTo\_51}) and further to $m\le 67$ via expanded multi-rise kernel certificates (alongside conditional exclusions through $m\le 115$ and $m\le 133$ under $\Ver(2^{71})$).
 
 \section{Reproducibility}\label{sec:repro}
 
@@ -383,7 +403,8 @@ From the repository root (the results above were added in commit \texttt{093bdf1
 \begin{Verbatim}[fontsize=\small,frame=single]
 lake build                         # Lean 4.33.1; ~5 min fresh, ~5 GB peak RSS
 lake env lean axioms.lean   # axioms.lean: "import Collatz" followed by
-  # #print axioms Collatz.Cycles.period_ge_of_verified_2159   (and _25529)
+  # #print axioms Collatz.WindowCeilingRefined.period_ge_of_verified_2151 (and _25505)
+  # #print axioms Collatz.WindowCeilingRefined.c08_entry_deletion_continuous_floor_gt_2077
 python3 -B experiments/friends/lean-gridstep/whole.py    # 87 cells, ~15 s
 python3 -B experiments/friends/lean-gridstep/sieve.py    # 84 cells, round 3
 python3 -B experiments/friends/lean-gridstep/windows.py  # 42 cells, level 2,323

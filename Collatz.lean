@@ -42,8 +42,11 @@ import Collatz.ResidueSieve
 import Collatz.RiseCaps
 import Collatz.RiseCapsFastR2
 import Collatz.RiseCapsFastR3
+import Collatz.RiseCapsHighR2
 import Collatz.RiseCapsKernel
 import Collatz.RiseCapsShort
+import Collatz.RiseCapsTurboKernel
+import Collatz.RiseCapsTurboR2
 import Collatz.SeparatedFourThirds
 import Collatz.SharedBinomialInfluences
 import Collatz.ShortenedDeadlineEnclosure

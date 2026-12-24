@@ -1,0 +1,255 @@
+import Collatz.RiseCapsHighR2.ChainF075
+
+/-!
+# Zero-Mathlib Kernel Certificate `ChainF076` (R2 (1600000, 1600019) part 180/240: [1057305, 1064914])
+-/
+
+set_option Elab.async false
+
+namespace Collatz.RiseCapsHighR2.ChainF076
+
+open Collatz.RiseCapsTurboKernel
+
+private theorem c2_1600000_p180_0 : checkR2Turbo30Range 1600000 1600019 1057305 1057338 = true := by decide +kernel
+private theorem c2_1600000_p180_1 : checkR2Turbo30Range 1600000 1600019 1057338 1057371 = true := by decide +kernel
+private theorem c2_1600000_p180_2 : checkR2Turbo30Range 1600000 1600019 1057371 1057404 = true := by decide +kernel
+private theorem c2_1600000_p180_3 : checkR2Turbo30Range 1600000 1600019 1057404 1057437 = true := by decide +kernel
+private theorem c2_1600000_p180_4 : checkR2Turbo30Range 1600000 1600019 1057437 1057470 = true := by decide +kernel
+private theorem c2_1600000_p180_5 : checkR2Turbo30Range 1600000 1600019 1057470 1057503 = true := by decide +kernel
+private theorem c2_1600000_p180_6 : checkR2Turbo30Range 1600000 1600019 1057503 1057536 = true := by decide +kernel
+private theorem c2_1600000_p180_7 : checkR2Turbo30Range 1600000 1600019 1057536 1057569 = true := by decide +kernel
+private theorem c2_1600000_p180_8 : checkR2Turbo30Range 1600000 1600019 1057569 1057602 = true := by decide +kernel
+private theorem c2_1600000_p180_9 : checkR2Turbo30Range 1600000 1600019 1057602 1057635 = true := by decide +kernel
+private theorem c2_1600000_p180_10 : checkR2Turbo30Range 1600000 1600019 1057635 1057668 = true := by decide +kernel
+private theorem c2_1600000_p180_11 : checkR2Turbo30Range 1600000 1600019 1057668 1057701 = true := by decide +kernel
+private theorem c2_1600000_p180_12 : checkR2Turbo30Range 1600000 1600019 1057701 1057734 = true := by decide +kernel
+private theorem c2_1600000_p180_13 : checkR2Turbo30Range 1600000 1600019 1057734 1057767 = true := by decide +kernel
+private theorem c2_1600000_p180_14 : checkR2Turbo30Range 1600000 1600019 1057767 1057800 = true := by decide +kernel
+private theorem c2_1600000_p180_15 : checkR2Turbo30Range 1600000 1600019 1057800 1057833 = true := by decide +kernel
+private theorem c2_1600000_p180_16 : checkR2Turbo30Range 1600000 1600019 1057833 1057866 = true := by decide +kernel
+private theorem c2_1600000_p180_17 : checkR2Turbo30Range 1600000 1600019 1057866 1057899 = true := by decide +kernel
+private theorem c2_1600000_p180_18 : checkR2Turbo30Range 1600000 1600019 1057899 1057932 = true := by decide +kernel
+private theorem c2_1600000_p180_19 : checkR2Turbo30Range 1600000 1600019 1057932 1057965 = true := by decide +kernel
+private theorem c2_1600000_p180_20 : checkR2Turbo30Range 1600000 1600019 1057965 1057998 = true := by decide +kernel
+private theorem c2_1600000_p180_21 : checkR2Turbo30Range 1600000 1600019 1057998 1058031 = true := by decide +kernel
+private theorem c2_1600000_p180_22 : checkR2Turbo30Range 1600000 1600019 1058031 1058064 = true := by decide +kernel
+private theorem c2_1600000_p180_23 : checkR2Turbo30Range 1600000 1600019 1058064 1058097 = true := by decide +kernel
+private theorem c2_1600000_p180_24 : checkR2Turbo30Range 1600000 1600019 1058097 1058130 = true := by decide +kernel
+private theorem c2_1600000_p180_25 : checkR2Turbo30Range 1600000 1600019 1058130 1058163 = true := by decide +kernel
+private theorem c2_1600000_p180_26 : checkR2Turbo30Range 1600000 1600019 1058163 1058196 = true := by decide +kernel
+private theorem c2_1600000_p180_27 : checkR2Turbo30Range 1600000 1600019 1058196 1058229 = true := by decide +kernel
+private theorem c2_1600000_p180_28 : checkR2Turbo30Range 1600000 1600019 1058229 1058262 = true := by decide +kernel
+private theorem c2_1600000_p180_29 : checkR2Turbo30Range 1600000 1600019 1058262 1058295 = true := by decide +kernel
+private theorem c2_1600000_p180_30 : checkR2Turbo30Range 1600000 1600019 1058295 1058328 = true := by decide +kernel
+private theorem c2_1600000_p180_31 : checkR2Turbo30Range 1600000 1600019 1058328 1058361 = true := by decide +kernel
+private theorem c2_1600000_p180_32 : checkR2Turbo30Range 1600000 1600019 1058361 1058394 = true := by decide +kernel
+private theorem c2_1600000_p180_33 : checkR2Turbo30Range 1600000 1600019 1058394 1058427 = true := by decide +kernel
+private theorem c2_1600000_p180_34 : checkR2Turbo30Range 1600000 1600019 1058427 1058460 = true := by decide +kernel
+private theorem c2_1600000_p180_35 : checkR2Turbo30Range 1600000 1600019 1058460 1058493 = true := by decide +kernel
+private theorem c2_1600000_p180_36 : checkR2Turbo30Range 1600000 1600019 1058493 1058526 = true := by decide +kernel
+private theorem c2_1600000_p180_37 : checkR2Turbo30Range 1600000 1600019 1058526 1058559 = true := by decide +kernel
+private theorem c2_1600000_p180_38 : checkR2Turbo30Range 1600000 1600019 1058559 1058592 = true := by decide +kernel
+private theorem c2_1600000_p180_39 : checkR2Turbo30Range 1600000 1600019 1058592 1058625 = true := by decide +kernel
+private theorem c2_1600000_p180_40 : checkR2Turbo30Range 1600000 1600019 1058625 1058658 = true := by decide +kernel
+private theorem c2_1600000_p180_41 : checkR2Turbo30Range 1600000 1600019 1058658 1058691 = true := by decide +kernel
+private theorem c2_1600000_p180_42 : checkR2Turbo30Range 1600000 1600019 1058691 1058724 = true := by decide +kernel
+private theorem c2_1600000_p180_43 : checkR2Turbo30Range 1600000 1600019 1058724 1058757 = true := by decide +kernel
+private theorem c2_1600000_p180_44 : checkR2Turbo30Range 1600000 1600019 1058757 1058790 = true := by decide +kernel
+private theorem c2_1600000_p180_45 : checkR2Turbo30Range 1600000 1600019 1058790 1058823 = true := by decide +kernel
+private theorem c2_1600000_p180_46 : checkR2Turbo30Range 1600000 1600019 1058823 1058856 = true := by decide +kernel
+private theorem c2_1600000_p180_47 : checkR2Turbo30Range 1600000 1600019 1058856 1058889 = true := by decide +kernel
+private theorem c2_1600000_p180_48 : checkR2Turbo30Range 1600000 1600019 1058889 1058922 = true := by decide +kernel
+private theorem c2_1600000_p180_49 : checkR2Turbo30Range 1600000 1600019 1058922 1058955 = true := by decide +kernel
+private theorem c2_1600000_p180_50 : checkR2Turbo30Range 1600000 1600019 1058955 1058988 = true := by decide +kernel
+private theorem c2_1600000_p180_51 : checkR2Turbo30Range 1600000 1600019 1058988 1059021 = true := by decide +kernel
+private theorem c2_1600000_p180_52 : checkR2Turbo30Range 1600000 1600019 1059021 1059054 = true := by decide +kernel
+private theorem c2_1600000_p180_53 : checkR2Turbo30Range 1600000 1600019 1059054 1059087 = true := by decide +kernel
+private theorem c2_1600000_p180_54 : checkR2Turbo30Range 1600000 1600019 1059087 1059120 = true := by decide +kernel
+private theorem c2_1600000_p180_55 : checkR2Turbo30Range 1600000 1600019 1059120 1059153 = true := by decide +kernel
+private theorem c2_1600000_p180_56 : checkR2Turbo30Range 1600000 1600019 1059153 1059186 = true := by decide +kernel
+private theorem c2_1600000_p180_57 : checkR2Turbo30Range 1600000 1600019 1059186 1059219 = true := by decide +kernel
+private theorem c2_1600000_p180_58 : checkR2Turbo30Range 1600000 1600019 1059219 1059252 = true := by decide +kernel
+private theorem c2_1600000_p180_59 : checkR2Turbo30Range 1600000 1600019 1059252 1059285 = true := by decide +kernel
+private theorem c2_1600000_p180_60 : checkR2Turbo30Range 1600000 1600019 1059285 1059318 = true := by decide +kernel
+private theorem c2_1600000_p180_61 : checkR2Turbo30Range 1600000 1600019 1059318 1059351 = true := by decide +kernel
+private theorem c2_1600000_p180_62 : checkR2Turbo30Range 1600000 1600019 1059351 1059384 = true := by decide +kernel
+private theorem c2_1600000_p180_63 : checkR2Turbo30Range 1600000 1600019 1059384 1059417 = true := by decide +kernel
+private theorem c2_1600000_p180_64 : checkR2Turbo30Range 1600000 1600019 1059417 1059450 = true := by decide +kernel
+private theorem c2_1600000_p180_65 : checkR2Turbo30Range 1600000 1600019 1059450 1059483 = true := by decide +kernel
+private theorem c2_1600000_p180_66 : checkR2Turbo30Range 1600000 1600019 1059483 1059516 = true := by decide +kernel
+private theorem c2_1600000_p180_67 : checkR2Turbo30Range 1600000 1600019 1059516 1059549 = true := by decide +kernel
+private theorem c2_1600000_p180_68 : checkR2Turbo30Range 1600000 1600019 1059549 1059582 = true := by decide +kernel
+private theorem c2_1600000_p180_69 : checkR2Turbo30Range 1600000 1600019 1059582 1059615 = true := by decide +kernel
+private theorem c2_1600000_p180_70 : checkR2Turbo30Range 1600000 1600019 1059615 1059648 = true := by decide +kernel
+private theorem c2_1600000_p180_71 : checkR2Turbo30Range 1600000 1600019 1059648 1059681 = true := by decide +kernel
+private theorem c2_1600000_p180_72 : checkR2Turbo30Range 1600000 1600019 1059681 1059714 = true := by decide +kernel
+private theorem c2_1600000_p180_73 : checkR2Turbo30Range 1600000 1600019 1059714 1059747 = true := by decide +kernel
+private theorem c2_1600000_p180_74 : checkR2Turbo30Range 1600000 1600019 1059747 1059780 = true := by decide +kernel
+private theorem c2_1600000_p180_75 : checkR2Turbo30Range 1600000 1600019 1059780 1059813 = true := by decide +kernel
+private theorem c2_1600000_p180_76 : checkR2Turbo30Range 1600000 1600019 1059813 1059846 = true := by decide +kernel
+private theorem c2_1600000_p180_77 : checkR2Turbo30Range 1600000 1600019 1059846 1059879 = true := by decide +kernel
+private theorem c2_1600000_p180_78 : checkR2Turbo30Range 1600000 1600019 1059879 1059912 = true := by decide +kernel
+private theorem c2_1600000_p180_79 : checkR2Turbo30Range 1600000 1600019 1059912 1059945 = true := by decide +kernel
+private theorem c2_1600000_p180_80 : checkR2Turbo30Range 1600000 1600019 1059945 1059978 = true := by decide +kernel
+private theorem c2_1600000_p180_81 : checkR2Turbo30Range 1600000 1600019 1059978 1060011 = true := by decide +kernel
+private theorem c2_1600000_p180_82 : checkR2Turbo30Range 1600000 1600019 1060011 1060044 = true := by decide +kernel
+private theorem c2_1600000_p180_83 : checkR2Turbo30Range 1600000 1600019 1060044 1060077 = true := by decide +kernel
+private theorem c2_1600000_p180_84 : checkR2Turbo30Range 1600000 1600019 1060077 1060110 = true := by decide +kernel
+private theorem c2_1600000_p180_85 : checkR2Turbo30Range 1600000 1600019 1060110 1060143 = true := by decide +kernel
+private theorem c2_1600000_p180_86 : checkR2Turbo30Range 1600000 1600019 1060143 1060176 = true := by decide +kernel
+private theorem c2_1600000_p180_87 : checkR2Turbo30Range 1600000 1600019 1060176 1060209 = true := by decide +kernel
+private theorem c2_1600000_p180_88 : checkR2Turbo30Range 1600000 1600019 1060209 1060242 = true := by decide +kernel
+private theorem c2_1600000_p180_89 : checkR2Turbo30Range 1600000 1600019 1060242 1060275 = true := by decide +kernel
+private theorem c2_1600000_p180_90 : checkR2Turbo30Range 1600000 1600019 1060275 1060308 = true := by decide +kernel
+private theorem c2_1600000_p180_91 : checkR2Turbo30Range 1600000 1600019 1060308 1060341 = true := by decide +kernel
+private theorem c2_1600000_p180_92 : checkR2Turbo30Range 1600000 1600019 1060341 1060374 = true := by decide +kernel
+private theorem c2_1600000_p180_93 : checkR2Turbo30Range 1600000 1600019 1060374 1060407 = true := by decide +kernel
+private theorem c2_1600000_p180_94 : checkR2Turbo30Range 1600000 1600019 1060407 1060440 = true := by decide +kernel
+private theorem c2_1600000_p180_95 : checkR2Turbo30Range 1600000 1600019 1060440 1060473 = true := by decide +kernel
+private theorem c2_1600000_p180_96 : checkR2Turbo30Range 1600000 1600019 1060473 1060506 = true := by decide +kernel
+private theorem c2_1600000_p180_97 : checkR2Turbo30Range 1600000 1600019 1060506 1060539 = true := by decide +kernel
+private theorem c2_1600000_p180_98 : checkR2Turbo30Range 1600000 1600019 1060539 1060572 = true := by decide +kernel
+private theorem c2_1600000_p180_99 : checkR2Turbo30Range 1600000 1600019 1060572 1060605 = true := by decide +kernel
+private theorem c2_1600000_p180_100 : checkR2Turbo30Range 1600000 1600019 1060605 1060638 = true := by decide +kernel
+private theorem c2_1600000_p180_101 : checkR2Turbo30Range 1600000 1600019 1060638 1060671 = true := by decide +kernel
+private theorem c2_1600000_p180_102 : checkR2Turbo30Range 1600000 1600019 1060671 1060704 = true := by decide +kernel
+private theorem c2_1600000_p180_103 : checkR2Turbo30Range 1600000 1600019 1060704 1060737 = true := by decide +kernel
+private theorem c2_1600000_p180_104 : checkR2Turbo30Range 1600000 1600019 1060737 1060770 = true := by decide +kernel
+private theorem c2_1600000_p180_105 : checkR2Turbo30Range 1600000 1600019 1060770 1060803 = true := by decide +kernel
+private theorem c2_1600000_p180_106 : checkR2Turbo30Range 1600000 1600019 1060803 1060836 = true := by decide +kernel
+private theorem c2_1600000_p180_107 : checkR2Turbo30Range 1600000 1600019 1060836 1060869 = true := by decide +kernel
+private theorem c2_1600000_p180_108 : checkR2Turbo30Range 1600000 1600019 1060869 1060902 = true := by decide +kernel
+private theorem c2_1600000_p180_109 : checkR2Turbo30Range 1600000 1600019 1060902 1060935 = true := by decide +kernel
+private theorem c2_1600000_p180_110 : checkR2Turbo30Range 1600000 1600019 1060935 1060968 = true := by decide +kernel
+private theorem c2_1600000_p180_111 : checkR2Turbo30Range 1600000 1600019 1060968 1061001 = true := by decide +kernel
+private theorem c2_1600000_p180_112 : checkR2Turbo30Range 1600000 1600019 1061001 1061034 = true := by decide +kernel
+private theorem c2_1600000_p180_113 : checkR2Turbo30Range 1600000 1600019 1061034 1061067 = true := by decide +kernel
+private theorem c2_1600000_p180_114 : checkR2Turbo30Range 1600000 1600019 1061067 1061100 = true := by decide +kernel
+private theorem c2_1600000_p180_115 : checkR2Turbo30Range 1600000 1600019 1061100 1061133 = true := by decide +kernel
+private theorem c2_1600000_p180_116 : checkR2Turbo30Range 1600000 1600019 1061133 1061166 = true := by decide +kernel
+private theorem c2_1600000_p180_117 : checkR2Turbo30Range 1600000 1600019 1061166 1061199 = true := by decide +kernel
+private theorem c2_1600000_p180_118 : checkR2Turbo30Range 1600000 1600019 1061199 1061232 = true := by decide +kernel
+private theorem c2_1600000_p180_119 : checkR2Turbo30Range 1600000 1600019 1061232 1061265 = true := by decide +kernel
+private theorem c2_1600000_p180_120 : checkR2Turbo30Range 1600000 1600019 1061265 1061298 = true := by decide +kernel
+private theorem c2_1600000_p180_121 : checkR2Turbo30Range 1600000 1600019 1061298 1061331 = true := by decide +kernel
+private theorem c2_1600000_p180_122 : checkR2Turbo30Range 1600000 1600019 1061331 1061364 = true := by decide +kernel
+private theorem c2_1600000_p180_123 : checkR2Turbo30Range 1600000 1600019 1061364 1061397 = true := by decide +kernel
+private theorem c2_1600000_p180_124 : checkR2Turbo30Range 1600000 1600019 1061397 1061430 = true := by decide +kernel
+private theorem c2_1600000_p180_125 : checkR2Turbo30Range 1600000 1600019 1061430 1061463 = true := by decide +kernel
+private theorem c2_1600000_p180_126 : checkR2Turbo30Range 1600000 1600019 1061463 1061496 = true := by decide +kernel
+private theorem c2_1600000_p180_127 : checkR2Turbo30Range 1600000 1600019 1061496 1061529 = true := by decide +kernel
+private theorem c2_1600000_p180_128 : checkR2Turbo30Range 1600000 1600019 1061529 1061562 = true := by decide +kernel
+private theorem c2_1600000_p180_129 : checkR2Turbo30Range 1600000 1600019 1061562 1061595 = true := by decide +kernel
+private theorem c2_1600000_p180_130 : checkR2Turbo30Range 1600000 1600019 1061595 1061628 = true := by decide +kernel
+private theorem c2_1600000_p180_131 : checkR2Turbo30Range 1600000 1600019 1061628 1061661 = true := by decide +kernel
+private theorem c2_1600000_p180_132 : checkR2Turbo30Range 1600000 1600019 1061661 1061694 = true := by decide +kernel
+private theorem c2_1600000_p180_133 : checkR2Turbo30Range 1600000 1600019 1061694 1061727 = true := by decide +kernel
+private theorem c2_1600000_p180_134 : checkR2Turbo30Range 1600000 1600019 1061727 1061760 = true := by decide +kernel
+private theorem c2_1600000_p180_135 : checkR2Turbo30Range 1600000 1600019 1061760 1061793 = true := by decide +kernel
+private theorem c2_1600000_p180_136 : checkR2Turbo30Range 1600000 1600019 1061793 1061826 = true := by decide +kernel
+private theorem c2_1600000_p180_137 : checkR2Turbo30Range 1600000 1600019 1061826 1061859 = true := by decide +kernel
+private theorem c2_1600000_p180_138 : checkR2Turbo30Range 1600000 1600019 1061859 1061892 = true := by decide +kernel
+private theorem c2_1600000_p180_139 : checkR2Turbo30Range 1600000 1600019 1061892 1061925 = true := by decide +kernel
+private theorem c2_1600000_p180_140 : checkR2Turbo30Range 1600000 1600019 1061925 1061958 = true := by decide +kernel
+private theorem c2_1600000_p180_141 : checkR2Turbo30Range 1600000 1600019 1061958 1061991 = true := by decide +kernel
+private theorem c2_1600000_p180_142 : checkR2Turbo30Range 1600000 1600019 1061991 1062024 = true := by decide +kernel
+private theorem c2_1600000_p180_143 : checkR2Turbo30Range 1600000 1600019 1062024 1062057 = true := by decide +kernel
+private theorem c2_1600000_p180_144 : checkR2Turbo30Range 1600000 1600019 1062057 1062090 = true := by decide +kernel
+private theorem c2_1600000_p180_145 : checkR2Turbo30Range 1600000 1600019 1062090 1062123 = true := by decide +kernel
+private theorem c2_1600000_p180_146 : checkR2Turbo30Range 1600000 1600019 1062123 1062156 = true := by decide +kernel
+private theorem c2_1600000_p180_147 : checkR2Turbo30Range 1600000 1600019 1062156 1062189 = true := by decide +kernel
+private theorem c2_1600000_p180_148 : checkR2Turbo30Range 1600000 1600019 1062189 1062222 = true := by decide +kernel
+private theorem c2_1600000_p180_149 : checkR2Turbo30Range 1600000 1600019 1062222 1062255 = true := by decide +kernel
+private theorem c2_1600000_p180_150 : checkR2Turbo30Range 1600000 1600019 1062255 1062288 = true := by decide +kernel
+private theorem c2_1600000_p180_151 : checkR2Turbo30Range 1600000 1600019 1062288 1062321 = true := by decide +kernel
+private theorem c2_1600000_p180_152 : checkR2Turbo30Range 1600000 1600019 1062321 1062354 = true := by decide +kernel
+private theorem c2_1600000_p180_153 : checkR2Turbo30Range 1600000 1600019 1062354 1062387 = true := by decide +kernel
+private theorem c2_1600000_p180_154 : checkR2Turbo30Range 1600000 1600019 1062387 1062420 = true := by decide +kernel
+private theorem c2_1600000_p180_155 : checkR2Turbo30Range 1600000 1600019 1062420 1062453 = true := by decide +kernel
+private theorem c2_1600000_p180_156 : checkR2Turbo30Range 1600000 1600019 1062453 1062486 = true := by decide +kernel
+private theorem c2_1600000_p180_157 : checkR2Turbo30Range 1600000 1600019 1062486 1062519 = true := by decide +kernel
+private theorem c2_1600000_p180_158 : checkR2Turbo30Range 1600000 1600019 1062519 1062552 = true := by decide +kernel
+private theorem c2_1600000_p180_159 : checkR2Turbo30Range 1600000 1600019 1062552 1062585 = true := by decide +kernel
+private theorem c2_1600000_p180_160 : checkR2Turbo30Range 1600000 1600019 1062585 1062618 = true := by decide +kernel
+private theorem c2_1600000_p180_161 : checkR2Turbo30Range 1600000 1600019 1062618 1062651 = true := by decide +kernel
+private theorem c2_1600000_p180_162 : checkR2Turbo30Range 1600000 1600019 1062651 1062684 = true := by decide +kernel
+private theorem c2_1600000_p180_163 : checkR2Turbo30Range 1600000 1600019 1062684 1062717 = true := by decide +kernel
+private theorem c2_1600000_p180_164 : checkR2Turbo30Range 1600000 1600019 1062717 1062750 = true := by decide +kernel
+private theorem c2_1600000_p180_165 : checkR2Turbo30Range 1600000 1600019 1062750 1062783 = true := by decide +kernel
+private theorem c2_1600000_p180_166 : checkR2Turbo30Range 1600000 1600019 1062783 1062816 = true := by decide +kernel
+private theorem c2_1600000_p180_167 : checkR2Turbo30Range 1600000 1600019 1062816 1062849 = true := by decide +kernel
+private theorem c2_1600000_p180_168 : checkR2Turbo30Range 1600000 1600019 1062849 1062882 = true := by decide +kernel
+private theorem c2_1600000_p180_169 : checkR2Turbo30Range 1600000 1600019 1062882 1062915 = true := by decide +kernel
+private theorem c2_1600000_p180_170 : checkR2Turbo30Range 1600000 1600019 1062915 1062948 = true := by decide +kernel
+private theorem c2_1600000_p180_171 : checkR2Turbo30Range 1600000 1600019 1062948 1062981 = true := by decide +kernel
+private theorem c2_1600000_p180_172 : checkR2Turbo30Range 1600000 1600019 1062981 1063014 = true := by decide +kernel
+private theorem c2_1600000_p180_173 : checkR2Turbo30Range 1600000 1600019 1063014 1063047 = true := by decide +kernel
+private theorem c2_1600000_p180_174 : checkR2Turbo30Range 1600000 1600019 1063047 1063080 = true := by decide +kernel
+private theorem c2_1600000_p180_175 : checkR2Turbo30Range 1600000 1600019 1063080 1063113 = true := by decide +kernel
+private theorem c2_1600000_p180_176 : checkR2Turbo30Range 1600000 1600019 1063113 1063146 = true := by decide +kernel
+private theorem c2_1600000_p180_177 : checkR2Turbo30Range 1600000 1600019 1063146 1063179 = true := by decide +kernel
+private theorem c2_1600000_p180_178 : checkR2Turbo30Range 1600000 1600019 1063179 1063212 = true := by decide +kernel
+private theorem c2_1600000_p180_179 : checkR2Turbo30Range 1600000 1600019 1063212 1063245 = true := by decide +kernel
+private theorem c2_1600000_p180_180 : checkR2Turbo30Range 1600000 1600019 1063245 1063278 = true := by decide +kernel
+private theorem c2_1600000_p180_181 : checkR2Turbo30Range 1600000 1600019 1063278 1063311 = true := by decide +kernel
+private theorem c2_1600000_p180_182 : checkR2Turbo30Range 1600000 1600019 1063311 1063344 = true := by decide +kernel
+private theorem c2_1600000_p180_183 : checkR2Turbo30Range 1600000 1600019 1063344 1063377 = true := by decide +kernel
+private theorem c2_1600000_p180_184 : checkR2Turbo30Range 1600000 1600019 1063377 1063410 = true := by decide +kernel
+private theorem c2_1600000_p180_185 : checkR2Turbo30Range 1600000 1600019 1063410 1063443 = true := by decide +kernel
+private theorem c2_1600000_p180_186 : checkR2Turbo30Range 1600000 1600019 1063443 1063476 = true := by decide +kernel
+private theorem c2_1600000_p180_187 : checkR2Turbo30Range 1600000 1600019 1063476 1063509 = true := by decide +kernel
+private theorem c2_1600000_p180_188 : checkR2Turbo30Range 1600000 1600019 1063509 1063542 = true := by decide +kernel
+private theorem c2_1600000_p180_189 : checkR2Turbo30Range 1600000 1600019 1063542 1063575 = true := by decide +kernel
+private theorem c2_1600000_p180_190 : checkR2Turbo30Range 1600000 1600019 1063575 1063608 = true := by decide +kernel
+private theorem c2_1600000_p180_191 : checkR2Turbo30Range 1600000 1600019 1063608 1063641 = true := by decide +kernel
+private theorem c2_1600000_p180_192 : checkR2Turbo30Range 1600000 1600019 1063641 1063674 = true := by decide +kernel
+private theorem c2_1600000_p180_193 : checkR2Turbo30Range 1600000 1600019 1063674 1063707 = true := by decide +kernel
+private theorem c2_1600000_p180_194 : checkR2Turbo30Range 1600000 1600019 1063707 1063740 = true := by decide +kernel
+private theorem c2_1600000_p180_195 : checkR2Turbo30Range 1600000 1600019 1063740 1063773 = true := by decide +kernel
+private theorem c2_1600000_p180_196 : checkR2Turbo30Range 1600000 1600019 1063773 1063806 = true := by decide +kernel
+private theorem c2_1600000_p180_197 : checkR2Turbo30Range 1600000 1600019 1063806 1063839 = true := by decide +kernel
+private theorem c2_1600000_p180_198 : checkR2Turbo30Range 1600000 1600019 1063839 1063872 = true := by decide +kernel
+private theorem c2_1600000_p180_199 : checkR2Turbo30Range 1600000 1600019 1063872 1063905 = true := by decide +kernel
+private theorem c2_1600000_p180_200 : checkR2Turbo30Range 1600000 1600019 1063905 1063938 = true := by decide +kernel
+private theorem c2_1600000_p180_201 : checkR2Turbo30Range 1600000 1600019 1063938 1063971 = true := by decide +kernel
+private theorem c2_1600000_p180_202 : checkR2Turbo30Range 1600000 1600019 1063971 1064004 = true := by decide +kernel
+private theorem c2_1600000_p180_203 : checkR2Turbo30Range 1600000 1600019 1064004 1064037 = true := by decide +kernel
+private theorem c2_1600000_p180_204 : checkR2Turbo30Range 1600000 1600019 1064037 1064070 = true := by decide +kernel
+private theorem c2_1600000_p180_205 : checkR2Turbo30Range 1600000 1600019 1064070 1064103 = true := by decide +kernel
+private theorem c2_1600000_p180_206 : checkR2Turbo30Range 1600000 1600019 1064103 1064136 = true := by decide +kernel
+private theorem c2_1600000_p180_207 : checkR2Turbo30Range 1600000 1600019 1064136 1064169 = true := by decide +kernel
+private theorem c2_1600000_p180_208 : checkR2Turbo30Range 1600000 1600019 1064169 1064202 = true := by decide +kernel
+private theorem c2_1600000_p180_209 : checkR2Turbo30Range 1600000 1600019 1064202 1064235 = true := by decide +kernel
+private theorem c2_1600000_p180_210 : checkR2Turbo30Range 1600000 1600019 1064235 1064268 = true := by decide +kernel
+private theorem c2_1600000_p180_211 : checkR2Turbo30Range 1600000 1600019 1064268 1064301 = true := by decide +kernel
+private theorem c2_1600000_p180_212 : checkR2Turbo30Range 1600000 1600019 1064301 1064334 = true := by decide +kernel
+private theorem c2_1600000_p180_213 : checkR2Turbo30Range 1600000 1600019 1064334 1064367 = true := by decide +kernel
+private theorem c2_1600000_p180_214 : checkR2Turbo30Range 1600000 1600019 1064367 1064400 = true := by decide +kernel
+private theorem c2_1600000_p180_215 : checkR2Turbo30Range 1600000 1600019 1064400 1064433 = true := by decide +kernel
+private theorem c2_1600000_p180_216 : checkR2Turbo30Range 1600000 1600019 1064433 1064466 = true := by decide +kernel
+private theorem c2_1600000_p180_217 : checkR2Turbo30Range 1600000 1600019 1064466 1064499 = true := by decide +kernel
+private theorem c2_1600000_p180_218 : checkR2Turbo30Range 1600000 1600019 1064499 1064532 = true := by decide +kernel
+private theorem c2_1600000_p180_219 : checkR2Turbo30Range 1600000 1600019 1064532 1064565 = true := by decide +kernel
+private theorem c2_1600000_p180_220 : checkR2Turbo30Range 1600000 1600019 1064565 1064598 = true := by decide +kernel
+private theorem c2_1600000_p180_221 : checkR2Turbo30Range 1600000 1600019 1064598 1064631 = true := by decide +kernel
+private theorem c2_1600000_p180_222 : checkR2Turbo30Range 1600000 1600019 1064631 1064664 = true := by decide +kernel
+private theorem c2_1600000_p180_223 : checkR2Turbo30Range 1600000 1600019 1064664 1064697 = true := by decide +kernel
+private theorem c2_1600000_p180_224 : checkR2Turbo30Range 1600000 1600019 1064697 1064730 = true := by decide +kernel
+private theorem c2_1600000_p180_225 : checkR2Turbo30Range 1600000 1600019 1064730 1064763 = true := by decide +kernel
+private theorem c2_1600000_p180_226 : checkR2Turbo30Range 1600000 1600019 1064763 1064796 = true := by decide +kernel
+private theorem c2_1600000_p180_227 : checkR2Turbo30Range 1600000 1600019 1064796 1064829 = true := by decide +kernel
+private theorem c2_1600000_p180_228 : checkR2Turbo30Range 1600000 1600019 1064829 1064862 = true := by decide +kernel
+private theorem c2_1600000_p180_229 : checkR2Turbo30Range 1600000 1600019 1064862 1064895 = true := by decide +kernel
+private theorem c2_1600000_p180_230 : checkR2Turbo30Range 1600000 1600019 1064895 1064914 = true := by decide +kernel
+private theorem g2_1600000_p180_0 : CertTurboRange2 1600000 1600019 1057305 1058361 := (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_0) (CertTurboRange2.leaf c2_1600000_p180_1)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_2) (CertTurboRange2.leaf c2_1600000_p180_3))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_4) (CertTurboRange2.leaf c2_1600000_p180_5)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_6) (CertTurboRange2.leaf c2_1600000_p180_7)))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_8) (CertTurboRange2.leaf c2_1600000_p180_9)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_10) (CertTurboRange2.leaf c2_1600000_p180_11))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_12) (CertTurboRange2.leaf c2_1600000_p180_13)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_14) (CertTurboRange2.leaf c2_1600000_p180_15))))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_16) (CertTurboRange2.leaf c2_1600000_p180_17)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_18) (CertTurboRange2.leaf c2_1600000_p180_19))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_20) (CertTurboRange2.leaf c2_1600000_p180_21)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_22) (CertTurboRange2.leaf c2_1600000_p180_23)))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_24) (CertTurboRange2.leaf c2_1600000_p180_25)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_26) (CertTurboRange2.leaf c2_1600000_p180_27))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_28) (CertTurboRange2.leaf c2_1600000_p180_29)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_30) (CertTurboRange2.leaf c2_1600000_p180_31))))))
+private theorem g2_1600000_p180_32 : CertTurboRange2 1600000 1600019 1058361 1059417 := (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_32) (CertTurboRange2.leaf c2_1600000_p180_33)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_34) (CertTurboRange2.leaf c2_1600000_p180_35))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_36) (CertTurboRange2.leaf c2_1600000_p180_37)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_38) (CertTurboRange2.leaf c2_1600000_p180_39)))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_40) (CertTurboRange2.leaf c2_1600000_p180_41)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_42) (CertTurboRange2.leaf c2_1600000_p180_43))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_44) (CertTurboRange2.leaf c2_1600000_p180_45)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_46) (CertTurboRange2.leaf c2_1600000_p180_47))))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_48) (CertTurboRange2.leaf c2_1600000_p180_49)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_50) (CertTurboRange2.leaf c2_1600000_p180_51))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_52) (CertTurboRange2.leaf c2_1600000_p180_53)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_54) (CertTurboRange2.leaf c2_1600000_p180_55)))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_56) (CertTurboRange2.leaf c2_1600000_p180_57)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_58) (CertTurboRange2.leaf c2_1600000_p180_59))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_60) (CertTurboRange2.leaf c2_1600000_p180_61)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_62) (CertTurboRange2.leaf c2_1600000_p180_63))))))
+private theorem g2_1600000_p180_64 : CertTurboRange2 1600000 1600019 1059417 1060473 := (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_64) (CertTurboRange2.leaf c2_1600000_p180_65)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_66) (CertTurboRange2.leaf c2_1600000_p180_67))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_68) (CertTurboRange2.leaf c2_1600000_p180_69)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_70) (CertTurboRange2.leaf c2_1600000_p180_71)))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_72) (CertTurboRange2.leaf c2_1600000_p180_73)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_74) (CertTurboRange2.leaf c2_1600000_p180_75))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_76) (CertTurboRange2.leaf c2_1600000_p180_77)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_78) (CertTurboRange2.leaf c2_1600000_p180_79))))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_80) (CertTurboRange2.leaf c2_1600000_p180_81)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_82) (CertTurboRange2.leaf c2_1600000_p180_83))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_84) (CertTurboRange2.leaf c2_1600000_p180_85)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_86) (CertTurboRange2.leaf c2_1600000_p180_87)))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_88) (CertTurboRange2.leaf c2_1600000_p180_89)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_90) (CertTurboRange2.leaf c2_1600000_p180_91))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_92) (CertTurboRange2.leaf c2_1600000_p180_93)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_94) (CertTurboRange2.leaf c2_1600000_p180_95))))))
+private theorem g2_1600000_p180_96 : CertTurboRange2 1600000 1600019 1060473 1061529 := (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_96) (CertTurboRange2.leaf c2_1600000_p180_97)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_98) (CertTurboRange2.leaf c2_1600000_p180_99))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_100) (CertTurboRange2.leaf c2_1600000_p180_101)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_102) (CertTurboRange2.leaf c2_1600000_p180_103)))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_104) (CertTurboRange2.leaf c2_1600000_p180_105)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_106) (CertTurboRange2.leaf c2_1600000_p180_107))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_108) (CertTurboRange2.leaf c2_1600000_p180_109)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_110) (CertTurboRange2.leaf c2_1600000_p180_111))))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_112) (CertTurboRange2.leaf c2_1600000_p180_113)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_114) (CertTurboRange2.leaf c2_1600000_p180_115))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_116) (CertTurboRange2.leaf c2_1600000_p180_117)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_118) (CertTurboRange2.leaf c2_1600000_p180_119)))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_120) (CertTurboRange2.leaf c2_1600000_p180_121)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_122) (CertTurboRange2.leaf c2_1600000_p180_123))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_124) (CertTurboRange2.leaf c2_1600000_p180_125)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_126) (CertTurboRange2.leaf c2_1600000_p180_127))))))
+private theorem g2_1600000_p180_128 : CertTurboRange2 1600000 1600019 1061529 1062585 := (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_128) (CertTurboRange2.leaf c2_1600000_p180_129)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_130) (CertTurboRange2.leaf c2_1600000_p180_131))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_132) (CertTurboRange2.leaf c2_1600000_p180_133)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_134) (CertTurboRange2.leaf c2_1600000_p180_135)))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_136) (CertTurboRange2.leaf c2_1600000_p180_137)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_138) (CertTurboRange2.leaf c2_1600000_p180_139))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_140) (CertTurboRange2.leaf c2_1600000_p180_141)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_142) (CertTurboRange2.leaf c2_1600000_p180_143))))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_144) (CertTurboRange2.leaf c2_1600000_p180_145)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_146) (CertTurboRange2.leaf c2_1600000_p180_147))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_148) (CertTurboRange2.leaf c2_1600000_p180_149)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_150) (CertTurboRange2.leaf c2_1600000_p180_151)))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_152) (CertTurboRange2.leaf c2_1600000_p180_153)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_154) (CertTurboRange2.leaf c2_1600000_p180_155))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_156) (CertTurboRange2.leaf c2_1600000_p180_157)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_158) (CertTurboRange2.leaf c2_1600000_p180_159))))))
+private theorem g2_1600000_p180_160 : CertTurboRange2 1600000 1600019 1062585 1063641 := (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_160) (CertTurboRange2.leaf c2_1600000_p180_161)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_162) (CertTurboRange2.leaf c2_1600000_p180_163))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_164) (CertTurboRange2.leaf c2_1600000_p180_165)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_166) (CertTurboRange2.leaf c2_1600000_p180_167)))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_168) (CertTurboRange2.leaf c2_1600000_p180_169)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_170) (CertTurboRange2.leaf c2_1600000_p180_171))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_172) (CertTurboRange2.leaf c2_1600000_p180_173)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_174) (CertTurboRange2.leaf c2_1600000_p180_175))))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_176) (CertTurboRange2.leaf c2_1600000_p180_177)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_178) (CertTurboRange2.leaf c2_1600000_p180_179))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_180) (CertTurboRange2.leaf c2_1600000_p180_181)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_182) (CertTurboRange2.leaf c2_1600000_p180_183)))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_184) (CertTurboRange2.leaf c2_1600000_p180_185)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_186) (CertTurboRange2.leaf c2_1600000_p180_187))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_188) (CertTurboRange2.leaf c2_1600000_p180_189)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_190) (CertTurboRange2.leaf c2_1600000_p180_191))))))
+private theorem g2_1600000_p180_192 : CertTurboRange2 1600000 1600019 1063641 1064697 := (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_192) (CertTurboRange2.leaf c2_1600000_p180_193)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_194) (CertTurboRange2.leaf c2_1600000_p180_195))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_196) (CertTurboRange2.leaf c2_1600000_p180_197)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_198) (CertTurboRange2.leaf c2_1600000_p180_199)))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_200) (CertTurboRange2.leaf c2_1600000_p180_201)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_202) (CertTurboRange2.leaf c2_1600000_p180_203))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_204) (CertTurboRange2.leaf c2_1600000_p180_205)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_206) (CertTurboRange2.leaf c2_1600000_p180_207))))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_208) (CertTurboRange2.leaf c2_1600000_p180_209)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_210) (CertTurboRange2.leaf c2_1600000_p180_211))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_212) (CertTurboRange2.leaf c2_1600000_p180_213)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_214) (CertTurboRange2.leaf c2_1600000_p180_215)))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_216) (CertTurboRange2.leaf c2_1600000_p180_217)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_218) (CertTurboRange2.leaf c2_1600000_p180_219))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_220) (CertTurboRange2.leaf c2_1600000_p180_221)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_222) (CertTurboRange2.leaf c2_1600000_p180_223))))))
+private theorem g2_1600000_p180_224 : CertTurboRange2 1600000 1600019 1064697 1064914 := (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_224) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_225) (CertTurboRange2.leaf c2_1600000_p180_226))) (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_227) (CertTurboRange2.leaf c2_1600000_p180_228)) (CertTurboRange2.join (CertTurboRange2.leaf c2_1600000_p180_229) (CertTurboRange2.leaf c2_1600000_p180_230))))
+theorem cert_r2_1600000_p180 : CertTurboRange2 1600000 1600019 1057305 1064914 :=
+  (CertTurboRange2.join (CertTurboRange2.join (CertTurboRange2.join g2_1600000_p180_0 g2_1600000_p180_32) (CertTurboRange2.join g2_1600000_p180_64 g2_1600000_p180_96)) (CertTurboRange2.join (CertTurboRange2.join g2_1600000_p180_128 g2_1600000_p180_160) (CertTurboRange2.join g2_1600000_p180_192 g2_1600000_p180_224)))
+
+end Collatz.RiseCapsHighR2.ChainF076
