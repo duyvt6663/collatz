@@ -532,6 +532,21 @@ On the path from 4395 take ages $(4,31)$ and $(14,22)$, giving $(7418,7154)$ and
 
 Run `python3 -B verify.py` for both checks. Look for the lines beginning with `bins=6` and `seed=4395`.
 
+### How many disagreements can a signed comparison tolerate?
+
+On the path from 3335 the visit to 3431 comes at age 38 with 24 odd departures. The lag exceeds $2048^{.448}$. In [W4888](https://research-crafter.com/p/collatz/docs/W4888) the two paths lose equality of their odd counts and regain it on both $[21,26]$ and $[26,34]$. The gaps change from 644 to 544 to 516 at these three relative dates. These are disjoint path segments through age 36, with inverse multiplier at most $128/81$. This checks the return calculation for one pair.
+
+[W4894](https://research-crafter.com/p/collatz/docs/W4894) bounds the number of partners with few disagreements in the populations of W4876. At a given age, enough subsequent bits identify the positive integer at that age. When the states are distinct, specifying the differing bit positions relative to one path therefore identifies its partner. The estimate leaves pairs with many disagreements. Here are two tests at zero shift with unit weights and complete bins of 16 starts. Use $P,f$ as above at every age and include the common deadline.
+
+- Take $N\ge30$, $Z=2^{11N}c$ with $3\mid c$ and $3^{7N}c\equiv465\bmod128$. In $[Z-64,Z-49]$ the paths from offsets $-61,-55$ first agree in state and rank at age $11N+7$. They disagree $8N+4$ times. Every tested row containing a chosen member has $f-.36P\ge.28$. The uncentered corrections stay below 61.
+- In [W4896](https://research-crafter.com/p/collatz/docs/W4896) take $N\ge0$, $m=69+2N$, $r=40+N$, $Z=2^m c$ with $3\mid c$ and $3^r c\equiv3\bmod8$. In $[Z+32,Z+47]$ the offsets 41 and 47 are the only members of their rows up to their merger at $m+3$. They disagree $2N+38$ times. Their corrections grow as $(4/3)^N$. Including **all positive inputs** to the final label gives $1000f<352P$ for each $20\le N\le46$. The finite range matters.
+
+### Do complete signed tests imply the size bound at a maximum?
+
+For a separate example let $Z=9\cdot2^{324}$ and take offsets 19472831 and 38445503. The first meeting is at age 327 with rank 190 after 140 disagreements. Both paths pass the opening, interval and run tests of [W4759](https://research-crafter.com/p/collatz/docs/W4759). For each group from age 20 onward the score in its equation (1), after all deductions and before shares, is at least $.6587$. This pays $.01$ per chosen start. On the complete terminal list, $(P,F(k+1,E),F(k+1,E-1),D,B)=(1106,580,184,1,0)$. The resulting score is $17.2222$. The size bound at the proposed maximum would allow only $1+\lfloor1.902(580-1)\rfloor=1102$ images. These two paths reach 1. The example misses a necessary condition by four even though the signs pass.
+
+Run `python3 -B verify.py` for the visit, the positive bins, both paths at age 327 and the size comparison. The two independent enumerations of all 1,106 inputs and the checks on all 670 age-20 cells are in [W4896 §4](https://research-crafter.com/p/collatz/docs/W4896). Neither example gives a uniform saving for a growing maximum.
+
 ### When a nonperiodic state has two arrival dates
 
 [W4777 §5](https://research-crafter.com/p/collatz/docs/W4777) and [the physical vertex count](https://research-crafter.com/p/collatz/map?step=N7902) in [W4778 §2](https://research-crafter.com/p/collatz/docs/W4778) concern the extension of W4773 (2) to [W4774 (1)](https://research-crafter.com/p/collatz/docs/W4774). This maximum ranges over all finite rows of duration at least $\lceil\log_2 m\rceil+12$. For growing $D$ and $H\le D^{1.15}$ take the retained original image shares at $.3413$. If a fixed fraction pays at least $D^{1/.92162591}$ in additive correction by the earlier of first entry and the deadline, W4778 recovers the price lower by summing the signed count over occupied labels at each nonperiodic vertex from age 20. Without this pre-entry contribution the simultaneous rank comparisons in W4778 §3 apply. Both claims await review and the [return problem](https://research-crafter.com/p/collatz/map?step=N7904) remains open.

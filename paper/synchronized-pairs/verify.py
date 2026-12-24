@@ -893,6 +893,82 @@ def check_restored_separation():
     print(f"seed=4395  starts={starts}  gap at six=-112  first overlap=8")
 
 
+def check_disagreements():
+    """W4888, W4894 and W4896. Count mismatches on actual positive paths."""
+    def trace(x, n):
+        out = []
+        j = 0
+        for _ in range(n+1):
+            out.append((x, j))
+            j += x % 2
+            x = advance(x)
+        return out
+
+    def differences(a, b):
+        return sum((x+y) % 2 for (x, j), (y, k) in zip(a[:-1], b[:-1]))
+
+    # The same lag and rank return at both ends of each interval.
+    v = trace(3335, 74)
+    assert len({x for x, j in v}) == 75 and v[38] == (3431, 24)
+    assert 38**125 > 2048**56
+    assert max(F(2**i, 3**(v[a+i][1]-v[a][1]))
+               for a in (0, 38) for i in range(37)) == F(128, 81)
+    for p, q, gap, end, b in [(21, 26, 644, 544, 20), (26, 34, 544, 516, -96)]:
+        assert v[38+p][1]-v[p][1] == v[38+q][1]-v[q][1] == 24
+        assert any(v[38+i][1]-v[i][1] != 24 for i in range(p, q))
+        assert v[38+p][0]-v[p][0] == gap and v[38+q][0]-v[q][0] == end
+        assert 2**(q-p)*end - 3**(v[q][1]-v[p][1])*gap == b
+    print("seed=3335  lag=38  returning intervals=21..26,26..34")
+
+    # W4894. Include all inputs in the aligned bin at every age.
+    for n in (30, 60):
+        t = 11*n+7
+        c = 3*(155*pow(3**(7*n), -1, 128) % 128)
+        z = 2**(11*n)*c
+        last = (3**(7*n+2)*c-473)//128
+        paths = {x: trace(z+x, t) for x in range(-64, -48)}
+        assert paths[-61][t] == (last, 7*n+2)
+        assert differences(paths[-61], paths[-55]) == 8*n+4
+        for i in range(t+1):
+            for a in (-61, -55):
+                same = [x for x in paths if paths[x][i] == paths[a][i]]
+                expected = [a] if a == -55 or i < 4 else [-62, -61]
+                assert same == (expected if i < t else [-62, -61, -55])
+                assert 100*sum((z+x) % 3 == 2 for x in same)-36*len(same) >= 28
+        assert F(2**t*last, 3**(7*n+2))-(z-61) < 61
+        print(f"bin ending at Z-49  N={n}  meeting={t}  differences={8*n+4}")
+
+    # W4896. A growing correction with the two starts six apart.
+    for n in (0, 19, 20, 46):
+        m, r = 69+2*n, 40+n
+        c = 3*pow(3, -r, 8)
+        z = 2**m*c
+        last = (3**(r+1)*c+7)//8
+        paths = {x: trace(z+x, m+3) for x in range(32, 48)}
+        assert paths[41][-1] == (last, r+1)
+        assert differences(paths[41], paths[47]) == 2*n+38
+        for i in range(m+4):
+            for a in (41, 47):
+                same = [x for x in paths if paths[x][i] == paths[a][i]]
+                assert same == ([a] if i < m+3 else [41, 47])
+                assert (z+a) % 3 == 2
+        assert F(2**(m+3)*last, 3**(r+1))-z == F(7*2**69, 3**41)*F(4, 3)**n
+
+    # The two histories and arithmetic in W4896 section 3.
+    # The independent full censuses are supplied with that result.
+    z = 9*2**324
+    a, b = z+19472831, z+38445503
+    p, q = trace(a, 327), trace(b, 327)
+    assert b-a == 579*2**15 and differences(p, q) == 140
+    assert next(i for i in range(328) if p[i] == q[i]) == 327
+    assert p[-1] == ((9*3**190+7)//8, 190)
+    assert F(2**327*p[-1][0], 3**190)-b > 14738159
+    assert next(i for i, (x, j) in enumerate(trace(p[-1][0], 1150)) if x <= 2) == 1150
+    assert (580-184)*10000 - 3413*1106 - 13000 == 172222
+    assert 1 + 1902*(580-1)//1000 == 1102
+    print("age=327  differences=140  image count=1106  size cap=1102")
+
+
 def check_pre_entry_dates():
     """A periodic deadline can assign multiple dates to a simple vertex."""
     dates = defaultdict(set)
@@ -1024,6 +1100,7 @@ if __name__ == "__main__":
     check_early_corrections()
     check_translated_lists()
     check_restored_separation()
+    check_disagreements()
     check_pre_entry_dates()
     check_shifted_sources()
     check_unpaid_intervals()
