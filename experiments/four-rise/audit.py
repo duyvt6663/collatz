@@ -49,6 +49,70 @@ def check_six() -> None:
     print(f"Six rises, {len(candidates)} exceptional replays, largest score {peak}.")
 
 
+def check_pair843() -> None:
+    """A tie or violation fixes the odd part of x+1 for each first fall."""
+    best = trials = 0
+    witness = None
+    for a in range(1, 844):
+        modulus = 1 << (851-a)
+        inverse = pow(3, -a, modulus)
+        # The final residue includes all larger values of ell.
+        for ell in range(1, 851-a+1):
+            k = inverse * (1 - (1 << ell)) % modulus
+            x = (k << a) - 1
+            if x >= 1 << 843:
+                continue
+            assert x > 0 and x % 2 == 1
+            path = runs(x, 2)
+            assert path[0] == a
+            trials += 1
+            if sum(path[::2]) > best:
+                best = sum(path[::2])
+                witness = x
+    assert trials == 1372 and best == 851
+    source = (HERE.parents[1] / "Collatz/MCycles/Pair843.lean").read_text()
+    match = re.search(r"def winner843 : ℕ :=\s+([0-9]+)", source)
+    assert match and witness == int(match[1]) and runs(witness, 2) == (426, 3, 425)
+    print(f"Two rises at 843 bits, {trials} replays, maximum {best}.")
+
+
+def check_seven() -> None:
+    """Cross-check the seven-rise split using a forward parity tree."""
+    def bound(d):
+        return 14 + 2 * min(4, max(2, d))
+
+    for d in (2, 3, 4):
+        a = bound(d)
+        assert 3**a * (2**30 + 24) < 2**(a+d+1+38)
+        assert a + 51 <= 73
+    short = best = 0
+    seen = set()
+
+    def visit(t, r, v, m, a, rises, previous_odd):
+        # x = r + 2^t j maps to v + m j after t steps, m = 3^a.
+        nonlocal short, best
+        if t == 30 or a > bound(t-a):
+            for x in range(r, 1 << 30, 1 << t):
+                assert x % 2 == 1 and x not in seen
+                seen.add(x)
+                best = max(best, sum(runs(x, 7)[::2]))
+            return
+        for bit in (0, 1):
+            u = v + bit*m
+            odd = u % 2 == 1
+            if rises == 3 and not odd:
+                assert previous_odd and t-a >= 2 and a <= bound(t-a)
+                short += 1 << (29-t)
+            else:
+                visit(t+1, r + (bit << t), (3*u+1)//2 if odd else u//2,
+                      3*m if odd else m, a+odd, rises+(odd and not previous_odd), odd)
+
+    visit(1, 1, 2, 3, 1, 1, True)
+    assert short + len(seen) == 1 << 29
+    assert (len(seen), best) == (159944, 50)
+    print(f"Seven rises, {short} short cases, {len(seen)} direct replays, replay maximum {best}.")
+
+
 def sizes(n: int, b: int) -> tuple[int, int, int]:
     """Count the independent rectangular ranges in the dyadic proof."""
     edge = n + comb(n - 1, 2)
@@ -70,9 +134,8 @@ def sizes(n: int, b: int) -> tuple[int, int, int]:
     return entries, edge, joins
 
 
-def check_prefix333() -> None:
+def check_prefix(n: int) -> None:
     """Reconstruct each early residue and test it by ordinary forward iteration."""
-    n = 333
     bound = 1 << n
     step = 2 * pow(3, -1, bound)
     u = 1
@@ -92,12 +155,52 @@ def check_prefix333() -> None:
                 winners.clear()
             if total == peak:
                 winners.add((x, path))
-    assert tested == n + comb(n-1, 2) == 55279
-    source = (HERE.parents[1] / "Collatz/FourRise/Size333/Boundary.lean").read_text()
+    count, score, word = {
+        333: (55279, 348, (252, 3, 83, 1, 12, 2, 1)),
+        532: (141247, 548, (370, 4, 171, 4, 2, 2, 5)),
+    }[n]
+    assert tested == n + comb(n-1, 2) == count
+    source = (HERE.parents[1] / f"Collatz/FourRise/Size{n}/Boundary.lean").read_text()
     match = re.search(r"def firstWinner : ℕ :=\s+([0-9]+)", source)
-    assert match and peak == 348
-    assert winners == {(int(match[1]), (252, 3, 83, 1, 12, 2, 1))}
+    assert match and peak == score
+    assert (int(match[1]), word) in winners
+    if n == 333:
+        assert len(winners) == 1
     print(f"Checked {tested} early residues at N={n}. Maximum {peak}.")
+
+
+def check_windows532() -> None:
+    """Count by shifted sum and first fall, independent of interval subdivision."""
+    n = 532
+    cutoffs = n + comb(n-1, 2)
+    total = 0
+    for lo, hi, shift, growth, expected in [
+        (2, 7, 1, 1, 1041487),
+        (7, 23, 5, 3, 4852216),
+        (23, 53, 15, 9, 8716286),
+        (53, 107, 34, 20, 13860657),
+        (107, 188, 68, 40, 16557879),
+        (188, 320, 119, 70, 19604143),
+        (320, 999, 202, 119, 19052615),
+    ]:
+        assert 3**shift <= 2**(shift+growth)
+        assert n + growth <= 556 - shift - 23 + lo
+        count = 0
+        for s in range(2, n-1):
+            # Admissible first rises are 1 mod (shift+1), strictly below s.
+            mult = 1 + (s-2) // (shift+1)
+            for ell in range(1, min(n-s, hi)):
+                slack = n - 1 - s - ell
+                width = n + min(growth, (3*slack + 4) // 5)
+                if width - s < hi:
+                    cutoffs += mult
+                low, high = max(lo, ell+1), min(hi, width-s)
+                count += mult * max(0, high-low)
+        assert count == expected, (lo, count)
+        total += count
+    assert (total, cutoffs) == (83685283, 646639)
+    print(f"Seven windows, {total} interior tuples and {cutoffs} cutoffs including prefix.")
+    check_prefix(n)
 
 
 def main(filename: str, dyadic: bool) -> None:
@@ -157,16 +260,22 @@ def main(filename: str, dyadic: bool) -> None:
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] in (["--prefix333"], ["--six"]):
+    if sys.argv[1:] in (["--prefix333"], ["--windows532"], ["--six"], ["--cycles51"]):
         if not __debug__:
             raise SystemExit("Run with assertions enabled.")
-        if sys.argv[1] == "--six":
+        if sys.argv[1] == "--cycles51":
+            check_pair843()
+            check_seven()
+        elif sys.argv[1] == "--six":
             check_six()
+        elif sys.argv[1] == "--windows532":
+            check_windows532()
         else:
-            check_prefix333()
+            check_prefix(333)
     elif len(sys.argv) == 2:
         main(sys.argv[1], False)
     elif len(sys.argv) == 3 and sys.argv[1] == "--dyadic":
         main(sys.argv[2], True)
     else:
-        raise SystemExit("Usage: python3 audit.py [--prefix333 | --six] or audit.py [--dyadic] FILE")
+        raise SystemExit("Usage: python3 audit.py [--prefix333 | --windows532 | --six | --cycles51] "
+                         "or audit.py [--dyadic] FILE")
