@@ -619,6 +619,62 @@ def check_original_cell():
     print("t=20  fixed X=630  first cell at 473 has frequency 1/3, truncated 1/2")
 
 
+def check_separated_lists():
+    """Cross two full incoming lists at 11, including different durations."""
+    # T sends 11 to the cycle at 1 without returning to 11.
+    v = advance(11)
+    while v != 1:
+        assert v != 11
+        v = advance(v)
+    split, p = F("10.48"), F(".3522")
+    expected = {37: ((76, 27), (52, 21)), 38: ((145, 52), (111, 40))}
+    parts = [[], []]
+    for h in (37, 38):
+        scale = F(3**17, 2**h)
+        # If T^h(u)=11 at rank 17 then 11 >= scale*u.
+        starts = [u for u in range(1, (11 * 2**h)//3**17 + 1)
+                  if label(u, h) == (11, 17)]
+        for side in (0, 1):
+            cells = [u for u in starts if (scale*u >= split) == side]
+            hits = sum(u % 3 == 2 for u in cells)
+            assert (len(cells), hits) == expected[h][side]
+            assert hits > p * len(cells)
+            for u in cells:
+                x, mult, z = u, scale, scale*u
+                positions = {}
+                for k in range(h + 1):
+                    assert x not in positions and mult*x == z
+                    positions[x] = (k, z)
+                    if k == h:
+                        break
+                    if x % 2:
+                        z += mult/3
+                        mult /= 3
+                    x, mult = advance(x), 2*mult
+                assert (x, z) == (11, 11)
+                parts[side].append((u, h, scale*u, positions))
+
+    left, right = parts
+    gap = min(u[2] for u in right) - max(u[2] for u in left)
+    assert gap == F(2970223749, 274877906944)
+    earliest, hits = 38, 0
+    witness = None
+    for u, h, start, path in left:
+        for w, k, other, second in right:
+            y = next(x for x in path if x in second)
+            i, z = path[y]
+            j, zz = second[y]
+            # A common state leaves the same number of steps to 11.
+            assert h-i == k-j and z == zz
+            assert z-start >= other-start >= gap
+            earliest = min(earliest, i, j)
+            if (u, w) == (22300, 11164):
+                witness = (i, j, y)
+            hits += 1
+    assert (hits, earliest, witness) == (36023, 20, (21, 20, 629))
+    print("endpoint 11  cross pairs", hits, "earliest", earliest, "witness", witness)
+
+
 def check_offsets():
     # Include true two-cycle endpoints here, even though these are unmarked.
     pop = model.Population(22,150,150)
@@ -655,5 +711,6 @@ if __name__ == "__main__":
     check_boundaries()
     check_original_cell()
     check_offsets()
+    check_separated_lists()
     for deadline, candidate in [(0, 4), (14, 81), (70, 110), (72, 199)]:
         audit(deadline, candidate)
