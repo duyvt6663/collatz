@@ -3,11 +3,15 @@ import Collatz.MCycles.FourValleys
 import Collatz.MCycles.Certificate
 import Collatz.MCyclesUnconditional
 import Collatz.MCycles.Through51
+import Collatz.MCycles.Through68
 
 /-!
 # Multi-minimum shortcut cycles (`IsMCycle` / `NoMCyclesUpTo`)
 
 The main results include
+- **Unconditional exclusion through 68 local minima**
+  (`Collatz.MCycles.noMCyclesUpTo_68`), combining verification below $2^{36}$ by the
+  packed sieve (`Collatz.Floor36`) with the two- and four-rise bounds of the 51 result.
 - **Unconditional exclusion through 51 local minima**
   (`Collatz.MCycles.noMCyclesUpTo_51`), combining verification below
   $2^{26}$ with two-, four- and seven-rise bounds.
