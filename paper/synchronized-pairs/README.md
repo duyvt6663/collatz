@@ -336,6 +336,13 @@ python3 -B pairs.py --deadline 32 --through 2017 --anchor 1814
 | Deadline 72 | $X=199$, $C=28$, $R=256/121$. Start 293 has lost all its weight by time five. |
 | Larger starting integer 1814 | The first meetings with surviving smaller partners occur at times 16, 25 and 28. Only time 28 has an earlier upper bound above one half. |
 
+**First meetings after a change of witnesses.** Section 4 uses the first equal label of the fixed starting pair. The check in [verify.py](verify.py) follows two pairs with unit counting weight and enumerates all positive inverse states for the indicated terminal and remaining odd counts. There is no cutoff on restored starts.
+
+- [Starts 132 and 134](https://research-crafter.com/p/collatz/map?step=N8217) have terminal 11 and four odd steps by time 10. At time two the only current pair is $(33,101)$. After a common odd step, both $(49,149)$ and $(50,152)$ meet the terminal conditions on the required affine line. Only the second is the image of the preceding pair.
+- [Starts 22272 and 23361](https://research-crafter.com/p/collatz/map?step=N8226) first meet at 11 at time 19 with five odd steps each. At time nine, changing $(131,1232)$ to $(133,1250)$ preserves the two odd counts and the line $y=9x+53$. Following the new witnesses gives a first meeting at 44 at time 17. Both histories finish at the same label. Using 17 for the original pair would give an incorrect stopping time in Section 4.
+
+Run `python3 -B verify.py` to check both examples. They illustrate a distinction in the populations. No uniform saving or change to the paper's weight bounds is inferred.
+
 `visits.py` takes `--group TIME VALUE ODDS` and repeated `--test BITS BUDGET` options. It enumerates all positive inverse starting integers, so use small groups. It always uses the integer capacity (11.4), the full time range and one common allocation. The search computes individual minima and examines pairs of incompatible starting integers. It tries several greedy orders and checks each proposed witness directly. When the two bounds differ, the output is an interval. `--compare` reports how exclusions affect the supply of the other value of the next bit. The program does not solve the full optimization in Theorem 15.1 or impose all the comparison rules of §13.
 
 `--trial` supplies a starting point for the exhaustive search. A trial must include at least one mark. The search refuses to certify a cutoff if the required scan exceeds `--limit` (default 500,000). `--through` fixes $Y=Z$ with no maximizing claim.
