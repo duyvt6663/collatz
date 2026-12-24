@@ -969,6 +969,24 @@ def check_disagreements():
     print("age=327  differences=140  image count=1106  size cap=1102")
 
 
+def check_neighbor_caps():
+    """W4899. Check the last two exclusions by integer powers."""
+    c = 3*2**20
+    last = [(1010, 193, 113), (505, 194, 113), (758, 195, 114),
+            (379, 196, 114), (569, 197, 115)]
+    for labels, s, d, b, bound, found, limit in [
+            (last, 36, 11, 6, 8, 9, 16000000),
+            ([(1190, 198, 115), (595, 199, 115)], 28, 16, 11, 136, 143, 116494232)]:
+        numerator = s**200 * (3**b * (c+1)**d)**317
+        denominator = ((2*c)**d)**317
+        assert (bound-1)**200 * denominator <= numerator < bound**200 * denominator
+        assert found > bound
+        for z, t, k in labels:
+            assert z*2**t <= limit*3**k
+            assert z*2**(t+1-d) <= limit*3**(k+1-b)
+        print(f"depth={d}  odd shift={b}  labels={len(labels)}  count={found}  cap={bound}")
+
+
 def check_pre_entry_dates():
     """A periodic deadline can assign multiple dates to a simple vertex."""
     dates = defaultdict(set)
@@ -1101,6 +1119,7 @@ if __name__ == "__main__":
     check_translated_lists()
     check_restored_separation()
     check_disagreements()
+    check_neighbor_caps()
     check_pre_entry_dates()
     check_shifted_sources()
     check_unpaid_intervals()

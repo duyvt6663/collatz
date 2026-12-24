@@ -547,6 +547,20 @@ For a separate example let $Z=9\cdot2^{324}$ and take offsets 19472831 and 38445
 
 Run `python3 -B verify.py` for the visit, the positive bins, both paths at age 327 and the size comparison. The two independent enumerations of all 1,106 inputs and the checks on all 670 age-20 cells are in [W4896 §4](https://research-crafter.com/p/collatz/docs/W4896). Neither example gives a uniform saving for a growing maximum.
 
+### How far do the neighboring size tests go?
+
+Use $F_z(t,k)$ for the complete count reaching $z$ after $t$ steps with $k$ odd departures, $P=F_z(t,k)$, $s=F_z(t+1,k+1)-1>0$, $c=1+1/(3\cdot2^{20})$. The necessary conditions in [W4759 (3)](https://research-crafter.com/p/collatz/docs/W4759) include
+
+$$
+ F_z(t+1-d,k+1-b)\le 1+\lfloor s(3^b c^d/2^d)^{317/200}\rfloor
+$$
+
+for $1\le d\le t+1$, $0\le b\le d$. Let $z_0$ be the least positive representative of $z$ modulo $3^{k+1}$. Adding $3^{k+1}u$ to $z_0$ adds $2^{t+1-d}3^b u$ to each input on the left. Subtracting the shift gives the converse since a nonpositive input cannot reach $z_0$. This includes the source at $d=b=0$.
+
+The finite sweep in [W4899](https://research-crafter.com/p/collatz/docs/W4899) covers $2^t z_0/3^k\le2^{29}$. The tests through depth 11 force $P\le63$. Through depth 16 they force $P\le47$. This includes periodic terminals. In the latter check 19,650,968 direct labels remain after imposing the height, at least 48 entries and the necessary favorable fraction $.35$. Two remain at depth 15. Both fail at $(d,b)=(16,11)$ with 143 entries against a cap of 136. Competing lists outside the search cutoff give lower bounds only, sufficient to certify failures. Larger reduced heights remain open.
+
+Run `python3 -B verify.py` for the exact cap arithmetic on the last seven labels of these two tests. The [full census and separate forward check](https://research-crafter.com/p/collatz/docs/W4899) include the input counts, search limits and replay commands.
+
 ### When a nonperiodic state has two arrival dates
 
 [W4777 §5](https://research-crafter.com/p/collatz/docs/W4777) and [the physical vertex count](https://research-crafter.com/p/collatz/map?step=N7902) in [W4778 §2](https://research-crafter.com/p/collatz/docs/W4778) concern the extension of W4773 (2) to [W4774 (1)](https://research-crafter.com/p/collatz/docs/W4774). This maximum ranges over all finite rows of duration at least $\lceil\log_2 m\rceil+12$. For growing $D$ and $H\le D^{1.15}$ take the retained original image shares at $.3413$. If a fixed fraction pays at least $D^{1/.92162591}$ in additive correction by the earlier of first entry and the deadline, W4778 recovers the price lower by summing the signed count over occupied labels at each nonperiodic vertex from age 20. Without this pre-entry contribution the simultaneous rank comparisons in W4778 §3 apply. Both claims await review and the [return problem](https://research-crafter.com/p/collatz/map?step=N7904) remains open.
