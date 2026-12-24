@@ -512,6 +512,26 @@ Two exact tests in the component of 1 use the entire paths to first entry. Both 
 
 For a separate check of [W4852](https://research-crafter.com/p/collatz/docs/W4852) and [W4855](https://research-crafter.com/p/collatz/docs/W4855), use all 77 positive inputs reaching 4 at age 20 with four odd departures, each counted once. Their paths have 569 distinct vertices through the deadline. For $q_i\ge1$ there are 65 distinct pairs of date and dyadic multiplier band. The verifier checks the common date and rank at every shared vertex and the identity $q_i(4T^iy+1)=4y+1+\sum_{h<i}q_h$. Run `python3 -B verify.py` and look for the lines beginning with `v=159359`, `v=469` and `z=4  age=20`. These examples and the rational exponent checks do not exclude the concentrated or long-excursion cases in [N7990](https://research-crafter.com/p/collatz/map?step=N7990).
 
+### Can six passing bins share a passing interval?
+
+The comparisons in [W4857](https://research-crafter.com/p/collatz/docs/W4857) and [W4861](https://research-crafter.com/p/collatz/docs/W4861) count every eligible predecessor in a list. [W4866](https://research-crafter.com/p/collatz/docs/W4866) examines translated sets inside such lists. Here is a finite test of the inference from the local signs to an enclosing interval. Use shift zero, $q=1$, rank $J_i$ equal to the number of odd departures, and the pairs $a,a+6$ for
+
+$$
+ a=8318225,\ 8355857,\ 8380433,\ 8465681,\ 8551697,\ 8625425.
+$$
+
+For each member $x$ and each age $0\le i\le46$, take the integers in $[a-1,a+6]$ with label $(T^ix,J_i(x))$. Give each unit weight. Write $P$ for their count and $f$ for the number congruent to two modulo three. All 564 tests have $f-.36P$ at least $.01$ per selected member in the list. The six pairs first agree in state and rank at ages $11,10,10,11,11,11$ in order. All twelve first agree at age 45 with label $(11,16)$.
+
+For ages 45 through 53 the common state is outside the cycle. At each of these ages, invert both branches for that label over **all** positive integers. Among all intervals containing the twelve, the maximum of $1000f-352P$ is $-309240$ at every age. For example $[8318069,8626208]$ at age 45 gives $P=15120$ and $f=5013$. In the sorted list of predecessors this maximum equals the largest prefix score through or beyond the last member minus the smallest prefix score strictly before the first. Without the containment requirement, the longest passing intervals in number of entries have sizes $636,1218,1218,1218,1218,1218,1218,1780,1780$. Both thresholds $.35217296$ and $.35217299$ give this answer for $f/P$. See [W4868](https://research-crafter.com/p/collatz/docs/W4868) for the independent forward search. These examples establish no uniform loss for the growing maximum.
+
+### Can two visits recover the same displacement?
+
+[W4872](https://research-crafter.com/p/collatz/docs/W4872) and [W4876](https://research-crafter.com/p/collatz/docs/W4876) use matching low bits of two positive integers. Under the growth hypotheses the latter asks for control of two populations. In one, both starts arrive at the same nonperiodic state at equal duration and rank with signed tests on the original lists. In the other, one start reaches the other on a single simple path after a lag greater than $Y^{.448}$ in the band $[Y,2Y)$. [W4882](https://research-crafter.com/p/collatz/docs/W4882) adds equal ranks at prescribed dates.
+
+On the path from 4395 take ages $(4,31)$ and $(14,22)$, giving $(7418,7154)$ and $(5285,5021)$. Both oriented pairs start with difference $-264$. Each agrees in its first three parity bits and disagrees at the fourth. At age six relative to each start, both differences equal $-112$, with three odd departures for all four. At age seven the differences equal $-168$. All 32 visited states through age seven are distinct. The trajectory from 5285 reaches 5021 at age eight. Equal differences can therefore return after the parity bits separate. The short lag leaves the required upper on long paths open. [W4883](https://research-crafter.com/p/collatz/docs/W4883) gives a separate test of the interval bound on disjoint short paths.
+
+Run `python3 -B verify.py` for both checks. Look for the lines beginning with `bins=6` and `seed=4395`.
+
 ### When a nonperiodic state has two arrival dates
 
 [W4777 §5](https://research-crafter.com/p/collatz/docs/W4777) and [the physical vertex count](https://research-crafter.com/p/collatz/map?step=N7902) in [W4778 §2](https://research-crafter.com/p/collatz/docs/W4778) concern the extension of W4773 (2) to [W4774 (1)](https://research-crafter.com/p/collatz/docs/W4774). This maximum ranges over all finite rows of duration at least $\lceil\log_2 m\rceil+12$. For growing $D$ and $H\le D^{1.15}$ take the retained original image shares at $.3413$. If a fixed fraction pays at least $D^{1/.92162591}$ in additive correction by the earlier of first entry and the deadline, W4778 recovers the price lower by summing the signed count over occupied labels at each nonperiodic vertex from age 20. Without this pre-entry contribution the simultaneous rank comparisons in W4778 §3 apply. Both claims await review and the [return problem](https://research-crafter.com/p/collatz/map?step=N7904) remains open.

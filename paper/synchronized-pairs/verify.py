@@ -810,6 +810,89 @@ def check_early_corrections():
     print(f"z=4  age=20  rank=4  starts={len(starts)}  vertices={len(labels)}  band dates={pairs}")
 
 
+def check_translated_lists():
+    """W4866 and W4868. Compare six complete bins with their one enclosing list."""
+    from itertools import accumulate
+
+    def inverse(i, v, j):
+        if j == 0:
+            yield v << i
+        elif i >= j and v % 3:
+            yield from inverse(i-1, 2*v, j)
+            if v % 3 == 2:
+                yield from inverse(i-1, (2*v-1)//3, j-1)
+
+    def prefixes(xs, den, num):
+        return list(accumulate((den*(x % 3 == 2)-num for x in xs), initial=0))
+
+    def longest(xs, num):
+        p = prefixes(xs, 10**8, num)
+        lows = list(accumulate(p, min))
+        width = 0
+        for b, value in enumerate(p):
+            # A strictly longer passing stretch starts at or before b-width-1.
+            while b > width and lows[b-width-1] <= value:
+                width += 1
+        return width
+
+    bases = [8318225, 8355857, 8380433, 8465681, 8551697, 8625425]
+    starts = [x for a in bases for x in (a, a+6)]
+    left, right = min(starts), max(starts)
+    slack = []
+    for a, meet in zip(bases, (11, 10, 10, 11, 11, 11)):
+        assert (a-left) % (3*64) == 0 and a % 8 == 1
+        assert next(i for i in range(47) if label(a, i) == label(a+6, i)) == meet
+        for i in range(47):
+            labels = {x: label(x, i) for x in range(a-1, a+7)}
+            for x in (a, a+6):
+                row = [y for y, z in labels.items() if z == labels[x]]
+                paid = sum(y in (a, a+6) for y in row)
+                slack.append(100*sum(y % 3 == 2 for y in row) - 36*len(row) - paid)
+    assert len(slack) == 564 and min(slack) >= 0
+    assert next(i for i in range(47) if len({label(x, i) for x in starts}) == 1) == 45
+    assert label(left, 45) == (11, 16)
+    assert next(i for i in range(55) if label(left, i)[0] <= 2) == 54
+    widths, sizes = [], []
+    for i in range(45, 54):
+        v, j = label(left, i)
+        xs = sorted(inverse(i, v, j))
+        sizes.append(len(xs))
+        assert len(xs) == len(set(xs)) and set(starts) <= set(xs)
+        p = prefixes(xs, 1000, 352)
+        assert max(p[xs.index(right)+1:]) - min(p[:xs.index(left)+1]) == -309240
+        if i == 45:
+            row = [x for x in xs if 8318069 <= x <= 8626208]
+            assert (len(row), sum(x % 3 == 2 for x in row)) == (15120, 5013)
+            assert 1000*5013 - 352*15120 == -309240
+        widths.append(longest(xs, 35217296))
+        assert widths[-1] == longest(xs, 35217299)
+    assert sizes == [25103, 28283, 30920, 30920, 42452, 42452, 42452, 52074, 52074]
+    assert widths == [636, 1218, 1218, 1218, 1218, 1218, 1218, 1780, 1780]
+    print(f"bins=6  tests={len(slack)}  best enclosing score=-309240  passing sizes={widths}")
+
+
+def check_restored_separation():
+    """W4882. Two pairs of visits to a single simple trajectory."""
+    path = [4395]
+    for _ in range(39):
+        path.append(advance(path[-1]))
+    assert len(set(path)) == len(path)
+    ages = (4, 31, 14, 22)
+    starts = [path[i] for i in ages]
+    assert starts == [7418, 7154, 5285, 5021]
+    assert all(x % 3 == 2 and 4096 <= x < 8192 for x in starts)
+    for t, gap, j in [(0, -264, 0), (3, -99, 1), (6, -112, 3), (7, -168, 4)]:
+        a, b, c, d = [path[i+t] for i in ages]
+        assert b-a == d-c == gap
+        assert all(label(x, t)[1] == j for x in starts)
+    for a, b in (ages[:2], ages[2:]):
+        assert all(path[a+t] % 2 == path[b+t] % 2 for t in range(3))
+        assert path[a+3] % 2 != path[b+3] % 2
+    assert len({path[i+t] for i in ages for t in range(8)}) == 32
+    assert path[ages[2]+8] == starts[3]
+    print(f"seed=4395  starts={starts}  gap at six=-112  first overlap=8")
+
+
 def check_pre_entry_dates():
     """A periodic deadline can assign multiple dates to a simple vertex."""
     dates = defaultdict(set)
@@ -939,6 +1022,8 @@ if __name__ == "__main__":
     check_later_competitors()
     check_arrival_weights()
     check_early_corrections()
+    check_translated_lists()
+    check_restored_separation()
     check_pre_entry_dates()
     check_shifted_sources()
     check_unpaid_intervals()
