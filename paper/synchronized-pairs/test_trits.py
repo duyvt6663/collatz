@@ -11,6 +11,54 @@ else:
 
 
 class TritTest(unittest.TestCase):
+    def test_fixed_lag_window_sign(self):
+        """Three trit-balanced intervals can reverse the full comparison."""
+        def path(x):
+            x, j = F(x), 0
+            out = [(x, j)]
+            for _ in range(16):
+                bit = x.numerator % 2
+                x = (3**bit*x+bit)/2
+                j += bit
+                out.append((x, j))
+            return out
+
+        def shifts(v, target):
+            self.assertEqual(path(v)[16], (target, 6))
+            # Each inverse step prescribes the parity on odd denominators.
+            rows = [(F(target), 6)]
+            for left in reversed(range(16)):
+                rows = [(x, j-e) for y, j in rows for e in (0, 1)
+                        if 0 <= j-e <= left
+                        for x in [(2*y-e)/3**e] if x > 0]
+            self.assertEqual(len(rows), 8008)
+            return {x-v for x, j in rows}
+
+        a, b = 65604, 66968
+        common = shifts(a, 731) & shifts(b, 746)
+        self.assertEqual(b-a, 1364)
+        self.assertFalse(any(x == y for x, y in zip(path(a), path(b))))
+        self.assertEqual(len(common), 935)
+        chosen = [F(i, 81) for i in (1216, 1312, 1024)]
+        for t in chosen:
+            self.assertIn(t, common)
+            for v in (a, b):
+                first = next(i for i, labels in enumerate(zip(path(v), path(v+t)))
+                             if labels[0] == labels[1])
+                self.assertEqual(first, 12)
+        indices = {int((t % 1)*81) for t in chosen}
+        self.assertEqual(indices, {1, 16, 52})
+        for d in indices:
+            self.assertEqual(Counter(i % 3 for i in range(9*d, 9*d+9)),
+                             {0: 3, 1: 3, 2: 3})
+        full = Counter(t.denominator for t in common if t.denominator >= 81)
+        selected = Counter(t.denominator for t in common if int((t % 1)*81) in indices)
+        self.assertEqual(full, {81: 134, 243: 78, 729: 591})
+        self.assertEqual(selected, {81: 12, 243: 1, 729: 20})
+        price = F(1463, 4000)
+        self.assertLess(F(full[81]+full[243], sum(full.values())), price)
+        self.assertGreater(F(selected[81]+selected[243], sum(selected.values())), price)
+
     def test_selected_intercept_coverage(self):
         """Two tested inverse branches from the same full label (29,20,9)."""
         root = set(tr.inverse_starts(29, 20, 9))

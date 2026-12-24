@@ -182,6 +182,23 @@ The deletion test removes at most one rival per line. The signed sum uses unit p
 python3 -B -m unittest test_trits.TritTest.test_selected_intercept_coverage
 ```
 
+### Can a selection of fractional shifts change the sign for one fixed pair?
+
+[The calculation in W5007 §5](https://research-crafter.com/p/collatz/docs/W5007) tests the same selection issue on one ordered pair of positive integers. The starts $65604,66968$ have difference $1364$. Their state and odd count at date $16$ are $(731,6)$ and $(746,6)$. The two paths have distinct labels throughout. Count each common rational shift $t$ once if both shifted starts are positive, the reduced denominator is a power of three and the two labels at date $16$ are preserved. There is no height cutoff. On odd denominators the parity is that of the numerator.
+
+Of $935$ shifts, keep those with denominator at least $81$. At rank six compare the number already present by rank five to the total. To select intervals use the three shifts $1216/81,1312/81,1024/81$. For each shift both paths first regain their respective original labels at date $12$. Keep every integer part whose fractional part lies in $[d/81,(d+1)/81)$ for $d=1,16,52$. Each interval contains three of each trit among the nine possible numerator residues at denominator $729$.
+
+| Shifts kept | Denominator $81$ | $243$ | $729$ | Rank-five share at rank six |
+|---|---:|---:|---:|---:|
+| Three intervals | 12 | 1 | 20 | $13/33$ |
+| All above the same cutoff | 134 | 78 | 591 | $212/803$ |
+
+Only the first row exceeds $0.36575$. Equal numbers of candidate residues per trit do not preserve the signed comparison after the label tests. This finite example concerns the auxiliary translation counts at one rank. It gives no uniform saving for Problem 18.6.
+
+```sh
+python3 -B -m unittest test_trits.TritTest.test_fixed_lag_window_sign
+```
+
 ## Which starting integers can supply several visits?
 
 Sections 14–16 use the complete inverse group of 638 starting integers in §12.2. A visit by $x$ at time $i$ can require mass from starting integers with its exact state, odd count and low $k$ binary digits. Denote that mass by $s_i^k(x)$. A budget $L_k$ limits the sum of $Q_i(x)/s_i^k(x)$ over all departures, where $Q_i=2^i/3^{J_i}$. The maxima below use integer units and illustrative budgets. The endpoint reaches 1.
