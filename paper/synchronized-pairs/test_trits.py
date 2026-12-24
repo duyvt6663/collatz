@@ -1,4 +1,5 @@
 """Independent finite checks for the trit comparisons."""
+from collections import Counter, defaultdict
 from fractions import Fraction as F
 from itertools import combinations_with_replacement, product
 import unittest
@@ -10,6 +11,73 @@ else:
 
 
 class TritTest(unittest.TestCase):
+    def test_selected_intercept_coverage(self):
+        """Two tested inverse branches from the same full label (29,20,9)."""
+        root = set(tr.inverse_starts(29, 20, 9))
+        left = set(tr.inverse_starts(27, 20, 8))
+        favorable = {x for x in root if x % 3 == 2}
+        lags = Counter(y-x for x in favorable for y in favorable if x != y)
+        self.assertEqual((len(root), len(favorable), sum(lags.values())),
+                         (1265, 421, 176820))
+        price = F(7067, 20000)
+        covered = set()
+        for k, largest, totals, after_deletion in [
+            (0, F(74250, 224125), (3060, 48216, 20238, 2478, 11364), 1806),
+            (1, F(29160, 83335), (439, 5754, 2514, 279, 1476), 259),
+        ]:
+            right = set(tr.inverse_starts(27, 20, 8-k))
+            for group in (root, left, right):
+                self.assertLessEqual(3*sum(x % 3 == 2 for x in group), len(group))
+
+            # All offsets enter the residue means. Only offsets compatible
+            # with the specified inverse words enter the separate line test.
+            scale = 3**k
+            classes = [[0, 0] for _ in range(3*scale)]
+            lines = defaultdict(lambda: [0, 0])
+            for x, y in product(left, right):
+                b = y-scale*x
+                i = b % (3*scale)
+                classes[i][0] += 1
+                classes[i][1] += x % 3 == 2
+                if b and i == 2*k:
+                    lines[b][0] += 1
+                    lines[b][1] += x % 3 == 2
+            self.assertEqual(max(F(f, n) for n, f in classes), largest)
+            self.assertLess(largest, price)
+            good = {b: (n, f) for b, (n, f) in lines.items()
+                    if n >= 10 and f > price*n}
+            count = sum(n for n, f in good.values())
+            hits = sum(f for n, f in good.values())
+            source_lags = {(4*b+k)//(3*scale) for b in good}
+            lift_count = favorable_lifts = 0
+            for x, y in product(left, right):
+                b = y-scale*x
+                if x % 3 != 2 or b not in good:
+                    continue
+                # The forward words are 01 on the left and 01 or 11 on the right.
+                u = 2*((2*x-1)//3)
+                v = (4*y-5)//9 if k else 2*((2*y-1)//3)
+                self.assertIn(u, root)
+                self.assertIn(v, root)
+                self.assertEqual(tr.trajectory(u, 2)[-1], (x, 1))
+                self.assertEqual(tr.trajectory(v, 2)[-1], (y, 1+k))
+                self.assertEqual((v-u)*3*scale, 4*b+k)
+                lift_count += 1
+                favorable_lifts += u in favorable and v in favorable
+            self.assertEqual(lift_count, hits)
+            self.assertEqual(len(source_lags), len(good))
+            self.assertTrue(covered.isdisjoint(source_lags))
+            covered.update(source_lags)
+            self.assertEqual((len(good), count, hits, favorable_lifts,
+                              sum(lags[d] for d in source_lags)), totals)
+            tests = [tr.profile([n, f], r=1, q=price, prices=[1])
+                     for n, f in good.values()]
+            self.assertEqual(sum(t["priced_sum"] for t in tests), F(3*hits-count, 2))
+            self.assertEqual(sum(t["fixed_min"] for t in tests), after_deletion)
+            self.assertEqual(sum(f-1 > price*(n-1) for n, f in good.values()),
+                             after_deletion)
+        self.assertEqual(sum(lags[d] for d in covered), 12840)
+
     def test_complete_groups(self):
         data = tr.examples()
         a = data["switch"]
