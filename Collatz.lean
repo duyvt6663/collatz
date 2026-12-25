@@ -16,6 +16,7 @@ import Collatz.Escape
 import Collatz.EscapeBlocks
 import Collatz.F2xPolynomial
 import Collatz.Floor36
+import Collatz.Floor40
 import Collatz.FourLagCoverage
 import Collatz.FourStepSeparation
 import Collatz.Fourier
