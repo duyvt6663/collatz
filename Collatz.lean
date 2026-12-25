@@ -15,6 +15,7 @@ import Collatz.EqualElapsedPairs
 import Collatz.Escape
 import Collatz.EscapeBlocks
 import Collatz.F2xPolynomial
+import Collatz.Floor36
 import Collatz.FourLagCoverage
 import Collatz.FourStepSeparation
 import Collatz.Fourier
@@ -32,6 +33,8 @@ import Collatz.OneBitTernaryFlip
 import Collatz.OpenPath
 import Collatz.OpenPathUnconditional
 import Collatz.OrderedScoreObstruction
+import Collatz.PackedCover
+import Collatz.PackedSieve
 import Collatz.Parity
 import Collatz.PermutationStretches
 import Collatz.PolylogDescent
@@ -42,8 +45,11 @@ import Collatz.ResidueSieve
 import Collatz.RiseCaps
 import Collatz.RiseCapsFastR2
 import Collatz.RiseCapsFastR3
+import Collatz.RiseCapsHighR2
 import Collatz.RiseCapsKernel
 import Collatz.RiseCapsShort
+import Collatz.RiseCapsTurboKernel
+import Collatz.RiseCapsTurboR2
 import Collatz.SeparatedFourThirds
 import Collatz.SharedBinomialInfluences
 import Collatz.ShortenedDeadlineEnclosure
