@@ -52,6 +52,7 @@ import Collatz.SimultaneousAlternatives
 import Collatz.Statements
 import Collatz.StaySwitchAllocation
 import Collatz.SwitchedHistoryMultiplicity
+import Collatz.SynchronizedPairs
 import Collatz.SyracuseTaoBridge
 import Collatz.TenStepObstruction
 import Collatz.TernaryDigits
