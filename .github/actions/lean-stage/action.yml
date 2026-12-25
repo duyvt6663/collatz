@@ -28,6 +28,27 @@ runs:
         sh elan-init.sh -y --default-toolchain none
         echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
+    # A few modules of the library need 7 to 8 GB each while they compile, and Lake compiles four at a time. On a
+    # machine with 16 GB a third heavy module starting next to two others exhausts the memory: the runner is then
+    # stopped without a message, the job shows as cancelled (exit code 143) and nothing of it is saved. With more
+    # swap space that moment is slow instead.
+    - name: Add swap space
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        set +e
+        avail=$(df --output=avail -BG /mnt 2>/dev/null | tail -1 | tr -dc 0-9)
+        if [ "${avail:-0}" -ge 30 ]; then
+          sudo fallocate -l 20G /mnt/lean-ci.swap && sudo chmod 600 /mnt/lean-ci.swap \
+            && sudo mkswap /mnt/lean-ci.swap > /dev/null && sudo swapon /mnt/lean-ci.swap \
+            || echo "::warning::could not add swap space"
+        else
+          echo "::warning::no room for more swap space on /mnt (${avail:-0} GB free)"
+        fi
+        swapon --show
+        free -g
+        exit 0
+
     # Stage 1 starts from the latest build an earlier run saved (this pull request's, else main's).
     - name: Restore the latest saved build
       if: inputs.stage == '1'
