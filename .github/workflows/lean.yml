@@ -3,12 +3,22 @@ name: Lean
 # Every pull request to main must pass this before it merges (the "Protect main" ruleset requires the "lean" check):
 # the library builds, no sorry/admit/axiom or kernel-skipping switch, and every theorem rests only on Lean's three
 # standard axioms. tools/ci-check.sh is the whole check; run it locally the same way.
+#
+# The check runs in stages. GitHub stops a job after six hours, and the certificates of this library need more
+# than that when nothing is saved. Each stage builds for a fixed budget, hands what it built to the next stage and
+# saves it for later runs. The stage in which the build completes also checks the axioms. With a saved build the
+# first stage does everything in a few minutes and the others are skipped. The last job, "lean", only reports the
+# outcome: it is the check the ruleset requires.
 on:
   pull_request:
     branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      budget-minutes:
+        description: Minutes of building per stage
+        default: '240'
 
 permissions:
   contents: read
@@ -17,26 +27,93 @@ concurrency:
   group: lean-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # Building time of one stage. With setting up, the axiom check and saving, a stage stays well inside the
+  # job's limit below.
+  BUDGET_MINUTES: ${{ inputs.budget-minutes || '240' }}
+
 jobs:
-  lean:
+  build-1:
+    name: build (stage 1)
     runs-on: ubuntu-latest
-    # A build from nothing has to fit in the limit: a cancelled run saves no build, so the next run starts from
-    # nothing again. The heavy certificates need more than two hours from nothing on GitHub's four-core machine.
     timeout-minutes: 300
+    outputs:
+      state: ${{ steps.stage.outputs.state }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install elan
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
-          sh elan-init.sh -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Cache this library's build
-        uses: actions/cache@v4
+      - id: stage
+        uses: ./.github/actions/lean-stage
         with:
-          path: .lake
-          key: lake-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
-          restore-keys: lake-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
-      - name: Fetch Mathlib's prebuilt files
-        run: lake exe cache get
-      - name: Check
-        run: bash tools/ci-check.sh
+          stage: 1
+          budget-minutes: ${{ env.BUDGET_MINUTES }}
+
+  build-2:
+    name: build (stage 2)
+    needs: build-1
+    if: needs.build-1.outputs.state == 'continue'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      state: ${{ steps.stage.outputs.state }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: stage
+        uses: ./.github/actions/lean-stage
+        with:
+          stage: 2
+          budget-minutes: ${{ env.BUDGET_MINUTES }}
+
+  build-3:
+    name: build (stage 3)
+    needs: build-2
+    if: needs.build-2.outputs.state == 'continue'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      state: ${{ steps.stage.outputs.state }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: stage
+        uses: ./.github/actions/lean-stage
+        with:
+          stage: 3
+          budget-minutes: ${{ env.BUDGET_MINUTES }}
+
+  # To give the build more room, copy this job as build-5 (needs: build-4, stage: 5) and add it to the "needs"
+  # of the job "lean" and to the two lists in its script.
+  build-4:
+    name: build (stage 4)
+    needs: build-3
+    if: needs.build-3.outputs.state == 'continue'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      state: ${{ steps.stage.outputs.state }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: stage
+        uses: ./.github/actions/lean-stage
+        with:
+          stage: 4
+          budget-minutes: ${{ env.BUDGET_MINUTES }}
+
+  lean:
+    needs: [build-1, build-2, build-3, build-4]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: The check passed in one of the stages
+        env:
+          STATES: ${{ needs.build-1.outputs.state }} ${{ needs.build-2.outputs.state }} ${{ needs.build-3.outputs.state }} ${{ needs.build-4.outputs.state }}
+          RESULTS: ${{ needs.build-1.result }} ${{ needs.build-2.result }} ${{ needs.build-3.result }} ${{ needs.build-4.result }}
+        run: |
+          echo "stage results: $RESULTS"
+          echo "stage states:  $STATES"
+          case " $RESULTS " in
+            *" failure "*|*" cancelled "*) echo "a stage failed or was cancelled" >&2; exit 1 ;;
+          esac
+          case " $STATES " in
+            *" done "*) echo "ok" ;;
+            *) echo "the build did not finish in the stages available; run the workflow again: it goes on from what is saved" >&2; exit 1 ;;
+          esac

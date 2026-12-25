@@ -19,7 +19,19 @@ echo "none"
 echo "== 2. build every module"
 mapfile -t modules < <(find Collatz -name '*.lean' | sort | sed -e 's/\.lean$//' -e 's#/#.#g')
 echo "${#modules[@]} modules"
-lake build Collatz "${modules[@]}"
+if [ -n "${CI_BUILD_BUDGET_MINUTES:-}" ] && command -v timeout > /dev/null; then
+  # In the workflow the build has a time budget (.github/workflows/lean.yml). When the budget runs out, what is
+  # built so far stays in .lake/build and exit status 75 tells the workflow to go on in its next stage.
+  code=0
+  timeout --signal=TERM --kill-after=60 "${CI_BUILD_BUDGET_MINUTES}m" lake build Collatz "${modules[@]}" || code=$?
+  if [ "$code" -eq 124 ] || [ "$code" -eq 137 ]; then
+    echo "the build did not finish within ${CI_BUILD_BUDGET_MINUTES} minutes"
+    exit 75
+  fi
+  [ "$code" -eq 0 ] || exit "$code"
+else
+  lake build Collatz "${modules[@]}"
+fi
 
 echo "== 3. axioms behind every theorem"
 mkdir -p .lake/ci

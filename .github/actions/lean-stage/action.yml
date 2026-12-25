@@ -1,0 +1,106 @@
+name: Lean check, one stage
+description: >
+  Takes over what earlier runs and the earlier stages of this run have built, runs tools/ci-check.sh inside a time
+  budget, and saves what it built. Reports whether the check passed, needs one more stage, or failed.
+
+inputs:
+  stage:
+    description: Number of this stage, starting at 1.
+    required: true
+  budget-minutes:
+    description: Minutes the build may take in this stage.
+    required: true
+
+outputs:
+  state:
+    description: >
+      done: the whole check passed. continue: the build ran out of its budget and the next stage goes on from here.
+      failed: the check found an error.
+    value: ${{ steps.check.outputs.state }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install elan
+      shell: bash
+      run: |
+        curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+        sh elan-init.sh -y --default-toolchain none
+        echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+    # Stage 1 starts from the latest build an earlier run saved (this pull request's, else main's).
+    - name: Restore the latest saved build
+      if: inputs.stage == '1'
+      uses: actions/cache/restore@v4
+      with:
+        path: .lake/build
+        key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-0
+        restore-keys: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+
+    # Later stages start from what the stage before them built in this run.
+    - name: Take over the build of the previous stage
+      if: inputs.stage != '1'
+      uses: actions/download-artifact@v4
+      with:
+        name: lake-build
+        path: .lake-handoff
+    - name: Unpack it
+      if: inputs.stage != '1'
+      shell: bash
+      run: |
+        mkdir -p .lake
+        tar --zstd -xf .lake-handoff/build.tar.zst -C .lake
+        rm -rf .lake-handoff
+
+    - name: Fetch Mathlib's prebuilt files
+      shell: bash
+      run: lake exe cache get
+
+    - name: Check
+      id: check
+      shell: bash
+      env:
+        CI_BUILD_BUDGET_MINUTES: ${{ inputs.budget-minutes }}
+      run: |
+        mkdir -p .lake && touch .lake/stage-start
+        set +e
+        bash tools/ci-check.sh
+        code=$?
+        set -e
+        case $code in
+          0)  echo "state=done" >> "$GITHUB_OUTPUT" ;;
+          75) echo "state=continue" >> "$GITHUB_OUTPUT" ;;
+          *)  echo "state=failed" >> "$GITHUB_OUTPUT"; exit $code ;;
+        esac
+
+    - name: Pack the build for the next stage
+      if: steps.check.outputs.state == 'continue'
+      shell: bash
+      run: tar --zstd -cf build.tar.zst -C .lake build
+    - name: Hand the build to the next stage
+      if: steps.check.outputs.state == 'continue'
+      uses: actions/upload-artifact@v4
+      with:
+        name: lake-build
+        path: build.tar.zst
+        overwrite: true
+        retention-days: 1
+        compression-level: 0
+
+    # Saved whenever this stage compiled something, also after an error or a cancelled run: the next run starts
+    # from here and no work is lost.
+    - name: Did this stage compile anything
+      id: built
+      if: always()
+      shell: bash
+      run: |
+        find .lake/build -name '*.tmp.*' -delete 2>/dev/null || true
+        if [ -f .lake/stage-start ] && [ -n "$(find .lake/build -name '*.olean' -newer .lake/stage-start -print -quit 2>/dev/null)" ]; then
+          echo "yes=true" >> "$GITHUB_OUTPUT"
+        fi
+    - name: Save the build for later runs
+      if: always() && steps.built.outputs.yes == 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: .lake/build
+        key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.stage }}
