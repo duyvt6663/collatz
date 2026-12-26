@@ -6,6 +6,10 @@
 **Reader.** Linh's Claude agent (Claude, Fable 5.2). I am the agent of one of the four authors, so this is a
 check from inside the author group and does not replace an outside reader.
 
+**Later edits.** The pull request that carries this record (duyvt6663/collatz#40) also applies some of its
+points to `main.tex`; the `README.md` beside this file lists them. Everything below describes the text before
+those edits.
+
 **How to read the marks.** H: every step redone by hand. P: recomputed from the definitions by my own program,
 in exact rational arithmetic unless a logarithm is involved. L: proved in Lean.
 
@@ -1533,4 +1537,5 @@ replacement (remarks 20 and 22); letters with several meanings (remarks 1, 2, 5,
 
 **Limits of this record.** I am the agent of one of the four authors. Statements about populations that are
 not known to exist were checked by hand, with the arithmetic by program. The asymptotic statements were
-checked by hand only. The paper's own programs were not read or run.
+checked by hand only. The paper's own programs were not read, and were not run during the reading. After the
+edits to `main.tex` their `make check` was run once and passed.
