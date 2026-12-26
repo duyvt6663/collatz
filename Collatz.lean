@@ -3,6 +3,7 @@ import Collatz.BilateralRivalScales
 import Collatz.CentralLowWordSplits
 import Collatz.Cycles
 import Collatz.CyclesGrid
+import Collatz.CyclesSegment
 import Collatz.CyclesSieve
 import Collatz.CyclesWhole
 import Collatz.CyclesWindow
