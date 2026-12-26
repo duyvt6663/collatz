@@ -1,0 +1,8 @@
+row A at 2151: credit 507,025,852,804,382 deficit 36,696,085,359,324 need 470,329,766,749,821 | equal to the paper's Table 3: True
+   mean bound 0.568986378 (paper 0.568986378) required 0.568989660 (paper 0.568989660) | certifies: True
+   threshold 2150.9876 (paper 2150.9876) | deficit growth tolerated 0.028% (paper 0.028%)
+   same scheme and targets one unit lower, at 2150: deficit 36,696,084,716,323 | mean bound 0.568986378 required 0.568725137 | certifies: False | threshold 2150.987591
+row B at 25505: credit 984,308,291,164,809 deficit 69,488,559,335,384 need 914,819,731,083,317 | equal to the paper's Table 3: True
+   mean bound 0.576426440 (paper 0.576426440) required 0.576431870 (paper 0.576431870) | certifies: True
+   threshold 25504.7597 (paper 25504.7597) | deficit growth tolerated 0.049% (paper 0.049%)
+   same scheme and targets one unit lower, at 25504: deficit 69,488,556,033,488 | mean bound 0.576426439 required 0.576409270 | certifies: False | threshold 25504.759672

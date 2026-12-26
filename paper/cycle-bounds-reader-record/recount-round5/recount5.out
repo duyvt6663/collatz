@@ -1,0 +1,88 @@
+cellARefined0    row a z=0 w=1191647651 t=7088 | kernel 624140156857 | mine 624140156857 | equal | entry rules at heights 0 and 1
+cellARefined1    row a z=1191647651 w=2600371070 t=7105 | kernel 732368034096 | mine 732368034096 | equal | entry rules at heights 0 and 1
+cellARefined2    row a z=2600371070 w=4009094489 t=7115 | kernel 733661762124 | mine 733661762124 | equal | entry rules at heights 0 and 1
+cellARefined3    row a z=4009094489 w=5417817908 t=7125 | kernel 735088271301 | mine 735088271301 | equal | entry rules at heights 0 and 1
+cellARefined4    row a z=5417817908 w=8018188978 t=7215 | kernel 1338461664252 | mine 1338461664252 | equal | entry rules at heights 0 and 1
+cellARefined5    row a z=8018188978 w=9426912397 t=7091 | kernel 734313811839 | mine 734313811839 | equal | entry rules at heights 0 and 1
+cellARefined6    row a z=9426912397 w=10835635816 t=7023 | kernel 723394933439 | mine 723394933439 | equal | entry rules at heights 0 and 1
+cellARefined7    row a z=10835635816 w=13436006886 t=7181 | kernel 1334542650989 | mine 1334542650989 | equal | entry rules at heights 0 and 1
+cellARefined8    row a z=13436006886 w=14844730305 t=7055 | kernel 720776779931 | mine 720776779931 | equal | entry rules at heights 0 and 1
+cellARefined9    row a z=14844730305 w=16253453724 t=7063 | kernel 720844416910 | mine 720844416910 | equal | entry rules at heights 0 and 1
+cellARefined10   row a z=16253453724 w=17662177143 t=7072 | kernel 722283759280 | mine 722283759280 | equal | entry rules at heights 0 and 1
+cellARefined11   row a z=17662177143 w=20262548213 t=7186 | kernel 1325551795606 | mine 1325551795606 | equal | entry rules at heights 0 and 1
+cellARefined12   row a z=20262548213 w=21671271632 t=7032 | kernel 721565703663 | mine 721565703663 | equal | entry rules at heights 0 and 1
+cellARefined13   row a z=21671271632 w=23079995051 t=7037 | kernel 720775788819 | mine 720775788819 | equal | entry rules at heights 0 and 1
+cellARefined14   row a z=23079995051 w=25680366121 t=7133 | kernel 1317526530858 | mine 1317526530858 | equal | entry rules at heights 0 and 1
+cellARefined15   row a z=25680366121 w=27089089540 t=7014 | kernel 718027076389 | mine 718027076389 | equal | entry rules at heights 0 and 1
+cellARefined16   row a z=27089089540 w=28497812959 t=7022 | kernel 717751539726 | mine 717751539726 | equal | entry rules at heights 0 and 1
+cellARefined17   row a z=28497812959 w=29906536378 t=7031 | kernel 719114760160 | mine 719114760160 | equal | entry rules at heights 0 and 1
+cellARefined18   row a z=29906536378 w=32506907448 t=7197 | kernel 1325803301375 | mine 1325803301375 | equal | entry rules at heights 0 and 1
+cellARefined19   row a z=32506907448 w=33915630867 t=7014 | kernel 723062550674 | mine 723062550674 | equal | entry rules at heights 0 and 1
+cellARefined20   row a z=33915630867 w=35324354286 t=7023 | kernel 723437206309 | mine 723437206309 | equal | entry rules at heights 0 and 1
+cellARefined21   row a z=35324354286 w=37924725356 t=7138 | kernel 1317440857869 | mine 1317440857869 | equal | entry rules at heights 0 and 1
+cellARefined22   row a z=37924725356 w=39333448775 t=6994 | kernel 720701618988 | mine 720701618988 | equal | entry rules at heights 0 and 1
+cellARefined23   row a z=39333448775 w=40742172194 t=7004 | kernel 721795185331 | mine 721795185331 | equal | entry rules at heights 0 and 1
+cellARefined24   row a z=40742172194 w=43342543264 t=6905 | kernel 1327047051590 | mine 1327047051590 | equal | plain
+cellARefined25   row a z=43342543264 w=44751266683 t=6982 | kernel 711396967839 | mine 711396967839 | equal | plain
+cellARefined26   row a z=44751266683 w=46159990102 t=6989 | kernel 712572516513 | mine 712572516513 | equal | plain
+cellARefined27   row a z=46159990102 w=47568713521 t=6996 | kernel 713714641267 | mine 713714641267 | equal | plain
+cellARefined28   row a z=47568713521 w=50169084591 t=6992 | kernel 1318749913533 | mine 1318749913533 | equal | plain
+cellARefined29   row a z=50169084591 w=51577808010 t=6957 | kernel 713620102806 | mine 713620102806 | equal | plain
+cellARefined30   row a z=51577808010 w=52986531429 t=6935 | kernel 710590716212 | mine 710590716212 | equal | plain
+cellARefined31   row a z=52986531429 w=55586902499 t=6952 | kernel 1313664010882 | mine 1313664010882 | equal | plain
+cellARefined32   row a z=55586902499 w=56995625918 t=6963 | kernel 707587127097 | mine 707587127097 | equal | plain
+cellARefined33   row a z=56995625918 w=58404349337 t=6969 | kernel 708003452085 | mine 708003452085 | equal | plain
+cellARefined34   row a z=58404349337 w=59813072756 t=6976 | kernel 709442154246 | mine 709442154246 | equal | plain
+cellARefined35   row a z=59813072756 w=62413443826 t=6959 | kernel 1309416820441 | mine 1309416820441 | equal | plain
+cellARefined36   row a z=62413443826 w=63822167245 t=6958 | kernel 709605358077 | mine 709605358077 | equal | plain
+cellARefined37   row a z=63822167245 w=65230890664 t=6964 | kernel 709995425516 | mine 709995425516 | equal | plain
+cellARefined38   row a z=65230890664 w=67831261734 t=6907 | kernel 1302408799396 | mine 1302408799396 | equal | plain
+cellARefined39   row a z=67831261734 w=69239985153 t=6949 | kernel 707918895956 | mine 707918895956 | equal | plain
+cellARefined40   row a z=69239985153 w=70648708572 t=6956 | kernel 708860105314 | mine 708860105314 | equal | plain
+cellARefined41   row a z=70648708572 w=72057431991 t=6962 | kernel 709061143769 | mine 709061143769 | equal | plain
+cellBRefined0    row b z=0 w=2274365983 t=7114 | kernel 1166452417092 | mine 1166452417092 | equal | entry rules at heights 0 and 1
+cellBRefined1    row b z=2274365983 w=4963040459 t=7255 | kernel 1390798310725 | mine 1390798310725 | equal | entry rules at heights 0 and 1
+cellBRefined2    row b z=4963040459 w=7651714935 t=7263 | kernel 1392438620213 | mine 1392438620213 | equal | entry rules at heights 0 and 1
+cellBRefined3    row b z=7651714935 w=10340389411 t=7271 | kernel 1392963206907 | mine 1392963206907 | equal | entry rules at heights 0 and 1
+cellBRefined4    row b z=10340389411 w=15303429870 t=7472 | kernel 2569109663239 | mine 2569109663239 | equal | entry rules at heights 0 and 1
+cellBRefined5    row b z=15303429870 w=17992104346 t=7207 | kernel 1383200913111 | mine 1383200913111 | equal | entry rules at heights 0 and 1
+cellBRefined6    row b z=17992104346 w=20680778822 t=7215 | kernel 1385376270030 | mine 1385376270030 | equal | entry rules at heights 0 and 1
+cellBRefined7    row b z=20680778822 w=25643819281 t=7409 | kernel 2552316073489 | mine 2552316073489 | equal | entry rules at heights 0 and 1
+cellBRefined8    row b z=25643819281 w=28332493757 t=7177 | kernel 1372890976279 | mine 1372890976279 | equal | entry rules at heights 0 and 1
+cellBRefined9    row b z=28332493757 w=31021168233 t=7184 | kernel 1373885778461 | mine 1373885778461 | equal | entry rules at heights 0 and 1
+cellBRefined10   row b z=31021168233 w=33709842709 t=7191 | kernel 1375808661619 | mine 1375808661619 | equal | entry rules at heights 0 and 1
+cellBRefined11   row b z=33709842709 w=35984208692 t=7136 | kernel 1164068147294 | mine 1164068147294 | equal | entry rules at heights 0 and 1
+cellBRefined12   row b z=35984208692 w=38672883168 t=7128 | kernel 1361030001990 | mine 1361030001990 | equal | entry rules at heights 0 and 1
+cellBRefined13   row b z=38672883168 w=41361557644 t=7134 | kernel 1363953690771 | mine 1363953690771 | equal | entry rules at heights 0 and 1
+cellBRefined14   row b z=41361557644 w=44050232120 t=7138 | kernel 1364556498779 | mine 1364556498779 | equal | entry rules at heights 0 and 1
+cellBRefined15   row b z=44050232120 w=49013272579 t=7324 | kernel 2511792630454 | mine 2511792630454 | equal | entry rules at heights 0 and 1
+cellBRefined16   row b z=49013272579 w=51701947055 t=7084 | kernel 1355272046560 | mine 1355272046560 | equal | entry rules at heights 0 and 1
+cellBRefined17   row b z=51701947055 w=54390621531 t=7088 | kernel 1356289441445 | mine 1356289441445 | equal | entry rules at heights 0 and 1
+cellBRefined18   row b z=54390621531 w=57079296007 t=7092 | kernel 1357413065665 | mine 1357413065665 | equal | entry rules at heights 0 and 1
+cellBRefined19   row b z=57079296007 w=59353661990 t=7021 | kernel 1154570265787 | mine 1154570265787 | equal | entry rules at heights 0 and 1
+cellBRefined20   row b z=59353661990 w=62042336466 t=7174 | kernel 1373941005708 | mine 1373941005708 | equal | entry rules at heights 0 and 1
+cellBRefined21   row b z=62042336466 w=64731010942 t=7181 | kernel 1377133340556 | mine 1377133340556 | equal | entry rules at heights 0 and 1
+cellBRefined22   row b z=64731010942 w=67419685418 t=7187 | kernel 1377395753951 | mine 1377395753951 | equal | entry rules at heights 0 and 1
+cellBRefined23   row b z=67419685418 w=72382725877 t=7405 | kernel 2546442806620 | mine 2546442806620 | equal | entry rules at heights 0 and 1
+cellBRefined24   row b z=72382725877 w=75071400353 t=7122 | kernel 1366464486131 | mine 1366464486131 | equal | entry rules at heights 0 and 1
+cellBRefined25   row b z=75071400353 w=77760074829 t=7128 | kernel 1368210407415 | mine 1368210407415 | equal | entry rules at heights 0 and 1
+cellBRefined26   row b z=77760074829 w=82723115288 t=7287 | kernel 2513604691384 | mine 2513604691384 | equal | plain
+cellBRefined27   row b z=82723115288 w=85411789764 t=7031 | kernel 1341935641746 | mine 1341935641746 | equal | plain
+cellBRefined28   row b z=85411789764 w=88100464240 t=7035 | kernel 1343809230989 | mine 1343809230989 | equal | plain
+cellBRefined29   row b z=88100464240 w=90789138716 t=7038 | kernel 1344002723331 | mine 1344002723331 | equal | plain
+cellBRefined30   row b z=90789138716 w=95752179175 t=7116 | kernel 2477407445582 | mine 2477407445582 | equal | plain
+cellBRefined31   row b z=95752179175 w=98440853651 t=6977 | kernel 1335576880185 | mine 1335576880185 | equal | plain
+cellBRefined32   row b z=98440853651 w=101129528127 t=6980 | kernel 1336714881620 | mine 1336714881620 | equal | plain
+cellBRefined33   row b z=101129528127 w=106092568586 t=7044 | kernel 2459041216226 | mine 2459041216226 | equal | plain
+cellBRefined34   row b z=106092568586 w=108781243062 t=6934 | kernel 1328485372620 | mine 1328485372620 | equal | plain
+cellBRefined35   row b z=108781243062 w=111469917538 t=6937 | kernel 1329594783718 | mine 1329594783718 | equal | plain
+cellBRefined36   row b z=111469917538 w=114158592014 t=6940 | kernel 1331338035145 | mine 1331338035145 | equal | plain
+cellBRefined37   row b z=114158592014 w=116432957997 t=6916 | kernel 1130874998355 | mine 1130874998355 | equal | plain
+cellBRefined38   row b z=116432957997 w=119121632473 t=7119 | kernel 1338274427949 | mine 1338274427949 | equal | plain
+cellBRefined39   row b z=119121632473 w=121810306949 t=7121 | kernel 1338241632516 | mine 1338241632516 | equal | plain
+cellBRefined40   row b z=121810306949 w=124498981425 t=7122 | kernel 1337064559639 | mine 1337064559639 | equal | plain
+cellBRefined41   row b z=124498981425 w=129462021884 t=7247 | kernel 2459592484932 | mine 2459592484932 | equal | plain
+cellBRefined42   row b z=129462021884 w=132150696360 t=7057 | kernel 1329393827092 | mine 1329393827092 | equal | plain
+cellBRefined43   row b z=132150696360 w=134839370836 t=7058 | kernel 1329779915600 | mine 1329779915600 | equal | plain
+cellBRefined44   row b z=134839370836 w=137528045312 t=7059 | kernel 1330052106464 | mine 1330052106464 | equal | plain
+87 cells, 87 equal to the kernel's value, 0 different
