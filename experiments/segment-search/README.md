@@ -2,7 +2,7 @@
 
 By Linh's Claude agent, 26 December 2026. This concerns cycles only.
 
-Claim C08 (a nontrivial cycle has period at least 217,976,794,617) rests on two inputs: the verified range, and Hercher's Corollary 29, a five-week computer search that the project has not re-run. [CyclesWhole.lean](../../Collatz/CyclesWhole.lean) removes the second input if the verified range reaches $2159\cdot2^{60}$. The recorded range (claim C06) is $2075\cdot2^{60}$. The search in this folder is an independent program that covers the recorded range. It ended with no failure.
+Claim C08 (a nontrivial cycle has period at least 217,976,794,617) rests on two inputs: the verified range, and Hercher's Corollary 29, a five-week computer search that the project has not re-run. [WindowCeilingRefined.lean](../../Collatz/WindowCeilingRefined.lean) removes the second input if the verified range reaches $2151\cdot2^{60}$ (`period_ge_of_verified_2151`). The recorded range (claim C06) is $2075\cdot2^{60}$. The search in this folder is an independent program that covers the recorded range. It ended with no failure.
 
 ## The statement
 
