@@ -8,7 +8,7 @@ Version 1.0, review candidate 3, 23 December 2026
 
 [Full paper](main.pdf) · [TeX source](main.tex) · [Review checklist](REVIEW.md) · [Computational guide](ancillary.md)
 
-The proposed submission is the complete paper, with 125 pages and 15 figures. It awaits independent mathematical review and approval from all four authors. It has not been submitted.
+This proposed extension of review candidate 3 adds Appendix C. The full paper has 130 pages and 15 figures. It awaits independent mathematical review and approval from all four authors. It has not been submitted.
 
 ## Reading guide
 
@@ -26,10 +26,28 @@ A **starting integer** is the input before any step. An **odd step** is a step w
 | III | What can we learn from the initial steps of each trajectory? | [Smaller cutoffs](main.pdf#page=81), [early growth](main.pdf#page=92), [observed mergers](main.pdf#page=103) and [repeated growth on both paths](main.pdf#page=115) |
 | IV | What further estimate would imply convergence? | [Open questions](main.pdf#page=119) |
 | Appendices | How are short intervals measured and the computations reproduced? | [Appendix A](main.pdf#page=120) and [Appendix B](main.pdf#page=123) |
+| Appendix C | How many first meetings have a fixed number of even inputs? | [Exact degree](main.pdf#page=125) and [growing counts](main.pdf#page=128) |
 
 For the main finite example, see [Figures 7 and 8](main.pdf#page=45). Two tests considered separately allow 7,817 and 6,265 units of weight. With both tests imposed on the same integers, the maximum is 4,556. To use such a reduction in a proof of convergence, one still needs to control the fraction of the full squared count affected at arbitrarily late times.
 
 The [14-page reading copy](preprint.pdf) and [its source](preprint.tex) focus on persistence of residue bias. Only the full paper goes into the submission archive. All section references below refer to the full paper.
+
+## Count first meetings by the number of even inputs
+
+[Appendix C](main.pdf#page=125) counts the word pairs in [Proposition 5.1](main.pdf#page=18) before marking. Both paths use $j$ odd and $r$ even inputs and first have the same value and odd count at time $j+r$. The gap is positive and divisible by three. Count each pair once with the smaller input between $1$ and $2^{j+r}$ inclusive. The larger input may cross that boundary. Equation (C.2) gives an upper bound for a common cutoff.
+
+With four even inputs and $j\ge2$ there is exactly one progression, always at gap three. At time six, $74$ and $77$ first have label $(11,2)$. At time nine the two pairs $(592,616)$ and $(592,625)$ first have label $(11,2)$. The same smaller start can supply several pairs.
+
+For fixed $r\ge4$ the count eventually agrees with a polynomial of degree $\lfloor(r-2)/4\rfloor$ in $j$. Even when $r$ grows, the ratio of pair classes to single words tends to zero if $r=o(\sqrt j)$. This leaves open the case of comparable odd and even counts and the squared weight in Problem 10.4.
+
+```sh
+python3 -I -B meeting_classes.py
+python3 -B -m unittest -q test_meeting_classes
+```
+
+For ten odd inputs and four even inputs the program prints `{1: 1}`. For five even inputs it prints `{1: 4, 2: 2, 3: 1}`. Keys are the gap divided by three. A separate test compares all class counts through total length twelve with unrestricted positive trajectories.
+
+The [proof and replay](https://research-crafter.com/p/collatz/docs/W4941) use [Solver 2’s argument between stationary visits](https://research-crafter.com/p/collatz/docs/W3449) and the [affine parity words](https://research-crafter.com/p/collatz/docs/W4914). An [independent check](https://research-crafter.com/p/collatz/map?step=N8079) compares 78,032 word pairs through length seventeen and gives the repeated starting residue.
 
 ## Test the joint inequality
 

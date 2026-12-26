@@ -9009,6 +9009,7 @@ python3 -I -B crossings.py
 python3 -I -B contacts.py
 python3 -I -B outlets.py
 python3 -I -B check_windows.py
+python3 -I -B meeting_classes.py
 python3 -B -m unittest discover -q
 \end{verbatim}
 The program \texttt{check\_windows.py} checks the inequalities in
@@ -9026,6 +9027,337 @@ The examples check particular finite populations. The inequalities
 proposed at arbitrarily late times remain open.
 
 
+
+\clearpage
+\section{First meetings with few even inputs}\label{meetingclasses}
+
+In Proposition~\ref{words}, how many pairs of words can give a
+positive gap divisible by three?  We can count their progressions
+of starting integers exactly if the number of even inputs is fixed.
+For example, with four even inputs on each side, every such first
+meeting has initial gap three.
+
+Let $s=j+r$, where $j$ counts odd inputs and $r$ counts even inputs
+on each path. Write $C_{r,d}(j)$ for the number of ordered pairs of
+length-$s$ words $w,w'$ with $j$ ones each, different last bits and
+\begin{equation}\label{meetdifference}
+             F(w)-F(w')=3^{j+1}d,\qquad d\in\Z,\quad d>0 .
+\end{equation}
+Here $F$ is given by \eqref{word}. Take $C_{r,d}(0)=0$ and put
+$C_r(j)=\sum_{d\ge1} C_{r,d}(j)$.
+
+Each pair of words describes the positive pairs $(x,x+3d)$ with
+$x$ in \emph{one} residue class modulo $2^s$. Indeed
+$3^jx+F(w)\equiv0\bmod 2^s$ determines this class. Reducing
+successively modulo two as in Proposition~\ref{words} realizes
+both words, with equal labels at $s$. The last bits differ, so
+this is the first time of label equality. The converse follows by
+subtracting \eqref{word}. Thus for $1\le x<x+3d\le Y$ the number
+of pairs at this $j,r$ is at most
+\begin{equation}\label{meetcutoff}
+    \sum_{d\ge1} C_{r,d}(j)
+        \left\lceil\frac{(Y-3d)_+}{2^s}\right\rceil .
+\end{equation}
+For one prescribed common residue modulo three, replace the
+denominator by $3\cdot2^s$ by the Chinese remainder theorem.
+Further restrictions such as marking can only remove pairs.
+
+It matters that we count pairs. At time nine the integers
+$592,616,625$ all have label $(11,2)$. The first integer meets each
+of the other two for the first time then. Thus a single smaller
+starting integer contributes to two different gaps.
+
+\begin{thm}\label{meetingdegree}
+For $r\le3$ there are no pairs in \eqref{meetdifference}. For
+$r=4$ there is exactly one word pair for every $j\ge2$, always with
+$d=1$, and none for $j<2$. For every fixed $r\ge4$, the function
+$C_r(j)$ eventually agrees with a polynomial of degree exactly
+\[
+                     h=\fl{(r-2)/4}.
+\]
+Each $C_{r,d}(j)$ is eventually polynomial of degree at most $h$
+or eventually zero. When $r=4h+2$ with $h\ge1$, the leading term
+of $C_r(j)$ comes entirely from $d=1$ and equals
+\[
+                     \frac{2\cdot4^{h-1}}{h!}\,j^h .
+\]
+\end{thm}
+
+\subsection{Reading the odd positions backwards}
+
+Number positions from zero. The $i$th one from the end in the
+two words is at $j-i+u_i$ and $j-i+v_i$, respectively. Thus $u_i,v_i$
+are the numbers of zeros preceding these ones. Each list is weakly
+decreasing from an upper bound $r$ to a lower bound zero. Conversely
+any two such lists specify the two words.
+
+Start at $(a,b,D)=(r,r,0)$. At each of $j$ steps choose $0\le u\le a$,
+$0\le v\le b$ and move to
+\begin{equation}\label{meetcarry}
+        \left(u,v,\frac{2D+2^u-2^v}{3}\right)
+\end{equation}
+only when the third entry is integral. At the first step require
+exactly one of $u,v$ to equal $r$. This gives the different last
+bits. After $i$ steps the part of $F(w)-F(w')$ already read is
+$3^i2^{j-i}D$. The part still to be read is a multiple of $3^i$.
+Consequently each integrality test is necessary, and the exact
+acceptance rule at the end is $D=3d>0$. There is no final
+restriction on $a,b$.
+
+The states form a finite graph since $|D|\le2^r-1$ by
+\eqref{meetcarry}. After the first step, $D\ne0$ and
+$2^{\min(a,b)}$ divides $D$. For $u\ne v$ the binary valuation of
+$2^u-2^v$ is $\min(u,v)$, strictly less than that of $2D$.
+For $u=v$ only $2D$ remains in the numerator. This proves both claims
+by induction. A state permits a step to itself exactly when
+\[
+                         D=2^a-2^b .
+\]
+Call such a state stationary. We count visits only \emph{after}
+the required first step, so stationary states have unequal counts.
+After removing the steps from a state to itself the graph is acyclic.
+Indeed counts never increase, and at constant counts each step
+multiplies $D-(2^a-2^b)$ by $2/3$.
+
+\begin{lem}\label{meetingdrop}
+Between any two distinct stationary states on a path, the smaller
+of the two counts drops by at least four.
+\end{lem}
+\begin{proof}
+Exchange the words and negate the carry if necessary. Let the
+initial counts be $a>b$ and the final ones $u,v$. Subtract
+$\min(u,v)$ from all counts and divide every carry by the corresponding
+power of two. This preserves \eqref{meetcarry}. Now $\min(u,v)=0$
+and the drop of the smaller count is $b$.
+
+Write the counts after $i$ transitions as $a_i,b_i$, starting at
+$i=0$. Subtract the stationary value at each transition and
+iterate between the two stationary endpoints. The result is
+\begin{equation}\label{meetdropsum}
+ \sum_i(3/2)^i(2^{a_i}-2^{a_{i+1}})
+       =\sum_i(3/2)^i(2^{b_i}-2^{b_{i+1}}).
+\end{equation}
+Both sides are positive. Let $L,R$ be the last indices with a
+positive drop on the two sides. Expanding each drop into consecutive
+powers of two gives unique least binary valuations $u-L$ and $v-R$,
+where the valuation of a rational is the exponent of two in the
+numerator minus that in the denominator. Hence $L-R=u-v$.
+Set $z=2/3$. Divide \eqref{meetdropsum} by $2^u(3/2)^L$ to obtain
+\[
+ 3^{u-v}A=B,\qquad
+ A=\sum_{i=0}^{a-u-1}2^i z^{p_i},\qquad
+ B=\sum_{i=0}^{b-v-1}2^i z^{q_i}.
+\]
+The powers $p_i$ are the distances back from $L$ at which the terms
+$2^{u+i}$ were consumed, and likewise for $q_i$ and $R$. Each list
+starts at zero and is nondecreasing. Such a finite sum determines
+its list uniquely. After removing the first $i$ terms, the
+valuation of the remainder, if nonzero, is $i+p_i$ on the first side
+and $i+q_i$ on the second.
+
+Suppose $b\le3$. If $u>0$, then $v=0$ and $3^u\le B\le2^b-1$.
+Thus $u=1$ and $b=2$ or $3$. For $b=2$ we get $A=1$ and $a=2$,
+which contradicts $a>b$. For $b=3$ write $B=1+2z^k+4z^l$ with
+$l\ge k$. If $k>0$, the valuation of $B-3$ is one, so $p_1=0$
+and $3A\ge9>7$. If $k=0$, we get $A=1+2z^{l+1}$ and $a=3$,
+again impossible.
+
+It remains to consider $v>0$, so $u=0$. If $b-v=1$ then $A=3$ or
+$9$. The first value has two terms and would give $a=2\le b$.
+For nine the valuation rule forces $p_i=2i$ indefinitely, since
+the remainder after $i$ terms is $9(8/9)^i$. The only other
+possibility is $b=3,v=1$. It gives $A=3+6z^k$. This equals nine
+when $k=0$. Otherwise $A=1+2+4z^{k-1}$ forces $a=3$.
+All possibilities contradict $a>b$ or finiteness.
+\end{proof}
+
+\subsection{Waiting at stationary states}
+
+\begin{proof}[Proof of Theorem~\ref{meetingdegree}]
+The first drop in one count is positive and even by reduction
+modulo three in \eqref{meetcarry}. Thus the first stationary
+minimum is at most $r-2$. Delete all steps that stay at the same
+state. If a resulting path of length $l$ visits $m\ge1$ stationary
+states, the number of ways to restore it to length $j\ge l$ is
+\[
+                       \binom{j-l+m-1}{m-1}.
+\]
+When $m=0$ only length $l$ occurs. The graph without these steps
+has finitely many paths. By Lemma~\ref{meetingdrop}, $m\le h+1$
+for $r\ge4$. This proves the upper bounds on the degrees, including
+the one for a specified gap.
+
+Here are the finite checks for the small cases and for equality.
+In each calculation use all children in \eqref{meetcarry}, omitting
+only the state itself. For $r\le4$ start with the required first step,
+record a path whenever $D$ is a positive multiple of three, and keep
+searching its children. There are no accepted paths for $r\le3$.
+For $r=4$ the only ones are
+\[
+ (4,2,4)\longrightarrow(1,0,3),\qquad
+ (4,2,4)\longrightarrow(3,2,4)\longrightarrow(1,0,3).
+\]
+Only $(3,2,4)$ is stationary, giving the stated counts.
+
+For $r=4h+2$, $h\ge1$, a path with $h+1$ stationary visits must
+start these visits at minimum $r-2$ and use drops of exactly four.
+Up to exchange and reversal of the sign, its first two states,
+after subtracting $r-2$ from the counts and scaling the carry,
+must be
+\[
+                  (2,0,1)\longrightarrow(1,0,1).
+\]
+The first state follows from the required split and the minimum.
+The second is the only integral continuation keeping that minimum.
+
+To count transitions between visits, scale the new minimum down to
+zero as in Lemma~\ref{meetingdrop}. Start at
+$(4+i,4,16(2^i-1))$, for $i=1,2$. Count paths to the next distinct
+stationary state using $z$ per transition. The entries give the
+polynomials for all possible endpoints.
+\[
+\begin{array}{c|cc}
+ i & (0,1,-1) & (0,2,-3)\\ \hline
+ 1 & z^3+z^4 & z^4+z^5\\
+ 2 & 2z^7 & 2z^8
+\end{array}
+\]
+For a direct verification, at a stationary child return the unit
+vector indexed by that child. At any other child use the same
+recursion. Return $z$ times the sum of the returned vectors over
+the children, starting with this rule at the root. The two trees
+have $129$ and $817$ vertices with repetition. Scaling back is
+reversible. In particular the table covers every subsequent drop
+of four, as the ending absolute differences are again one or two.
+
+At the last visit the minimum is zero. Of the two displayed
+endpoints and their reflections, only $(2,0,3)$ can finish an
+accepted path. The states with count difference one have no
+children except themselves. The only other child for difference
+two has both counts zero and carry $2$ or $-2$, with no further
+step. Hence only $d=1$ contributes at the highest degree. Exactly
+one initial orientation gives the positive ending for each path
+shape. Multiplying the table $h$ times, with the first two steps
+and the $h+1$ possible places to wait, gives the series
+\[
+       \frac{z^6(1+z)(z^3+z^4+2z^8)^{h-1}}{(1-z)^{h+1}}
+\]
+for paths with all $h+1$ visits. Evaluating the numerator at one
+and dividing by $h!$ gives the asserted leading coefficient.
+
+Finally, prepending the same number of zeros to both words
+multiplies $d$ by the corresponding power of two and preserves
+the different last bits. This gives the lower degree bound for
+$r=5$ from $r=4$, and for $r=4h+3,4h+4,4h+5$ from $r=4h+2$
+when $h\ge1$.
+\end{proof}
+
+\subsection{Starting integers and range of the count}
+
+For $r=4$ the two words, read in chronological order, are
+$0100\,1^{j-2}01$ and $100\,1^{j-1}00$. They describe exactly
+\[
+  x=2^{j+2}m-6,\qquad x'=x+3,\qquad
+  m>0,\quad m\equiv(-1)^j\bmod4 .
+\]
+Indeed after the first four inputs on the left the value plus
+one equals $3(x+6)/16$. The next $j-2$ odd steps multiply this
+quantity by $(3/2)^{j-2}$. The last two inputs are even and odd
+exactly when the value before them is two modulo four. This
+gives the displayed class, and the common endpoint is
+$(3^jm-1)/4$. For example, $74,77$ first have equal labels
+at time six with endpoint $11$ and two odd inputs. Both are
+two modulo three.
+
+There is a uniform range in which these classes are sparse even
+among single words.
+
+\begin{cor}\label{meetsparse}
+There is an absolute constant $A$ such that if $r\ge4$ and
+$j+r\ge r^2$, then
+\[
+ \frac{C_r(j)}{\binom{j+r}{r}}
+ \ \le\ A^r\left(\frac{r^2}{j+r}\right)^{r-h},
+ \qquad h=\fl{(r-2)/4}.
+\]
+In particular this ratio tends to zero as $j$ tends to infinity
+with $4\le r=o(\sqrt{j})$.
+\end{cor}
+
+\begin{proof}
+Remove all stays as before. Cut each path at its $m$ stationary
+visits, including the prefix up to the first visit and the suffix
+after the last. The suffix may be empty. If $m=0$, use one segment.
+
+In each segment let $s$ be the drop in the smaller count and $p$
+the absolute difference of the two initial counts. Put $R=s+p$.
+For a segment ending at a stationary visit, both counts must drop
+by \eqref{meetdropsum}. Moreover the absolute difference at its end
+is at most $s$. Indeed in the normalization of Lemma~\ref{meetingdrop},
+$b=s$. If $v>0$ then $v<b$, and if $u>0$ then $3^u\le2^b-1$.
+This argument also applies to the first segment, which starts
+with equal counts and zero carry. Hence $\sum R\le2r$, since
+each $p$ after the first is bounded by the preceding $s$.
+Also $1\le R\le r$ for every segment, by the first split and
+the unequal counts at stationary visits.
+
+Fix $m$ and the states at the cuts and at the end. There are at
+most exponentially many such choices in $r$. The two lists of
+counts at these $m+1$ positions have at most
+$\binom{r+m+1}{m+1}^2$ possibilities. Only the final carry needs
+a separate choice and it is bounded by $2^r$ in absolute value.
+
+Subtract the final minimum in each segment and scale the carries
+as before. The initial maximum count becomes $R$ and the initial
+carry is stationary. Thus $|D|\le2^R-1$ throughout. At constant
+counts the nonzero distance from stationarity is less than
+$2^{R+1}$ and $q$ consecutive steps require it to be divisible
+by $3^q$. Thus there are at most $R$ such steps between count
+changes. With at most $2R$ changes the length $\ell$ is at most
+$2R^2+3R$.
+
+For a fixed length we need specify only the first list of counts.
+Indeed iteration of \eqref{meetcarry} fixes the value of
+\[
+             \sum_{i=1}^{\ell}3^{i-1}2^{\ell-i+v_i}
+\]
+from that list and the two endpoint carries. This sum determines
+the second list, since its exponents of two strictly decrease.
+Read the least valuation, subtract the last term and repeat.
+
+Write $k$ for the drop in the first count on this segment. The
+first list has at most $\binom{\ell+k}{k}$ choices. For $k>0$,
+\[
+  \binom{\ell+k}{k}\le(18R^2/k)^k
+     \le 18^k\exp(R)\, 2^R r^{k-1}.
+\]
+Here $(R/k)^k\le\exp(R)$ and $R^k\le 2^Rr^{k-1}$.
+For $k=0$ there is one list. The number of choices for the length
+is at most $6R^2$, also bounded by an absolute constant to the
+power $R$. Since $\sum k\le r$ and at least $m$ segments have
+$k>0$, the number of paths before restoring stays is at most
+$B^r r^{r-m}$ for some absolute $B$.
+
+Put $b=\max(0,m-1)$. Restoring stays contributes at most
+$\binom{j+b}{b}$, and
+\[
+       \binom{j+b}{b}\bigg/\binom{j+r}{r}
+       =\prod_{i=b+1}^{r}\frac{i}{j+i}
+       \le \left(\frac{r}{j+r}\right)^{r-b}.
+\]
+Use $b\le h$, $r-m\le r-b$ and $r^2/(j+r)\le1$ and sum over
+$m$ to obtain the claim. The limit follows since $r-h\ge3r/4$.
+\end{proof}
+
+This compares word pairs to individual words. It does not estimate
+the squared weight of a selected population or give a useful
+bound when the even count is proportional to the odd count.
+
+The program \texttt{meeting\_classes.py} evaluates the recurrence.
+For a comparison with positive trajectories, run the tests in
+\texttt{test\_meeting\_classes.py}. They go through length twelve
+and allow the larger starting integer to cross the end of the
+first period.
 
 \subsection*{Acknowledgment}
 The authors used OpenAI Codex to explore mathematical arguments,
