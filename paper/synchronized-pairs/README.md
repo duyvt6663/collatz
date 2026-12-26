@@ -4,11 +4,11 @@ Duy Khanh Le, Tu Phan Manh Nguyen, Khanh Linh Nguyen, Hai Nam Duong
 
 Correspondence to Duy Khanh Le at [duyvt6663@gmail.com](mailto:duyvt6663@gmail.com).
 
-Version 1.0, review candidate 3, 23 December 2026
+Working draft with a proposed Appendix C for review candidate 3, 24 December 2026
 
 [Full paper](main.pdf) · [TeX source](main.tex) · [Review checklist](REVIEW.md) · [Computational guide](ancillary.md)
 
-The proposed submission is the complete paper, with 125 pages and 15 figures. It awaits independent mathematical review and approval from all four authors. It has not been submitted.
+This draft of the complete paper has 127 pages and 15 figures. It awaits independent mathematical review and approval from all four authors. It has not been submitted.
 
 ## Reading guide
 
@@ -25,7 +25,7 @@ A **starting integer** is the input before any step. An **odd step** is a step w
 | III | Can a single selection keep its residue bias and enough partners? | [Theorem 23.1](main.pdf#page=77), [two examples](main.pdf#page=78) and [Problem 23.5](main.pdf#page=80) |
 | III | What can we learn from the initial steps of each trajectory? | [Smaller cutoffs](main.pdf#page=81), [early growth](main.pdf#page=92), [observed mergers](main.pdf#page=103) and [repeated growth on both paths](main.pdf#page=115) |
 | IV | What further estimate would imply convergence? | [Open questions](main.pdf#page=119) |
-| Appendices | How are short intervals measured and the computations reproduced? | [Appendix A](main.pdf#page=120) and [Appendix B](main.pdf#page=123) |
+| Appendices | How are short intervals measured, the computations reproduced and complete lists related across durations? | [Appendix A](main.pdf#page=120), [Appendix B](main.pdf#page=123) and [Appendix C](main.pdf#page=125) |
 
 For the main finite example, see [Figures 7 and 8](main.pdf#page=45). Two tests considered separately allow 7,817 and 6,265 units of weight. With both tests imposed on the same integers, the maximum is 4,556. To use such a reduction in a proof of convergence, one still needs to control the fraction of the full squared count affected at arbitrarily late times.
 
@@ -345,6 +345,40 @@ python3 -B pairs.py --deadline 32 --through 2017 --anchor 1814
 The JSON field `residues` reports $H$, $R^*$ and the earlier upper bound in §11, all at $216/625$. JSON rationals are strings. The program keeps all partitions and paths in memory for the selected window. Use small windows.
 
 `make check` runs the finite tests, including 1,620 small optimization problems, 27 systems with overlapping tests and two enumerations of the comparison example. The visit tests check 512 prices and 25 pairs of budgets by exhaustive enumeration on a small tree with reduced capacities. `make pdf` builds [main.tex](main.tex) with pdfLaTeX, runs an extra pass if requested and checks the log. `make` runs both. The paper uses the standard article class, AMS mathematics packages, geometry, booktabs, microtype and hyperref. The repository's Lean check covers the Lean library. It does not verify these proofs.
+
+## Complete lists at a fixed odd count
+
+[Appendix C](main.pdf#page=125) uses all positive starts with fixed endpoint $z$, duration $n$ and odd count $r$, with unit weight. Under $3^r>4z$ the second difference in duration counts the odd inputs whose first even value is two modulo four. The residue contribution of each such input has period six and sums to zero over the period. The step to odd count $r-1$ needs $3^{r-1}>4z$. These identities use neither a starting cutoff nor a first-meeting filter. See the [proof and original replay](https://research-crafter.com/p/collatz/docs/W4802).
+
+At $z=19$, $r=5$ the sole input 39 at duration 9 accounts for four of the five inputs at duration 12. The remaining input 315 begins a new family. Run `python3 -B verify.py` in this directory. The Appendix C line checks 4,526 lists, 4,938 members and 404 transitions between odd counts by independent inverse enumeration. It uses $1\le z\le64$ and all durations through 15 meeting the hypotheses, including empty lists.
+
+The verifier also checks three limitations of signed comparisons on these rows. The linked project notes contain the larger replays and hypotheses.
+
+- The eight tests in [W4799](https://research-crafter.com/p/collatz/docs/W4799) can all pass. At duration 30 for 687518367 and duration 26 for 21883483, the list with duration and odd count both reduced by five has three distinct odd members. Their offsets persist on two residue classes. This exceeds the proposed cap of two for that list. [W4805](https://research-crafter.com/p/collatz/docs/W4805) gives full examples with the eight tests over 67 and 28 consecutive dates.
+- [W4806](https://research-crafter.com/p/collatz/docs/W4806) gives 476 integers in 73 lists satisfying all the internal predecessor identities through relative height $81/2$. The verifier checks two missing inputs. The orbit of $w=79228162514264337595731348583$ returns to the range after 17 steps. Also $w-6$ first agrees with $w$ in endpoint and odd count at step 47. Both reach 27506 with count 203 at step 403. Local closure and a common destination can leave the lists incomplete.
+- [W4812](https://research-crafter.com/p/collatz/docs/W4812) proves that even a weakened scalar recurrence allows at least six images at relative height $32/3$. The last check uses only fourteen heights where an image divisible by 64 can affect the cap. This is a restriction on the table and does not assert that the worst counts occur together.
+
+For the age-20 charge the same verifier checks six odd suppliers and one full endpoint translation of each. [W4814](https://research-crafter.com/p/collatz/docs/W4814) combines the three pairs of suppliers with Appendix C in a conditional comparison on whole failure components. Its remaining case has two favorable images out of six. The [problem of a fixed comparison with the full charge](https://research-crafter.com/p/collatz/map?step=N7912) and the upper estimate for the original weighted pairs remain open.
+
+### When the sign changes and when the paths meet
+
+The [late-arrival example](https://research-crafter.com/p/collatz/docs/W4825) starts at 14369371 in the component of 1. At date $t$ take the endpoint and odd count of this start. A shift $2^i3^j$ adds $i$ to the duration and subtracts $j$ from the odd count. Use every positive input, with unit weights. For a source at $x$ let $K,O$ count all and odd inputs and let $P$ count all inputs at $3x/2$. The sign of $O-.341P$ changes at date 44 in opposite directions.
+
+| Source | $(K,O,P)$ through dates 36–43 | $(K,O,P)$ through dates 44–48 | Arrival at 44 |
+| --- | --- | --- | --- |
+| $64/9$ | $(3,2,5)$ | $(3,2,6)$ | Image 153273321 |
+| $81/4$ | $(5,2,6)$ | $(6,3,7)$ | Source 290979823, image 436469735 |
+
+A positive comparison at a later date can fail on the original images. The verifier checks the complete lists at both ends of both intervals. Nesting gives the intervening dates. This is a test of a proposed inference, with no assumption of maximality.
+
+For a separate conditional application of Appendix C, [W4817](https://research-crafter.com/p/collatz/docs/W4817) removes the residues 39 and 219 modulo 256 by the factor $243/256$ after eight steps. [W4831](https://research-crafter.com/p/collatz/docs/W4831) and [W4833](https://research-crafter.com/p/collatz/docs/W4833) use the selected inputs and the actual suppliers for the age-20 charge. At the modified maximum of W4833, absence of the full comparison forces nine or ten odd departures in the first thirteen steps of the winning singleton. This argument uses a protected interval through $\lfloor m/1880\rfloor$ for minimum mark $m$. The changed maximum can choose a different endpoint.
+
+On a single hypothetical escaping component, use complete eventual lists at their limiting corrected heights. [W4832](https://research-crafter.com/p/collatz/docs/W4832) takes the smallest occupied height among rank columns $j\ge J$. A record is a column whose removal strictly raises that minimum. If the full comparison is unavailable even at arbitrarily late presentations, consecutive record inputs $w,v$ less than 19 ranks apart satisfy [W4837](https://research-crafter.com/p/collatz/docs/W4837) and [the sharper tests in W4841](https://research-crafter.com/p/collatz/docs/W4841). For gap $k=2$ one has $T^3w=v$. For $k=7,12$ write $d=11,19$ respectively. Only one word at seven and seven words at twelve remain, all with
+$$
+w\equiv27\bmod32,\qquad v\equiv25\bmod27,\qquad T^dw=3v+1,\qquad T^{d+1}w=Tv .
+$$
+
+Run `python3 -B verify.py` for the line beginning with `Two sign reversals`. It checks two inverse paths supplying a fourth member at relative height six and the exact integer arithmetic of all eight strict words. The [map certificate](https://research-crafter.com/p/collatz/map?step=N7975) checks the other exclusions. These conditional deductions await review. They provide no example of an escaping orbit and leave both infinite strings of short jumps and arbitrarily large gaps open.
 
 ## Research history and open work
 

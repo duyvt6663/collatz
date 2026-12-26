@@ -537,6 +537,214 @@ def check_peak(pop, X, C, N, A):
             assert row_norm(sources) <= (1+i*Q)**2*C*((F(Z,Q)+F(i,3))/X)**3
 
 
+def duration_seed(x):
+    """The first even value on the positive orbit of an odd input."""
+    if x % 2 == 0:
+        return False
+    while x % 2:
+        x = advance(x)
+    return x % 4 == 2
+
+
+def check_positive_rows():
+    """Appendix C. Build each list by one-step inverse enumeration."""
+    signs = ((-1, -2, 0, 2, 1, 0), (-1, 1, 0, -1, 1, 0),
+             (2, 1, 0, -1, -2, 0))
+    allowed = ((3, 4), (2, 5), (0, 1))
+    checked = inputs = transitions = 0
+    for z in range(1, 65):
+        rows = defaultdict(set)
+        rows[0, 0].add(z)
+        for n in range(16):
+            for r in range(n + 1):
+                for y in rows[n, r]:
+                    rows[n + 1, r].add(2 * y)
+                    if y % 3 == 2:
+                        rows[n + 1, r + 1].add((2 * y - 1) // 3)
+        if z == 19:
+            example = [rows[n, 5] for n in range(9, 16)]
+            assert [len(s) for s in example] == [1, 2, 3, 5, 7, 10, 15]
+            assert [sum(x % 3 == 2 for x in s) for s in example] == [0, 0, 1, 2, 2, 4, 5]
+            assert example[0] == {39}
+            assert example[3] == {312, 314, 315, 316, 317}
+            assert {x for x in example[3] if duration_seed(x)} == {315}
+            assert advance(315) == 473
+        seeds = {k: {x for x in s if duration_seed(x)} for k, s in rows.items()}
+        for r in range(1, 16):
+            if 3**r <= 4 * z:
+                continue
+            for n in range(r, 16):
+                s = rows[n, r]
+                odd = sum(x % 2 for x in s)
+                assert odd == len(s) - len(rows[n - 1, r])
+                assert len(rows[n + 1, r]) >= 2 * odd
+                assert len(seeds[n, r]) == odd - sum(x % 2 for x in rows[n - 1, r])
+                members = []
+                bias = 0
+                for m in range(n + 1):
+                    for a in seeds.get((n - m, r), ()):
+                        bias += signs[a % 3][m % 6]
+                        b = [a, 2 * a + 1]
+                        for j in range(m + 1):
+                            members.append(b[j] << (m - j))
+                            b.append(4 * b[j] + 1)
+                assert len(members) == len(s) and set(members) == s
+                assert bias == 3 * sum(x % 3 == 2 for x in s) - len(s)
+                checked += 1
+                inputs += len(s)
+                if 3**(r - 1) <= 4 * z:
+                    continue
+                parents = []
+                for length in range(1, n + 1):
+                    for a in seeds.get((n - length, r - 1), ()):
+                        num = (3 * a + 1 + length % 2) * 2**length - 7
+                        assert (num % 9 == 0) == (length % 6 in allowed[a % 3])
+                        if num % 9 == 0:
+                            parents.append(num // 9)
+                assert len(parents) == len(seeds[n, r]) and set(parents) == seeds[n, r]
+                transitions += len(parents)
+    print("Appendix C, lists, members, seed transitions", checked, inputs, transitions)
+
+
+def check_shifted_examples():
+    """Extra checks on complete lists, local omissions and the age-20 suppliers."""
+    for w, t, r, z, offsets in (
+        (687518367, 30, 19, 744197618, (-461, 179, 243)),
+        (21883483, 26, 18, 126333695, (255, 319, 383)),
+    ):
+        assert label(w, t) == (z, r)
+        for d in offsets:
+            num = 243 * w + d
+            assert num % 32 == 0 and num // 32 % 2 == 1
+            assert label(num // 32, t - 5) == (z, r - 5)
+
+    w = 79228162514264337595731348583
+    assert label(w, 403) == label(w - 6, 403) == (27506, 203)
+    assert label(w, 46) != label(w - 6, 46)
+    assert label(w, 47) == label(w - 6, 47) == (12878489246949316749973089077, 28)
+    factors = [F(3**label(w, h)[1], 2**h) for h in range(18)]
+    assert all(1 <= x <= F(81, 2) for x in factors[:15])
+    assert min(factors[15:17]) > F(81, 2) > factors[17] == F(4782969, 131072)
+    v, r = label(w, 17)
+    assert r == 14 and label(v, 386) == (27506, 189)
+
+    # (odd supplier, local rank, cell endpoint, cell rank)
+    for n, exponent, suppliers in (
+        (7, 6, [(43563, 4, 27568, 9), (8571, 5, 16274, 10)]),
+        (2, 9, [(36757, 1, 27568, 9), (3591, 2, 8081, 10)]),
+        (1, 10, [(10849, 1, 16274, 10), (5387, 1, 8081, 10)]),
+    ):
+        step = 2**n * 3**exponent
+        for a, j, v, k in suppliers:
+            assert a % 2 and k + 1 - j == exponent
+            assert label(a, n) == (v, j)
+            assert label(a + step, n) == (v + 3**(k + 1), j)
+    print("Shifted examples, two triples, return at 17, merger at 47, six suppliers")
+
+
+def check_sixth_image_cap():
+    """Lower requirements on a scalar cap, even with just fourteen image charges."""
+    charges = {512, 540, 544, 604, 608, 648, 672, 677, 684, 728, 755, 761, 812, 912}
+    assert all(128 * 12 <= 3 * i < 256 * 12 for i in charges)
+    end = 12 * 900
+    lower = [0] * 12 + [1] * (end - 11)
+    for sweep in range(1, 106):
+        for i in range(24, end + 1):
+            even, image = lower[i // 2], lower[min(end, 3 * i // 2)]
+            charge = 130 if i in charges else 0
+            odd = max(1, min(image, (34 * image + charge) // 100))
+            lower[i] = max(lower[i - 1], even + odd)
+        if sweep == 104:
+            assert lower[128] == 5
+    assert (lower[64], lower[192], lower[128]) == (3, 9, 6)
+    print("Fourteen image charges force a cap of at least six at 32/3")
+
+
+def check_record_examples():
+    """W4825 and W4837–W4841. Exact examples and conditional word arithmetic."""
+    # At 43 and 44 the two signs switch in opposite directions.
+    def complete(t, i, j):
+        z, r = label(14369371, t)
+        stack = [(z, t + i, r - j)]
+        out = set()
+        while stack:
+            v, d, h = stack.pop()
+            if h < 0 or h > d:
+                continue
+            if d == 0:
+                assert label(v, t + i) == (z, r - j)
+                out.add(v)
+                continue
+            if d > h:
+                stack.append((2 * v, d - 1, h))
+            if h and v % 3 == 2:
+                stack.append(((2 * v - 1) // 3, d - 1, h - 1))
+        return out
+
+    for i, j, before, after, new_sources, new_images in (
+        (6, -2, (3, 2, 5), (3, 2, 6), set(), {153273321}),
+        (-2, 4, (5, 2, 6), (6, 3, 7), {290979823}, {436469735}),
+    ):
+        rows = []
+        for t in (36, 43, 44, 48):
+            a, b = complete(t, i, j), complete(t, i - 1, j + 1)
+            good = {advance(x) for x in a if x % 2}
+            assert good == {x for x in b if x % 3 == 2}
+            assert (len(a), len(good), len(b)) == (before if t < 44 else after)
+            rows.append((a, b))
+        assert rows[0] == rows[1] and rows[2] == rows[3]
+        assert rows[0][0] | new_sources == rows[-1][0]
+        assert rows[0][1] | new_images == rows[-1][1]
+    assert label(14369371, 181)[0] == 1
+    assert all(3**label(w, 8)[1] == 243 for w in (39, 219))
+
+    # Each of two excluded destinations forces a selected arrival at height 6.
+    # Representatives need not themselves be odd. Choose an actual selected lift.
+    for r, digits, first in ((1888, "243111", 10607), (1090, "513111", 6127)):
+        n = next(n for n in range(32) if (r + 2187 * n) % 32 == 27)
+        v = r + 2187 * n
+        assert duration_seed(v)
+        for d in map(int, digits):
+            num = (3 * v + 1 + d % 2) * 2**d - 7
+            assert num % 9 == 0
+            v = num // 9
+            assert duration_seed(v)
+        assert v == first + 3 * 4096 * n
+        assert F(2187, 2048) * F(4096, 729) == 6
+
+    # Check every remaining strict short word on a positive integer lift.
+    # 2^d v = 3^k w + b.  The first d parity bits depend only on w modulo 2^d.
+    records = (
+        ("1211132", 2519, 1691, 1807),
+        ("121113211132", 945941, 67227, 68146),
+        ("121121212132", 978773, 213595, 216511),
+        ("121122112132", 1040981, 270171, 273859),
+        ("121211113132", 869045, 317691, 322027),
+        ("121211131132", 896693, 109819, 111319),
+        ("121211212132", 1048757, 15099, 15307),
+        ("121212112132", 1110965, 71675, 72655),
+    )
+    for digits, b, r, s in records:
+        k, d = len(digits), sum(map(int, digits))
+        assert 2**d < 3**k < 2**(d + 1)
+        assert r % 32 == 27 and s % 27 == 25 and digits.endswith("132")
+        assert 2**d * s == 3**k * r + b
+        assert label(r, d) == (3 * s + 1, k + 1)
+        n = (27 - s) * pow(3**k, -1, 32) % 32
+        v = s + n * 3**k
+        a = v
+        assert duration_seed(a)
+        for h in map(int, reversed(digits)):
+            num = (3 * a + 1 + h % 2) * 2**h - 7
+            assert num % 9 == 0
+            a = num // 9
+            assert duration_seed(a)
+        assert a == r + n * 2**d
+        assert label(a, d + 1) == (advance(v), k + 1)
+        assert F(b, 3**k - 2**d) <= F(1110965, 7153)
+    print("Two sign reversals at 44, two arrivals at 6, eight strict short words")
+
+
 def check_window():
     pop = model.Population(32,2017,2017)
     assert 182*2**32//3**18 == 2017
@@ -651,6 +859,10 @@ if __name__ == "__main__":
     check_optimum()
     check_shared_prices()
     check_one_gap()
+    check_positive_rows()
+    check_shifted_examples()
+    check_sixth_image_cap()
+    check_record_examples()
     check_window()
     check_boundaries()
     check_original_cell()

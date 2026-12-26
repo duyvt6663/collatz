@@ -50,7 +50,7 @@
   Khanh Linh Nguyen\qquad Hai Nam Duong}
 \hypersetup{pdftitle={Synchronized pairs in the Collatz map},
   pdfauthor={Duy Khanh Le, Tu Phan Manh Nguyen, Khanh Linh Nguyen, Hai Nam Duong}}
-\date{23 December 2026}
+\date{Working draft, 24 December 2026}
 
 \begin{document}
 \maketitle
@@ -9026,6 +9026,161 @@ The examples check particular finite populations. The inequalities
 proposed at arbitrarily late times remain open.
 
 
+
+\clearpage
+\section{Complete lists at a fixed odd count}\label{durationrows}
+
+Fix a positive endpoint $z$ and a nonnegative odd count $r$. In this
+appendix $F_n$ counts \emph{all} positive $v$ with $T^n v=z$ and
+$J_n(v)=r$. Let $B_n$ count the odd members and $f_n$ those congruent
+to $2$ modulo $3$. Negative durations give empty lists. We compare
+different durations at the same endpoint. A cutoff on $v$ or a
+first-entry rule can remove some of the inputs used below.
+
+For example, at $z=19$ and $r=5$ the counts at durations $9$ through
+$15$ are
+\begin{center}
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+$n$ & 9 & 10 & 11 & 12 & 13 & 14 & 15\\
+\midrule
+$F_n$ & 1 & 2 & 3 & 5 & 7 & 10 & 15\\
+$f_n$ & 0 & 0 & 1 & 2 & 2 & 4 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+The single input $39$ at duration $9$ accounts for $312,314,316,317$
+at duration $12$. The fifth input, $315$, starts a new family. We
+give the exact rule for finding these families and for counting their
+contributions to $3f_n-F_n$.
+
+\subsection{The first even value}
+
+For odd $a$ put $a=2^k u-1$, where $k\ge1$ and $u$ is odd. The
+initial run of odd steps has length $k$, with first even value
+$Y(a)=3^k u-1$. Call $a$ a seed if $Y(a)\equiv2\pmod4$. Define
+\[
+ b_0(a)=a,\qquad b_1(a)=2a+1,\qquad b_{j+2}(a)=4b_j(a)+1 .
+\]
+Equivalently $b_j(a)=2^j a+(4^{\lceil j/2\rceil}-1)/3$. Write
+$G_n^c$ for the number of seeds of residue $c\bmod3$ in the list
+and $G_n=\sum_{c=0}^2 G_n^c$.
+
+\begin{prop}\label{durationpartition}
+If $3^r>4z$, the list at duration $n$ is the disjoint union, over
+$m=0,\ldots,n$ and seeds $a$ in the list at duration $n-m$, of
+\begin{equation}\label{durationfamily}
+ \{2^{m-j}b_j(a):0\le j\le m\}.
+\end{equation}
+In particular
+\[
+ B_n=F_n-F_{n-1},\qquad G_n=B_n-B_{n-1}=F_n-2F_{n-1}+F_{n-2},
+ \qquad F_{n+1}\ge 2B_n.
+\]
+\end{prop}
+\begin{proof}
+Every odd positive integer is uniquely $b_j(a)$ for a seed $a$.
+To see this, stop at a seed. A remaining input with $k=1$ is $5$ modulo
+$8$, hence $4b+1$ for an odd positive $b$. Conversely every such
+$4b+1$ has first even value $4Tb$. For $k\ge2$ write the input as
+$2b+1$ with $b$ odd. Its first even value is $3Y(b)+2$, divisible
+by four exactly when $b$ is a seed. These reductions are forced,
+strictly decrease the input and invert the displayed rules.
+
+Each reduction preserves the endpoint and odd count when the
+duration is shortened appropriately. Indeed $T^3(4b+1)=Tb$, with
+one odd departure on each side. When $2b+1$ has initial run $k$
+and $b$ is a seed,
+\[
+ T^{k+2}(2b+1)=T^{k+1}b=(3Y(b)+2)/4,\qquad
+ J_{k+2}(2b+1)=J_{k+1}(b)=k .
+\]
+All these comparisons fit. Every member $v$ at duration $d$ has
+$v\le 2^d z/3^r<2^{d-2}$ by the nonnegative affine correction.
+For an odd member, $2^k\le v+1\le2v<2^{d-1}$, so $k\le d-2$.
+Conversely, a seed $b$ at duration $d$ allows the move to $2b+1$ at
+$d+1$, since the initial run increases by one. An odd member $b$ at
+$d$ allows the move to $4b+1$ at $d+2$.
+
+Initial halvings account for the remaining factor of two in
+\eqref{durationfamily}. The exact number of these halvings and the
+unique odd reduction prove disjointness. Each family contributes
+one odd member and $m+1$ members in total. Thus
+$B_n=\sum_{m=0}^n G_{n-m}$, and the even members are precisely the
+doubles from duration $n-1$. Finally $F_{n+1}=F_n+B_{n+1}\ge2B_n$.
+\end{proof}
+
+\begin{cor}\label{durationtrits}
+Under the same hypothesis, with rows indexed from zero,
+\[
+ 3f_n-F_n=\sum_{m=0}^n\sum_{c=0}^2
+ D_{c,m\bmod6}G_{n-m}^c,\qquad
+ D=\begin{pmatrix}
+ -1&-2&0&2&1&0\\
+ -1&1&0&-1&1&0\\
+ 2&1&0&-1&-2&0
+ \end{pmatrix}.
+\]
+In the sum of these differences over six successive durations only
+seeds from the last five durations can contribute.
+\end{cor}
+\begin{proof}
+The residues of $b_{2l}(a)$ and $b_{2l+1}(a)$ are $c+l$ and
+$1-c+l$ modulo three. Multiply by $(-1)^{m-j}$ in
+\eqref{durationfamily}. Increasing $m$ by six retains the old
+residues and adds two of each residue. Evaluating $m=0,\ldots,5$
+gives the matrix, and every row sums to zero.
+\end{proof}
+
+\subsection{One fewer odd departure}
+
+For a seed $x$ with $Tx$ odd, put $A(x)=Tx$ and $l(x)=1$. The
+first even value is unchanged. Otherwise $Tx=2b$ with $b$ odd.
+Write $b=b_j(a)$ for its unique seed $a$ and put $A(x)=a$,
+$l(x)=j+2$. The length counts the difference between the two
+durations after reduction. The reduced seed need not be the
+ordinary iterate at that length.
+
+\begin{prop}\label{durationinverse}
+For a seed $a$, the inputs with $A(x)=a$ and $l(x)=l\ge1$ are given
+by
+\[
+ x=\frac{2^l(3a+\kappa_l)-7}{9},\qquad
+ \kappa_l=\begin{cases}1& l\text{ even},\\2& l\text{ odd}.\end{cases}
+\]
+Use exactly the lengths in the following classes modulo six,
+\[
+ L_0=\{3,4\},\qquad L_1=\{2,5\},\qquad L_2=\{0,1\},
+ \qquad l\bmod6\in L_{a\bmod3}.
+\]
+Writing the odd count as a second subscript, if $r\ge1$ and
+$3^{r-1}>4z$, then
+\[
+ G_{n,r}=\sum_{l=1}^n \sum_{c:\,l\bmod6\in L_c} G^c_{n-l,r-1}.
+\]
+\end{prop}
+\begin{proof}
+For $l=1$ the input is $(2a-1)/3$. For $l\ge2$ substitute
+$x=(4b_{l-2}(a)-1)/3$. Divisibility of the numerator by nine gives
+the indicated classes by the six powers of two modulo nine.
+All resulting inputs are positive and odd. In the second case their
+first even value is twice the odd integer $b_{l-2}(a)$, so they
+are seeds.
+
+For the count, remove the first step if the image is odd. Otherwise
+remove two steps and use Proposition~\ref{durationpartition} on
+the intervening odd member at odd count $r-1$. In reverse that
+proposition gives the member $b_{l-2}(a)$ at duration $n-2$ before
+the two steps are restored. The unique length for each input gives
+the sum without multiplicities.
+\end{proof}
+
+For instance $A(315)=473$ with $l=1$ in the example above. The
+program \texttt{verify.py} enumerates the complete lists directly
+by positive preimages and checks the partition, the signed counts
+and the transitions. These identities require all members. They
+supply no estimate for the fraction of a truncated population in
+the same families.
 
 \subsection*{Acknowledgment}
 The authors used OpenAI Codex to explore mathematical arguments,
