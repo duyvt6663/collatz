@@ -12,6 +12,11 @@ at 83.
 The same four bounds, added to the twenty-nine of `noMCyclesUpTo_119_of_verified`, carry the
 comparison that assumes the verified range below `2 ^ 71` from 119 to 123 local minima. It
 fails at 124. Larger cycles and escaping trajectories remain open.
+
+The two failures are stated with the heights of the two results. With every height the theorem
+allows at once (41 to 220, and 72 to 220) the comparisons fail as well, but those two evaluations
+keep 26 and 20 GiB of numbers alive in the kernel, more than the 16 GB of the machine that runs
+the repository's check, so they are not theorems of this file.
 -/
 
 namespace Collatz.MCycles
@@ -47,14 +52,10 @@ theorem caps82_valid : ∀ c ∈ caps82, c.Valid := by
     · exact triple3499
     · exact triple5582
 
-/-- One more local minimum breaks this particular comparison. -/
+/-- One more local minimum breaks this particular comparison, with the heights of the result
+below. -/
 theorem check83_fails :
     checkAllRangesGen 40 874749 (10^21) 83 [42,65,220] rows72 caps82 = false := by
-  decide +kernel
-
-/-- The same comparison at 83 fails with all the heights it allows, 41 to 220, at once. -/
-theorem check83_fails_all_heights :
-    checkAllRangesGen 40 874749 (10^21) 83 (List.range' 41 180) rows72 caps82 = false := by
   decide +kernel
 
 /-- The arithmetic comparison through 82 local minima, given the verified range. -/
@@ -87,14 +88,10 @@ theorem caps123_valid : ∀ c ∈ caps123, c.Valid := by
     · exact triple3499
     · exact triple5582
 
-/-- One more local minimum breaks this particular comparison. -/
+/-- One more local minimum breaks this particular comparison, with the heights of the result
+below. -/
 theorem check124_fails :
     checkAllRangesGen 71 1 (10^32) 124 [74,75,105,203] fareyRows caps123 = false := by
-  decide +kernel
-
-/-- The same comparison at 124 fails with all the heights it allows, 72 to 220, at once. -/
-theorem check124_fails_all_heights :
-    checkAllRangesGen 71 1 (10^32) 124 (List.range' 72 149) fareyRows caps123 = false := by
   decide +kernel
 
 end ThreeRiseBounds
