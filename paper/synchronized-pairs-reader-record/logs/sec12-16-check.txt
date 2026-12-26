@@ -1,0 +1,50 @@
+== The complete group of Section 12.2
+   638 members by stepping back from (11, 18) and again by forward iteration of every integer up to 62436; 233 congruent to 2 modulo 3; 64 with positive capacity on their whole path; 7074 groups over the times 0 to 41; capacity of the whole group 7817: as stated
+   u(E) by display (13.1) agrees with a second recursion on 40 sets and with a linear program on 6 sets
+== Section 12
+   Theorem 12.1 on 400 random systems, exact arithmetic: display (12.2); equality exactly under the stated conditions (90 cases of equality); display (12.3) for an admissible choice (133 with a positive saving); the saving of one test alone
+   Proposition 12.2 on the same systems: the largest compatible W (a linear program) equals the least value of display (12.4) (a second linear program); the coefficients pi_b on J give the average
+   Section 12.1: 0.99^2 x 0.0005201 = 0.00050975001 exactly; 0.99 (g - 0.34 n) / 0.66 = 1.5 g - 0.51 n
+   Section 12.2: capacities 193, 579 (x = 57722) and 409, 193 (y = 59351) at times 4 and 19, different groups at both times; average 197607; coefficient one on two squares gives 74498, which is the optimum of the system and is attained by 193 units on each: every one of the 74 groups holding one of them has capacity at least 193, every one of the 5 holding both at least 3261 (they share a group from time 37): as stated
+== Sections 13 to 15 on random trees
+   Theorem 13.1 on 300 random trees with real masses, against a linear program: an allocation exists exactly when L <= U everywhere (206 with, 94 without); the largest mass of every node is display (13.2). On 300 small trees with integer data, by listing every integer allocation (203 with one): the same, and every integer total between L and U at the root occurs
+   display (13.3) on the 300 trees; Proposition 13.2, display (13.5), at 1057 nodes of random allocations
+   Lemma 14.1 on 300 random trees: the greedy total on each of 1284 prefixes equals u of the prefix; a feasible allocation is increased to total u(S); u(S) agrees with a linear program
+   Section 15.1: Phi(w) equals the largest value of sum w_x p_x (greedy by score, and a linear program)
+   Theorem 15.1, necessity: display (15.1) in 1144 cases (requests, families, path bounds and prices at random); display (15.2) on each tree
+   Theorem 15.1, sufficiency: without path bounds a linear program found a common allocation in 28 cases and none in 252; in each of the 252 its multipliers violate display (15.1). With one path bound the least path sum (numerical minimization, a second method in 2 cases) equals Phi at the prices q_i / y_i^2 in all 286 cases, so those prices violate display (15.1) for any smaller budget
+   Proposition 15.2 on 392 small integer instances, by listing every integer allocation
+== Section 13.4
+   1644 replacement pairs for 1353 triples (x, y, c) among the 64 leaves
+   the table of Proposition 13.4, six lines (leaves, ordered mates, root bound): (46, 197, 7413), (43, 114, 7220), (43, 107, 7220), (0, 0, 0), (43, 99, 7220), (0, 0, 0): as stated
+   readings: the table is the one where, for each sign, some time of that sign has a witness; comparing the states at time 5 as integers or as full labels changes nothing; every replacement pair has times of both signs; allowing different replacement pairs for the two signs changes none of the five lines; asking for a witness at every time of each sign leaves no leaf at any of the five thresholds
+   on a grid of 17 thresholds the local test keeps a nonempty set exactly for k <= 680 and the test with containing groups exactly for k <= 427; deleting one failing leaf at a time (random choice, 15 runs) ends at the same sets
+   the group (25, 15) at time 35: 53 members, 19 favorable, capacity 427; with it and its descendants barred and raw capacity at least 428 elsewhere the counts are (64, 155), (44, 91), (38, 44), (24, 6), (6, 0), then empty: as stated
+   lower bounds one on the 43 leaves and 427 on the 98 groups with V >= 427: L <= U everywhere, root interval [3437, 7220]; an integer allocation of total 7220 built from the intervals stays inside every original capacity and, with its true masses in display (13.6), keeps all 43 leaves and the same 99 ordered mates
+== Section 16.2
+   individual tests: |D(S)| and u(D(S)) are (47, 7817), (34, 7138), (34, 7138), (30, 7145), (39, 7138), (16, 4154); sizes 64, 44, 37, 35, 34 and 64, 43, 35, 34 with the same final set; the same sets at 27 and 27.1; 27 <= 14 x 2^0.95 <= 27.1: as stated
+   the two-bit sets of 58913 and 58919 on S_0 and their capacities 280, 1153, 1709 and 280, 450, 1199; lower bounds 112.170 and 380.389, so 113 and 381 units; all three integers in the group (296, 16) at time 33 of capacity 450 (50 members, 18 favorable): as stated
+   omitting 58913 or 58919 leaves u = 7138 before recalculation; after it 5755, 4556 and 6265, 4556: as stated
+   the six witnesses, each filled in the stated order, recounted against every original capacity, with the path sums recomputed from the positive masses: totals 7817, 6265, 4556, 7145, 7138, 4154 with all required bounds satisfied. Largest path sums: row 1: k = 1: 21.1379; row 2: k = 2: 23.1453; row 3: k = 1: 21.2406, k = 2: 21.8811; row 4: k = 1: 13.1247; row 5: k = 2: 26.6089; row 6: k = 1: 5.3246, k = 2: 11.0284
+   beyond the text, other orders in rows 1 and 5 (total, largest path sum, budget): row 1, default order: 7817, 25.3023, 22; row 1, increasing order: 7817, 26.8888, 22; row 5, default order: 7138, 28.0520, 27; row 5, increasing order: 7138, 44.7858, 27
+   an attempt to beat rows 2 and 3 (random sets, deletion of the worst path until the bounds hold): best totals 6197 and 4556 over 20 and 20 feasible allocations, none above 6265 and 4556
+   57485 on S_0: one-bit minimum 19.72014, two-bit minimum 23.14533; display (14.5) at j = 40 needs 178 units from the five integers named (left side 22.00180 at 177, 21.99732 at 178); after 58919 is excluded and the two-bit test repeated all five are gone and its one-bit minimum is 23.14533; root interval [34, 7138] with one unit on each leaf of S_0: as stated
+== Section 14 on the complete group
+   display (14.4) at every member and time; three times the correction is the sum over the odd steps; A_h(x) >= y - x at the first meeting of each of the 203203 pairs x < y
+   Lemma 14.1 on the group: 225 prefixes of random orders have total u(prefix); random allocations are increased to u(S)
+   Theorem 14.2: the order of first appearance attains every u_i^k at once, so the least path sum is l_k (272 cases (x, k, S)); display (14.2) and the least mass of display (14.3) at j = h - 1, with its integer rounding, are exact (204 cases); display (14.3) holds at all 172200 triples (path, a, j) of random allocations
+   Section 14.2: summation by parts with nonnegative terms (200 paths); display (14.5) at 8200 pairs (path, j)
+   Theorem 14.3: display (14.6) exactly for 48 pairs (allocation, k); display (14.7), and the stronger form with l_k in place of L_k that its proof gives, in 90 cases
+   Proposition 13.2 with a_F = 2^i / 3^j on the allocation filled in increasing order: display (13.5) at 907 groups
+== Section 16.1
+   the first crossing of 62000 happens from two groups, (29, 17) at time 38 and (7, 17) at time 40, for the 64 leaves (38 and 26) and for the whole group (364 and 254; the other 20 members start at 62000 or above)
+   the table: 0, 2089, 1262, 3592, 4556 and 170, 1709, 1075, 1883, 3261: as stated
+   display (15.3) over all sets of classes: 7817 at d = 1630 and 6439 at d = 1631; the fills give 1914, 2642, 1709, 1552; moving 79 units from 58913 to 58919 stays inside every capacity and gives 1630, 1631; class 3 alone gives 1883: as stated
+   beyond the text, the exact maximum as a function of d (from d, to d, maximum): [(1, 1630, 7817), (1631, 1883, 6439), (1884, 2089, 4556), (2090, 3592, 3592)]
+== Section 16.4
+   at budgets 22.22 and 24.24: the same 34 leaves with or without the one-bit test; lower bounds 110.071 and 369.130 (above 110 and 369, sum above 450); the table 5755, 4556, 6265, 6164; the 28 leaves D; for 57545 the capacities 409, 579, 772, 1052, 1608, the five sums of Q_i and l_1 = 22 alpha_0 with alpha_0 = 1.0001648219; after its removal 5755, 5392, 4556; the witness of total 6164 with largest path sums 22 alpha_0 at both bit lengths: as stated
+== Sections 16.3, 16.6 and 16.7
+   Theorem 16.5 on 500 random families of bounds, exact arithmetic: G_0 equals the integral in display (16.4), equals the mean of Phi over parts plus the variance term, and dominates Phi(a) max(F(a), F_part(a)); J <= G_0 <= J (1 + log(1 / J)); the converse with a = G_0 / 4; the two example sequences; sharpness
+   Proposition 16.7 and display (16.8) on the same families; display (16.1) as an equivalence
+   Corollary 16.6: Phi(1709/6265) = 0.4711588, p_min = 3832391969/4623272250 = 0.828934954, Phi(101/6265) = 0.031983 < 0.032 < 0.39056 = 1 - T_0 / B; display (16.6) solves (16.5): as stated
+all checks passed

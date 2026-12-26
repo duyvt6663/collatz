@@ -1,0 +1,44 @@
+== population at the cutoff: t = 17, X = 67, Y = 101, Z = 101; favorable marked integers 10; largest number of earlier groups in one group 2
+   pairs 11, R = 6692/1089, N = 15, C = 27, R/C = 0.22760
+   Section 3: displacement identity, gap identity on 11 pairs, width and geometric bounds, reciprocal heights on 2 distinct pairs: hold; H(D|P) = 0.2061 <= E log W = 0.8510
+   Lemma 4.1: 9 starting integers with positive weight, 7 mergers on their paths (2 with positive excess, 5 with negative): both product formulas and the count bound hold
+   Theorem 4.2: 1 increasing pairs, 1 smaller members, 17 (member, time) cases: displays (4.4) and (4.5) hold; (4.6) holds with both sides -0.000000; (4.7): right side 0.000000; the chains of Corollaries 4.3 and 4.4 hold
+   Theorem 4.5: actual weight of the increasing pairs 0.4848 <= cumulative bound 0.4848 <= the bounds applied separately 0.4848
+== population at the cutoff: t = 20, X = 63, Y = 95, Z = 95; favorable marked integers 7; largest number of earlier groups in one group 2
+   pairs 7, R = 4291/1089, N = 11, C = 17, R/C = 0.23178
+   Section 3: displacement identity, gap identity on 7 pairs, width and geometric bounds, reciprocal heights on 0 distinct pairs: hold; H(D|P) = 0.0000 <= E log W = 0.2622
+   Lemma 4.1: 7 starting integers with positive weight, 4 mergers on their paths (0 with positive excess, 4 with negative): both product formulas and the count bound hold
+   no increasing pair: Theorem 4.2 has nothing to check here
+== population at the cutoff: t = 72, X = 199, Y = 299, Z = 299; favorable marked integers 6; largest number of earlier groups in one group 2
+   pairs 4, R = 256/121, N = 10, C = 28, R/C = 0.07556
+   Section 3: displacement identity, gap identity on 4 pairs, width and geometric bounds, reciprocal heights on 2 distinct pairs: hold; H(D|P) = 0.5505 <= E log W = 1.0262
+   Lemma 4.1: 2 starting integers with positive weight, 4 mergers on their paths (2 with positive excess, 2 with negative): both product formulas and the count bound hold
+   Theorem 4.2: 1 increasing pairs, 1 smaller members, 72 (member, time) cases: displays (4.4) and (4.5) hold; (4.6) holds with both sides 0.000000; (4.7): right side 0.000000; the chains of Corollaries 4.3 and 4.4 hold
+   Theorem 4.5: actual weight of the increasing pairs 0.4545 <= cumulative bound 0.4545 <= the bounds applied separately 0.4545
+== population at the cutoff: t = 80, X = 959, Y = 1439, Z = 1441; favorable marked integers 46; largest number of earlier groups in one group 2
+   pairs 74, R = 29072/1089, N = 63, C = 467, R/C = 0.05716
+   Section 3: displacement identity, gap identity on 74 pairs, width and geometric bounds, reciprocal heights on 50 distinct pairs: hold; H(D|P) = 1.1866 <= E log W = 3.5360
+   Lemma 4.1: 24 starting integers with positive weight, 71 mergers on their paths (36 with positive excess, 35 with negative): both product formulas and the count bound hold
+   Theorem 4.2: 25 increasing pairs, 13 smaller members, 1040 (member, time) cases: displays (4.4) and (4.5) hold; (4.6) holds with both sides 0.459584; (4.7): right side 0.459584; the chains of Corollaries 4.3 and 4.4 hold
+   Theorem 4.5: actual weight of the increasing pairs 8.2154 <= cumulative bound 10.4964 <= the bounds applied separately 10.4964
+== population at the cutoff: t = 90, X = 2067, Y = 3101, Z = 3107; favorable marked integers 69; largest number of earlier groups in one group 2
+   pairs 101, R = 36413/1089, N = 103, C = 745, R/C = 0.04488
+   Section 3: displacement identity, gap identity on 101 pairs, width and geometric bounds, reciprocal heights on 66 distinct pairs: hold; H(D|P) = 1.0620 <= E log W = 4.5381
+   Lemma 4.1: 35 starting integers with positive weight, 89 mergers on their paths (47 with positive excess, 42 with negative): both product formulas and the count bound hold
+   Theorem 4.2: 33 increasing pairs, 16 smaller members, 1440 (member, time) cases: displays (4.4) and (4.5) hold; (4.6) holds with both sides 0.204039; (4.7): right side 0.248768; the chains of Corollaries 4.3 and 4.4 hold
+   Theorem 4.5: actual weight of the increasing pairs 8.7416 <= cumulative bound 12.0388 <= the bounds applied separately 12.0388
+== fixed interval of Section 4.5: t = 26, X = None, Y = 1268, Z = 1268; favorable marked integers 259; largest number of earlier groups in one group 2
+   pairs 225, R = 11095/121
+   Section 3: displacement identity, gap identity on 225 pairs, width and geometric bounds, reciprocal heights on 100 distinct pairs: hold; H(D|P) = 0.5637 <= E log W = 2.2239
+   Lemma 4.1: 125 starting integers with positive weight, 225 mergers on their paths (83 with positive excess, 142 with negative): both product formulas and the count bound hold
+   Theorem 4.2: 50 increasing pairs, 35 smaller members, 910 (member, time) cases: displays (4.4) and (4.5) hold
+   Theorem 4.5: actual weight of the increasing pairs 14.5032 <= cumulative bound 16.9339 <= the bounds applied separately 17.3846
+   mergers on the path of 1265 (time, size of the joining group, its members in G, chi, weight after):
+      7 3 1 -1/33 32/33
+      10 2 1 16/33 32/33
+      13 3 1 -1/33 94/99
+      18 9 4 47/33 94/99
+   positive u_i at times [10, 18]; d_10 = 1, d_18 = 1; P_t = 1; cumulative bound 94/99
+   larger favorable integers: [1268]; partners [1268]; first meeting [10]; c_10 = 2209/2376, c_18 = 94/99; pair weight [Fraction(4418, 9801)]; separate bounds 13724/9801; all of the joining group at 18 below 1265: True
+== Theorem 4.5 against exhaustive search: the formula equals the true maximum in all 400 random instances
+== the same with bounds d_i in any order: equal in all 400 random instances

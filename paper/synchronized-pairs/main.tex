@@ -987,7 +987,8 @@ The parity sequence specifies which of the gaps allowed by \eqref{width} can occ
 A \emph{parity word} is a list of bits, with $0$ for an even input
 and $1$ for an odd input. For an integer $s\ge1$, let $w_s(v)$
 record the parities of $v,Tv,\ldots,T^{s-1}v$. For example,
-$w_3(12)=001$ and $w_3(13)=100$. For a word $w$ with $j$ ones at $i_1<\cdots<i_j$, put
+$w_3(12)=001$ and $w_3(13)=100$. For a word $w$ of length $s$ with $j$ ones at the positions
+$0\le i_1<\cdots<i_j<s$, counted from zero, put
 \begin{equation}\label{word}
  F(w)=\sum_{\nu=1}^{j}2^{i_\nu}3^{j-\nu},\qquad
  2^sT^sv=3^jv+F(w_s(v))\quad\text{if }J_s(v)=j .
@@ -2353,14 +2354,16 @@ depend on $c$. At each $5\le i\le40$ put
  u_i(z)=\1_{\{T^iz\ {\rm odd}\}}\,2^i3^{-J_i(z)-1},\qquad
  d_i=u_i(x)+cu_i(y)-u_i(a)-cu_i(b).
 \]
-Require a time with $d_i>0$ and a time with $d_i<0$. At the positive
-time require some $(z,w,e)$ in $\{(x,a,1),(y,b,c)\}$ with
+Require a time with $d_i>0$ at which some $(z,w,e)$ in
+$\{(x,a,1),(y,b,c)\}$ satisfies
 \begin{equation}\label{testsign}
  \lambda_i(z)\ne\lambda_i(w),\qquad 2e u_i(z)\ge |d_i|,
  \qquad m(F_i(z))\ge k ,
 \end{equation}
-where $F_i(z)$ is the group of $z$ at time $i$. At the negative time
-use $\{(a,x,1),(b,y,c)\}$. Use the same replacement pair for both signs.
+where $F_i(z)$ is the group of $z$ at time $i$. Require also a time
+with $d_i<0$ at which some $(z,w,e)$ in $\{(a,x,1),(b,y,c)\}$
+satisfies \eqref{testsign}. One such time of each sign suffices.
+Use the same replacement pair for both signs.
 
 \begin{prop}[Finite comparison]\label{finitethreshold}
 The largest integer threshold $k$ for a nonempty allocation is $427$.
@@ -4501,10 +4504,11 @@ $\min(1,M_0/P_0)$ and give the rest zero. This construction imposes
 no integer or trajectory conditions.
 
 To see the size of the restriction, let $b_0=b_d(\eta_0)$.
-If $\eta_0<M_0<b_0/d$, a permanent miss and $m\le M_0$ require
-$p>d^2M_0^2/(2dM_0-b_0)$ at late deadlines. For $M_0\ge b_0/d$
+If $\eta_0<M_0\le b_0/b_d(1)$, a permanent miss and $m\le M_0$ require
+$p>d^2M_0^2/(2dM_0-b_0)$ at late deadlines. For $M_0\ge b_0/b_d(1)$
 they require $p>b_0/b_d(1)$. These formulas follow by solving
-\eqref{gapcapscheck} on the two sides of $P_0=M_0$. Rounding down,
+\eqref{gapcapscheck} on the two sides of $P_0=M_0$, and they agree
+at $M_0=b_0/b_d(1)$. Rounding down,
 we obtain
 \[
 \begin{array}{c|cccc}
@@ -5627,7 +5631,9 @@ Let $b_t$ count the integers $1\le x\le 2^t$ with
 $\lambda_t(x)\ne\lambda_t(x+1)$, without a marking condition.
 Said Duran \cite[Corollary C]{SD} gives $b_t/2^t\to0$.
 Leen \cite[Theorem A]{Leen} gives an asymptotic of order $t^{-1/2}$
-for this proportion. The next estimate explains what is lost when
+for this proportion. The decrease is slow at sizes one can list:
+$b_t/2^t$ is $0.6572$ at $t=10$, $0.5979$ at $t=20$ and $0.5791$ at
+$t=26$. The next estimate explains what is lost when
 only the total $b_t$ is known.
 
 \begin{prop}\label{neighbors}
@@ -6171,7 +6177,7 @@ singleton then passes. All-even lists contain just one integer.
 A nonsingleton with one odd step violates one of the first two
 run bounds and is covered by the placement argument in
 Lemma~\ref{dycharge}. Thus all failures used in Lemma~\ref{dydeficit}
-still starting integer in the four words.
+still start in the four words.
 
 All these segments have distinct inputs. Lemma~\ref{dypath} implies
 $P_i=0$ for $\rho=1.03$. The list counts, integer inequality and
@@ -6339,7 +6345,7 @@ in the four words, all by $V_i$ by the ratio bound. A favorable
 short singleton always passes. This proves \eqref{dyomit}, including
 empty lists where $k=e$.
 
-\paragraph{Using the one-starting integer count.}
+\paragraph{Using the one-start count.}
 Put $c=1/8$, $A=a+c$, $b=10-a$, $\Phi(k)=Ak^2+bk$.
 In this proof take
 \[
@@ -6997,6 +7003,9 @@ times
 \[
  \sum_{g\ge0}(1+g)^{1+4\kappa}2^{(\kappa-1/2)g}<\infty.
 \]
+This series converges slowly, since $\kappa-1/2>-0.012$. Its value
+is about $9.7\cdot10^8$, so the constant that this proof gives in
+\eqref{crosswords} is large.
 Finally the first $\ell$ parities determine the starting integer modulo
 $2^\ell$ by \eqref{word}, proving the interval claim.
 \end{proof}
@@ -7534,6 +7543,11 @@ $(T^j y,J_j(y))$. Any two starting integers with equal state through this time
 belong to the same piece. Thus for the true choice these weights are
 exact at $H$ and cannot increase later. Reject a candidate if the
 multiplier test fails through $H$ on a prefix with distinct inputs.
+Here the test is the stronger form in Corollary~\ref{crossforce}:
+$2^i/3^{J_i(x)}<L(w_{J_i(x)}c_i)^{1/3}$ for the odd parent $x$ at every
+time $i$ whose preceding inputs are distinct. Take $R_P$ with the same
+form, as the examples below do. Theorem~\ref{crossquota} holds for it
+by the last sentence of Theorem~\ref{crosslabels}.
 Test the known image runs through its time to the terminal vertex
 when off the cycle. On escape an initial run of two evens already
 fails. On first entry allow an all-even segment. For a specified
@@ -8121,7 +8135,7 @@ $p>s$. This step needs no independent digits beyond length $m$.
 
 \paragraph{The two low starting integers.}
 Choose $n$ satisfying both estimates. Suppose $x\le Z$ reaches
-$z_f$ with $j\le f+K$. If any input is below $n/2$, starting integer just
+$z_f$ with $j\le f+K$. If any input is below $n/2$, start just
 after the last such input. This gives a starting integer in
 $[n/2,3n/4+1]$ with all subsequent inputs at least $n/2$.
 Otherwise keep $x$. Write $w$ for the resulting starting integer and reuse
@@ -8639,6 +8653,12 @@ in the first row of Proposition~\ref{contactboth}, an upper bound
 $F_H(4,24,5)\le0.0002114\,C$ at some horizon $H$ would contradict
 the lower bound there. This question concerns only components
 satisfying all the hypotheses of that row, including $M\le2$.
+The limitation in Theorem~\ref{contactlong} is asymptotic. In the
+notation of its proof the bound for the long strings is
+$g_s^K(3(1-\eta_s))^{-m}$ up to a constant factor, with natural
+logarithm $-0.000116\,q+0.379\sqrt q+O(1)$. So the proof starts at
+$q$ above about $10^7$. The two integers of $72$ bits are checked
+directly.
 
 \paragraph{How much growth can the same trajectory sustain?}
 For a pair satisfying \eqref{lagfloor}, it would suffice to bound

@@ -1,0 +1,9 @@
+fails as it should: Theorem 19.2, the table: 80160 prefixes changed to 80161  [AssertionError: (3, 80160, 48, 0, 51)]
+fails as it should: Theorem 19.2: the coefficient 19 changed to 20 in 54 f - 19 N (first use)  [AssertionError: (1, 11556, 34, -68, 16)]
+fails as it should: Corollary 18.2: the bound 2.071082 on S changed to 2.071081  [AssertionError]
+fails as it should: Theorem 18.1: the factor 3/2 in display (18.3) changed to 2  [AssertionError]
+fails as it should: Section 20, the example at t = 9: numerator 1177/50 changed to 1178/50  [AssertionError]
+fails as it should: Corollary 20.7: eta_0 = 0.0007772374 changed to 0.0007772375  [AssertionError]
+fails as it should: Lemma 19.1: the order of the vectors read from a_1 upwards instead of from a_r downwards  [AssertionError]
+fails as it should: Section 17, the example at time 17: the capacity 286 changed to 285  [AssertionError]
+all 8 controls fail as they should

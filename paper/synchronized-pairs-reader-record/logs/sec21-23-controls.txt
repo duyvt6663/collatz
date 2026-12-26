@@ -1,0 +1,10 @@
+fails as it should: Lemma 21.6: 7315 quadruples changed to 7316  [AssertionError]
+fails as it should: display (21.10): the coefficient w = 90 changed to 60  [AssertionError]
+fails as it should: the 3/8 test: equality counted as a failure  [AssertionError]
+fails as it should: Theorem 21.1: the constant 0.379116 changed to 0.379115  [AssertionError]
+fails as it should: Section 22.1: the entry 110 of the table changed to 111  [AssertionError]
+fails as it should: Section 23.4: the bound 7748/1089 changed to 7747/1089  [AssertionError]
+fails as it should: Theorem 23.3, the example: H = 104 changed to 105  [AssertionError]
+fails as it should: Theorem 23.3: the exceptional term E_r left out of display (23.7)  [AssertionError]
+fails as it should: Proposition 23.6: b_17 = 79967 changed to 79968  [AssertionError]
+all 9 controls fail as they should
