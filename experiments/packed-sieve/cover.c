@@ -1,6 +1,6 @@
 /* cover.c: the cover used by the packed sieve of Collatz/PackedSieve.lean and Collatz/PackedCover.lean, for the
    floor 2^K.
-   usage: cover K F1 F2 EL KG CAPW
+   usage: cover K F1 F2 EL KG CAPW [first last]
    A node is closed by the direct test or by one of the twelve class-level joins. A leaf (open node 2 + F1 + F2
    levels down) has 2^E members below 2^K, E = K - 2 - F1 - F2, split by q mod 3 into three classes. A class whose
    starts are 2 mod 3 needs no run. A run has 2^EL lanes; lane i follows the C consecutive members of its class
@@ -12,7 +12,9 @@
    of level one the least R is chosen for which (14 + 6 KG) * groups <= CAPW for each run below it.
    Output: "U <path1> <C> <R> <leaves>" then per leaf "L <path2>" followed by 3 * R numbers of groups, class by
    class, zeros for a class that needs no run. The largest bit length of a value at the beginning of a group goes
-   to stderr: the lanes need that many bits plus KG + 1. */
+   to stderr: the lanes need that many bits plus KG + 1. With first and last only the nodes of level one numbered
+   first to last - 1 are worked out, so that several processes can share the work; their outputs are then
+   concatenated in order. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -60,6 +62,7 @@ static void open_paths(int f, node s, uint64_t pre, int depth) {
 static int bitlen(u128 y) { int b = 0; while (y) { b++; y >>= 1; } return b; }
 int main(int argc, char **argv) {
     int K = atoi(argv[1]), F1 = atoi(argv[2]), F2 = atoi(argv[3]), EL = atoi(argv[4]), KG = atoi(argv[5]); long CAPW = atol(argv[6]);
+    size_t first = argc > 8 ? (size_t)atol(argv[7]) : 0, last = argc > 8 ? (size_t)atol(argv[8]) : (size_t)-1;
     int E = K - 2 - F1 - F2; RULES = 1;
     uint64_t L = (uint64_t)1 << EL, Q = (uint64_t)1 << E;
     long GCAP = CAPW / (14 + 6 * KG);
@@ -68,7 +71,7 @@ int main(int argc, char **argv) {
     size_t n1 = nout; uint64_t *p1 = out; node *s1 = outn; out = NULL; outn = NULL; cap = 0;
     fprintf(stderr, "K %d F1 %d F2 %d E %d lanes 2^%d, %d steps per group, at most %ld groups per run: %zu open nodes at level one\n", K, F1, F2, E, EL, KG, GCAP, n1);
     unsigned long long runs = 0, groups = 0, leavesT = 0, deadc = 0, need = 0; long gmax = 0; int maxbits = 0; int rd[64] = {0};
-    for (size_t a = 0; a < n1; a++) {
+    for (size_t a = first; a < n1 && a < last; a++) {
         nout = 0; open_paths(F2, s1[a], 0, 0);
         size_t nl = nout; uint64_t *pl = malloc((nl + 1) * sizeof *pl); node *sl = malloc((nl + 1) * sizeof *sl);
         for (size_t j = 0; j < nl; j++) { pl[j] = out[j]; sl[j] = outn[j]; }
