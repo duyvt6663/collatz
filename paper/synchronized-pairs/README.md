@@ -346,6 +346,27 @@ The JSON field `residues` reports $H$, $R^*$ and the earlier upper bound in §11
 
 `make check` runs the finite tests, including 1,620 small optimization problems, 27 systems with overlapping tests and two enumerations of the comparison example. The visit tests check 512 prices and 25 pairs of budgets by exhaustive enumeration on a small tree with reduced capacities. `make pdf` builds [main.tex](main.tex) with pdfLaTeX, runs an extra pass if requested and checks the log. `make` runs both. The paper uses the standard article class, AMS mathematics packages, geometry, booktabs, microtype and hyperref. The repository's Lean check covers the Lean library. It does not verify these proofs.
 
+## Compare two complete lists ending at eleven
+
+In the first-meeting test of Section 5 the two clocks agree. Here the durations can differ by one. Take every positive integer $u$ whose endpoint is $11$ after $h=37$ or $38$ steps with $17$ odd inputs. Give each member weight one. The affine formula (5.1) bounds $u$ by $11\cdot 2^h/3^{17}$. This covers the complete lists without a mark or a choice of maximizing cutoff.
+
+Use $U_h=3^{17}/2^h$. Split both lists at $U_hu=10.48$. In each cell the fraction counts starts congruent to two modulo three.
+
+| Duration | Below the split | At or above |
+|---|---|---|
+| 37 | $27/76$ | $21/52$ |
+| 38 | $52/145$ | $40/111$ |
+
+All four fractions exceed $0.3522$. Across the split the smallest difference of normalized positions is $2970223749/274877906944$. The shorter elapsed time to the first common value is at least 20 on all $221\cdot163=36023$ cross pairs. The pair starting at $22300$ and $11164$ reaches $629$ after 21 and 20 steps respectively.
+
+To see why the clocks line up there, a common value must have the same number of steps left to eleven on both paths. Otherwise eleven would be periodic. At time $k$ on the first path the corrected quantity $U_h 2^k T^k u/3^{J_k(u)}$ therefore agrees at the intersection with its counterpart on the other path. It increases only at odd inputs. The path with smaller normalized start must gain at least the initial separation before it can meet the other one.
+
+```sh
+python3 -B -c 'from verify import check_separated_lists; check_separated_lists()'
+```
+
+The replay prints `endpoint 11  cross pairs 36023 earliest 20 witness (21, 20, 629)`. It checks the intersection times directly and the corrected quantities by exact arithmetic. The [interval estimate](https://research-crafter.com/p/collatz/docs/W4950) and [common partition](https://research-crafter.com/p/collatz/docs/W4953) give conditional bounds on the [growing complete lists](https://research-crafter.com/p/collatz/docs/W4944). The example is in the component of one. It supplies no asymptotic estimate for the weighted population in Problem 10.4.
+
 ## Research history and open work
 
 The following project documents give the origins of the arguments and the problems that motivated them. The paper can be read without access to the project map.
