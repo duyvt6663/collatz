@@ -165,6 +165,40 @@ python3 -B trits.py --target 2 1/10 --target 3 9/20 --target 6 9/20 \
 
 The second command uses §18.4 with the smaller demand equal to 1. The exact lower bound on outside mass is $11/20$, below the required $84251/150000$. The signed upper bound is $7/40$. Run `--example` to check the first demand that suffices, $54251/52500$. These masses are illustrative.
 
+### How many original pairs do selected offsets cover?
+
+The residue average in a signed comparison can conceal many individual offsets above the test price. [The finite example in §5 of W4985](https://research-crafter.com/p/collatz/docs/W4985) uses the full positive inverse list reaching 20 in 29 steps with nine odd departures. Of its 1,265 starts, 421 are congruent to two modulo three. Count both orders and exclude equal starts. This gives 176,820 pairs of favorable starts.
+
+Write $C_j$ for the whole list reaching 20 in 27 steps with $j$ odd departures. For $x\in C_8$ and $y\in C_{8-k}$ fix $b=y-3^k x$. Let $N$ count the pairs on this line and $f$ count those with $x\equiv2\bmod3$. For both ranks the fraction obtained by pooling each residue of $b$ modulo $3^{k+1}$ stays below $0.35335$. Separately keep lines with $b\ne0$, $b\equiv2k\bmod3^{k+1}$, $N\ge10$ and $f>0.35335N$.
+
+| $k$ | Largest pooled fraction | Kept lines | Still above after one deletion | Sum of $(3f-N)/2$ | Original pairs with these lags | Original pairs from the specified lifts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | $74250/224125$ | 3,060 | 1,806 | 6,249 | 11,364 | 2,478 |
+| 1 | $29160/83335$ | 439 | 259 | 894 | 1,476 | 279 |
+
+The deletion test removes at most one rival per line. The signed sum uses unit prices before deletion. A favorable pair lifts by the forward word $01$ on the left and $01$ or $11$ on the right, respectively. The difference of the two lifted starts is $(4b+k)/3^{k+1}$. The two sets of differences are disjoint modulo four. Only 12,840 original pairs have one of those differences, and 2,757 actually give a retained pair under the stated words. The test uses unit counts without a height cutoff. It makes no claim about other lifts, maximality, or the late signed average in Problem 18.6.
+
+```sh
+python3 -B -m unittest test_trits.TritTest.test_selected_intercept_coverage
+```
+
+### Can a selection of fractional shifts change the sign for one fixed pair?
+
+[The calculation in W5007 §5](https://research-crafter.com/p/collatz/docs/W5007) tests the same selection issue on one ordered pair of positive integers. The starts $65604,66968$ have difference $1364$. Their state and odd count at date $16$ are $(731,6)$ and $(746,6)$. The two paths have distinct labels throughout. Count each common rational shift $t$ once if both shifted starts are positive, the reduced denominator is a power of three and the two labels at date $16$ are preserved. There is no height cutoff. On odd denominators the parity is that of the numerator.
+
+Of $935$ shifts, keep those with denominator at least $81$. At rank six compare the number already present by rank five to the total. To select intervals use the three shifts $1216/81,1312/81,1024/81$. For each shift both paths first regain their respective original labels at date $12$. Keep every integer part whose fractional part lies in $[d/81,(d+1)/81)$ for $d=1,16,52$. Each interval contains three of each trit among the nine possible numerator residues at denominator $729$.
+
+| Shifts kept | Denominator $81$ | $243$ | $729$ | Rank-five share at rank six |
+|---|---:|---:|---:|---:|
+| Three intervals | 12 | 1 | 20 | $13/33$ |
+| All above the same cutoff | 134 | 78 | 591 | $212/803$ |
+
+Only the first row exceeds $0.36575$. Equal numbers of candidate residues per trit do not preserve the signed comparison after the label tests. This finite example concerns the auxiliary translation counts at one rank. It gives no uniform saving for Problem 18.6.
+
+```sh
+python3 -B -m unittest test_trits.TritTest.test_fixed_lag_window_sign
+```
+
 ## Which starting integers can supply several visits?
 
 Sections 14–16 use the complete inverse group of 638 starting integers in §12.2. A visit by $x$ at time $i$ can require mass from starting integers with its exact state, odd count and low $k$ binary digits. Denote that mass by $s_i^k(x)$. A budget $L_k$ limits the sum of $Q_i(x)/s_i^k(x)$ over all departures, where $Q_i=2^i/3^{J_i}$. The maxima below use integer units and illustrative budgets. The endpoint reaches 1.
