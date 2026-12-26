@@ -7,11 +7,15 @@ import Collatz.MCycles.Through68
 import Collatz.MCycles.Through71
 import Collatz.MCycles.Through72
 import Collatz.MCycles.Through78
+import Collatz.MCycles.Through82
 
 /-!
 # Multi-minimum shortcut cycles (`IsMCycle` / `NoMCyclesUpTo`)
 
 The main results include
+- **Unconditional exclusion through 82 local minima**
+  (`Collatz.MCycles.noMCyclesUpTo_82`), adding four three-rise bounds
+  (`Collatz.RiseCapsR3`, from 1,371 to 5,582 bits) to the comparison of the 78 result.
 - **Unconditional exclusion through 78 local minima**
   (`Collatz.MCycles.noMCyclesUpTo_78`), combining verification below $2^{40}$ by the
   packed sieve (`Collatz.Floor40`) with the twenty-four rise bounds of the 72 result.
