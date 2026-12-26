@@ -45,3 +45,20 @@ The kernel keeps every intermediate value until a declaration ends, and the 800 
 ## Checks made outside Lean
 
 A plain C loop with no cover finds every start below $2^{36}$ that is $3 \bmod 4$ falling below itself; the longest wait is 547 steps, at 12235060455, and the largest value has 67 bits. On a small floor Lean rejects a file with one group fewer on one run, with a class that needs a run marked as needing none, with one open node removed from a list, with lanes too narrow for the values, and with three steps per group where the cover was made for four.
+
+## The range below $2^{40}$ and 78 local minima
+
+[Floor40/Cover.lean](../../Collatz/Floor40/Cover.lean) proves **`Collatz.Floor40.verifiedBelow_2pow40 : VerifiedBelow (2 ^ 40)`** with the same engine, and [Through78.lean](../../Collatz/MCycles/Through78.lean) proves **`Collatz.MCycles.noMCyclesUpTo_78 : NoMCyclesUpTo 78`** from it with the twenty-four rise bounds and the rows of `noMCyclesUpTo_72`. Neither has a hypothesis. The comparison fails at 79 (`Floor40Bounds.check79_fails`). Larger cycles and escaping trajectories remain open.
+
+`Collatz/Floor40/` holds `Defs.lean`, 530 files `Part*.lean` and `Cover.lean`. The root class is split twelve times, which leaves 530 open nodes; each is split seven more times in its own file, which leaves 35,527 open nodes with $2^{19}$ members each. They take 71,310 runs of 4,096 lanes in 39,741 kernel evaluations: 23,411,288 groups of four steps and $8.9 \cdot 10^8$ operations on packed numbers. The largest value at the beginning of a group has 78 bits, so a lane has 83.
+
+```sh
+./cover 40 12 7 12 4 33000 > cover40.txt
+python3 gen_cover.py 40 12 7 12 4 83 cover40.txt ../.. Floor40 800
+```
+
+`cover` takes two optional arguments more, `first` and `last`. It then works out only the open nodes of the first level numbered `first` to `last - 1`, so that several processes can share the work; their outputs, concatenated in order, are the output of one process. Ten processes on 53 nodes each take six minutes on the laptop. The files of `Collatz/Floor40/` are what these commands write, byte for byte.
+
+With `lake build` and eight threads the 532 files take 32 minutes: 154 minutes of processor time in user mode and 95 in system mode, at most 110 seconds for one file. A Lean process holds at most 1.6 GiB of its own memory. `leanchecker` accepts every module of the folder.
+
+A plain C loop with no cover finds every start below $2^{40}$ that is $3 \bmod 4$ falling below itself; the longest wait is 550 steps, at 898696369947, and the largest value has 78 bits.
