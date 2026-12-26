@@ -1,0 +1,1 @@
+sample a=2075 s=60 b=3781: random odd starts in [X0, 1.5 X0) tested 300000, admissible at their leaf 44510, largest (sum of reciprocals)*Y/cnt = 0.998467149 at n=2836979079847345076791, deepest leaf 61 at n=2510367272654610598393
