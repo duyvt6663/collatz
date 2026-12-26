@@ -1,0 +1,11 @@
+Measured on 26 December 2026 (16:14 to 16:21 UTC), Apple M4 Max, sixteen cores, Lean 4.33.1, Mathlib prebuilt,
+no module of this repository compiled beforehand:
+
+  lake build Collatz.WindowCeilingRefined
+      exit 0; 30 modules of the repository built (2,186 jobs in all); 418 s wall, 387 s user;
+      largest process 7.2 GiB resident; slowest module WindowWholeCells, 129 s.
+
+  lake env lean axioms.lean      (import Collatz.WindowCeilingRefined, then three #print axioms)
+      period_ge_of_verified_2151, period_ge_of_verified_25505 and
+      c08_entry_deletion_continuous_floor_gt_2077 depend on propext, Classical.choice and Quot.sound only;
+      1.9 s, 2.2 GiB.
