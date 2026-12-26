@@ -122,17 +122,11 @@ def example_75():
     return n, z, nodes, ratio
 
 
-def example_72():
-    """Complete first-contact check of a 72-bit path, including its tip."""
-    n = 2**72-1
-    path = forward(n, 600)
-    assert path.index(1) == 600
-    assert next(i for i, v in enumerate(path) if v < n) == 268
-    assert path[72]+1 == 3**72 and path[74]*4 == path[72]
-    Z = 501*path[1]//500
-    chain = path[:74]
+def isolated_chain(chain, H):
+    """Exclude all first contacts from outside the chain through horizon H."""
+    assert len(chain) == H+2
+    Z = 501*chain[1]//500
     assert min(chain[2:]) > Z and len(set(chain)) == len(chain)
-    H = 72
     limits = [((Z+1)*3**r >> r)-1 for r in range(H+1)]
     nodes = 0
     for i, z in enumerate(chain):
@@ -153,11 +147,42 @@ def example_72():
                 todo.append((2*v, r-1))
                 if v%3 == 2:
                     todo.append(((2*v-1)//3, r-1))
+    return nodes
+
+
+def example_72():
+    """Complete first-contact check of a 72-bit path, including its tip."""
+    n = 2**72-1
+    path = forward(n, 600)
+    assert path.index(1) == 600
+    assert next(i for i, v in enumerate(path) if v < n) == 268
+    assert path[72]+1 == 3**72 and path[74]*4 == path[72]
+    nodes = isolated_chain(path[:74], 72)
     assert nodes == 621034
     y = (n-1)//2
     assert forward(y, 73)[-1] == path[74]
     assert 8*y**3 < n**3
     return n, nodes, y
+
+
+def example_97():
+    """A single halving after the first rise, isolated past the bit length."""
+    n = 2516477982266928136191
+    path = forward(n, 512)
+    assert n.bit_length() == 72 and (n+1) % 2**47 == 2**46
+    assert path[46] % 4 == 2
+    assert path.index(1) == 512
+    assert next(i for i, v in enumerate(path) if v < n) == 313
+    chain = path[:99]
+    assert all(i*n**3 < v**3 for i, v in enumerate(sorted(chain)[1:], 2))
+    odd = 0
+    for i, v in enumerate(chain[:-1], 1):
+        odd += v%2
+        assert 3**odd > 2**i
+    assert odd == 85
+    nodes = isolated_chain(chain, 97)
+    assert nodes == 21296630
+    return n, nodes
 
 
 if __name__ == '__main__':
@@ -171,3 +196,4 @@ if __name__ == '__main__':
           n, z, nodes, float(ratio))
     print('age 72, start, branches after pruning, smaller contact at 73',
           *example_72())
+    print('age 97, start, branches after pruning', *example_97())

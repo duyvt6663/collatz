@@ -4,11 +4,11 @@ Duy Khanh Le, Tu Phan Manh Nguyen, Khanh Linh Nguyen, Hai Nam Duong
 
 Correspondence to Duy Khanh Le at [duyvt6663@gmail.com](mailto:duyvt6663@gmail.com).
 
-Version 1.0, review candidate 3, 23 December 2026
+Working draft after [review candidate 3](https://github.com/duyvt6663/collatz/tree/87df77b90284b4e57a487d38e30e60689dbd96ff/paper/synchronized-pairs), 23 December 2026
 
 [Full paper](main.pdf) · [TeX source](main.tex) · [Review checklist](REVIEW.md) · [Computational guide](ancillary.md)
 
-The proposed submission is the complete paper, with 125 pages and 15 figures. It awaits independent mathematical review and approval from all four authors. It has not been submitted.
+This 133-page draft adds §§26.10–26.15 to the complete paper and retains all 15 figures. It awaits independent mathematical review and approval from all four authors. It has not been submitted.
 
 ## Reading guide
 
@@ -23,9 +23,9 @@ A **starting integer** is the input before any step. An **odd step** is a step w
 | II | Can the same integers supply several comparisons? | [The allocation problem](main.pdf#page=33), [starting residues](main.pdf#page=38), [a complete group of 638 integers](main.pdf#page=44) and [the condition for a uniform improvement](main.pdf#page=48) |
 | III | What happens if some integers are removed or the cutoff changes? | [Fixed deletions](main.pdf#page=51), [short parity sequences](main.pdf#page=61), [two cutoffs](main.pdf#page=66) and [a local obstruction](main.pdf#page=73) |
 | III | Can a single selection keep its residue bias and enough partners? | [Theorem 23.1](main.pdf#page=77), [two examples](main.pdf#page=78) and [Problem 23.5](main.pdf#page=80) |
-| III | What can we learn from the initial steps of each trajectory? | [Smaller cutoffs](main.pdf#page=81), [early growth](main.pdf#page=92), [observed mergers](main.pdf#page=103) and [repeated growth on both paths](main.pdf#page=115) |
-| IV | What further estimate would imply convergence? | [Open questions](main.pdf#page=119) |
-| Appendices | How are short intervals measured and the computations reproduced? | [Appendix A](main.pdf#page=120) and [Appendix B](main.pdf#page=123) |
+| III | What can we learn from the initial steps of each trajectory? | [Smaller cutoffs](main.pdf#page=81), [early growth](main.pdf#page=92), [observed mergers](main.pdf#page=103), [the maximizing cutoff](main.pdf#page=120), [the later smaller start](main.pdf#page=122) and [repeated growth on both paths](main.pdf#page=123) |
+| IV | What further estimate would imply convergence? | [Open questions](main.pdf#page=127) |
+| Appendices | How are short intervals measured and the computations reproduced? | [Appendix A](main.pdf#page=128) and [Appendix B](main.pdf#page=131) |
 
 For the main finite example, see [Figures 7 and 8](main.pdf#page=45). Two tests considered separately allow 7,817 and 6,265 units of weight. With both tests imposed on the same integers, the maximum is 4,556. To use such a reduction in a proof of convergence, one still needs to control the fraction of the full squared count affected at arbitrarily late times.
 
@@ -455,6 +455,24 @@ The [exact replay](crossings.py) checks the crossing constants, exponents and fi
 
 [Proposition 26.8 and Lemma 26.9](https://research-crafter.com/p/collatz/map?step=N7667) add an exclusion on the image label. The fixed parity word of $r$ halvings identifies the original label even across cycle entry. In the code use `unexposed_upper` with `image_power=r` to exclude any multiple of $2^r$ through $Z$ in the pooled class. The direct proof with $(D,A,r)=(4,24,5)$ or $(6,96,6)$ leaves more than $0.0002114C$ or $0.00000175C$ labels respectively, even excluding those multiples at all heights. With the additional charge inputs above, the two choices $(3,24,3)$ and $(4,48,5)$ give $0.00012145C$ and $0.00000661C$ as strict lower bounds after the exclusion through $Z$. These comparisons concern the component labels. [W4570](https://research-crafter.com/p/collatz/docs/W4570) motivated the test with a restriction on initial halvings at a common deadline. The two-even move uses [W4547 §2](https://research-crafter.com/p/collatz/docs/W4547).
 
+**[Smaller competitors in the same component](main.pdf#page=115).** [N7678](https://research-crafter.com/p/collatz/map?step=N7678) and [N7682](https://research-crafter.com/p/collatz/map?step=N7682) remove repeated charges for signed comparisons. [N7697](https://research-crafter.com/p/collatz/map?step=N7697) also uses the parity of the initial valuation and a bound on groups of 53 consecutive terms. With the same all-height image exclusions, the two guaranteed fractions above increase to 0.0002541254 and 0.0000060460.
+
+Use `unexposed_upper(..., image_power=r, depths=(u,v))` for the [additional contact test](https://research-crafter.com/p/collatz/map?step=N7684). Check every odd parent through $X$ in each class and its image, including parents whose images failed selection. For a parent $p$ start at depth $d=u$, and for its image use $d=v$. A positive integer $a$ in **any** chosen piece excludes the class if $2^{d+j}a\le 2X$ and $|a-p/2^{d+j}|\le 3^j$ for some $j\ge0$. The comparison can cross first entry and uses no alignment of counts. The finite test for image multiples still stops at $Z$. Under the hypotheses of the component comparison each row below gives a strict lower bound with the original quota floor $16/33$.
+
+| $M$ at most | $L$ | $(D,A,r)$ | Depths $(u,v)$ | Remaining labels divided by $C$ |
+|---|---|---|---|---|
+| 2 | 8 | (4,24,5) | (8,8) | 0.0000778209 |
+| 2 | 8 | (4,24,5) | (7,9) | 0.0000035543 |
+| 2.05 | 16 | (6,96,6) | (11,11) | 0.0000032935 |
+| 2.05 | 16 | (6,96,6) | (10,11) | 0.0000007121 |
+| 2.05 | 16 | (6,96,6) | (12,12) | 0.0000053579 |
+
+[Question N7699](https://research-crafter.com/p/collatz/map?step=N7699) asks for a matching upper bound on at least one row at a horizon that may depend on the instance. [A separate count of odd starts](https://research-crafter.com/p/collatz/map?step=N7687) applies at both kinds of cubic maximum for $X\ge 2^{71}$ and $M\le2.05$. More than $0.00199C$ such starts have both neighbors outside the tested population and exactly one halving after the initial rise. At the original deadline, assume every marked start through $X$ is permanent. In that case both neighbors converge.
+
+The [72-bit integer from N7680](https://research-crafter.com/p/collatz/map?step=N7680) keeps the full square through horizon 97 under [all five tests](https://research-crafter.com/p/collatz/map?step=N7698). It first drops below itself at step 313 and reaches one at step 512. Run `python3 -B saving.py --part singleton 1 1 1 1` to check the fixed unit budget, unit passing allocation and zero loss. The inverse check in `outlets.py` examines 21,296,630 nodes after pruning. These are finite checks.
+
+[A follow-up argument for review](https://research-crafter.com/p/collatz/docs/W4616) extends [the growing-horizon construction](https://research-crafter.com/p/collatz/map?step=N7686) to all five interval tests. It proposes at least a constant times $2^{0.82q}$ different $q$-bit starts keeping unit weight through $H=\lfloor0.54q\rfloor$. It uses the observed graph alone. The starts may change with $q$. The proof and rational checks are on the map, separate from the paper.
+
 [Question N7665](https://research-crafter.com/p/collatz/map?step=N7665) asks for the opposite inequality at some horizon for every actual instance of one row. Its horizon may depend on the instance. [The original square comparison](https://research-crafter.com/p/collatz/map?step=N7631) remains open.
 
 ```sh
@@ -469,9 +487,27 @@ At $X=14,C=16,H=1$ the three bounds in order are $12,15,6$. From time six the im
 
 [contacts.py](contacts.py) includes the small exhaustive searches. They may take exponential time. The local inverse search raises an error if its node limit is exceeded. [test_contacts.py](test_contacts.py) checks the projection, cell counts, trees, first entries and visible comparisons independently. [outlets.py](outlets.py) includes the outward integer calculations, the inverse search through age 75 and the second search through the full bit length. The inverse bases and short-string estimate adapt [W3905 §§2–3](https://research-crafter.com/p/collatz/docs/W3905), which treats a shorter opening with a different closure in time. The smaller contact uses [N307](https://research-crafter.com/p/collatz/map?step=N307). The single-path calculation benefits from [the five-step review](https://research-crafter.com/p/collatz/map?step=N7642). These arguments await independent review.
 
+### Counts at the original cutoff and arrivals through a later branch
+
+[Proposition 26.14](https://research-crafter.com/p/collatz/map?step=N7742) bounds the number of distinct scoring representatives for all five rows inside any interval of $2^n$ consecutive integers. It includes early repeats. Its finite table divides by $2^n$. The lower supply bounds divide by $C$, so a small table entry alone does not settle [N7699](https://research-crafter.com/p/collatz/map?step=N7699).
+
+The longer-clock consequence is conditional. [N7740](https://research-crafter.com/p/collatz/map?step=N7740) and [N7742](https://research-crafter.com/p/collatz/map?step=N7742) explain how [W1239](https://research-crafter.com/p/collatz/docs/W1239), on its [W616](https://research-crafter.com/p/collatz/docs/W616) input, gives $C\ll X^{0.92651036}$ at bounded mean. The all-odd inverse translation follows [N539 §3](https://research-crafter.com/p/collatz/map?step=N539). The constants are ineffective.
+
+[Lemma 26.15 and Theorem 26.16](https://research-crafter.com/p/collatz/map?step=N7747) use an independent integer calculation. If a component has minimum $m\le2^{72}$ and $M\le2.05$ at its cubic maximum, that maximum is below $2^{105}$. Check the contribution of the entire label at a first failed prefix. The 104-step test retains at most 162202708832699892071740723488 words. It gives a restriction on a hypothetical peak. It does not verify convergence to either cutoff.
+
+[Theorem 26.17](https://research-crafter.com/p/collatz/map?step=N7753) gives sharp arrival times through the later half-size start after two runs separated by two halvings. At run lengths 7 and 1, the least age at that start is 21 for a smaller competitor, 34 for the signed test at $A=24$ and 38 at $A=96$. The rows use different inputs. Other branches can arrive earlier. [W4639](https://research-crafter.com/p/collatz/docs/W4639) gives a separate obstruction using many consecutive runs at growing finite horizons.
+
+~~~sh
+python3 -I -B scale.py
+python3 -I -B lifts.py
+python3 -B -m unittest -q test_scale
+~~~
+
+The tests check the word count again by subtracting first failures, enumerate the possible residues of periodic suffixes and compare inverse trees at 32 pairs of run lengths. For 16 of those pairs they also check a nearby input with the same required binary prefix and a different ternary residue.
+
 ## Testing growth on a pair
 
-[Section 27](main.pdf#page=115) compares two trajectories up to the first time either accumulated correction reaches the initial gap. The lag counts odd steps. Figure 15 explains why this can differ from the number of iterations. Record each occurrence of a value separately, including any return to a value seen before.
+[Section 27](main.pdf#page=123) compares two trajectories up to the first time either accumulated correction reaches the initial gap. The lag counts odd steps. Figure 15 explains why this can differ from the number of iterations. Record each occurrence of a value separately, including any return to a value seen before.
 
 For the numerical example in Corollary 27.2, run
 
