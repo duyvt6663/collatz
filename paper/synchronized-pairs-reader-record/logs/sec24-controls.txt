@@ -1,0 +1,11 @@
+fails as it should: Lemma 24.4: 28336 cases changed to 28337  [AssertionError]
+fails as it should: Section 24.2: the coefficient f = 7 of the test 17/50 changed to 6  [AssertionError]
+fails as it should: Corollary 24.6: the bound 5.693397 on D_2 changed to 5.693396  [AssertionError: ('17/50', 2, 5.693396231116261)]
+fails as it should: Lemma 24.1: the deficit P_i made larger by one  [AssertionError]
+fails as it should: Lemma 24.5: the bound 0.080691 changed to 0.080690  [AssertionError]
+fails as it should: Lemma 24.5: the odd update made smaller by one part in a thousand  [AssertionError]
+fails as it should: display (24.5): 2870 cases changed to 2871  [AssertionError: ('17/50', 2870, Fraction(0, 1))]
+fails as it should: Theorem 24.8: the entry 0.001819 of the table changed to 0.001820  [AssertionError: ('17/50', '4', 2, 0.00181922471508]
+fails as it should: Corollary 24.10: the coefficient f = 6.28 changed to 6.27  [AssertionError]
+fails as it should: Section 24.1, the example: the first meeting time 15 changed to 14  [AssertionError]
+all 10 controls fail as they should

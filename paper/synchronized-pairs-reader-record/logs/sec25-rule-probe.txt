@@ -1,0 +1,5 @@
+the rule as printed: the population test passes (30 populations completed, 13540 discarded integers); as expected
+the factor 4 of the rule changed to 8: the population test fails (0 populations completed, 0 discarded integers); as expected
+the factor 4 of the rule changed to 16: the population test fails (0 populations completed, 0 discarded integers); as expected
+D_g replaced by D: the population test passes (30 populations completed, 14168 discarded integers); as expected
+the population test depends on the rule as expected

@@ -1,0 +1,46 @@
+Sections 26.1 to 26.4
+  143 pieces: each has one terminal vertex or one cycle; every choice restricts to a choice at the earlier horizon (1684 cases)
+  the piece of X found by the inverse search with the pruning rule equals the piece found by scanning in 8 cases (1200 vertices, 23526 branches pruned)
+  X = 14, C = 16, H = 1: U, V, B = 12, 15, 6; actual R_P = 5701/1089
+  X = 14, C = 16, H = 3: U, V, B = 6, 6, 6; actual R_P = 5701/1089
+  X = 14, C = 16, H = 6: U, V, B = 5701/1089, 5701/1089, 5701/1089; actual R_P = 5701/1089
+  X = 17, C = 21, H = 5: U, V, B = 6790/1089, 5957/1089, 5957/1089; actual R_P = 5957/1089
+  X = 17, C = 21, H = 9: U, V, B = 5957/1089, 5957/1089, 5957/1089; actual R_P = 5957/1089
+  the table is unchanged by the weaker form of the multiplier restriction: True; by testing only up to entry with c_i = 1: True; by the weak frequency test: True
+  X = 14: images 2, 5, 8, 11, 17 keep weight one, 14 and 15 first meet at time 6 at (20, 4), weight of 14 becomes 16/33; relative loss 833/6534
+  X = 157, H = 2: list 228, 229, 230, 236 in one piece; only 230 is selected, with weight one; the known tree gives it final weight 0 against a final quota 32/33
+  the recursion for P_i equals a search over all sets of additions on 2378 random lists (additions raise the value in 380)
+  the recursion for the class score equals the maximum over all admissible binary trees in 300 random classes (57192 trees; the order of mergers changes the weight in 152)
+  chain R_P <= B_H <= min(U_H, V_H) <= C with all three nonincreasing in H and equal to R_P in the end: X = 5 to 26, L = 8 and 16, both tests, 15 horizons: 1320 cases, 416 strict decreases, B below both others in 12, U < V in 68, V < U in 80, B above R_P in 296
+  the count F_H is nonincreasing and ends at the direct count in 264 cases (264 with a positive count); the recursion for P_i was compared with the direct search 20808 more times inside these runs (0 with an effect of the additions)
+Sections 26.5 and 26.6
+  Corollary 26.5, D = 4, A = 16: 5.73457e-04 <= E <= 6.20819e-04 < 0.000621; fraction above 0.00066 - 0.000621 = 3.9e-05
+  Corollary 26.5, D = 6, A = 64: 8.96026e-06 <= E <= 9.70029e-06 < 9.71e-06; fraction above 2.1e-05 - 9.71e-06 = 1.129e-05
+  halvings stay before entry in 58982 cases of a label with positive odd count; doubling works for every comparison integer except the cycle vertex 1
+  the example of Proposition 26.6 and the finite check of Section 26.9
+  with A = 10^6, where only equal odd counts can expose, the counts for D = 1, 2, 3, 4 are [24, 33, 33, 33] of 33; no remaining label has a member through Z divisible by 2^D before entry
+  X = 500, C = 2684, H = 300, strict test: L = 8 gives 33 supplying labels; (D, A) = (4, 16) removes only the label of 327 (triple (2, 90, 52), list 487, 491, witness 2): 32; (3, 7): 21; L = 16, (4, 24): 43 (before marking 45)
+  the conditional choices (8, 3, 24, 3) and (16, 4, 48, 5) change the counts from 33 to 32 and from 45 to 44; the extra exclusions are the lists [8] and [32], with entry times 2 and 4
+  at L = 8 the two forms differ on 8 parents, the least is 119: q_i reaches the threshold at i = 23 (odd count 10, value 1), yet T^i x stays above x / (L (w c_i)^(1/3)) at every i
+  supplying labels for L = 8 and 16 under other readings: weaker form of the multiplier restriction (36, 45), test only up to entry with c_i = 1 (25, 36), weak frequency test (33, 45); actual R_P = 25.8815 and 47.5750; with the weaker form at L = 8 it is 29.8053
+Section 26.7
+  display (26.5) and the counts (26.6) on 11133 inverse nodes; b = 1; 2; 3 or 4 for zero, one, two even steps; counts for three to six even steps: [2, 3, 4, 6]
+  D_0 = 17.971747 < 18; 1,676 bases through 20 even steps; their part 0.4591772 < 0.459178, the rest 0.0212171 < 0.021218, total 0.480394 < 0.481
+  with the exact constants the part of these bases is 0.458891; among all residues modulo 729 the least value of this part is at 96
+  the recursion for D_h equals the average over the next two ternary digits of the direct sum over strings, in 14 cases (strings of at most 7 and 8 blocks)
+  (3/2)^(27*523/20) < (3(1 - 2^(-27/20)))^477: logarithms 286.27864 < 286.463033; 0.49^(-2/3) = 1.60893 > 1.504; small-count ratio at most 3/(3/2)^6 = 0.2634; 0.264 + 1/8 + 1/16 + 1/4 = 0.7015
+  for n = 2^k - 1 at horizon k the piece of n is its own path for k in [6, 8, 10, 12, 14] (k from 6 on); there U = V = B = 1 and F = 1 with C = 1, for both branches, both tests, both L
+  the main factor of the long sum has logarithm -0.0001163 q + 0.3789 sqrt(q) + O(1): it is 3.528 at q = 72, 263.91 at q = 10^6, and negative only from about q = 10626000 on
+  illustration, q = 36, f = 19, K = 12: of 89 integers of the progression, 89 have only n and z_1 through Z, and 89 of them have the unique maximum at n through height 8n
+  illustration, q = 40, f = 21, K = 13: of 360 integers of the progression, 360 have only n and z_1 through Z, and 360 of them have the unique maximum at n through height 8n
+Section 26.8
+  directly, for the same integer: 209320 arrivals through age 75 lie below 2^20 n; C_R n^3 / R^3 is below one at each of them except n, and largest at z_1 (0.5926); the largest label has 11523 members
+  n = 2^71 + 14*2^38 - 1: 2210296 inverse nodes to depth 75 with at most 26 even inversions, 556773 with more than 38 odd ones, only n and z_1 through Z; weighted sum 0.0170897 < 0.01709; below itself at step 124, at one at step 477
+  n = 2^72 - 1: path z_0 to z_73 with z_72 = 3^72 - 1; 621034 other inverse nodes within depth 72 after pruning (the deepest at depth 61), 0 of them through Z; 2^71 - 1 reaches z_74 in 73 steps; below itself at step 268, at one at step 600
+Section 26.9
+  Proposition 26.8, D = 4, A = 24, r = 5: E <= 3.36704e-04; 0.00066 - E - (1.542001/2^r)^3 = 2.11403e-04 >= 0.0002114
+  Proposition 26.8, D = 6, A = 96, r = 6: E <= 5.26100e-06; 2.1e-05 - E - (1.542001/2^r)^3 = 1.75234e-06 >= 1.75e-06
+  conditional table, L = 8, q_* = 0.0401798, D = 3, A = 24, r = 3: 1.21453e-04 >= 0.00012145
+  conditional table, L = 16, q_* = 0.0023598, D = 4, A = 48, r = 5: 6.61096e-06 >= 6.61e-06
+  Lemma 26.9: 8n + s_d - d^2 <= 8 outside d = n > 1, and at most 16 in all; the move by two halvings keeps the label in 49983 cases and the second move in 12485; division by 2^r keeps labels distinct
+all checks passed

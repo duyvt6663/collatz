@@ -1,0 +1,8 @@
+fails as it should: Proposition 13.4, ordered mates at 427: 99 changed to 98  [AssertionError: ('with containing groups', 427, 43, 99, 7220]
+fails as it should: Proposition 13.4, lower end of the root interval: 3437 changed to 3436  [AssertionError]
+fails as it should: Proposition 16.1, row 3: total 4556 changed to 4557  [AssertionError: 4556]
+fails as it should: Proposition 16.1, row 1: increasing order in place of the stated order  [AssertionError: {1: 26.888801682735057}]
+fails as it should: Section 16.2, the 178 units for 57485: 177 and 178 changed to 176 and 177  [AssertionError]
+fails as it should: Proposition 16.3, alpha_0: numerator larger by 2  [AssertionError]
+fails as it should: display (11.4): 216 changed to 215 in every capacity  [AssertionError]
+all 7 controls fail as they should
