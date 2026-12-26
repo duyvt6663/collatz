@@ -4501,10 +4501,11 @@ $\min(1,M_0/P_0)$ and give the rest zero. This construction imposes
 no integer or trajectory conditions.
 
 To see the size of the restriction, let $b_0=b_d(\eta_0)$.
-If $\eta_0<M_0<b_0/d$, a permanent miss and $m\le M_0$ require
-$p>d^2M_0^2/(2dM_0-b_0)$ at late deadlines. For $M_0\ge b_0/d$
+If $\eta_0<M_0\le b_0/b_d(1)$, a permanent miss and $m\le M_0$ require
+$p>d^2M_0^2/(2dM_0-b_0)$ at late deadlines. For $M_0\ge b_0/b_d(1)$
 they require $p>b_0/b_d(1)$. These formulas follow by solving
-\eqref{gapcapscheck} on the two sides of $P_0=M_0$. Rounding down,
+\eqref{gapcapscheck} on the two sides of $P_0=M_0$, and they agree
+at $M_0=b_0/b_d(1)$. Rounding down,
 we obtain
 \[
 \begin{array}{c|cccc}
@@ -6171,7 +6172,7 @@ singleton then passes. All-even lists contain just one integer.
 A nonsingleton with one odd step violates one of the first two
 run bounds and is covered by the placement argument in
 Lemma~\ref{dycharge}. Thus all failures used in Lemma~\ref{dydeficit}
-still starting integer in the four words.
+still start in the four words.
 
 All these segments have distinct inputs. Lemma~\ref{dypath} implies
 $P_i=0$ for $\rho=1.03$. The list counts, integer inequality and
@@ -6339,7 +6340,7 @@ in the four words, all by $V_i$ by the ratio bound. A favorable
 short singleton always passes. This proves \eqref{dyomit}, including
 empty lists where $k=e$.
 
-\paragraph{Using the one-starting integer count.}
+\paragraph{Using the one-start count.}
 Put $c=1/8$, $A=a+c$, $b=10-a$, $\Phi(k)=Ak^2+bk$.
 In this proof take
 \[
@@ -8121,7 +8122,7 @@ $p>s$. This step needs no independent digits beyond length $m$.
 
 \paragraph{The two low starting integers.}
 Choose $n$ satisfying both estimates. Suppose $x\le Z$ reaches
-$z_f$ with $j\le f+K$. If any input is below $n/2$, starting integer just
+$z_f$ with $j\le f+K$. If any input is below $n/2$, start just
 after the last such input. This gives a starting integer in
 $[n/2,3n/4+1]$ with all subsequent inputs at least $n/2$.
 Otherwise keep $x$. Write $w$ for the resulting starting integer and reuse
