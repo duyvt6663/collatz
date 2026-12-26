@@ -482,6 +482,103 @@ python3 -B -c 'from check_windows import required_intervals; print(required_inte
 
 The output `(17, 235)` means that the selected lag is 17 and at least 235 disjoint intervals of joint growth are necessary under the assumptions of that example. The calculation does not produce a pair satisfying those assumptions. See [the checks](check_windows.py) and [the figure examples](test_illustrations.py).
 
+## Counting contacts at different ages on the same path
+
+### Twenty-seven arrival ages after a common multiplier record
+
+[The contact estimate](https://research-crafter.com/p/collatz/map?step=N7884) in [W4764 (1)–(3)](https://research-crafter.com/p/collatz/docs/W4764) concerns **one** fixed reference trajectory. Count each $z\in[Z/8,Z]$ once if $T^i z=T^j y$ for that reference $y$ and $0\le i,j\le h$, with departures before contact at least $A/2$ on both histories. For $Z=X^\lambda$, $A=X^\alpha$, $h=\lfloor X^\rho\rfloor$ and $0<\rho<\alpha<\lambda$, the conditional upper is $(Z/A) h^{1+s} X^{o(1)}$ using $s=.92362879$ from [W4745](https://research-crafter.com/p/collatz/docs/W4745). This replaces the power $h^2$ in the second term of [N2752 (1)](https://research-crafter.com/p/collatz/map?step=N2752). The total avoiding every smaller trajectory in [N7869](https://research-crafter.com/p/collatz/map?step=N7869) remains open.
+
+For the [unequal-age example](https://research-crafter.com/p/collatz/map?step=N7881) take $X=A=2^{160}$, $Z=2^{168}$ and $h=34$. Set $s_j=T^j(2923003274661805836407369665445032355661971610619)$. For each $0\le j\le26$ use the least odd $z$ in the shell reaching $s_j$ at age 8 with two odd departures and a strict record $2^8/3^2$ for the inverse multiplier. With departure dates $i<k$ the exact equation is $9z=256s_j-3\cdot2^i-2^k$. None of these 27 starts meets any $1\le y\le A$ with both dates through 34. They first visit $s_{26}$ at all ages 8 through 34. Shared age and rank at the record permit substantial reuse of a later state.
+
+### Six distinct outputs reduce to two branches and then none
+
+[W4758 §6](https://research-crafter.com/p/collatz/docs/W4758) uses $X=A=8$, $Y=80$, $d_y=3$ and one deletion. Observe $H$ steps from every odd $v\le Y$ prime to three, and $H+3$ steps from every $1\le y\le8$. The ordinary count keeps the least origin of each $T^H v$ outside the small starts' images at dates $H-3$ through $H+3$. At both $H=31$ and $62$ the representatives are $31,41,47,55,71,73$. Removing the heaviest $8/v$ gives $402681608/549320255$.
+
+[The path restriction](https://research-crafter.com/p/collatz/map?step=N7888) in [W4767 §§1–3](https://research-crafter.com/p/collatz/docs/W4767) identifies equal integers at any observed dates. A nonperiodic trajectory can leave a connected piece only at its unique sink. Returning to that piece would make the sink periodic. A trajectory avoiding the component of 1 can therefore use at most one directed path per open piece. From $H=6$ through $50$ the six representatives form the only eligible set outside the component of 1. They lie in one piece with no small starts. The maximal lists in path order are $(41,31,47,71)$ and $(73,55,47,71)$. With the same deletion the maximum is $65400/136817$ throughout. At $H=51$, $T^{51}(71)=61$ and $T^{14}(61)=1$. The graph already contains both paths. Every eligible start now belongs to the component of 1.
+
+Run `python3 -B verify.py` here. The lines beginning with `X=2^160` and `X=8` check the integer examples, including every horizon of the positive plateau. The conditional bound for permanent components in [W4767 (5)](https://research-crafter.com/p/collatz/docs/W4767) awaits review. These finite losses give no coverage of squared weight or estimate for [the cumulative loss at growing cutoffs](https://research-crafter.com/p/collatz/map?step=N7889).
+
+### Later competitors on the same history
+
+[W4771 §6](https://research-crafter.com/p/collatz/docs/W4771) gives $M_2=o(X^{.8493943179833281})$ at the cubic maximum under its translated estimate and predecessor input. This excludes the two $.85$ hypotheses in W4767 (5) for sufficiently large cutoffs. The $.835$ tests and the unmarked upper in N7869 remain separate.
+
+[The signed comparison](https://research-crafter.com/p/collatz/map?step=N7895) of [W4773 (2)–(5)](https://research-crafter.com/p/collatz/docs/W4773) uses the **complete class** maximizing $D/H^{1.585}$ in [W4759](https://research-crafter.com/p/collatz/docs/W4759), where $D$ is the size minus one and $H$ the corrected height. Take $D\to\infty$, $H\le D^{1.15}$, entry rule 26 and the retained image weights at $.3413$ of [W4762](https://research-crafter.com/p/collatz/docs/W4762). With W4771, many odd sites $v$ require the signed difference to exceed $D^{.97572176}$ times the following price. For each $u\le v^3$ with a nonperiodic contact $T^j u=T^k v$ through $k\le\lfloor v^{.8748}\rfloor$, use $(v/u)/(1+|j-k|)$ once. Allow every $j$ and every rank. The proof awaits review. [The signed upper](https://research-crafter.com/p/collatz/map?step=N7897) is open.
+
+For $v=7$ take all $u\le343$ in the ordinary component and allow the observation horizon to increase from zero to five. The number of origins rises from 50 to 305, the price from between 2.03911 and 2.03912 to between 5.93352 and 5.93353. Exactly nine origins arrive at equal ages by the last horizon. In particular 7 and 23 first meet at 20 at age five with four and three odd departures. The line beginning with `v=7` in the verifier reports the six counts. The example illustrates the role of later contacts and the unrestricted ranks. It gives no saving on the permanent population.
+
+For the same conditional comparison, [W4846 (1)–(6)](https://research-crafter.com/p/collatz/docs/W4846) gives two additional weights for each first meeting. Put $Q=q_k(v)/q_j(u)$, where $q_i(x)=2^i/3^{J_i(x)}$. One can charge $(v/u)/(1+|4v+1-Q(4u+1)|)$. When $k>0$ one can also charge $v/u$ divided by the number of odd values in $[v/2,2v]$ among the first $k$ departures from $v$. Use the largest of the three weights once per start. This bounds arrivals at all depths by the next return to the interval. The argument in [N7981](https://research-crafter.com/p/collatz/map?step=N7981) awaits review.
+
+Two exact tests in the component of 1 use the entire paths to first entry. Both meetings are at 20. For $u=168587$, $v=159359$ the ages are 56 and 216, with 27 and 128 odd departures. The corrected weight exceeds the first price by a factor greater than 154. For $u=871$, $v=469$ the ages are 107 and 11. Only the initial value on the latter path is odd and in the prescribed range before the meeting. The weight is exactly 97 times the first price.
+
+For a separate check of [W4852](https://research-crafter.com/p/collatz/docs/W4852) and [W4855](https://research-crafter.com/p/collatz/docs/W4855), use all 77 positive inputs reaching 4 at age 20 with four odd departures, each counted once. Their paths have 569 distinct vertices through the deadline. For $q_i\ge1$ there are 65 distinct pairs of date and dyadic multiplier band. The verifier checks the common date and rank at every shared vertex and the identity $q_i(4T^iy+1)=4y+1+\sum_{h<i}q_h$. Run `python3 -B verify.py` and look for the lines beginning with `v=159359`, `v=469` and `z=4  age=20`. These examples and the rational exponent checks do not exclude the concentrated or long-excursion cases in [N7990](https://research-crafter.com/p/collatz/map?step=N7990).
+
+### Can six passing bins share a passing interval?
+
+The comparisons in [W4857](https://research-crafter.com/p/collatz/docs/W4857) and [W4861](https://research-crafter.com/p/collatz/docs/W4861) count every eligible predecessor in a list. [W4866](https://research-crafter.com/p/collatz/docs/W4866) examines translated sets inside such lists. Here is a finite test of the inference from the local signs to an enclosing interval. Use shift zero, $q=1$, rank $J_i$ equal to the number of odd departures, and the pairs $a,a+6$ for
+
+$$
+ a=8318225,\ 8355857,\ 8380433,\ 8465681,\ 8551697,\ 8625425.
+$$
+
+For each member $x$ and each age $0\le i\le46$, take the integers in $[a-1,a+6]$ with label $(T^ix,J_i(x))$. Give each unit weight. Write $P$ for their count and $f$ for the number congruent to two modulo three. All 564 tests have $f-.36P$ at least $.01$ per selected member in the list. The six pairs first agree in state and rank at ages $11,10,10,11,11,11$ in order. All twelve first agree at age 45 with label $(11,16)$.
+
+For ages 45 through 53 the common state is outside the cycle. At each of these ages, invert both branches for that label over **all** positive integers. Among all intervals containing the twelve, the maximum of $1000f-352P$ is $-309240$ at every age. For example $[8318069,8626208]$ at age 45 gives $P=15120$ and $f=5013$. In the sorted list of predecessors this maximum equals the largest prefix score through or beyond the last member minus the smallest prefix score strictly before the first. Without the containment requirement, the longest passing intervals in number of entries have sizes $636,1218,1218,1218,1218,1218,1218,1780,1780$. Both thresholds $.35217296$ and $.35217299$ give this answer for $f/P$. See [W4868](https://research-crafter.com/p/collatz/docs/W4868) for the independent forward search. These examples establish no uniform loss for the growing maximum.
+
+### Can two visits recover the same displacement?
+
+[W4872](https://research-crafter.com/p/collatz/docs/W4872) and [W4876](https://research-crafter.com/p/collatz/docs/W4876) use matching low bits of two positive integers. Under the growth hypotheses the latter asks for control of two populations. In one, both starts arrive at the same nonperiodic state at equal duration and rank with signed tests on the original lists. In the other, one start reaches the other on a single simple path after a lag greater than $Y^{.448}$ in the band $[Y,2Y)$. [W4882](https://research-crafter.com/p/collatz/docs/W4882) adds equal ranks at prescribed dates.
+
+On the path from 4395 take ages $(4,31)$ and $(14,22)$, giving $(7418,7154)$ and $(5285,5021)$. Both oriented pairs start with difference $-264$. Each agrees in its first three parity bits and disagrees at the fourth. At age six relative to each start, both differences equal $-112$, with three odd departures for all four. At age seven the differences equal $-168$. All 32 visited states through age seven are distinct. The trajectory from 5285 reaches 5021 at age eight. Equal differences can therefore return after the parity bits separate. The short lag leaves the required upper on long paths open. [W4883](https://research-crafter.com/p/collatz/docs/W4883) gives a separate test of the interval bound on disjoint short paths.
+
+Run `python3 -B verify.py` for both checks. Look for the lines beginning with `bins=6` and `seed=4395`.
+
+### How many disagreements can a signed comparison tolerate?
+
+On the path from 3335 the visit to 3431 comes at age 38 with 24 odd departures. The lag exceeds $2048^{.448}$. In [W4888](https://research-crafter.com/p/collatz/docs/W4888) the two paths lose equality of their odd counts and regain it on both $[21,26]$ and $[26,34]$. The gaps change from 644 to 544 to 516 at these three relative dates. These are disjoint path segments through age 36, with inverse multiplier at most $128/81$. This checks the return calculation for one pair.
+
+[W4894](https://research-crafter.com/p/collatz/docs/W4894) bounds the number of partners with few disagreements in the populations of W4876. At a given age, enough subsequent bits identify the positive integer at that age. When the states are distinct, specifying the differing bit positions relative to one path therefore identifies its partner. The estimate leaves pairs with many disagreements. Here are two tests at zero shift with unit weights and complete bins of 16 starts. Use $P,f$ as above at every age and include the common deadline.
+
+- Take $N\ge30$, $Z=2^{11N}c$ with $3\mid c$ and $3^{7N}c\equiv465\bmod128$. In $[Z-64,Z-49]$ the paths from offsets $-61,-55$ first agree in state and rank at age $11N+7$. They disagree $8N+4$ times. Every tested row containing a chosen member has $f-.36P\ge.28$. The uncentered corrections stay below 61.
+- In [W4896](https://research-crafter.com/p/collatz/docs/W4896) take $N\ge0$, $m=69+2N$, $r=40+N$, $Z=2^m c$ with $3\mid c$ and $3^r c\equiv3\bmod8$. In $[Z+32,Z+47]$ the offsets 41 and 47 are the only members of their rows up to their merger at $m+3$. They disagree $2N+38$ times. Their corrections grow as $(4/3)^N$. Including **all positive inputs** to the final label gives $1000f<352P$ for each $20\le N\le46$. The finite range matters.
+
+### Do complete signed tests imply the size bound at a maximum?
+
+For a separate example let $Z=9\cdot2^{324}$ and take offsets 19472831 and 38445503. The first meeting is at age 327 with rank 190 after 140 disagreements. Both paths pass the opening, interval and run tests of [W4759](https://research-crafter.com/p/collatz/docs/W4759). For each group from age 20 onward the score in its equation (1), after all deductions and before shares, is at least $.6587$. This pays $.01$ per chosen start. On the complete terminal list, $(P,F(k+1,E),F(k+1,E-1),D,B)=(1106,580,184,1,0)$. The resulting score is $17.2222$. The size bound at the proposed maximum would allow only $1+\lfloor1.902(580-1)\rfloor=1102$ images. These two paths reach 1. The example misses a necessary condition by four even though the signs pass.
+
+Run `python3 -B verify.py` for the visit, the positive bins, both paths at age 327 and the size comparison. The two independent enumerations of all 1,106 inputs and the checks on all 670 age-20 cells are in [W4896 §4](https://research-crafter.com/p/collatz/docs/W4896). Neither example gives a uniform saving for a growing maximum.
+
+### How far do the neighboring size tests go?
+
+Use $F_z(t,k)$ for the complete count reaching $z$ after $t$ steps with $k$ odd departures, $P=F_z(t,k)$, $s=F_z(t+1,k+1)-1>0$, $c=1+1/(3\cdot2^{20})$. The necessary conditions in [W4759 (3)](https://research-crafter.com/p/collatz/docs/W4759) include
+
+$$
+ F_z(t+1-d,k+1-b)\le 1+\lfloor s(3^b c^d/2^d)^{317/200}\rfloor
+$$
+
+for $1\le d\le t+1$, $0\le b\le d$. Let $z_0$ be the least positive representative of $z$ modulo $3^{k+1}$. Adding $3^{k+1}u$ to $z_0$ adds $2^{t+1-d}3^b u$ to each input on the left. Subtracting the shift gives the converse since a nonpositive input cannot reach $z_0$. This includes the source at $d=b=0$.
+
+The finite sweep in [W4899](https://research-crafter.com/p/collatz/docs/W4899) covers $2^t z_0/3^k\le2^{29}$. The tests through depth 11 force $P\le63$. Through depth 16 they force $P\le47$. This includes periodic terminals. In the latter check 19,650,968 direct labels remain after imposing the height, at least 48 entries and the necessary favorable fraction $.35$. Two remain at depth 15. Both fail at $(d,b)=(16,11)$ with 143 entries against a cap of 136. Competing lists outside the search cutoff give lower bounds only, sufficient to certify failures. Larger reduced heights remain open.
+
+Run `python3 -B verify.py` for the exact cap arithmetic on the last seven labels of these two tests. The [full census and separate forward check](https://research-crafter.com/p/collatz/docs/W4899) include the input counts, search limits and replay commands.
+
+### When a nonperiodic state has two arrival dates
+
+[W4777 §5](https://research-crafter.com/p/collatz/docs/W4777) and [the physical vertex count](https://research-crafter.com/p/collatz/map?step=N7902) in [W4778 §2](https://research-crafter.com/p/collatz/docs/W4778) concern the extension of W4773 (2) to [W4774 (1)](https://research-crafter.com/p/collatz/docs/W4774). This maximum ranges over all finite rows of duration at least $\lceil\log_2 m\rceil+12$. For growing $D$ and $H\le D^{1.15}$ take the retained original image shares at $.3413$. If a fixed fraction pays at least $D^{1/.92162591}$ in additive correction by the earlier of first entry and the deadline, W4778 recovers the price lower by summing the signed count over occupied labels at each nonperiodic vertex from age 20. Without this pre-entry contribution the simultaneous rank comparisons in W4778 §3 apply. Both claims await review and the [return problem](https://research-crafter.com/p/collatz/map?step=N7904) remains open.
+
+For a unit-count test in the component of 1 take the whole residue-two portion of the row at 2, age 36, odd count 15. It has 233 members. At ages at least 20 and strictly before each first entry, 70 of the 115 vertices have more than one date. The images 5783 and 7697 reach 37 at ages 20 and 22 with odd counts 8 and 9, respectively. Their five-count differences there are 1.4436 and 1.6654. The line beginning with `v=37` in the verifier checks both complete comparisons by forward enumeration. A common deadline on a cycle can therefore cost uniqueness of dates even at a vertex outside that cycle.
+
+### Selecting the clock once at an endpoint
+
+[The complete-row test](https://research-crafter.com/p/collatz/map?step=N7910) in [W4784 §§1–5](https://research-crafter.com/p/collatz/docs/W4784) uses the full counts and odd counts of a finite row. The maximum divides the larger of two size-dependent weights by the corrected height. This follows [the two changes of weight in N7905](https://research-crafter.com/p/collatz/map?step=N7905). For the marked components of [W4774](https://research-crafter.com/p/collatz/docs/W4774), the conditional argument gives a single source with both source and image lists of size at least three throughout the new protected interval. The original favorable images retain more than $.0002(K-1)$ share at $.340465$ with the age-18 charge of [W4779](https://research-crafter.com/p/collatz/docs/W4779). The endpoint can differ from the one in W4779. The proof awaits review. The integer verifier in W4784 §6 checks the two tables and their repeating tails.
+
+For an ordinary unweighted comparison use the five endpoints in [W4780](https://research-crafter.com/p/collatz/docs/W4780) and [W4782](https://research-crafter.com/p/collatz/docs/W4782). At 1256 the singleton 703 arrives at age 80 and rank 51. Its double 1406 and 1407 form the entire row at age 81 with that rank. At age 86 and rank 53 the entire row is $4996,4997,4998,5003$. It has $64/9$ times the singleton's height and its first size weight is $2^{1987/700}>64/9$. It outscores both earlier rows. The line beginning with `z=1256` in the verifier checks this fourth member and the five images at age 85 and rank 52 by enumerating positive starts through the exact height. This is a comparison at one endpoint in the component of 1.
+
+### Four ties through age 20
+
+[The fixed comparison](https://research-crafter.com/p/collatz/map?step=N7921) in [W4791](https://research-crafter.com/p/collatz/docs/W4791) changes the maximum in W4784. On the same marked population it pays the [full age-20 price of W4759](https://research-crafter.com/p/collatz/docs/W4759) or uses a lighter price with the four possible exceptions of [W4781 §2](https://research-crafter.com/p/collatz/docs/W4781). In the latter case the initial row already has at least 20 inputs including 11 odd ones and its image row has at least 31 inputs. For $p=.340465$ the fixed shares exceed $.00015(K-1)$ and work through at least $\lfloor m/1400\rfloor$ further dates. The conditional proof and the two integer table checks are in W4791 for review.
+
+The verifier checks the three individual favorable inputs $1468610,143495,288962$ and one translate of each. They reach $27568,8081,16274$ at age 20 with ranks $9,10,10$ respectively. For each interval $[a,b)$ in W4781 §2, fix the first $a$ parity bits and the state and rank at $b$. Among **all** positive alternatives exactly one input has each residue modulo three. At the same three endpoints the inputs $43563,3591,8571$ have respective ages $7,2,7$ and ranks $4,2,5$. All are three modulo twelve. This checks the supplier arithmetic and ties. It leaves open whether a maximizing row can require an exception.
+
 ## Contribute a result
 
 For Section 27 include the population, its cubic bound, the two starting integers and the exact stopping rule. Identify the first path that reaches the required correction, then give the number of parity disagreements and the maximum number of occurrences of any one value. State which of the two inequalities in (27.3) the proposed estimate would violate. A conclusion about a pair needs a separate argument showing that this population contains such a pair.

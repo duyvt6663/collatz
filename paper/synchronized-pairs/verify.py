@@ -619,6 +619,462 @@ def check_original_cell():
     print("t=20  fixed X=630  first cell at 473 has frequency 1/3, truncated 1/2")
 
 
+def check_independent_arrivals():
+    """Replay 27 independent ages by specifying the two odd departures."""
+    A, Z, h = 1 << 160, 1 << 168, 34
+    s = [2923003274661805836407369665445032355661971610619]
+    for _ in range(64):
+        s.append(advance(s[-1]))
+    assert len(set(s)) == 65 and Z**20 == A**21
+    assert h**12500 <= A**399 < (h+1)**12500
+    starts, states, ages = set(), set(), []
+    for j, w in enumerate(s[:27]):
+        # 256*w = 9*z + 3*2^i + 2^k for odd departure dates i < k.
+        options = []
+        for i, k in combinations(range(8), 2):
+            z, rem = divmod(256*w-3*(1 << i)-(1 << k), 9)
+            if rem or not (Z//8 <= z <= Z and z % 2 and label(z, 8) == (w, 2)):
+                continue
+            if all(9*(1 << t) < 256*3**label(z, t)[1] for t in range(8)):
+                options.append(z)
+        z = min(options)
+        a = [label(z, t)[0] for t in range(h+1)]
+        assert a[8:] == s[j:j+27] and len(set(a)) == h+1
+        starts.add(z)
+        states.update(a)
+        ages.append(a.index(s[26]))
+    assert len(starts) == 27 and ages == list(range(34, 7, -1))
+    units = [v for v in s[:27] if v % 2 and v % 3]
+    assert len(units) == 18 and all(2*A <= v < 4*A for v in units)
+    # Pull back the union of states. After r further steps from y <= A,
+    # T^r(y)+1 is at most (3/2)^r (A+1), also an upper for earlier dates.
+    for r in range(h, -1, -1):
+        assert all(v > A for v in states)
+        live = [v for v in states if (v+1)*(1 << r) <= (A+1)*3**r]
+        states = {2*v for v in live} | {(2*v-1)//3 for v in live if v % 3 == 2}
+    print("X=2^160  starts=27  ages=8..34  odd units=18")
+
+
+def check_observed_branches():
+    """Compare physical outputs with all possible paths in a small graph."""
+    units = {v for v in range(1, 81, 2) if v % 3}
+    small = set(range(1, 9))
+    six = {31, 41, 47, 55, 71, 73}
+
+    def weight(vs, b):
+        return sum((F(8, v) for v in sorted(vs)[b:]), F(0))
+
+    for h in (31, 62):
+        blocked = {label(y, j)[0] for y in small for j in range(h-3, h+4)}
+        assert blocked == {1, 2}
+        reps = {}
+        for v in sorted(units):
+            w = label(v, h)[0]
+            if w not in blocked:
+                reps.setdefault(w, v)
+        assert set(reps.values()) == six
+        assert weight(six, 1) == F(402681608, 549320255)
+
+    for h in range(6, 52):
+        edges = {}
+        for seed in units | small:
+            x = seed
+            for _ in range(h + (3 if seed in small else 0)):
+                edges[x] = advance(x)
+                x = edges[x]
+        open_paths = {}
+        for seed in units | small:
+            x, path = seed, set()
+            while x not in (1, 2) and x in edges:
+                assert x not in path
+                path.add(x)
+                x = edges[x]
+            if x not in (1, 2):
+                assert seed not in small
+                open_paths[seed] = (x, (path | {x}) & units)
+        if h == 51:
+            assert not open_paths
+            assert label(71, 51)[0] == 61 and label(61, 14)[0] == 1
+            break
+        # One open piece with no small start, so its local debit vanishes.
+        assert set(open_paths) == six
+        assert len({x for x, _ in open_paths.values()}) == 1
+        lists = [vs for _, vs in open_paths.values()]
+        assert {frozenset(vs) for vs in lists if not any(vs < u for u in lists)} == {
+            frozenset((41, 31, 47, 71)), frozenset((73, 55, 47, 71))}
+        assert max(weight(vs, 1) for vs in lists) == F(65400, 136817)
+        assert max(weight(vs, 2) for vs in lists) == F(944, 3337)
+    print("X=8  outputs=6 at 31,62  path=65400/136817 at 6..50  zero at 51")
+
+
+def check_later_competitors():
+    """Charge one start once at its first meeting before entering 1, 2."""
+    def until_entry(x):
+        a = []
+        while x > 2:
+            assert x not in a and len(a) < 200
+            a.append(x)
+            x = advance(x)
+        return a
+
+    assert 5**5000 <= 7**4374 < 6**5000
+    reference = until_entry(7)
+    assert label(7, 5) == (20, 4) and label(23, 5) == (20, 3)
+    assert set(reference[:5]).isdisjoint(until_entry(23)[:5])
+    competitors = {u: until_entry(u) for u in range(1, 344)}
+    counts = []
+    for h in range(6):
+        w = reference[h]
+        total, arrivals, aligned = F(0), 0, []
+        for u, path in competitors.items():
+            if w not in path:
+                continue
+            d = path.index(w) - h
+            arrivals += 1
+            if d == 0:
+                aligned.append(u)
+            total += F(7, u*(1+abs(d)))
+        counts.append(arrivals)
+        if h == 0:
+            assert aligned == [7] and F("2.03911") < total < F("2.03912")
+    assert counts == [50, 138, 149, 157, 158, 305]
+    assert aligned == [7, 22, 23, 68, 69, 70, 208, 212, 213]
+    assert F("5.93352") < total < F("5.93353")
+    print(f"v=7  origins={counts}  equal ages={len(aligned)}")
+
+
+def check_arrival_weights():
+    """W4846. Compare the three weights at the exact first meeting."""
+    def path(x):
+        states = []
+        while x > 2:
+            assert x not in states and len(states) < 256
+            states.append(x)
+            x = advance(x)
+        return states
+
+    for u, v, j, k, count in [(168587, 159359, 56, 216, 8),
+                               (871, 469, 107, 11, 1)]:
+        U, V = path(u), path(v)
+        assert 0 < u <= v**3
+        assert U[j] == V[k] == 20
+        assert set(U[:j]).isdisjoint(V) and set(V[:k]).isdisjoint(U)
+        a = sum(x % 2 for x in U[:j])
+        b = sum(x % 2 for x in V[:k])
+        Q = F(2**k * 3**a, 2**j * 3**b)
+        visits = sum(x % 2 for x in V[:k] if v <= 2*x <= 4*v)
+        assert visits == count
+        old = F(v, u*(1+abs(j-k)))
+        corrected = F(v, u)/(1+abs(4*v+1-Q*(4*u+1)))
+        price = max(old, corrected, F(v, u*visits))
+        if v == 159359:
+            assert (a, b) == (27, 128)
+            assert F("0.9067") < price == corrected < F("0.9069")
+            assert 154 < price/old < 155
+        else:
+            assert price == 97*old == F(v, u)
+        print(f"v={v}  u={u}  first meeting=20  ages={j},{k}  visits={visits}")
+
+
+def check_early_corrections():
+    """W4852 and W4855. All positive inputs at a nonperiodic terminal."""
+    layer = {(4, 0)}
+    for _ in range(20):
+        layer = ({(2*v, j) for v, j in layer}
+                 | {((2*v-1)//3, j+1) for v, j in layer if v % 3 == 2})
+    starts = [x for x, j in layer if j == 4]
+    assert len(starts) == 77
+    labels, dates = {}, defaultdict(set)
+    for y in starts:
+        x, q, total = y, F(1), F(0)
+        for i in range(21):
+            assert labels.setdefault(x, (i, q)) == (i, q)
+            assert q*(4*x+1) == 4*y+1+total
+            if q >= 1:
+                b = (q.numerator // q.denominator).bit_length()-1
+                dates[b].add(i)
+            if i == 20:
+                assert x == 4 and q == F(2**20, 3**4)
+                break
+            total += q
+            q *= F(2, 3**(x % 2))
+            x = advance(x)
+    pairs = sum(map(len, dates.values()))
+    assert (len(labels), len(dates), pairs) == (569, 14, 65)
+    s, a = F(".92162591"), F("1.585")
+    for k, r, d, b in [(".001", ".30", ".2595", "1.365"),
+                       ("0", ".32", ".2722", "1.380")]:
+        assert 1/s-1+(a-1)*F(r)-F(k) > F(d)
+        assert s*F(b)-1+F(k) < F(d)-F(".00035")
+        assert s*F("1.2")-1+F(k) < F(d)-F(".15")
+    print(f"z=4  age=20  rank=4  starts={len(starts)}  vertices={len(labels)}  band dates={pairs}")
+
+
+def check_translated_lists():
+    """W4866 and W4868. Compare six complete bins with their one enclosing list."""
+    from itertools import accumulate
+
+    def inverse(i, v, j):
+        if j == 0:
+            yield v << i
+        elif i >= j and v % 3:
+            yield from inverse(i-1, 2*v, j)
+            if v % 3 == 2:
+                yield from inverse(i-1, (2*v-1)//3, j-1)
+
+    def prefixes(xs, den, num):
+        return list(accumulate((den*(x % 3 == 2)-num for x in xs), initial=0))
+
+    def longest(xs, num):
+        p = prefixes(xs, 10**8, num)
+        lows = list(accumulate(p, min))
+        width = 0
+        for b, value in enumerate(p):
+            # A strictly longer passing stretch starts at or before b-width-1.
+            while b > width and lows[b-width-1] <= value:
+                width += 1
+        return width
+
+    bases = [8318225, 8355857, 8380433, 8465681, 8551697, 8625425]
+    starts = [x for a in bases for x in (a, a+6)]
+    left, right = min(starts), max(starts)
+    slack = []
+    for a, meet in zip(bases, (11, 10, 10, 11, 11, 11)):
+        assert (a-left) % (3*64) == 0 and a % 8 == 1
+        assert next(i for i in range(47) if label(a, i) == label(a+6, i)) == meet
+        for i in range(47):
+            labels = {x: label(x, i) for x in range(a-1, a+7)}
+            for x in (a, a+6):
+                row = [y for y, z in labels.items() if z == labels[x]]
+                paid = sum(y in (a, a+6) for y in row)
+                slack.append(100*sum(y % 3 == 2 for y in row) - 36*len(row) - paid)
+    assert len(slack) == 564 and min(slack) >= 0
+    assert next(i for i in range(47) if len({label(x, i) for x in starts}) == 1) == 45
+    assert label(left, 45) == (11, 16)
+    assert next(i for i in range(55) if label(left, i)[0] <= 2) == 54
+    widths, sizes = [], []
+    for i in range(45, 54):
+        v, j = label(left, i)
+        xs = sorted(inverse(i, v, j))
+        sizes.append(len(xs))
+        assert len(xs) == len(set(xs)) and set(starts) <= set(xs)
+        p = prefixes(xs, 1000, 352)
+        assert max(p[xs.index(right)+1:]) - min(p[:xs.index(left)+1]) == -309240
+        if i == 45:
+            row = [x for x in xs if 8318069 <= x <= 8626208]
+            assert (len(row), sum(x % 3 == 2 for x in row)) == (15120, 5013)
+            assert 1000*5013 - 352*15120 == -309240
+        widths.append(longest(xs, 35217296))
+        assert widths[-1] == longest(xs, 35217299)
+    assert sizes == [25103, 28283, 30920, 30920, 42452, 42452, 42452, 52074, 52074]
+    assert widths == [636, 1218, 1218, 1218, 1218, 1218, 1218, 1780, 1780]
+    print(f"bins=6  tests={len(slack)}  best enclosing score=-309240  passing sizes={widths}")
+
+
+def check_restored_separation():
+    """W4882. Two pairs of visits to a single simple trajectory."""
+    path = [4395]
+    for _ in range(39):
+        path.append(advance(path[-1]))
+    assert len(set(path)) == len(path)
+    ages = (4, 31, 14, 22)
+    starts = [path[i] for i in ages]
+    assert starts == [7418, 7154, 5285, 5021]
+    assert all(x % 3 == 2 and 4096 <= x < 8192 for x in starts)
+    for t, gap, j in [(0, -264, 0), (3, -99, 1), (6, -112, 3), (7, -168, 4)]:
+        a, b, c, d = [path[i+t] for i in ages]
+        assert b-a == d-c == gap
+        assert all(label(x, t)[1] == j for x in starts)
+    for a, b in (ages[:2], ages[2:]):
+        assert all(path[a+t] % 2 == path[b+t] % 2 for t in range(3))
+        assert path[a+3] % 2 != path[b+3] % 2
+    assert len({path[i+t] for i in ages for t in range(8)}) == 32
+    assert path[ages[2]+8] == starts[3]
+    print(f"seed=4395  starts={starts}  gap at six=-112  first overlap=8")
+
+
+def check_disagreements():
+    """W4888, W4894 and W4896. Count mismatches on actual positive paths."""
+    def trace(x, n):
+        out = []
+        j = 0
+        for _ in range(n+1):
+            out.append((x, j))
+            j += x % 2
+            x = advance(x)
+        return out
+
+    def differences(a, b):
+        return sum((x+y) % 2 for (x, j), (y, k) in zip(a[:-1], b[:-1]))
+
+    # The same lag and rank return at both ends of each interval.
+    v = trace(3335, 74)
+    assert len({x for x, j in v}) == 75 and v[38] == (3431, 24)
+    assert 38**125 > 2048**56
+    assert max(F(2**i, 3**(v[a+i][1]-v[a][1]))
+               for a in (0, 38) for i in range(37)) == F(128, 81)
+    for p, q, gap, end, b in [(21, 26, 644, 544, 20), (26, 34, 544, 516, -96)]:
+        assert v[38+p][1]-v[p][1] == v[38+q][1]-v[q][1] == 24
+        assert any(v[38+i][1]-v[i][1] != 24 for i in range(p, q))
+        assert v[38+p][0]-v[p][0] == gap and v[38+q][0]-v[q][0] == end
+        assert 2**(q-p)*end - 3**(v[q][1]-v[p][1])*gap == b
+    print("seed=3335  lag=38  returning intervals=21..26,26..34")
+
+    # W4894. Include all inputs in the aligned bin at every age.
+    for n in (30, 60):
+        t = 11*n+7
+        c = 3*(155*pow(3**(7*n), -1, 128) % 128)
+        z = 2**(11*n)*c
+        last = (3**(7*n+2)*c-473)//128
+        paths = {x: trace(z+x, t) for x in range(-64, -48)}
+        assert paths[-61][t] == (last, 7*n+2)
+        assert differences(paths[-61], paths[-55]) == 8*n+4
+        for i in range(t+1):
+            for a in (-61, -55):
+                same = [x for x in paths if paths[x][i] == paths[a][i]]
+                expected = [a] if a == -55 or i < 4 else [-62, -61]
+                assert same == (expected if i < t else [-62, -61, -55])
+                assert 100*sum((z+x) % 3 == 2 for x in same)-36*len(same) >= 28
+        assert F(2**t*last, 3**(7*n+2))-(z-61) < 61
+        print(f"bin ending at Z-49  N={n}  meeting={t}  differences={8*n+4}")
+
+    # W4896. A growing correction with the two starts six apart.
+    for n in (0, 19, 20, 46):
+        m, r = 69+2*n, 40+n
+        c = 3*pow(3, -r, 8)
+        z = 2**m*c
+        last = (3**(r+1)*c+7)//8
+        paths = {x: trace(z+x, m+3) for x in range(32, 48)}
+        assert paths[41][-1] == (last, r+1)
+        assert differences(paths[41], paths[47]) == 2*n+38
+        for i in range(m+4):
+            for a in (41, 47):
+                same = [x for x in paths if paths[x][i] == paths[a][i]]
+                assert same == ([a] if i < m+3 else [41, 47])
+                assert (z+a) % 3 == 2
+        assert F(2**(m+3)*last, 3**(r+1))-z == F(7*2**69, 3**41)*F(4, 3)**n
+
+    # The two histories and arithmetic in W4896 section 3.
+    # The independent full censuses are supplied with that result.
+    z = 9*2**324
+    a, b = z+19472831, z+38445503
+    p, q = trace(a, 327), trace(b, 327)
+    assert b-a == 579*2**15 and differences(p, q) == 140
+    assert next(i for i in range(328) if p[i] == q[i]) == 327
+    assert p[-1] == ((9*3**190+7)//8, 190)
+    assert F(2**327*p[-1][0], 3**190)-b > 14738159
+    assert next(i for i, (x, j) in enumerate(trace(p[-1][0], 1150)) if x <= 2) == 1150
+    assert (580-184)*10000 - 3413*1106 - 13000 == 172222
+    assert 1 + 1902*(580-1)//1000 == 1102
+    print("age=327  differences=140  image count=1106  size cap=1102")
+
+
+def check_neighbor_caps():
+    """W4899. Check the last two exclusions by integer powers."""
+    c = 3*2**20
+    last = [(1010, 193, 113), (505, 194, 113), (758, 195, 114),
+            (379, 196, 114), (569, 197, 115)]
+    for labels, s, d, b, bound, found, limit in [
+            (last, 36, 11, 6, 8, 9, 16000000),
+            ([(1190, 198, 115), (595, 199, 115)], 28, 16, 11, 136, 143, 116494232)]:
+        numerator = s**200 * (3**b * (c+1)**d)**317
+        denominator = ((2*c)**d)**317
+        assert (bound-1)**200 * denominator <= numerator < bound**200 * denominator
+        assert found > bound
+        for z, t, k in labels:
+            assert z*2**t <= limit*3**k
+            assert z*2**(t+1-d) <= limit*3**(k+1-b)
+        print(f"depth={d}  odd shift={b}  labels={len(labels)}  count={found}  cap={bound}")
+
+
+def check_pre_entry_dates():
+    """A periodic deadline can assign multiple dates to a simple vertex."""
+    dates = defaultdict(set)
+    starts = [y for y in range(2, (2 << 36)//3**15 + 1, 3)
+              if label(y, 36) == (2, 15)]
+    assert len(starts) == 233 and {5783, 7697} <= set(starts)
+    for y in starts:
+        x = y
+        for i in range(36):
+            if x <= 2:
+                break
+            if i >= 20:
+                dates[x].add(i)
+            x = advance(x)
+    many = sum(len(d) > 1 for d in dates.values())
+    assert (len(dates), many) == (115, 70) and dates[37] == {20, 22}
+
+    def count(t, r):
+        return sum(label(x, t) == (37, r) for x in range(1, (37 << t)//3**r + 1))
+
+    for y, t, r, signed in ((5783, 20, 8, 14436), (7697, 22, 9, 16654)):
+        assert label(y, t) == (37, r)
+        f = count(t+1, r+1) - count(t, r+1)
+        assert (10000*f - 3413*count(t, r) - 13000*count(t-6, r)
+                - 3400*count(t-5, r+1)) == signed
+    print(f"v=37  dates={sorted(dates[37])}  sites with multiple dates={many}/{len(dates)}")
+
+
+def check_shifted_sources():
+    """Enumerate two adjacent complete rows at five ordinary endpoints."""
+    examples = [
+        # w, z, age and rank of the mixed pair, new sizes.
+        (7, 10, 7, 4, 3, 5), (27, 46, 59, 37, 3, 4),
+        (703, 1256, 81, 51, 4, 5), (1791, 2422, 18, 11, 3, 4),
+        (2559, 3946, 40, 25, 3, 4),
+    ]
+    for w, z, t, r, K, P in examples:
+        def row(n, j):
+            return [x for x in range(1, (z << n)//3**j+1)
+                    if label(x, n) == (z, j)]
+        assert row(t, r) == [2*w, 2*w+1] and row(t-1, r) == [w]
+        n, j = (t+3, r+1) if w%3 == 0 else (t+5, r+2)
+        source, image = row(n, j), row(n-1, j-1)
+        assert (len(source), len(image)) == (K, P)
+        assert [x for x in source if x%2] == [(2*y-1)//3 for y in image if y%3 == 2]
+        if w == 703:
+            assert source == [4996, 4997, 4998, 5003]
+            assert image == [7496, 7498, 7500, 7501, 7505]
+            assert F(64, 9)**700 < 2**1987
+            print(f"z=1256  source={source}  image={image}")
+
+
+def check_unpaid_intervals():
+    cases = (
+        (9, 27568, 1468610, 43563, 7, 4, ((4, 19), (4, 20))),
+        (10, 8081, 143495, 3591, 2, 2, ((3, 20),)),
+        (10, 16274, 288962, 8571, 7, 5, ((4, 20),)),
+    )
+
+    def reverse(z, n, r):
+        if r < 0 or r > n:
+            return
+        if n == 0:
+            yield z
+            return
+        yield from reverse(2 * z, n - 1, r)
+        if z % 3 == 2:
+            yield from reverse((2 * z - 1) // 3, n - 1, r - 1)
+
+    checks = 0
+    for r, z, y, w, n, k, intervals in cases:
+        for i in range(2):
+            target = z + i * 3 ** (r + 1)
+            image = y + i * 3 * 2**20
+            supplier = w + i * 2**n * 3 ** (r + 1 - k)
+            assert label(image, 20) == (target, r) and image % 3 == 2
+            assert label(supplier, n) == (target, k) and supplier % 12 == 3
+            for a, b in intervals:
+                end, odds = label(image, b)
+                # Same first a bits, same exact state and odd count at b.
+                choices = [x for x in reverse(end, b, odds)
+                           if (x - image) % 2**a == 0]
+                assert image in choices
+                assert sorted(x % 3 for x in choices) == [0, 1, 2]
+                checks += 1
+    print("Age-20 comparison, three cells, tied interval counts", checks)
+
+
 def check_offsets():
     # Include true two-cycle endpoints here, even though these are unmarked.
     pop = model.Population(22,150,150)
@@ -655,5 +1111,17 @@ if __name__ == "__main__":
     check_boundaries()
     check_original_cell()
     check_offsets()
+    check_independent_arrivals()
+    check_observed_branches()
+    check_later_competitors()
+    check_arrival_weights()
+    check_early_corrections()
+    check_translated_lists()
+    check_restored_separation()
+    check_disagreements()
+    check_neighbor_caps()
+    check_pre_entry_dates()
+    check_shifted_sources()
+    check_unpaid_intervals()
     for deadline, candidate in [(0, 4), (14, 81), (70, 110), (72, 199)]:
         audit(deadline, candidate)
