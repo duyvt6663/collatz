@@ -9,41 +9,41 @@ set_option maxRecDepth 120000
 set_option exponentiation.threshold 65536
 set_option Elab.async false
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 320 to 338 step 8 as rPart2_s1
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 320 to 338 step 5 as rPart2_s1
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 338 to 356 step 8 as rPart2_s2
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 338 to 356 step 5 as rPart2_s2
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 356 to 374 step 8 as rPart2_s3
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 356 to 374 step 5 as rPart2_s3
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 374 to 392 step 8 as rPart2_s4
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 374 to 392 step 5 as rPart2_s4
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 392 to 410 step 8 as rPart2_s5
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 392 to 410 step 5 as rPart2_s5
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 410 to 428 step 8 as rPart2_s6
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 410 to 428 step 5 as rPart2_s6
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 428 to 446 step 8 as rPart2_s7
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 428 to 446 step 5 as rPart2_s7
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 446 to 464 step 8 as rPart2_s8
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 446 to 464 step 5 as rPart2_s8
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 464 to 482 step 8 as rPart2_s9
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 464 to 482 step 5 as rPart2_s9
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 482 to 500 step 8 as rPart2_s10
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 482 to 500 step 5 as rPart2_s10
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 500 to 518 step 8 as rPart2_s11
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 500 to 518 step 5 as rPart2_s11
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 518 to 536 step 8 as rPart2_s12
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 518 to 536 step 5 as rPart2_s12
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 536 to 554 step 8 as rPart2_s13
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 536 to 554 step 5 as rPart2_s13
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 554 to 572 step 8 as rPart2_s14
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 554 to 572 step 5 as rPart2_s14
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 572 to 590 step 8 as rPart2_s15
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 572 to 590 step 5 as rPart2_s15
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 590 to 608 step 8 as rPart2_s16
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 590 to 608 step 5 as rPart2_s16
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 608 to 626 step 8 as rPart2_s17
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 608 to 626 step 5 as rPart2_s17
 
-r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 626 to 640 step 8 as rPart2_s18
+r3SideRPart pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 from 626 to 640 step 5 as rPart2_s18
 
 theorem rPart2 : CertSideR3 pt 14197 14227 1 384 1791 false 238 140 34 6901 14215 5 320 640 :=
   (CertSideR3.join (CertSideR3.join (CertSideR3.join (CertSideR3.join (CertSideR3.join rPart2_s1 rPart2_s2) (CertSideR3.join rPart2_s3 rPart2_s4)) (CertSideR3.join (CertSideR3.join rPart2_s5 rPart2_s6) (CertSideR3.join rPart2_s7 rPart2_s8))) (CertSideR3.join (CertSideR3.join (CertSideR3.join rPart2_s9 rPart2_s10) (CertSideR3.join rPart2_s11 rPart2_s12)) (CertSideR3.join (CertSideR3.join rPart2_s13 rPart2_s14) (CertSideR3.join rPart2_s15 rPart2_s16)))) (CertSideR3.join rPart2_s17 rPart2_s18))

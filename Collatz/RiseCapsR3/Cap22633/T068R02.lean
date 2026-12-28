@@ -1,5 +1,6 @@
 import Collatz.RiseCapsR3.Cap22633.T068Tab
-import Collatz.RiseCapsR3.Cap22633.T067R18
+-- Order of compilation only: this file needs more memory than the others and is compiled after them.
+import Collatz.RiseCapsR3.Cap22633.T067R05
 
 namespace Collatz.RiseCapsR3.Cap22633.T068
 open Collatz.RiseCapsStaticR3Kernel
@@ -9,19 +10,19 @@ set_option maxRecDepth 120000
 set_option exponentiation.threshold 65536
 set_option Elab.async false
 
-r3SideRPart pt 22633 22660 5248 3840 13055 false 5726 3350 34 19 9746 16 from 198 to 203 step 2 as rPart2_s1
+r3SideRPart pt 22633 22660 5248 3840 13055 false 5726 3350 34 19 9746 16 from 198 to 203 step 1 as rPart2_s1
 
-r3SideRPart pt 22633 22660 5248 3840 13055 false 5726 3350 34 19 9746 16 from 203 to 208 step 2 as rPart2_s2
+r3SideRPart pt 22633 22660 5248 3840 13055 false 5726 3350 34 19 9746 16 from 203 to 208 step 1 as rPart2_s2
 
-r3SideRPart pt 22633 22660 5248 3840 13055 false 5726 3350 34 19 9746 16 from 208 to 213 step 2 as rPart2_s3
+r3SideRPart pt 22633 22660 5248 3840 13055 false 5726 3350 34 19 9746 16 from 208 to 213 step 1 as rPart2_s3
 
-r3SideRPart pt 22633 22660 5248 3840 13055 false 5726 3350 34 19 9746 16 from 213 to 218 step 2 as rPart2_s4
+r3SideRPart pt 22633 22660 5248 3840 13055 false 5726 3350 34 19 9746 16 from 213 to 218 step 1 as rPart2_s4
 
-r3SideRPart pt 22633 22660 5248 3840 13055 false 5726 3350 34 19 9746 16 from 218 to 223 step 2 as rPart2_s5
+r3SideRPart pt 22633 22660 5248 3840 13055 false 5726 3350 34 19 9746 16 from 218 to 223 step 1 as rPart2_s5
 
-r3SideRPart pt 22633 22660 5248 3840 13055 false 5726 3350 34 19 9746 16 from 223 to 228 step 2 as rPart2_s6
+r3SideRPart pt 22633 22660 5248 3840 13055 false 5726 3350 34 19 9746 16 from 223 to 228 step 1 as rPart2_s6
 
-r3SideRPart pt 22633 22660 5248 3840 13055 false 5726 3350 34 19 9746 16 from 228 to 233 step 2 as rPart2_s7
+r3SideRPart pt 22633 22660 5248 3840 13055 false 5726 3350 34 19 9746 16 from 228 to 233 step 1 as rPart2_s7
 
 r3SideRPart pt 22633 22660 5248 3840 13055 false 5726 3350 34 19 9746 16 from 233 to 238 step 1 as rPart2_s8
 

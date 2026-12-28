@@ -9,29 +9,29 @@ set_option maxRecDepth 120000
 set_option exponentiation.threshold 65536
 set_option Elab.async false
 
-r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 0 to 32 step 7 as rPart1_s1
+r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 0 to 32 step 6 as rPart1_s1
 
-r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 32 to 45 step 5 as rPart1_s2
+r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 32 to 45 step 4 as rPart1_s2
 
-r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 45 to 55 step 4 as rPart1_s3
+r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 45 to 55 step 3 as rPart1_s3
 
-r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 55 to 63 step 3 as rPart1_s4
+r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 55 to 63 step 2 as rPart1_s4
 
-r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 63 to 70 step 3 as rPart1_s5
+r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 63 to 70 step 2 as rPart1_s5
 
-r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 70 to 77 step 2 as rPart1_s6
+r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 70 to 77 step 1 as rPart1_s6
 
-r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 77 to 83 step 2 as rPart1_s7
+r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 77 to 83 step 1 as rPart1_s7
 
-r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 83 to 89 step 2 as rPart1_s8
+r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 83 to 89 step 1 as rPart1_s8
 
-r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 89 to 94 step 2 as rPart1_s9
+r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 89 to 94 step 1 as rPart1_s9
 
-r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 94 to 99 step 2 as rPart1_s10
+r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 94 to 99 step 1 as rPart1_s10
 
-r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 99 to 104 step 2 as rPart1_s11
+r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 99 to 104 step 1 as rPart1_s11
 
-r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 104 to 109 step 2 as rPart1_s12
+r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 104 to 109 step 1 as rPart1_s12
 
 r3SideRPart pt 22633 22660 8704 3840 13055 false 7478 4375 34 427 13948 34 from 109 to 114 step 1 as rPart1_s13
 

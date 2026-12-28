@@ -1,5 +1,5 @@
 import Collatz.RiseCapsR3.Cap22633.T067Tab
-import Collatz.RiseCapsR3.Cap22633.T067R04
+import Collatz.RiseCapsR3.Cap22633.T065R09
 
 namespace Collatz.RiseCapsR3.Cap22633.T067
 open Collatz.RiseCapsStaticR3Kernel

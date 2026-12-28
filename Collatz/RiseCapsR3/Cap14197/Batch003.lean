@@ -31,8 +31,8 @@ r3SideRPart pt 14197 14227 896 1 63 false 562 329 34 23 13320 2 from 6107 to 648
 r3SideRPart pt 14197 14227 896 1 63 false 562 329 34 23 13320 2 from 6488 to 6649 step 128 as rSeg1_s18
 theorem rSeg1 : CertSideR3 pt 14197 14227 896 1 63 false 562 329 34 23 13320 2 0 6649 :=
   (CertSideR3.join (CertSideR3.join (CertSideR3.join (CertSideR3.join (CertSideR3.join rSeg1_s1 rSeg1_s2) (CertSideR3.join rSeg1_s3 rSeg1_s4)) (CertSideR3.join (CertSideR3.join rSeg1_s5 rSeg1_s6) (CertSideR3.join rSeg1_s7 rSeg1_s8))) (CertSideR3.join (CertSideR3.join (CertSideR3.join rSeg1_s9 rSeg1_s10) (CertSideR3.join rSeg1_s11 rSeg1_s12)) (CertSideR3.join (CertSideR3.join rSeg1_s13 rSeg1_s14) (CertSideR3.join rSeg1_s15 rSeg1_s16)))) (CertSideR3.join rSeg1_s17 rSeg1_s18))
-r3SideLPart pt 14197 14227 896 1791 false 1 562 329 34 1 13320 562 2 13320 from 0 to 12 step 5 as lPart1_s1
-r3SideLPart pt 14197 14227 896 1791 false 1 562 329 34 1 13320 562 2 13320 from 12 to 24 step 5 as lPart1_s2
+r3SideLPart pt 14197 14227 896 1791 false 1 562 329 34 1 13320 562 2 13320 from 0 to 12 step 4 as lPart1_s1
+r3SideLPart pt 14197 14227 896 1791 false 1 562 329 34 1 13320 562 2 13320 from 12 to 24 step 4 as lPart1_s2
 theorem lPart1 : CertSideL3 pt 14197 14227 896 1791 false 1 562 329 34 1 13320 562 2 13320 0 24 :=
   (CertSideL3.join lPart1_s1 lPart1_s2)
 end Collatz.RiseCapsR3.Cap14197.T011

@@ -1,4 +1,6 @@
 import Collatz.RiseCapsStaticR3Builder
+-- Order of compilation only: this bound is compiled after the one before it.
+import Collatz.RiseCapsR3.Cap8903.Complete
 
 namespace Collatz.RiseCapsR3.Cap14197
 open Collatz.RiseCapsStaticR3Kernel

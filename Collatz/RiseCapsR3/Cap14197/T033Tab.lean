@@ -15,22 +15,22 @@ noncomputable def pt : R3Table :=
 -- One command per residue of A: a block of 9 consecutive values in one kernel evaluation keeps
 -- every intermediate number alive and needs about 9 times the memory.
 
-r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 1 6212 2250 1 6212 from 0 to 3 step 2 as lPart1_r0
+r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 1 6212 2250 1 6212 from 0 to 3 step 1 as lPart1_r0
 
-r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 2 6212 2250 1 6212 from 0 to 3 step 2 as lPart1_r1
+r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 2 6212 2250 1 6212 from 0 to 3 step 1 as lPart1_r1
 
-r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 3 6212 2250 1 6212 from 0 to 3 step 2 as lPart1_r2
+r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 3 6212 2250 1 6212 from 0 to 3 step 1 as lPart1_r2
 
-r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 4 6212 2250 1 6212 from 0 to 3 step 2 as lPart1_r3
+r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 4 6212 2250 1 6212 from 0 to 3 step 1 as lPart1_r3
 
-r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 5 6212 2250 1 6212 from 0 to 3 step 2 as lPart1_r4
+r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 5 6212 2250 1 6212 from 0 to 3 step 1 as lPart1_r4
 
-r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 6 6212 2250 1 6212 from 0 to 3 step 2 as lPart1_r5
+r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 6 6212 2250 1 6212 from 0 to 3 step 1 as lPart1_r5
 
-r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 7 6212 2250 1 6212 from 0 to 3 step 2 as lPart1_r6
+r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 7 6212 2250 1 6212 from 0 to 3 step 1 as lPart1_r6
 
-r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 8 6212 2250 1 6212 from 0 to 3 step 2 as lPart1_r7
+r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 8 6212 2250 1 6212 from 0 to 3 step 1 as lPart1_r7
 
-r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 9 6212 2250 1 6212 from 0 to 3 step 2 as lPart1_r8
+r3SideLPart pt 14197 14227 1792 5247 false 1792 2257 1321 34 9 6212 2250 1 6212 from 0 to 3 step 1 as lPart1_r8
 
 end Collatz.RiseCapsR3.Cap14197.T033

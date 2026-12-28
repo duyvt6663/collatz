@@ -1,7 +1,8 @@
 import Collatz.RiseCapsR3.Cap22633.T063Tab
+-- Order of compilation only: this file needs more memory than the others and is compiled after them.
 import Collatz.RiseCapsR3.Cap22633.HeavyL02
 
-/-! Left-side certificates of one heavy table; these files form one chain, so no two run together. -/
+/-! Left-side certificates of one heavy table, in a file of their own so that they are compiled after the lighter files. -/
 
 namespace Collatz.RiseCapsR3.Cap22633.T063
 open Collatz.RiseCapsStaticR3Kernel

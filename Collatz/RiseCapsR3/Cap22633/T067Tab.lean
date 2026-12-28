@@ -1,5 +1,5 @@
 import Collatz.RiseCapsStaticR3Builder
-import Collatz.RiseCapsR3.Cap22633.T066R11
+import Collatz.RiseCapsR3.Cap22633.T065R10
 
 namespace Collatz.RiseCapsR3.Cap22633.T067
 open Collatz.RiseCapsStaticR3Kernel

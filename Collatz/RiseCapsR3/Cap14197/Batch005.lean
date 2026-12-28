@@ -27,11 +27,12 @@ r3SideRPart pt 14197 14227 3840 1 63 false 2420 1416 34 23 10376 2 from 4582 to 
 r3SideRPart pt 14197 14227 3840 1 63 false 2420 1416 34 23 10376 2 from 4963 to 5177 step 128 as rSeg1_s14
 theorem rSeg1 : CertSideR3 pt 14197 14227 3840 1 63 false 2420 1416 34 23 10376 2 0 5177 :=
   (CertSideR3.join (CertSideR3.join (CertSideR3.join (CertSideR3.join rSeg1_s1 rSeg1_s2) (CertSideR3.join rSeg1_s3 rSeg1_s4)) (CertSideR3.join (CertSideR3.join rSeg1_s5 rSeg1_s6) (CertSideR3.join rSeg1_s7 rSeg1_s8))) (CertSideR3.join (CertSideR3.join (CertSideR3.join rSeg1_s9 rSeg1_s10) (CertSideR3.join rSeg1_s11 rSeg1_s12)) (CertSideR3.join rSeg1_s13 rSeg1_s14)))
-r3SideLPart pt 14197 14227 3840 8703 false 1 2420 1416 34 1 10376 2420 2 10376 from 0 to 2 step 1 as lPart1_s1
-r3SideLPart pt 14197 14227 3840 8703 false 1 2420 1416 34 1 10376 2420 2 10376 from 2 to 4 step 1 as lPart1_s2
-r3SideLPart pt 14197 14227 3840 8703 false 1 2420 1416 34 1 10376 2420 2 10376 from 4 to 5 step 1 as lPart1_s3
-theorem lPart1 : CertSideL3 pt 14197 14227 3840 8703 false 1 2420 1416 34 1 10376 2420 2 10376 0 5 :=
-  (CertSideL3.join (CertSideL3.join lPart1_s1 lPart1_s2) lPart1_s3)
+-- One command per residue of A: a block of 2 consecutive values in one kernel evaluation keeps
+-- every intermediate number alive and needs about 2 times the memory.
+
+r3SideLPart pt 14197 14227 3840 8703 false 1 2420 1416 34 1 10376 2420 1 10376 from 0 to 5 step 1 as lPart1_r0
+
+r3SideLPart pt 14197 14227 3840 8703 false 1 2420 1416 34 2 10376 2420 1 10376 from 0 to 5 step 1 as lPart1_r1
 end Collatz.RiseCapsR3.Cap14197.T013
 
 namespace Collatz.RiseCapsR3.Cap14197.T014

@@ -1,4 +1,6 @@
 import Collatz.RiseCapsStaticR3
+import Collatz.RiseCapsStaticR3Split
+import Collatz.RiseCapsR3.Cap8903.HeavyL01
 import Collatz.RiseCapsR3.Cap8903.AuxR2
 import Collatz.RiseCapsR3.Cap8903.T027R06
 import Collatz.RiseCapsR3.Cap8903.Batch010
@@ -286,7 +288,12 @@ private theorem ssl_2_7_s1 : ValidSubRect3 8903 8929 2688 6911 false 24 159 fals
   subRect3_of_alg_empty (by decide) (by decide)
 
 private theorem sub_2_7_s2_g1 : ValidSubRect3 8903 8929 2688 6911 false 24 159 false 1705 998 1 6234 1704 3 22 6234 3 :=
-  subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap8903.T018.rSeg1 Collatz.RiseCapsR3.Cap8903.T018.lPart1
+  ValidSubRect3.of_residues (fun r hr =>
+    match r, hr with
+    | 0, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap8903.T018.rSeg1 Collatz.RiseCapsR3.Cap8903.T018.lPart1_r0
+    | 1, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap8903.T018.rSeg1 Collatz.RiseCapsR3.Cap8903.T018.lPart1_r1
+    | 2, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap8903.T018.rSeg1 Collatz.RiseCapsR3.Cap8903.T018.lPart1_r2
+    | r + 3, h => absurd h (by omega))
 
 private theorem ssl_2_7_s2 : ValidSubRect3 8903 8929 2688 6911 false 24 159 false 1705 998 1 8903 1704 3 22 6234 3 :=
   ValidSubRect3.widenS (by decide) (by decide) sub_2_7_s2_g1
@@ -345,7 +352,13 @@ private theorem ssl_3_4_s1 : ValidSubRect3 8903 8929 896 2687 false 160 895 fals
   subRect3_of_alg_empty (by decide) (by decide)
 
 private theorem sub_3_4_s2_g1 : ValidSubRect3 8903 8929 896 2687 false 160 895 false 658 385 1 8026 656 4 23 8026 4 :=
-  subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T022.rPart1 Collatz.RiseCapsR3.Cap8903.T022.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T022.rPart3 Collatz.RiseCapsR3.Cap8903.T022.rPart4)) Collatz.RiseCapsR3.Cap8903.T022.lPart1
+  ValidSubRect3.of_residues (fun r hr =>
+    match r, hr with
+    | 0, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T022.rPart1 Collatz.RiseCapsR3.Cap8903.T022.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T022.rPart3 Collatz.RiseCapsR3.Cap8903.T022.rPart4)) Collatz.RiseCapsR3.Cap8903.T022.lPart1_r0
+    | 1, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T022.rPart1 Collatz.RiseCapsR3.Cap8903.T022.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T022.rPart3 Collatz.RiseCapsR3.Cap8903.T022.rPart4)) Collatz.RiseCapsR3.Cap8903.T022.lPart1_r1
+    | 2, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T022.rPart1 Collatz.RiseCapsR3.Cap8903.T022.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T022.rPart3 Collatz.RiseCapsR3.Cap8903.T022.rPart4)) Collatz.RiseCapsR3.Cap8903.T022.lPart1_r2
+    | 3, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T022.rPart1 Collatz.RiseCapsR3.Cap8903.T022.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T022.rPart3 Collatz.RiseCapsR3.Cap8903.T022.rPart4)) Collatz.RiseCapsR3.Cap8903.T022.lPart1_r3
+    | r + 4, h => absurd h (by omega))
 
 private theorem ssl_3_4_s2 : ValidSubRect3 8903 8929 896 2687 false 160 895 false 658 385 1 8903 656 4 23 8026 4 :=
   ValidSubRect3.widenS (by decide) (by decide) sub_3_4_s2_g1
@@ -357,7 +370,16 @@ private theorem rect_3_4 : ValidRect3 8903 8929 896 2687 false 160 895 false :=
   validRect3_of_dual_shifted (s_min := 19) (s_hi := 8026) (M := 164) (K := 4) (by decide) (by decide) (by decide) (small_a_r3_of_r2 (by decide) Collatz.RiseCapsR3.Cap8903.auxR2_8906_8923) (ValidSubRect3.joinS (by decide) ssl_3_4_s1 ssl_3_4_s2) sub_3_4_clamp
 
 private theorem sub_3_5_s1_g1 : ValidSubRect3 8903 8929 2688 5247 false 160 895 false 1790 1048 1 6234 1785 7 19 6234 7 :=
-  subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T023.rPart1 Collatz.RiseCapsR3.Cap8903.T023.rPart2) Collatz.RiseCapsR3.Cap8903.T023.rPart3) Collatz.RiseCapsR3.Cap8903.T023.lPart1
+  ValidSubRect3.of_residues (fun r hr =>
+    match r, hr with
+    | 0, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T023.rPart1 Collatz.RiseCapsR3.Cap8903.T023.rPart2) Collatz.RiseCapsR3.Cap8903.T023.rPart3) Collatz.RiseCapsR3.Cap8903.T023.lPart1_r0
+    | 1, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T023.rPart1 Collatz.RiseCapsR3.Cap8903.T023.rPart2) Collatz.RiseCapsR3.Cap8903.T023.rPart3) Collatz.RiseCapsR3.Cap8903.T023.lPart1_r1
+    | 2, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T023.rPart1 Collatz.RiseCapsR3.Cap8903.T023.rPart2) Collatz.RiseCapsR3.Cap8903.T023.rPart3) Collatz.RiseCapsR3.Cap8903.T023.lPart1_r2
+    | 3, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T023.rPart1 Collatz.RiseCapsR3.Cap8903.T023.rPart2) Collatz.RiseCapsR3.Cap8903.T023.rPart3) Collatz.RiseCapsR3.Cap8903.T023.lPart1_r3
+    | 4, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T023.rPart1 Collatz.RiseCapsR3.Cap8903.T023.rPart2) Collatz.RiseCapsR3.Cap8903.T023.rPart3) Collatz.RiseCapsR3.Cap8903.T023.lPart1_r4
+    | 5, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T023.rPart1 Collatz.RiseCapsR3.Cap8903.T023.rPart2) Collatz.RiseCapsR3.Cap8903.T023.rPart3) Collatz.RiseCapsR3.Cap8903.T023.lPart1_r5
+    | 6, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T023.rPart1 Collatz.RiseCapsR3.Cap8903.T023.rPart2) Collatz.RiseCapsR3.Cap8903.T023.rPart3) Collatz.RiseCapsR3.Cap8903.T023.lPart1_r6
+    | r + 7, h => absurd h (by omega))
 
 private theorem ssl_3_5_s1 : ValidSubRect3 8903 8929 2688 5247 false 160 895 false 1790 1048 1 8903 1785 7 19 6234 7 :=
   ValidSubRect3.widenS (by decide) (by decide) sub_3_5_s1_g1
@@ -392,7 +414,16 @@ private theorem ssl_4_1_s1 : ValidSubRect3 8903 8929 1 895 false 896 896 true 55
   ValidSubRect3.widenS (by decide) (by decide) sub_4_1_s1_g1
 
 private theorem sub_4_1_s2_g1 : ValidSubRect3 8903 8929 1 895 false 896 896 true 558 327 1 8903 553 7 3827 8921 7 :=
-  subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T026.rPart1 Collatz.RiseCapsR3.Cap8903.T026.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T026.rPart3 Collatz.RiseCapsR3.Cap8903.T026.rPart4)) Collatz.RiseCapsR3.Cap8903.T026.lPart1
+  ValidSubRect3.of_residues (fun r hr =>
+    match r, hr with
+    | 0, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T026.rPart1 Collatz.RiseCapsR3.Cap8903.T026.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T026.rPart3 Collatz.RiseCapsR3.Cap8903.T026.rPart4)) Collatz.RiseCapsR3.Cap8903.T026.lPart1_r0
+    | 1, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T026.rPart1 Collatz.RiseCapsR3.Cap8903.T026.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T026.rPart3 Collatz.RiseCapsR3.Cap8903.T026.rPart4)) Collatz.RiseCapsR3.Cap8903.T026.lPart1_r1
+    | 2, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T026.rPart1 Collatz.RiseCapsR3.Cap8903.T026.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T026.rPart3 Collatz.RiseCapsR3.Cap8903.T026.rPart4)) Collatz.RiseCapsR3.Cap8903.T026.lPart1_r2
+    | 3, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T026.rPart1 Collatz.RiseCapsR3.Cap8903.T026.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T026.rPart3 Collatz.RiseCapsR3.Cap8903.T026.rPart4)) Collatz.RiseCapsR3.Cap8903.T026.lPart1_r3
+    | 4, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T026.rPart1 Collatz.RiseCapsR3.Cap8903.T026.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T026.rPart3 Collatz.RiseCapsR3.Cap8903.T026.rPart4)) Collatz.RiseCapsR3.Cap8903.T026.lPart1_r4
+    | 5, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T026.rPart1 Collatz.RiseCapsR3.Cap8903.T026.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T026.rPart3 Collatz.RiseCapsR3.Cap8903.T026.rPart4)) Collatz.RiseCapsR3.Cap8903.T026.lPart1_r5
+    | 6, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T026.rPart1 Collatz.RiseCapsR3.Cap8903.T026.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T026.rPart3 Collatz.RiseCapsR3.Cap8903.T026.rPart4)) Collatz.RiseCapsR3.Cap8903.T026.lPart1_r6
+    | r + 7, h => absurd h (by omega))
 
 private theorem ssl_4_1_s2 : ValidSubRect3 8903 8929 1 895 false 896 896 true 558 327 1 8903 553 7 3827 8921 7 :=
   ValidSubRect3.widenS (by decide) (by decide) sub_4_1_s2_g1
@@ -404,7 +435,18 @@ private theorem rect_4_1 : ValidRect3 8903 8929 1 895 false 896 896 true :=
   validRect3_of_dual_shifted (s_min := 19) (s_hi := 8921) (M := 79) (K := 7) (by decide) (by decide) (by decide) (small_a_r3_of_r2 (by decide) Collatz.RiseCapsR3.Cap8903.auxR2_8906_8923) (ValidSubRect3.joinS (by decide) ssl_4_1_s1 ssl_4_1_s2) sub_4_1_clamp
 
 private theorem sub_4_2_s1_g1 : ValidSubRect3 8903 8929 896 3839 false 896 896 true 1123 657 1 8026 1116 9 19 8026 9 :=
-  subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart1 Collatz.RiseCapsR3.Cap8903.T027.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart3 Collatz.RiseCapsR3.Cap8903.T027.rPart4)) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart5 Collatz.RiseCapsR3.Cap8903.T027.rPart6)) Collatz.RiseCapsR3.Cap8903.T027.lPart1
+  ValidSubRect3.of_residues (fun r hr =>
+    match r, hr with
+    | 0, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart1 Collatz.RiseCapsR3.Cap8903.T027.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart3 Collatz.RiseCapsR3.Cap8903.T027.rPart4)) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart5 Collatz.RiseCapsR3.Cap8903.T027.rPart6)) Collatz.RiseCapsR3.Cap8903.T027.lPart1_r0
+    | 1, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart1 Collatz.RiseCapsR3.Cap8903.T027.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart3 Collatz.RiseCapsR3.Cap8903.T027.rPart4)) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart5 Collatz.RiseCapsR3.Cap8903.T027.rPart6)) Collatz.RiseCapsR3.Cap8903.T027.lPart1_r1
+    | 2, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart1 Collatz.RiseCapsR3.Cap8903.T027.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart3 Collatz.RiseCapsR3.Cap8903.T027.rPart4)) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart5 Collatz.RiseCapsR3.Cap8903.T027.rPart6)) Collatz.RiseCapsR3.Cap8903.T027.lPart1_r2
+    | 3, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart1 Collatz.RiseCapsR3.Cap8903.T027.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart3 Collatz.RiseCapsR3.Cap8903.T027.rPart4)) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart5 Collatz.RiseCapsR3.Cap8903.T027.rPart6)) Collatz.RiseCapsR3.Cap8903.T027.lPart1_r3
+    | 4, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart1 Collatz.RiseCapsR3.Cap8903.T027.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart3 Collatz.RiseCapsR3.Cap8903.T027.rPart4)) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart5 Collatz.RiseCapsR3.Cap8903.T027.rPart6)) Collatz.RiseCapsR3.Cap8903.T027.lPart1_r4
+    | 5, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart1 Collatz.RiseCapsR3.Cap8903.T027.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart3 Collatz.RiseCapsR3.Cap8903.T027.rPart4)) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart5 Collatz.RiseCapsR3.Cap8903.T027.rPart6)) Collatz.RiseCapsR3.Cap8903.T027.lPart1_r5
+    | 6, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart1 Collatz.RiseCapsR3.Cap8903.T027.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart3 Collatz.RiseCapsR3.Cap8903.T027.rPart4)) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart5 Collatz.RiseCapsR3.Cap8903.T027.rPart6)) Collatz.RiseCapsR3.Cap8903.T027.lPart1_r6
+    | 7, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart1 Collatz.RiseCapsR3.Cap8903.T027.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart3 Collatz.RiseCapsR3.Cap8903.T027.rPart4)) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart5 Collatz.RiseCapsR3.Cap8903.T027.rPart6)) Collatz.RiseCapsR3.Cap8903.T027.lPart1_r7
+    | 8, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart1 Collatz.RiseCapsR3.Cap8903.T027.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart3 Collatz.RiseCapsR3.Cap8903.T027.rPart4)) (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T027.rPart5 Collatz.RiseCapsR3.Cap8903.T027.rPart6)) Collatz.RiseCapsR3.Cap8903.T027.lPart1_r8
+    | r + 9, h => absurd h (by omega))
 
 private theorem ssl_4_2_s1 : ValidSubRect3 8903 8929 896 3839 false 896 896 true 1123 657 1 8903 1116 9 19 8026 9 :=
   ValidSubRect3.widenS (by decide) (by decide) sub_4_2_s1_g1
@@ -419,7 +461,27 @@ private theorem ssl_4_3_s1 : ValidSubRect3 8903 8929 3840 5247 false 896 896 tru
   subRect3_of_alg_empty (by decide) (by decide)
 
 private theorem sub_4_3_s2_g1 : ValidSubRect3 8903 8929 3840 5247 false 896 896 true 2338 1368 1 5082 2322 18 667 5082 18 :=
-  subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1
+  ValidSubRect3.of_residues (fun r hr =>
+    match r, hr with
+    | 0, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r0
+    | 1, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r1
+    | 2, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r2
+    | 3, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r3
+    | 4, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r4
+    | 5, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r5
+    | 6, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r6
+    | 7, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r7
+    | 8, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r8
+    | 9, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r9
+    | 10, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r10
+    | 11, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r11
+    | 12, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r12
+    | 13, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r13
+    | 14, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r14
+    | 15, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r15
+    | 16, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r16
+    | 17, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap8903.T028.rPart1 Collatz.RiseCapsR3.Cap8903.T028.rPart2) Collatz.RiseCapsR3.Cap8903.T028.rPart3) Collatz.RiseCapsR3.Cap8903.T028.lPart1_r17
+    | r + 18, h => absurd h (by omega))
 
 private theorem ssl_4_3_s2 : ValidSubRect3 8903 8929 3840 5247 false 896 896 true 2338 1368 1 8903 2322 18 667 5082 18 :=
   ValidSubRect3.widenS (by decide) (by decide) sub_4_3_s2_g1

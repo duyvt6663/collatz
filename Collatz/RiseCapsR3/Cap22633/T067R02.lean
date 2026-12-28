@@ -1,4 +1,5 @@
 import Collatz.RiseCapsR3.Cap22633.T067Tab
+-- Order of compilation only: this file needs more memory than the others and is compiled after them.
 import Collatz.RiseCapsR3.Cap22633.T066R14
 
 namespace Collatz.RiseCapsR3.Cap22633.T067

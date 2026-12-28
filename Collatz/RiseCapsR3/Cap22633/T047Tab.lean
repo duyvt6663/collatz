@@ -15,16 +15,16 @@ noncomputable def pt : R3Table :=
 -- One command per residue of A: a block of 6 consecutive values in one kernel evaluation keeps
 -- every intermediate number alive and needs about 6 times the memory.
 
-r3SideLPart pt 22633 22660 896 1791 false 384 802 470 34 1 21756 798 1 21756 from 0 to 28 step 3 as lPart1_r0
+r3SideLPart pt 22633 22660 896 1791 false 384 802 470 34 1 21756 798 1 21756 from 0 to 28 step 2 as lPart1_r0
 
-r3SideLPart pt 22633 22660 896 1791 false 384 802 470 34 2 21756 798 1 21756 from 0 to 28 step 3 as lPart1_r1
+r3SideLPart pt 22633 22660 896 1791 false 384 802 470 34 2 21756 798 1 21756 from 0 to 28 step 2 as lPart1_r1
 
-r3SideLPart pt 22633 22660 896 1791 false 384 802 470 34 3 21756 798 1 21756 from 0 to 28 step 3 as lPart1_r2
+r3SideLPart pt 22633 22660 896 1791 false 384 802 470 34 3 21756 798 1 21756 from 0 to 28 step 2 as lPart1_r2
 
-r3SideLPart pt 22633 22660 896 1791 false 384 802 470 34 4 21756 798 1 21756 from 0 to 28 step 3 as lPart1_r3
+r3SideLPart pt 22633 22660 896 1791 false 384 802 470 34 4 21756 798 1 21756 from 0 to 28 step 2 as lPart1_r3
 
-r3SideLPart pt 22633 22660 896 1791 false 384 802 470 34 5 21756 798 1 21756 from 0 to 28 step 3 as lPart1_r4
+r3SideLPart pt 22633 22660 896 1791 false 384 802 470 34 5 21756 798 1 21756 from 0 to 28 step 2 as lPart1_r4
 
-r3SideLPart pt 22633 22660 896 1791 false 384 802 470 34 6 21756 798 1 21756 from 0 to 28 step 3 as lPart1_r5
+r3SideLPart pt 22633 22660 896 1791 false 384 802 470 34 6 21756 798 1 21756 from 0 to 28 step 2 as lPart1_r5
 
 end Collatz.RiseCapsR3.Cap22633.T047

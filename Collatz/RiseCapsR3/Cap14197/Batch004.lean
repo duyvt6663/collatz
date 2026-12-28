@@ -30,8 +30,8 @@ r3SideRPart pt 14197 14227 1792 1 63 false 1128 660 34 23 12424 2 from 5725 to 6
 r3SideRPart pt 14197 14227 1792 1 63 false 1128 660 34 23 12424 2 from 6106 to 6201 step 128 as rSeg1_s17
 theorem rSeg1 : CertSideR3 pt 14197 14227 1792 1 63 false 1128 660 34 23 12424 2 0 6201 :=
   (CertSideR3.join (CertSideR3.join (CertSideR3.join (CertSideR3.join (CertSideR3.join rSeg1_s1 rSeg1_s2) (CertSideR3.join rSeg1_s3 rSeg1_s4)) (CertSideR3.join (CertSideR3.join rSeg1_s5 rSeg1_s6) (CertSideR3.join rSeg1_s7 rSeg1_s8))) (CertSideR3.join (CertSideR3.join (CertSideR3.join rSeg1_s9 rSeg1_s10) (CertSideR3.join rSeg1_s11 rSeg1_s12)) (CertSideR3.join (CertSideR3.join rSeg1_s13 rSeg1_s14) (CertSideR3.join rSeg1_s15 rSeg1_s16)))) rSeg1_s17)
-r3SideLPart pt 14197 14227 1792 3839 false 1 1128 660 34 1 12424 1128 2 12424 from 0 to 6 step 2 as lPart1_s1
-r3SideLPart pt 14197 14227 1792 3839 false 1 1128 660 34 1 12424 1128 2 12424 from 6 to 12 step 2 as lPart1_s2
+r3SideLPart pt 14197 14227 1792 3839 false 1 1128 660 34 1 12424 1128 2 12424 from 0 to 6 step 1 as lPart1_s1
+r3SideLPart pt 14197 14227 1792 3839 false 1 1128 660 34 1 12424 1128 2 12424 from 6 to 12 step 1 as lPart1_s2
 theorem lPart1 : CertSideL3 pt 14197 14227 1792 3839 false 1 1128 660 34 1 12424 1128 2 12424 0 12 :=
   (CertSideL3.join lPart1_s1 lPart1_s2)
 end Collatz.RiseCapsR3.Cap14197.T012

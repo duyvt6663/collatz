@@ -1,4 +1,6 @@
 import Collatz.RiseCapsR3.Cap22633.T066Tab
+-- Order of compilation only: this file needs more memory than the others and is compiled after them.
+import Collatz.RiseCapsR3.Cap22633.HeavyL13
 
 namespace Collatz.RiseCapsR3.Cap22633.T066
 open Collatz.RiseCapsStaticR3Kernel
