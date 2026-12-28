@@ -1,0 +1,54 @@
+import Collatz.RiseCapsStaticR3Builder
+import Collatz.RiseCapsR3.Cap22633.Cutoffs03
+
+open Collatz.RiseCapsStaticR3Kernel
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 120000
+set_option exponentiation.threshold 65536
+set_option Elab.async false
+
+namespace Collatz.RiseCapsR3.Cap22633.T007
+noncomputable def pt : R3Table :=
+  r3Table% 22633 22660 1 7 0 1 2 2 26 22627 22633 3 1 20 18 ""
+r3SideRPart pt 22633 22660 1 1 23 false 2 2 26 15107 22651 1 from 0 to 1044 step 128 as rSeg1_s1
+r3SideRPart pt 22633 22660 1 1 23 false 2 2 26 15107 22651 1 from 1044 to 2088 step 128 as rSeg1_s2
+r3SideRPart pt 22633 22660 1 1 23 false 2 2 26 15107 22651 1 from 2088 to 3132 step 128 as rSeg1_s3
+r3SideRPart pt 22633 22660 1 1 23 false 2 2 26 15107 22651 1 from 3132 to 4176 step 128 as rSeg1_s4
+r3SideRPart pt 22633 22660 1 1 23 false 2 2 26 15107 22651 1 from 4176 to 5220 step 128 as rSeg1_s5
+r3SideRPart pt 22633 22660 1 1 23 false 2 2 26 15107 22651 1 from 5220 to 6264 step 128 as rSeg1_s6
+r3SideRPart pt 22633 22660 1 1 23 false 2 2 26 15107 22651 1 from 6264 to 7308 step 128 as rSeg1_s7
+r3SideRPart pt 22633 22660 1 1 23 false 2 2 26 15107 22651 1 from 7308 to 7545 step 128 as rSeg1_s8
+theorem rSeg1 : CertSideR3 pt 22633 22660 1 1 23 false 2 2 26 15107 22651 1 0 7545 :=
+  (CertSideR3.join (CertSideR3.join (CertSideR3.join rSeg1_s1 rSeg1_s2) (CertSideR3.join rSeg1_s3 rSeg1_s4)) (CertSideR3.join (CertSideR3.join rSeg1_s5 rSeg1_s6) (CertSideR3.join rSeg1_s7 rSeg1_s8)))
+r3SideLPart pt 22633 22660 1 7 false 1 2 2 26 22627 22633 3 1 22651 from 0 to 2 step 128 as lPart1
+end Collatz.RiseCapsR3.Cap22633.T007
+
+namespace Collatz.RiseCapsR3.Cap22633.T008
+noncomputable def pt : R3Table :=
+  r3Table% 22633 22660 1 7 0 1 2 2 26 2 19 1 1 17 16 ""
+r3SideRPart pt 22633 22660 1 1 23 false 2 2 26 19 19 1 from 0 to 1 step 128 as rSeg1
+r3SideLPart pt 22633 22660 1 7 false 1 2 2 26 2 19 1 1 19 from 0 to 17 step 128 as lPart1
+end Collatz.RiseCapsR3.Cap22633.T008
+
+namespace Collatz.RiseCapsR3.Cap22633.T009
+noncomputable def pt : R3Table :=
+  r3Table% 22633 22660 8 23 0 1 5 3 29 1 11346 6 1 20 19 "18c7349d004f000d;11ec157a01410001;c2ff1ea016d0008;1f73c24b01940001;122610050196000d;f6fc5e601ee0002;1854392402b4000d;2136c07030d0013;829dfe8039f000f;10a18e1c03a10004;22e0cc803c50001;1ed522d603de0016;10dd878603f30014;1b58dd06040e000f;1367d10b0492000c;136aaf8c04b80001;1ae334e005f30013;20df819062f0017;17d1e12a08bf0010;f224b3f08d00017;19bfc6e2096a0016;197fdfc20a000009;1e3beb690a290003;1f5bbad20aa10005;14a605520aad0006;12a57c6d0abf0012;17d256900ad90017;952f1640b4d000e;cd5e86a0b5a0003;bc3c5ee0c590007;1f635e7b0c78000b;60f92e70cec0009;ed4372b0d020011;eb67e740d40000a;aa686470dd3000f;5a826e50ee6000b;1a42e9260fd7000c;1c0da6f90fe80016;1fd906b5109d000d;114d117e10ac0003;fca8e9f10e3000f;162cf25b11bd0004;19eb4bfb12670017;11926d7b13010008;19bcd2f7130b000a;19b4768b13410012;f93f6be13f2000b;1d39bf014b20002;634b49816580013;1351ae216b40011;cbb0f8b175e000c;1a6b6f3b176b0017;1f2a636217a00017;e213f3417ac0001;11ed671417de0013;127d1c5318e60003;bc07873194d0016;1755ed8819de0007;9f22cf31a190015;7b4befe1a5f0004;924747b1a9c0017;15b3448e1af0000e;1664a6141b22000a;1d4b54821b38000a;1ef39b161bf8000b;1824f2d31c4e0010;1e1594161d07000f;70a861d1d2b000d;c9a44491d2e0005;149a130b1d750005;544feed1e3b0012;fbd9edb1e930014;12a5ce01ebd0003;1be2ac2e1ed20004;d746b5a1ed20015;38e23d21f030016;1d6857181f130014;1574ba161f840014;786d08720360008;112752e8208d0008;1ede7333210c0006;1a88bc34212e0004;142231ab213a0017;1d6c365521680017;1831f52221b50003;17ade0ca22ae000f;1604e6e72342000a;2cd7fba2367000f;4c12d1223ea000c;8a25c90242f000e;11c3450a2480000e;a062cf226450016;900203a27b10005;8254dd127e30005;12901452282d0001;1a7e058728c40013;249107a28c90007;1218fa1829150001;1f94e7a82940000a;6c52a4c29540012;1bc7c81029b50005;a74d71c29d8000f;162804162a68000a;6d251d92a7c0002;22c548a2a9f000f;7b1204e2ac50001;152b4422ae40010;1c11f12e2af00006;11b884122b6c000b;66d0c2c2b790014;1ecf3a7d2ba30001;15c22c972be8000f;44e0db22c3f0009"
+r3SideRPart pt 22633 22660 8 1 23 false 5 3 29 19 11346 1 from 0 to 1050 step 128 as rSeg1_s1
+r3SideRPart pt 22633 22660 8 1 23 false 5 3 29 19 11346 1 from 1050 to 2094 step 128 as rSeg1_s2
+r3SideRPart pt 22633 22660 8 1 23 false 5 3 29 19 11346 1 from 2094 to 3138 step 128 as rSeg1_s3
+r3SideRPart pt 22633 22660 8 1 23 false 5 3 29 19 11346 1 from 3138 to 4182 step 128 as rSeg1_s4
+r3SideRPart pt 22633 22660 8 1 23 false 5 3 29 19 11346 1 from 4182 to 5226 step 128 as rSeg1_s5
+r3SideRPart pt 22633 22660 8 1 23 false 5 3 29 19 11346 1 from 5226 to 6270 step 128 as rSeg1_s6
+r3SideRPart pt 22633 22660 8 1 23 false 5 3 29 19 11346 1 from 6270 to 7314 step 128 as rSeg1_s7
+r3SideRPart pt 22633 22660 8 1 23 false 5 3 29 19 11346 1 from 7314 to 8358 step 128 as rSeg1_s8
+r3SideRPart pt 22633 22660 8 1 23 false 5 3 29 19 11346 1 from 8358 to 9402 step 128 as rSeg1_s9
+r3SideRPart pt 22633 22660 8 1 23 false 5 3 29 19 11346 1 from 9402 to 10446 step 128 as rSeg1_s10
+r3SideRPart pt 22633 22660 8 1 23 false 5 3 29 19 11346 1 from 10446 to 11328 step 128 as rSeg1_s11
+theorem rSeg1 : CertSideR3 pt 22633 22660 8 1 23 false 5 3 29 19 11346 1 0 11328 :=
+  (CertSideR3.join (CertSideR3.join (CertSideR3.join (CertSideR3.join rSeg1_s1 rSeg1_s2) (CertSideR3.join rSeg1_s3 rSeg1_s4)) (CertSideR3.join (CertSideR3.join rSeg1_s5 rSeg1_s6) (CertSideR3.join rSeg1_s7 rSeg1_s8))) (CertSideR3.join (CertSideR3.join rSeg1_s9 rSeg1_s10) rSeg1_s11))
+r3SideLPart pt 22633 22660 8 23 false 1 5 3 29 1 11346 6 1 11346 from 0 to 1375 step 128 as lPart1_s1
+r3SideLPart pt 22633 22660 8 23 false 1 5 3 29 1 11346 6 1 11346 from 1375 to 1891 step 128 as lPart1_s2
+theorem lPart1 : CertSideL3 pt 22633 22660 8 23 false 1 5 3 29 1 11346 6 1 11346 0 1891 :=
+  (CertSideL3.join lPart1_s1 lPart1_s2)
+end Collatz.RiseCapsR3.Cap22633.T009

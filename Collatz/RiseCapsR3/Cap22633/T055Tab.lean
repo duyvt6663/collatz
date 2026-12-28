@@ -1,0 +1,28 @@
+import Collatz.RiseCapsStaticR3Builder
+import Collatz.RiseCapsR3.Cap22633.T054R01
+
+namespace Collatz.RiseCapsR3.Cap22633.T055
+open Collatz.RiseCapsStaticR3Kernel
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 120000
+set_option exponentiation.threshold 65536
+set_option Elab.async false
+
+noncomputable def pt : R3Table :=
+  r3Table% 22633 22660 6912 10713 0 384 4598 2690 34 1 15740 4595 5 21 20 "1690b76622f16048b;1b6ed93e72f1b06dc;3c2c2825d2f840555;2193f678d2f890221;a580a1162f890450;243ca732f2fac039c;2fc2c227c315001b7;21987e52e317d0329;16923cbca32630204;3851f8a6632b806af;2e8a7229f32bd05a9;27298434632c7054c;2bd48e12632e006dd;36e02fb1f33bc06dd;907389ec343e04dc;286703ddf344306d5;dd75368134570251;12f4d5d134660383;d9d7a0e0346b0264;a447dd2b35ab0630;1f52c335436320215;2fdb9fa083673021e;f7a23a5136910309;ee0fc78f36b401b8;1151d57bc36e1043e;458774ad37360401;5000bab3786060a;3eafa9b773790067e;3d9818c6437ae05c9;15742903237f903ad;24053a3c1387101e3;a0ff3c77388a02b7;3883ea7d038ad0244;38249bcd838ee0320;3cbaca5ab391b0270;313d5cb3397004d6;203e876a03a4c04eb;2a77db7a73add019d;2510de0ec3ae705c2;49b5c3463b5001d2;20c285e4a3b7d038a;3d29dae443c900392;342a26e023cc704d4;3b842cda53d4406f7"
+
+-- One command per residue of A: a block of 5 consecutive values in one kernel evaluation keeps
+-- every intermediate number alive and needs about 5 times the memory.
+
+r3SideLPart pt 22633 22660 6912 10713 false 384 4598 2690 34 1 15740 4595 1 15740 from 0 to 4 step 1 as lPart1_r0
+
+r3SideLPart pt 22633 22660 6912 10713 false 384 4598 2690 34 2 15740 4595 1 15740 from 0 to 4 step 1 as lPart1_r1
+
+r3SideLPart pt 22633 22660 6912 10713 false 384 4598 2690 34 3 15740 4595 1 15740 from 0 to 4 step 1 as lPart1_r2
+
+r3SideLPart pt 22633 22660 6912 10713 false 384 4598 2690 34 4 15740 4595 1 15740 from 0 to 4 step 1 as lPart1_r3
+
+r3SideLPart pt 22633 22660 6912 10713 false 384 4598 2690 34 5 15740 4595 1 15740 from 0 to 4 step 1 as lPart1_r4
+
+end Collatz.RiseCapsR3.Cap22633.T055
