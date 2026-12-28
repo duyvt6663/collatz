@@ -29,8 +29,20 @@ r3SideRPart pt 5582 5604 1792 160 895 false 1223 716 34 23 3809 7 from 496 to 52
 r3SideRPart pt 5582 5604 1792 160 895 false 1223 716 34 23 3809 7 from 529 to 541 step 16 as rSeg1_s16
 theorem rSeg1 : CertSideR3 pt 5582 5604 1792 160 895 false 1223 716 34 23 3809 7 0 541 :=
   (CertSideR3.join (CertSideR3.join (CertSideR3.join (CertSideR3.join rSeg1_s1 rSeg1_s2) (CertSideR3.join rSeg1_s3 rSeg1_s4)) (CertSideR3.join (CertSideR3.join rSeg1_s5 rSeg1_s6) (CertSideR3.join rSeg1_s7 rSeg1_s8))) (CertSideR3.join (CertSideR3.join (CertSideR3.join rSeg1_s9 rSeg1_s10) (CertSideR3.join rSeg1_s11 rSeg1_s12)) (CertSideR3.join (CertSideR3.join rSeg1_s13 rSeg1_s14) (CertSideR3.join rSeg1_s15 rSeg1_s16))))
-r3SideLPart pt 5582 5604 1792 3839 false 160 1223 716 34 1 3809 1218 7 3809 from 0 to 2 step 1 as lPart1_s1
-r3SideLPart pt 5582 5604 1792 3839 false 160 1223 716 34 1 3809 1218 7 3809 from 2 to 4 step 1 as lPart1_s2
-theorem lPart1 : CertSideL3 pt 5582 5604 1792 3839 false 160 1223 716 34 1 3809 1218 7 3809 0 4 :=
-  (CertSideL3.join lPart1_s1 lPart1_s2)
+-- One command per residue of A: a block of 7 consecutive values in one kernel evaluation keeps
+-- every intermediate number alive and needs about 7 times the memory.
+
+r3SideLPart pt 5582 5604 1792 3839 false 160 1223 716 34 1 3809 1218 1 3809 from 0 to 4 step 3 as lPart1_r0
+
+r3SideLPart pt 5582 5604 1792 3839 false 160 1223 716 34 2 3809 1218 1 3809 from 0 to 4 step 3 as lPart1_r1
+
+r3SideLPart pt 5582 5604 1792 3839 false 160 1223 716 34 3 3809 1218 1 3809 from 0 to 4 step 3 as lPart1_r2
+
+r3SideLPart pt 5582 5604 1792 3839 false 160 1223 716 34 4 3809 1218 1 3809 from 0 to 4 step 3 as lPart1_r3
+
+r3SideLPart pt 5582 5604 1792 3839 false 160 1223 716 34 5 3809 1218 1 3809 from 0 to 4 step 3 as lPart1_r4
+
+r3SideLPart pt 5582 5604 1792 3839 false 160 1223 716 34 6 3809 1218 1 3809 from 0 to 4 step 3 as lPart1_r5
+
+r3SideLPart pt 5582 5604 1792 3839 false 160 1223 716 34 7 3809 1218 1 3809 from 0 to 4 step 3 as lPart1_r6
 end Collatz.RiseCapsR3.Cap5582.T020

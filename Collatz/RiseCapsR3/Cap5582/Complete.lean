@@ -1,4 +1,5 @@
 import Collatz.RiseCapsStaticR3
+import Collatz.RiseCapsStaticR3Split
 import Collatz.RiseCapsR3.Cap5582.AuxR2
 import Collatz.RiseCapsR3.Cap5582.T021R01
 import Collatz.RiseCapsR3.Cap5582.T021R02
@@ -310,7 +311,16 @@ private theorem ssl_3_5_s1 : ValidSubRect3 5582 5604 1792 3839 false 160 895 fal
   subRect3_of_alg_empty (by decide) (by decide)
 
 private theorem sub_3_5_s2_g1 : ValidSubRect3 5582 5604 1792 3839 false 160 895 false 1223 716 1 3809 1218 7 23 3809 7 :=
-  subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T020.rSeg1 Collatz.RiseCapsR3.Cap5582.T020.lPart1
+  ValidSubRect3.of_residues (fun r hr =>
+    match r, hr with
+    | 0, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T020.rSeg1 Collatz.RiseCapsR3.Cap5582.T020.lPart1_r0
+    | 1, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T020.rSeg1 Collatz.RiseCapsR3.Cap5582.T020.lPart1_r1
+    | 2, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T020.rSeg1 Collatz.RiseCapsR3.Cap5582.T020.lPart1_r2
+    | 3, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T020.rSeg1 Collatz.RiseCapsR3.Cap5582.T020.lPart1_r3
+    | 4, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T020.rSeg1 Collatz.RiseCapsR3.Cap5582.T020.lPart1_r4
+    | 5, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T020.rSeg1 Collatz.RiseCapsR3.Cap5582.T020.lPart1_r5
+    | 6, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T020.rSeg1 Collatz.RiseCapsR3.Cap5582.T020.lPart1_r6
+    | r + 7, h => absurd h (by omega))
 
 private theorem ssl_3_5_s2 : ValidSubRect3 5582 5604 1792 3839 false 160 895 false 1223 716 1 5582 1218 7 23 3809 7 :=
   ValidSubRect3.widenS (by decide) (by decide) sub_3_5_s2_g1
@@ -330,7 +340,14 @@ private theorem ssl_4_1_s1 : ValidSubRect3 5582 5604 1 2687 false 896 896 true 5
   subRect3_of_alg_empty (by decide) (by decide)
 
 private theorem sub_4_1_s2_g1 : ValidSubRect3 5582 5604 1 2687 false 896 896 true 558 327 1 5582 555 5 21 5600 5 :=
-  subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap5582.T021.rPart1 Collatz.RiseCapsR3.Cap5582.T021.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap5582.T021.rPart3 Collatz.RiseCapsR3.Cap5582.T021.rPart4)) Collatz.RiseCapsR3.Cap5582.T021.lPart1
+  ValidSubRect3.of_residues (fun r hr =>
+    match r, hr with
+    | 0, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap5582.T021.rPart1 Collatz.RiseCapsR3.Cap5582.T021.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap5582.T021.rPart3 Collatz.RiseCapsR3.Cap5582.T021.rPart4)) Collatz.RiseCapsR3.Cap5582.T021.lPart1_r0
+    | 1, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap5582.T021.rPart1 Collatz.RiseCapsR3.Cap5582.T021.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap5582.T021.rPart3 Collatz.RiseCapsR3.Cap5582.T021.rPart4)) Collatz.RiseCapsR3.Cap5582.T021.lPart1_r1
+    | 2, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap5582.T021.rPart1 Collatz.RiseCapsR3.Cap5582.T021.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap5582.T021.rPart3 Collatz.RiseCapsR3.Cap5582.T021.rPart4)) Collatz.RiseCapsR3.Cap5582.T021.lPart1_r2
+    | 3, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap5582.T021.rPart1 Collatz.RiseCapsR3.Cap5582.T021.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap5582.T021.rPart3 Collatz.RiseCapsR3.Cap5582.T021.rPart4)) Collatz.RiseCapsR3.Cap5582.T021.lPart1_r3
+    | 4, _ => subRect3_of_certs (by decide) (by decide) (CertSideR3.join (CertSideR3.join Collatz.RiseCapsR3.Cap5582.T021.rPart1 Collatz.RiseCapsR3.Cap5582.T021.rPart2) (CertSideR3.join Collatz.RiseCapsR3.Cap5582.T021.rPart3 Collatz.RiseCapsR3.Cap5582.T021.rPart4)) Collatz.RiseCapsR3.Cap5582.T021.lPart1_r4
+    | r + 5, h => absurd h (by omega))
 
 private theorem ssl_4_1_s2 : ValidSubRect3 5582 5604 1 2687 false 896 896 true 558 327 1 5582 555 5 21 5600 5 :=
   ValidSubRect3.widenS (by decide) (by decide) sub_4_1_s2_g1
@@ -345,7 +362,19 @@ private theorem ssl_4_2_s1 : ValidSubRect3 5582 5604 2688 3839 false 896 896 tru
   subRect3_of_alg_empty (by decide) (by decide)
 
 private theorem sub_4_2_s2_g1 : ValidSubRect3 5582 5604 2688 3839 false 896 896 true 1298 760 1 2913 1290 10 976 2913 10 :=
-  subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T022.rSeg1 Collatz.RiseCapsR3.Cap5582.T022.lPart1
+  ValidSubRect3.of_residues (fun r hr =>
+    match r, hr with
+    | 0, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T022.rSeg1 Collatz.RiseCapsR3.Cap5582.T022.lPart1_r0
+    | 1, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T022.rSeg1 Collatz.RiseCapsR3.Cap5582.T022.lPart1_r1
+    | 2, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T022.rSeg1 Collatz.RiseCapsR3.Cap5582.T022.lPart1_r2
+    | 3, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T022.rSeg1 Collatz.RiseCapsR3.Cap5582.T022.lPart1_r3
+    | 4, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T022.rSeg1 Collatz.RiseCapsR3.Cap5582.T022.lPart1_r4
+    | 5, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T022.rSeg1 Collatz.RiseCapsR3.Cap5582.T022.lPart1_r5
+    | 6, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T022.rSeg1 Collatz.RiseCapsR3.Cap5582.T022.lPart1_r6
+    | 7, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T022.rSeg1 Collatz.RiseCapsR3.Cap5582.T022.lPart1_r7
+    | 8, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T022.rSeg1 Collatz.RiseCapsR3.Cap5582.T022.lPart1_r8
+    | 9, _ => subRect3_of_certs (by decide) (by decide) Collatz.RiseCapsR3.Cap5582.T022.rSeg1 Collatz.RiseCapsR3.Cap5582.T022.lPart1_r9
+    | r + 10, h => absurd h (by omega))
 
 private theorem ssl_4_2_s2 : ValidSubRect3 5582 5604 2688 3839 false 896 896 true 1298 760 1 5582 1290 10 976 2913 10 :=
   ValidSubRect3.widenS (by decide) (by decide) sub_4_2_s2_g1

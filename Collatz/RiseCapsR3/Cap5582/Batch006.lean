@@ -50,8 +50,8 @@ r3SideRPart pt 5582 5604 896 24 159 false 572 335 34 22 4705 2 from 2146 to 2323
 r3SideRPart pt 5582 5604 896 24 159 false 572 335 34 22 4705 2 from 2323 to 2342 step 88 as rSeg1_s14
 theorem rSeg1 : CertSideR3 pt 5582 5604 896 24 159 false 572 335 34 22 4705 2 0 2342 :=
   (CertSideR3.join (CertSideR3.join (CertSideR3.join (CertSideR3.join rSeg1_s1 rSeg1_s2) (CertSideR3.join rSeg1_s3 rSeg1_s4)) (CertSideR3.join (CertSideR3.join rSeg1_s5 rSeg1_s6) (CertSideR3.join rSeg1_s7 rSeg1_s8))) (CertSideR3.join (CertSideR3.join (CertSideR3.join rSeg1_s9 rSeg1_s10) (CertSideR3.join rSeg1_s11 rSeg1_s12)) (CertSideR3.join rSeg1_s13 rSeg1_s14)))
-r3SideLPart pt 5582 5604 896 3839 false 24 572 335 34 1 4705 572 2 4705 from 0 to 5 step 2 as lPart1_s1
-r3SideLPart pt 5582 5604 896 3839 false 24 572 335 34 1 4705 572 2 4705 from 5 to 9 step 2 as lPart1_s2
+r3SideLPart pt 5582 5604 896 3839 false 24 572 335 34 1 4705 572 2 4705 from 0 to 5 step 1 as lPart1_s1
+r3SideLPart pt 5582 5604 896 3839 false 24 572 335 34 1 4705 572 2 4705 from 5 to 9 step 1 as lPart1_s2
 theorem lPart1 : CertSideL3 pt 5582 5604 896 3839 false 24 572 335 34 1 4705 572 2 4705 0 9 :=
   (CertSideL3.join lPart1_s1 lPart1_s2)
 end Collatz.RiseCapsR3.Cap5582.T015

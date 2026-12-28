@@ -20,8 +20,26 @@ r3SideRPart pt 5582 5604 2688 896 896 true 1298 760 34 976 2913 10 from 153 to 1
 r3SideRPart pt 5582 5604 2688 896 896 true 1298 760 34 976 2913 10 from 177 to 194 step 11 as rSeg1_s7
 theorem rSeg1 : CertSideR3 pt 5582 5604 2688 896 896 true 1298 760 34 976 2913 10 0 194 :=
   (CertSideR3.join (CertSideR3.join (CertSideR3.join rSeg1_s1 rSeg1_s2) (CertSideR3.join rSeg1_s3 rSeg1_s4)) (CertSideR3.join (CertSideR3.join rSeg1_s5 rSeg1_s6) rSeg1_s7))
-r3SideLPart pt 5582 5604 2688 3839 false 896 1298 760 34 1 2913 1290 10 2913 from 0 to 2 step 1 as lPart1_s1
-r3SideLPart pt 5582 5604 2688 3839 false 896 1298 760 34 1 2913 1290 10 2913 from 2 to 3 step 1 as lPart1_s2
-theorem lPart1 : CertSideL3 pt 5582 5604 2688 3839 false 896 1298 760 34 1 2913 1290 10 2913 0 3 :=
-  (CertSideL3.join lPart1_s1 lPart1_s2)
+-- One command per residue of A: a block of 10 consecutive values in one kernel evaluation keeps
+-- every intermediate number alive and needs about 10 times the memory.
+
+r3SideLPart pt 5582 5604 2688 3839 false 896 1298 760 34 1 2913 1290 1 2913 from 0 to 3 step 9 as lPart1_r0
+
+r3SideLPart pt 5582 5604 2688 3839 false 896 1298 760 34 2 2913 1290 1 2913 from 0 to 3 step 9 as lPart1_r1
+
+r3SideLPart pt 5582 5604 2688 3839 false 896 1298 760 34 3 2913 1290 1 2913 from 0 to 3 step 9 as lPart1_r2
+
+r3SideLPart pt 5582 5604 2688 3839 false 896 1298 760 34 4 2913 1290 1 2913 from 0 to 3 step 9 as lPart1_r3
+
+r3SideLPart pt 5582 5604 2688 3839 false 896 1298 760 34 5 2913 1290 1 2913 from 0 to 3 step 9 as lPart1_r4
+
+r3SideLPart pt 5582 5604 2688 3839 false 896 1298 760 34 6 2913 1290 1 2913 from 0 to 3 step 9 as lPart1_r5
+
+r3SideLPart pt 5582 5604 2688 3839 false 896 1298 760 34 7 2913 1290 1 2913 from 0 to 3 step 9 as lPart1_r6
+
+r3SideLPart pt 5582 5604 2688 3839 false 896 1298 760 34 8 2913 1290 1 2913 from 0 to 3 step 9 as lPart1_r7
+
+r3SideLPart pt 5582 5604 2688 3839 false 896 1298 760 34 9 2913 1290 1 2913 from 0 to 3 step 9 as lPart1_r8
+
+r3SideLPart pt 5582 5604 2688 3839 false 896 1298 760 34 10 2913 1290 1 2913 from 0 to 3 step 9 as lPart1_r9
 end Collatz.RiseCapsR3.Cap5582.T022
