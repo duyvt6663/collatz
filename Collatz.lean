@@ -6,6 +6,7 @@ import Collatz.CycleGapFloor40
 import Collatz.CycleGapGrid
 import Collatz.CycleGapGridFloor40
 import Collatz.Cycles
+import Collatz.CyclesFloor40
 import Collatz.CyclesGrid
 import Collatz.CyclesSegment
 import Collatz.CyclesSieve
