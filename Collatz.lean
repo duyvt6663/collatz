@@ -3,6 +3,8 @@ import Collatz.BilateralRivalScales
 import Collatz.CentralLowWordSplits
 import Collatz.CycleGap
 import Collatz.CycleGapFloor40
+import Collatz.CycleGapGrid
+import Collatz.CycleGapGridFloor40
 import Collatz.Cycles
 import Collatz.CyclesGrid
 import Collatz.CyclesSegment
