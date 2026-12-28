@@ -1,6 +1,8 @@
 import Collatz.Affine
 import Collatz.BilateralRivalScales
 import Collatz.CentralLowWordSplits
+import Collatz.CycleGap
+import Collatz.CycleGapFloor40
 import Collatz.Cycles
 import Collatz.CyclesGrid
 import Collatz.CyclesSegment
