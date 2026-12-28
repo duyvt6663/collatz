@@ -1,0 +1,22 @@
+parameters, equal in all sixteen: {(2075, 60, 3781, 100, 0, 34, 2115754, 16)}
+w 0 nodes 793093304580 leaves 396545660530 subtrees by count 132234 by hash 132234 ok | class depth 100 single depth 150 failures 0
+w 1 nodes 798510848217 leaves 399255490227 subtrees by count 132237 by hash 132237 ok | class depth 100 single depth 154 failures 0
+w 2 nodes 781727480495 leaves 390863806365 subtrees by count 132235 by hash 132235 ok | class depth 100 single depth 159 failures 0
+w 3 nodes 794936699628 leaves 397468415931 subtrees by count 132234 by hash 132234 ok | class depth 100 single depth 151 failures 0
+w 4 nodes 790865783022 leaves 395432957627 subtrees by count 132232 by hash 132232 ok | class depth 100 single depth 150 failures 0
+w 5 nodes 790184740422 leaves 395092436329 subtrees by count 132236 by hash 132236 ok | class depth 100 single depth 151 failures 0
+w 6 nodes 790848242327 leaves 395424187281 subtrees by count 132235 by hash 132235 ok | class depth 100 single depth 152 failures 0
+w 7 nodes 792414790539 leaves 396207461387 subtrees by count 132235 by hash 132235 ok | class depth 100 single depth 148 failures 0
+w 8 nodes 788073638546 leaves 394036885391 subtrees by count 132236 by hash 132236 ok | class depth 100 single depth 152 failures 0
+w 9 nodes 791004124198 leaves 395502128215 subtrees by count 132232 by hash 132232 ok | class depth 100 single depth 154 failures 0
+w10 nodes 792636444697 leaves 396318288466 subtrees by count 132235 by hash 132235 ok | class depth 100 single depth 155 failures 0
+w11 nodes 789967276713 leaves 394983704473 subtrees by count 132233 by hash 132233 ok | class depth 100 single depth 157 failures 0
+w12 nodes 791735903099 leaves 395868017668 subtrees by count 132237 by hash 132237 ok | class depth 100 single depth 151 failures 0
+w13 nodes 791870277966 leaves 395935205100 subtrees by count 132234 by hash 132234 ok | class depth 100 single depth 153 failures 0
+w14 nodes 791895431346 leaves 395947781790 subtrees by count 132234 by hash 132234 ok | class depth 100 single depth 153 failures 0
+w15 nodes 789056489251 leaves 394528310743 subtrees by count 132235 by hash 132235 ok | class depth 100 single depth 149 failures 0
+total nodes 12658821475046 leaves 6329410737523 leaves with the one number below the bound 39679572 followed singly 57667976 single steps 224351752 failures 0
+nodes == 2*leaves: True
+max single depth 159 max class depth 100
+ALL CONSISTENT
+user seconds summed 171793 (47.7 core-hours), longest worker 11078 s

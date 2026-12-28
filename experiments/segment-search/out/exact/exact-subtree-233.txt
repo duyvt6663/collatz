@@ -1,0 +1,1 @@
+subtree a=2075 s=60 b=3781 split=34 index=233: nodes 4720725 leaves 2360363 maxdepth 114 failures 0

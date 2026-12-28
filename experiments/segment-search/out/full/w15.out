@@ -1,0 +1,2 @@
+a=2075 s=60 b=3781 classmax=100 real=0 split=34 (reached by 2115754) W=16 w=15 | nodes 789056489251 leaves 394528310743 (of them start below X0: 2475523) | max class depth 100 | followed singly 3599945, steps 14040566, max depth 149 | failures 0
+exit 0
