@@ -1,0 +1,39 @@
+ok   row A: p*b - a*q = 1
+ok   row A: a/b < log2(3) < p/q
+ok   row A: 0 < delta < d
+ok   row A: (a+p-1) log 2 < (b+q) log 3
+     a+p = 217,976,794,617  b+q = 137,528,045,312  sum = 355,504,839,929  delta = 5.510890E-12  d = 9.619371E-12
+ok   row B: p*b - a*q = 1
+ok   row B: a/b < log2(3) < p/q
+ok   row B: 0 < delta < d
+ok   row B: (a+p-1) log 2 < (b+q) log 3
+     a+p = 1,411,629,234,715  b+q = 890,638,885,193  sum = 2,302,268,119,908  delta = 8.986549E-13  d = 5.040042E-12
+ok   target A: 217,976,794,617 and 137,528,045,312 and 355,504,839,929
+ok   target B: 1,411,629,234,715 and 890,638,885,193 and 2,302,268,119,908
+ok   row A: 2p > a+p, so t = 1
+ok   row B: t <= 6
+ok   d < 1e-10 in both rows
+ok   row B: q/(3D) < d at level 25505
+ok   row B: q/(3D) < d at level 25529
+     structural floor q^2/(3 log 2): A 2165.76  B 7889.26   (paper: 2,165.76 and 7,889.26)
+     plain-bound level for target A: 3780.39  for B: 44246.34   (paper: 3,781 and 44,247)
+     76/2075 = 3.66%   25505-2075 = 23430   25529-2075 = 23454   log2(25505/2075) = 3.62
+level row | need ok | mean bound (mine, paper) | required (mine, paper) | threshold | deficit growth tolerated
+  2323 A | True | 0.614484474 0.614484475 | 0.614487671 0.614487671 | 2322.9879 | 0.038% | ok (paper is more cautious by 1 and 0 units of the ninth decimal)
+  2177 A | True | 0.575636246 0.575636246 | 0.575867266 0.575867266 | 2176.1267 | 2.006% | ok (equal)
+ 26142 B | True | 0.590822483 0.590822483 | 0.590828541 0.590828540 | 26141.7319 | 0.056% | ok (paper is more cautious by 0 and 1 units of the ninth decimal)
+  2159 A | True | 0.571061116 0.571061116 | 0.571105846 0.571105846 | 2158.8309 | 0.377% | ok (equal)
+ 25529 B | True | 0.576956801 0.576956802 | 0.576974288 0.576974286 | 25528.2262 | 0.159% | ok (paper is more cautious by 1 and 2 units of the ninth decimal)
+  2151 A | True | 0.568986378 0.568986378 | 0.568989660 0.568989660 | 2150.9876 | 0.028% | ok (equal)
+ 25505 B | True | 0.576426440 0.576426440 | 0.576431870 0.576431870 | 25504.7597 | 0.049% | ok (equal)
+ok   top <= N*S/4 at 2323: 5248 <= 10496
+ok   top <= N*S/4 at 2177: 1792 <= 2624
+ok   top <= N*S/4 at 2159: 4608 <= 5904
+ok   top <= N*S/4 at 25529: 4608 <= 6336
+ok   top <= N*S/4 at 2151: 8160 <= 10455
+ok   top <= N*S/4 at 25505: 8160 <= 11220
+ok   2^(20+2*44+22) = 2^130 < 2^136
+ok   capCeil3 + capFloor3 = m - floor(m/3) for m up to 10^5
+ok   mirror cycles of 3x-1: 2^L < 3^K for (K,L) = (1,1), (2,3), (7,11)
+     required mean at level 2075: 0.548886; the segment search gives 2075/3781 = 0.548797
+ALL ARITHMETIC CHECKS PASS

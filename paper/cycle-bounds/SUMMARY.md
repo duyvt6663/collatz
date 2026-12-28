@@ -26,7 +26,7 @@ Here a "shortcut step" is one move of the shortcut rule $T_1$ (an odd step does 
 
 ## What this does *not* say
 
-- **No new cycle-length record.** Today's check reaches 2,075, not 2,151 (76 units, or 3.66%, higher) or 25,505. So neither "if" is true yet, and nothing about real loop lengths changes today. (In a companion unconditional track in the same Lean library—using only an in-kernel verification below $2^{26}$ with zero external search hypotheses—nontrivial $m$-cycles are excluded unconditionally for $m \le 42$, extended to $m \le 51$ in PR #23, and further to $m \le 67$ via expanded multi-rise kernel certificates.)
+- **No new cycle-length record.** Today's check reaches 2,075, not 2,151 (76 units, or 3.66%, higher) or 25,505. So neither "if" is true yet, and nothing about real loop lengths changes today. (In a companion unconditional track in the same Lean library—using only an in-kernel verification below $2^{26}$ with zero external search hypotheses—nontrivial $m$-cycles are excluded unconditionally for $m \le 42$, extended to $m \le 51$ in PR #23, and, with an in-kernel verification below $2^{40}$, to $m \le 78$ in PR #41.)
 - The first conclusion is **already known** by another route. C. Hercher (2023) got it from a check of
   only 1,536, using an extra computer search. Our version needs no such search and is machine-checked.
   It beats his search-free level of 2,836.

@@ -1,0 +1,4 @@
+row A at 2151 without the entry rules: deficit 43,074,154,338,236 (with them 36,696,085,359,324; 14.807% less with them; 24 of 42 cells change)
+   mean bound 0.571052524 required 0.568989660 | certifies: False | threshold 2158.7984
+row B at 25505 without the entry rules: deficit 71,673,393,028,321 (with them 69,488,559,335,384; 3.048% less with them; 26 of 45 cells change)
+   mean bound 0.576772550 required 0.576431870 | certifies: False | threshold 25520.0738
