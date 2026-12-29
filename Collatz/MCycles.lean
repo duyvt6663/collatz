@@ -11,11 +11,20 @@ import Collatz.MCycles.Through82
 import Collatz.MCycles.Through83
 import Collatz.MCycles.Through84
 import Collatz.MCycles.Through85
+import Collatz.MCycles.Through86
+import Collatz.MCycles.Through88
 
 /-!
 # Multi-minimum shortcut cycles (`IsMCycle` / `NoMCyclesUpTo`)
 
 The main results include
+- **Unconditional exclusion through 88 local minima**
+  (`Collatz.MCycles.noMCyclesUpTo_88`), adding the four-rise bound below $2^{852}$
+  (`Collatz.FourRise.Dyadic.Run852.complete`, at most 879 odd steps) to the comparison of the
+  85 result, which gives 86 (`Collatz.MCycles.noMCyclesUpTo_86`), and then comparing the same
+  thirty-two bounds on rows that reach $10^{24}$.
+  Given the verified range below $2^{71}$ the four-rise bound gives 129 in place of 126
+  (`Collatz.MCycles.noMCyclesUpTo_129_of_verified`).
 - **Unconditional exclusion through 85 local minima**
   (`Collatz.MCycles.noMCyclesUpTo_85`), adding three more three-rise bounds
   (`Collatz.RiseCapsR3.Cap8903`, `Cap14197` and `Cap22633`, of 8,903, 14,197 and 22,633 bits)
