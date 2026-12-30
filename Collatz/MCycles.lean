@@ -13,11 +13,17 @@ import Collatz.MCycles.Through84
 import Collatz.MCycles.Through85
 import Collatz.MCycles.Through86
 import Collatz.MCycles.Through88
+import Collatz.MCycles.Through89
 
 /-!
 # Multi-minimum shortcut cycles (`IsMCycle` / `NoMCyclesUpTo`)
 
 The main results include
+- **Unconditional exclusion through 89 local minima**
+  (`Collatz.MCycles.noMCyclesUpTo_89`), adding to the thirty-two bounds of the 88 result a bound
+  on five consecutive rises: from an odd start below $2^{44}$ they have at most 63 odd steps
+  (`Collatz.RiseSearch.Five44.bound`, by the search of `Collatz/RiseSearch.lean`, which bounds
+  any number of consecutive rises and is checked by the kernel).
 - **Unconditional exclusion through 88 local minima**
   (`Collatz.MCycles.noMCyclesUpTo_88`), adding the four-rise bound below $2^{852}$
   (`Collatz.FourRise.Dyadic.Run852.complete`, at most 879 odd steps) to the comparison of the
