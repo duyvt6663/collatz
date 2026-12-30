@@ -7,6 +7,7 @@ import Collatz.CycleGapGrid
 import Collatz.CycleGapGridFloor40
 import Collatz.CycleGapAll
 import Collatz.CycleGapAllFloor40
+import Collatz.CycleRestrictions
 import Collatz.Cycles
 import Collatz.CyclesFloor40
 import Collatz.CyclesGrid
