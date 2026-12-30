@@ -63,6 +63,7 @@ import Collatz.RiseCapsShort
 import Collatz.RiseCapsStaticR3
 import Collatz.RiseCapsTurboKernel
 import Collatz.RiseCapsTurboR2
+import Collatz.RiseSearch
 import Collatz.SeparatedFourThirds
 import Collatz.SharedBinomialInfluences
 import Collatz.ShortenedDeadlineEnclosure
