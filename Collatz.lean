@@ -50,6 +50,7 @@ import Collatz.PermutationStretches
 import Collatz.PolylogDescent
 import Collatz.PredecessorGrowth
 import Collatz.PrefixMultiplicityBlowup
+import Collatz.PrescribedCopies
 import Collatz.Records
 import Collatz.ResidueSieve
 import Collatz.RiseCaps
