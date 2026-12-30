@@ -8,6 +8,7 @@ from itertools import combinations, combinations_with_replacement, product
 from math import isqrt, log, fsum, exp
 
 import pairs as model
+from mergers import inverse_starts
 
 
 def advance(v):
@@ -574,6 +575,49 @@ def check_window():
     print("t=32  fixed Y=Z=2017  cover ratio 539/160  three incoming dates at 1814")
 
 
+def check_replacement_rows():
+    """Compare the first meeting of fixed starts with a change of witnesses."""
+    def row(x, y, t, deadline, terminal, total):
+        a, p = label(x, t)
+        b, r = label(y, t)
+        assert p <= r
+        right = set(inverse_starts(deadline-t, terminal, total-r))
+        slope = 3**(r-p)
+        candidates = ((z, b+slope*(z-a))
+                      for z in inverse_starts(deadline-t, terminal, total-p))
+        return {(u, v) for u, v in candidates if v in right}
+
+    assert label(132, 10) == label(134, 10) == (11, 4)
+    assert row(132, 134, 2, 10, 11, 4) == {(33, 101)}
+    after = row(132, 134, 3, 10, 11, 4)
+    assert after == {(49, 149), (50, 152)}
+    assert (advance(33), advance(101)) == (50, 152)
+    assert {pair for pair in after if pair[0] % 3 == 2} == {(50, 152)}
+
+    x, y = 22272, 23361
+    assert label(x, 19) == label(y, 19) == (11, 5)
+    assert min(i for i in range(20) if label(x, i) == label(y, i)) == 19
+    assert (label(x, 8), label(y, 8)) == ((87, 0), (2464, 3))
+    assert (label(x, 9), label(y, 9)) == ((131, 1), (1232, 3))
+    after = row(x, y, 9, 19, 11, 5)
+    assert after == {(131, 1232), (133, 1250)}
+    assert {pair for pair in after if pair[0] % 3 == 2} == {(131, 1232)}
+
+    # Change once, preserving the two rank counts at date nine.
+    meetings = []
+    a, b, p, r = 133, 1250, 1, 3
+    for i in range(9, 20):
+        if (a, p) == (b, r):
+            meetings.append((i, a))
+        if i == 19:
+            assert (a, p) == (b, r) == (11, 5)
+            break
+        p, r = p+a%2, r+b%2
+        a, b = advance(a), advance(b)
+    assert meetings[0] == (17, 44)
+    print("t=19  fixed pair first meets at 19, one replacement gives 17")
+
+
 def check_boundaries():
     # No peak claim. The extension contains a marked residue-two integer.
     pop = model.Population(8,1002,1004)
@@ -652,6 +696,7 @@ if __name__ == "__main__":
     check_shared_prices()
     check_one_gap()
     check_window()
+    check_replacement_rows()
     check_boundaries()
     check_original_cell()
     check_offsets()
