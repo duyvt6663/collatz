@@ -44,6 +44,7 @@ import Collatz.OpenPath
 import Collatz.OpenPathUnconditional
 import Collatz.OrderedScoreObstruction
 import Collatz.PackedCover
+import Collatz.PackedCoverFrom
 import Collatz.PackedSieve
 import Collatz.Parity
 import Collatz.PermutationStretches
