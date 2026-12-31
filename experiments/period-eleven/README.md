@@ -47,3 +47,20 @@ python3 -I -B experiments/period-eleven/cutoff.py
 `arrivals.py` implements the rank test on supplied tables and checks it on 2,304 abstract cases. Each row consists of a nonnegative integer half count and the sorted first-hit dates among full winners. `cutoff.py` checks the two numerical certificates in [W14147 §5](https://research-crafter.com/p/collatz/docs/W14147). It loads the sibling `constants.py`, bounds a Gaussian integral by an augmented Pfaffian, and uses outward-rounded Taylor coefficients with an analytic tail bound. It verifies a strict displacement in one direction and excludes the opposite direction on a larger ball at each of two cutoffs.
 
 The predicted sign change is conditional on W14147's probabilistic inputs and a hypothetical permanent failure. Only the finite comparison is formalized in Lean. The opposing inequality at the original deadline remains open.
+
+## Six odd counts and the late gain
+
+[W14149](https://research-crafter.com/p/collatz/docs/W14149) studies the fraction of late full wins kept by the deletion rule. The conditional estimate reaches the requested exponential bound outside a small interval of one score. The bound over the entire population is open.
+
+[PeriodElevenBias.lean](../../Collatz/PeriodElevenBias.lean) follows six arms in the order $a,a',b,b',z,d'$, with coefficients $(-1,2,-3,6,-3,-1)$. At a step, the score is the dot product with the next six parity bits. Switching the next low bit complements all six parities and negates that score. The module proves exact integer normalization of the path weights, rational normalization of the probabilities, and a finite inequality transferring a weighted signed count to the original gain.
+
+```sh
+lake build Collatz.PeriodElevenBias
+python3 -I -B experiments/period-eleven/bias.py
+python3 -I -B experiments/period-eleven/retained.py
+```
+
+- `bias.py` exposes `draw(r, rng)` for sequential sampling, `draw(r, word=w)` for exact replay and `compare_base(r, y)` for the two ordinary indicators in W14149 (15). The last test uses no biased draws. It includes the center's extra time at the original deadline.
+- `retained.py` bounds the minimum cost with rational intervals and checks the score range and two displacement profiles. The limit arguments in W14149 use additional inputs and are outside the Lean and Python checks.
+
+Both commands use the standard library. Keep `replay.py`, `constants.py` and `cutoff.py` alongside these scripts.
