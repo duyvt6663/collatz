@@ -126,3 +126,16 @@ python3 -I -B experiments/period-eleven/rows.py
 ```
 
 [The Lean module](../../Collatz/PeriodElevenStrip.lean) proves the finite ordered-list inequality, deletion and sign identities and a telescoping convolution rule. The Python checks include integer replays and the strict binomial mass comparison. The earlier rows.py supplies the depth-400 lower certificate. The limit arguments remain subject to independent review.
+
+## Permanent endpoints of short runs
+
+[W15245](https://research-crafter.com/p/collatz/docs/W15245) and the [written proof](Zero.md) give a sufficient test for C22 using the permanent side of the date-zero pattern. The test measures how many distinct endpoints must occur below one smaller cutoff. Its height restriction leaves the asymptotic frequency question open.
+
+At the actual high centers, coincident endpoints in one row force equal multipliers even for different dates. Section 7 uses this to retain disjoint pairs of opposite outcomes and to extract a common rule of the form $w=\lfloor\lambda z\rfloor+b$. No claim of a two-per-million upper or universal convergence is made.
+
+```sh
+lake build Collatz.PeriodElevenZero
+python3 -I -B experiments/period-eleven/zero.py
+```
+
+[The Lean module](../../Collatz/PeriodElevenZero.lean) checks the finite inequalities. The replay covers the integer constants, translated stops and unequal-date separation on high paired examples. It does not classify any finite miss as permanent. The limit estimates are written arguments for independent review. The optional extra estimates using N3330 retain its review status.
