@@ -114,3 +114,15 @@ python3 -I -B experiments/period-eleven/reversals.py
 ```
 
 [The Lean module](../../Collatz/PeriodElevenReversals.lean) bounds the sum of stopped products of adjacent gaps over all binary lifts. The replay compares direct lifts with the recursion on 1,728 examples and checks rational inequalities using constants.py. Neither check certifies the analytic arguments.
+
+## The initial strip on a single date
+
+[W14472](https://research-crafter.com/p/collatz/docs/W14472) follows W14439 §8. The [written argument](Strip.md) predicts a sum of separated binomial profiles for the unshifted reversal counts. The error in total absolute count divided by M tends to zero in probability. It uses the pair and progression estimates, including the unreviewed N3169. With the further failure and probability premises, one can replace the count across all dates by a test on date zero in a run of at most $\lfloor 10\sqrt P\rfloor+1$ consecutive levels, keeping the original suffix exclusion and full denominator. The opposing upper of two per million remains open.
+
+```sh
+lake build Collatz.PeriodElevenStrip
+python3 -I -B experiments/period-eleven/strip.py
+python3 -I -B experiments/period-eleven/rows.py
+```
+
+[The Lean module](../../Collatz/PeriodElevenStrip.lean) proves the finite ordered-list inequality, deletion and sign identities and a telescoping convolution rule. The Python checks include integer replays and the strict binomial mass comparison. The earlier rows.py supplies the depth-400 lower certificate. The limit arguments remain subject to independent review.
