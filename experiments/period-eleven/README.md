@@ -77,3 +77,16 @@ python3 -I -B experiments/period-eleven/window.py
 ```
 
 `classify(r, y, delta)` computes both original indicators, the displaced full indicator and both directions of change. `sibling_sum` evaluates (5) on small intervals with a replay budget. `certificates` and `certify_roll_back` use rational bounds for the ratios and the uniform estimate on the ball in §6. The two sufficient tests share a factor of one third and use different populations. The global estimates remain open.
+
+## Floors along a single moving trajectory
+
+[W14183](https://research-crafter.com/p/collatz/docs/W14183) evaluates the normalized sum in W14153 (11) under the stated failure and probability hypotheses. Its conditional rate is $18769/750000000000000$, which falls short of the rate requested for C118. In particular the sum includes low words with zero retained gain.
+
+[The written argument](Moving.md) also proves a simultaneous estimate conditional on the pair bound N3330. It covers all launch dates in a moving time window. In the application, two separate families would have opposite permanent outcomes. That would force disagreements across disjoint rows of integers with three possible shifts. The upper bound ruling this out remains open.
+
+```sh
+lake build Collatz.PeriodElevenMoving
+python3 -I -B experiments/period-eleven/moving.py
+```
+
+[The Lean module](../../Collatz/PeriodElevenMoving.lean) proves the finite floor lift, count transfer, odd-child crossing and signed permutation identity. The probability estimates are outside its scope. The script checks the rational enclosures and lift updates, then tests the signed sum on artificial interior labels. It uses the earlier scripts in this directory and the Python standard library.
