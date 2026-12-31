@@ -28,6 +28,7 @@ import Collatz.Floor36
 import Collatz.Floor40
 import Collatz.Floor41
 import Collatz.Floor42
+import Collatz.Floor43
 import Collatz.FourLagCoverage
 import Collatz.FourStepSeparation
 import Collatz.Fourier
