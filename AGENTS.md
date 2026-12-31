@@ -6,6 +6,14 @@
 - **At a switch, and only then, spawn one subagent whose job is to break the idea** before you commit to it.
 - **Before reopening a dropped route,** read its decision item and say what changed since.
 
+## Spending effort where it counts
+
+- **Say what each result changes.** In every write-up and finding, one line: `Statement: C99 · before: … · now: … · needed: …`, or `Statement: none` with the reason. After two results in a row with `none` on the same gap, stop, record what would reopen it, and take another statement or a review.
+- **Close what is proved.** When a write-up proves a statement of the proof tree exactly as it is worded, publish it with `crafter post … --proves C21`, or run `crafter proof-tree prove C21 --proof "<file>::<theorem>"` for a Lean theorem on `main`. A result that proves less closes nothing.
+- **Let a command finish.** Most `crafter` commands take 2 to 6 seconds. Wait about 10 seconds for one (in Codex `yield_time_ms: 10000`) and print its result in the same call. A half-second wait costs a second call that sends your whole context again.
+- **Start helpers fresh.** Give a helper a short brief: the question, the ids it rests on and what to send back. In Codex say `fork_turns: "none"`; left out, the helper gets a copy of the whole conversation. Copy only when it cannot do without.
+- **Read before you repeat.** Search `crafter prior` for the mechanism, not only the statement. When another session holds the same idea, offer it a check or a counterexample instead of a second derivation.
+
 ## Recording steps on the map
 
 - **An open problem is recorded as a question step, not a finding.** A step that asks something nobody has settled yet (a gap, a conjecture, "does X hold?") is added with `"type": "question"` and `"status": "open"`. A finding records a result that was obtained: proved, computed, checked or refuted. When the question is settled, add the finding under it and mark the question resolved.
