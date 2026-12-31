@@ -4,7 +4,7 @@ Duy Khanh Le, Tu Phan Manh Nguyen, Khanh Linh Nguyen, Hai Nam Duong
 
 Correspondence to Duy Khanh Le at [duyvt6663@gmail.com](mailto:duyvt6663@gmail.com).
 
-Version 1.0, review candidate 3, 23 December 2026 · [Full paper](main.pdf) · [TeX](main.tex) · [Computational guide](ancillary.md)
+Working draft after [review candidate 3](https://github.com/duyvt6663/collatz/tree/87df77b90284b4e57a487d38e30e60689dbd96ff/paper/synchronized-pairs), 23 December 2026 · [Full paper](main.pdf) · [TeX](main.tex) · [Computational guide](ancillary.md)
 
 ## Scope of the claim
 
@@ -36,6 +36,12 @@ Check which population each proof uses. Marking a starting integer up to one dea
 | Theorem 26.4 through Proposition 26.6 | Check both signs of the odd-count difference. Doubling on a first-entry component requires the comparison starting integer to be off the cycle. Verify that a mark anywhere in a class excludes the whole class and that all relevant witnesses eventually appear. |
 | Theorem 26.7 and §26.8 | Separate the two arrival lists from an entire component. Check the six-digit average, the split at the last freely counted block, the geometric tail and the last input below half the cutoff. The two explicit 72-bit integers have different stopping rules. |
 | Proposition 26.8 and Lemma 26.9 | Distinguish exclusion at all heights from exclusion through the buffer. Verify fixed parity across first entry and the singleton exception to moving the initial two even steps. The last numerical table assumes the two price inputs. |
+| Lemma 26.10 and Corollary 26.11 | Check the strict record condition, the periodic predecessor exception and the exact even valuation. The first image multiple of 64 at the example cutoff 2559 lies above the buffer. Verify the tail estimate on 53 consecutive terms. |
+| Theorem 26.12 | Check the first failed interval for every odd parent and image against every chosen piece. At index zero the interval is closed. Later counts exclude the preceding radius. Check that restriction preserves the tested integers. |
+| Proposition 26.13 | Distinguish the count of odd individuals at the two maxima from a count of selected labels. The horizon-97 example checks a finite choice only. |
+| Proposition 26.14 | Compare each early repeat to its first visit. Check the small odd exceptions separately. The finite table is normalized by the interval length. The strict-prefix hypothesis belongs only to the conditional transfer. |
+| Lemma 26.15 and Theorem 26.16 | Combine entry at zero and one before counting even runs that can admit a rival. At a failure use the previous threshold increase. Check all lost members of touched labels and the close endpoint inequality at $s=1$. |
+| Theorem 26.17 | Count the inverse steps to the later comparison start. Check the first two forced doublings, the cases at offsets five and eight and the signed differences at the common value. The result makes no claim that every earlier contact uses this branch. |
 | Theorem 27.1 | Verify the choice of one lag in every block of 53 positive integers before the pair is chosen. For a fixed lag, count incoming times at each target index. An integer can occur at several times. Check the three possible outcomes separately. |
 | Corollary 27.2 | Verify the cubic bound on the population and the stopping rule. For each disagreement count only intervals containing it. Check both estimates for the ordered values, including multiplicity. In the example check the threshold at 234 and 235 disjoint intervals. |
 | Corollary 27.3 | Verify that removing the exceptional times for the largest lag also covers all shorter lags. The growth ratios use a common initial time. Multiplying the ratios would count the same growth more than once. |
@@ -60,12 +66,13 @@ python3 -I -B certify.py --sample 17 67 --height 3
 - For $t=28$, $V=501$, the missing-label estimate counts 60 edges and 59 targets. Removing the correction term would require $699\le656$. The graph tests check the correction product on every exceptional member in the tested lists. They check all smaller cutoffs of four certified maxima.
 - At $t=17$, there are 79,967 neighboring mismatches in the full period of 131,072 positions. The number of marked left endpoints below 67 with a different neighboring label is 10, against a lower bound of 8.
 - The contact tests compare 704 local inverse searches with the full graph, verify the common merger recursion on all 105 binary trees with five labeled leaves, and independently count unexposed labels through 500 on the ordinary cycle. The two high starting integers reach one at steps 477 and 600.
+- The two counts of the 104-step words agree at 162202708832699892071740723488. The checks of the later comparison enumerate unpruned inverse lists for 32 choices of run lengths and verify the three sharp examples by following both paths.
 - The checks for Section 27 and Appendix A include 21,350 inequalities for nested intervals, 3,484 observation windows, 23,480 weighted comparisons, 202 blocks of lags and 54 computations on pairs. The test at the example boundary gives $(17,235)$.
 - The file `test_illustrations.py` checks the numerical examples in the 15 figures and the threshold in Corollary 27.2.
 
-The ZIP built by `make bundle` contains `main.tex` and an `anc/` directory with instructions and 25 Python files. Extract it in an empty directory. Compile `main.tex` with pdfLaTeX three times and run the commands in `anc/README.md` from `anc/`.
+The ZIP built by `make bundle` contains `main.tex` and an `anc/` directory with instructions and 28 Python files. Extract it in an empty directory. Compile `main.tex` with pdfLaTeX three times and run the commands in `anc/README.md` from `anc/`.
 
-The local build and the independent build from the extracted archive reproduced the same 125-page PDF byte for byte in the same TeX environment. The final pass had no unresolved references or typesetting warnings. All 100 unit tests passed in both locations. The entropy calculations use a numerical tolerance. The joint examples and the thresholds in Section 27 use integers or rational arithmetic. These computations check finite examples. The paper has no Lean formalization.
+The local build and the independent build from the extracted archive reproduced the same 133-page PDF byte for byte in the same TeX environment. The final pass had no unresolved references or typesetting warnings. All 112 unit tests passed in both locations. The entropy calculations use a numerical tolerance. The joint examples and the thresholds in Section 27 use integers or rational arithmetic. These computations check finite examples. The paper has no Lean formalization.
 
 ## Literature and attribution
 
