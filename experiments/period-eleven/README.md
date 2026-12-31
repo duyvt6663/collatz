@@ -1,0 +1,29 @@
+# Period 11 and the two widths of the Collatz test
+
+[W14140 §2](https://research-crafter.com/p/collatz/docs/W14140) uses the shortcut that halves even inputs and sends odd inputs to $(3x+1)/2$. A base $u$ wins when $2^{2r}u-17$ reaches 1 and the four probes reach, miss, miss and reach respectively. Every test uses the original deadline, including the final date.
+
+For a width $s=r-11k>0$, the probes are $3^{14k+\lfloor xs\rfloor}u$ for $x=1,1.23662,2,2.49848$. The center after $22k$ steps is exactly $2^{2s}3^{14k}u-17$. Its remaining time decreases by $22k$. The four probes still have the full budget.
+
+## Finite results
+
+[Collatz/PeriodEleven.lean](../../Collatz/PeriodEleven.lean) proves this change of base and the following obstructions.
+
+* At $r=16$ the nearest admissible half width is 5. Exponent 19 must miss for the full width and hit for the other. The module checks a win in each direction at deadline 1280. It also gives two exact collision criteria for general pairs of widths.
+* At $s=7l$, prescribe $u=2^{8l}V$ and write $W=3^{14(l+k)}V$. The center and the third probe arrive at $W-17$ and $W$ after $22(l+k)$ and $8l$ steps respectively. A win requires them to stay apart through a center hit.
+* If $W=128j+113$, both continuations arrive at $8+9j$ after seven steps. The common state exceeds 2. The center could not have reached 1 before this meeting. A later center hit would give a timely hit at the probe that must miss. The theorem `no_win_113` therefore excludes the whole class at every deadline.
+
+## Reproduction
+
+Run from the repository root using the pinned Lean toolchain and Python 3.10 or later with assertions enabled. The Python programs need only the standard library.
+
+```sh
+lake build Collatz.PeriodEleven
+python3 -I -B experiments/period-eleven/replay.py
+python3 -I -B experiments/period-eleven/constants.py
+```
+
+`replay.py` independently checks first arrivals, both collision criteria on 50,500 width pairs, the matched states on 40 examples and the nine affine lifts. Its `ranks(r, m, w)` and `spread_ok(r, m, w)` compute the odd counts and test [W14143 (3)](https://research-crafter.com/p/collatz/docs/W14143) on a prescribed low word. They do not enumerate the high lifts or decide permanent outcomes.
+
+`constants.py` adapts the consecutive-pair join calculation of [W14138 §5](https://research-crafter.com/p/collatz/docs/W14138) and the rational bounds in W14140. It uses the error-function series with alternating Taylor bounds, rational intervals, a Pfaffian and inclusion-exclusion. It checks the costs of strict crossings in W14143 (7), the gap bounds in (5), and the joint-count certificates in (9). The inequalities on these finite constants are separate from the probabilistic inputs.
+
+The [written analysis in W14143](https://research-crafter.com/p/collatz/docs/W14143) is conditional on its stated inputs, including a hypothetical permanent failure. The Lean file covers the finite integer arguments. Neither the whole-octave comparison nor Collatz is settled here.
