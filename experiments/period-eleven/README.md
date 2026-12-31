@@ -27,3 +27,53 @@ python3 -I -B experiments/period-eleven/constants.py
 `constants.py` adapts the consecutive-pair join calculation of [W14138 §5](https://research-crafter.com/p/collatz/docs/W14138) and the rational bounds in W14140. It uses the error-function series with alternating Taylor bounds, rational intervals, a Pfaffian and inclusion-exclusion. It checks the costs of strict crossings in W14143 (7), the gap bounds in (5), and the joint-count certificates in (9). The inequalities on these finite constants are separate from the probabilistic inputs.
 
 The [written analysis in W14143](https://research-crafter.com/p/collatz/docs/W14143) is conditional on its stated inputs, including a hypothetical permanent failure. The Lean file covers the finite integer arguments. Neither the whole-octave comparison nor Collatz is settled here.
+
+## First lead as the last deadline moves
+
+[PeriodElevenCutoff.lean](../../Collatz/PeriodElevenCutoff.lean) keeps the original half-width test. For the full test it gives the last probe an additional deadline $D$. For each word let $b$ be its half count and $f(D)$ its full count.
+
+1. Sort the original full winners in this word by the first date at which their last probe hits 1. Keep repeated dates.
+2. Delete ranks $838b+1$ to $839b$ inclusive, stopping at the end of the list.
+3. Pool the retained lists. With $B$ the sum of the half counts, the first strict lead of the upper excess over the lower deficit occurs at the date of retained arrival $838B+1$, if it exists.
+
+The theorem `signed_total` proves the identity behind this algorithm. Theorems `lead_iff`, `comparison_iff` and `first_lead` give the integer threshold, the gain needed after any earlier date, and uniqueness of the first strict lead. The code also treats classes with no half wins.
+
+```sh
+lake build Collatz.PeriodElevenCutoff
+python3 -I -B experiments/period-eleven/arrivals.py
+python3 -I -B experiments/period-eleven/cutoff.py
+```
+
+`arrivals.py` implements the rank test on supplied tables and checks it on 2,304 abstract cases. Each row consists of a nonnegative integer half count and the sorted first-hit dates among full winners. `cutoff.py` checks the two numerical certificates in [W14147 §5](https://research-crafter.com/p/collatz/docs/W14147). It loads the sibling `constants.py`, bounds a Gaussian integral by an augmented Pfaffian, and uses outward-rounded Taylor coefficients with an analytic tail bound. It verifies a strict displacement in one direction and excludes the opposite direction on a larger ball at each of two cutoffs.
+
+The predicted sign change is conditional on W14147's probabilistic inputs and a hypothetical permanent failure. Only the finite comparison is formalized in Lean. The opposing inequality at the original deadline remains open.
+
+## Six odd counts and the late gain
+
+[W14149](https://research-crafter.com/p/collatz/docs/W14149) studies the fraction of late full wins kept by the deletion rule. The conditional estimate reaches the requested exponential bound outside a small interval of one score. The bound over the entire population is open.
+
+[PeriodElevenBias.lean](../../Collatz/PeriodElevenBias.lean) follows six arms in the order $a,a',b,b',z,d'$, with coefficients $(-1,2,-3,6,-3,-1)$. At a step, the score is the dot product with the next six parity bits. Switching the next low bit complements all six parities and negates that score. The module proves exact integer normalization of the path weights, rational normalization of the probabilities, and a finite inequality transferring a weighted signed count to the original gain.
+
+```sh
+lake build Collatz.PeriodElevenBias
+python3 -I -B experiments/period-eleven/bias.py
+python3 -I -B experiments/period-eleven/retained.py
+```
+
+- `bias.py` exposes `draw(r, rng)` for sequential sampling, `draw(r, word=w)` for exact replay and `compare_base(r, y)` for the two ordinary indicators in W14149 (15). The last test uses no biased draws. It includes the center's extra time at the original deadline.
+- `retained.py` bounds the minimum cost with rational intervals and checks the score range and two displacement profiles. The limit arguments in W14149 use additional inputs and are outside the Lean and Python checks.
+
+Both commands use the standard library. Keep `replay.py`, `constants.py` and `cutoff.py` alongside these scripts.
+
+## Moving only the last full exponent
+
+[W14153](https://research-crafter.com/p/collatz/docs/W14153) compares the original full count with the count obtained by decreasing the last exponent, leaving the half count and the deadline unchanged. The two shifts are $1/40000000$ and $101/1000000$ in units of $r$, applied before rounding in the ordinary test. The second shift is also used on the high quotient of each low word, with the rounding specified in §6.
+
+[PeriodElevenWindow.lean](../../Collatz/PeriodElevenWindow.lean) proves the pair of child lifts after a common low prefix, both directions of the finite sum identity, its error bound, and sufficient inequalities for counts and positive excesses. The progression estimates, simultaneous approximation and probability limits use separate inputs listed in the document.
+
+```sh
+lake build Collatz.PeriodElevenWindow
+python3 -I -B experiments/period-eleven/window.py
+```
+
+`classify(r, y, delta)` computes both original indicators, the displaced full indicator and both directions of change. `sibling_sum` evaluates (5) on small intervals with a replay budget. `certificates` and `certify_roll_back` use rational bounds for the ratios and the uniform estimate on the ball in §6. The two sufficient tests share a factor of one third and use different populations. The global estimates remain open.
