@@ -27,3 +27,23 @@ python3 -I -B experiments/period-eleven/constants.py
 `constants.py` adapts the consecutive-pair join calculation of [W14138 §5](https://research-crafter.com/p/collatz/docs/W14138) and the rational bounds in W14140. It uses the error-function series with alternating Taylor bounds, rational intervals, a Pfaffian and inclusion-exclusion. It checks the costs of strict crossings in W14143 (7), the gap bounds in (5), and the joint-count certificates in (9). The inequalities on these finite constants are separate from the probabilistic inputs.
 
 The [written analysis in W14143](https://research-crafter.com/p/collatz/docs/W14143) is conditional on its stated inputs, including a hypothetical permanent failure. The Lean file covers the finite integer arguments. Neither the whole-octave comparison nor Collatz is settled here.
+
+## First lead as the last deadline moves
+
+[PeriodElevenCutoff.lean](../../Collatz/PeriodElevenCutoff.lean) keeps the original half-width test. For the full test it gives the last probe an additional deadline $D$. For each word let $b$ be its half count and $f(D)$ its full count.
+
+1. Sort the original full winners in this word by the first date at which their last probe hits 1. Keep repeated dates.
+2. Delete ranks $838b+1$ to $839b$ inclusive, stopping at the end of the list.
+3. Pool the retained lists. With $B$ the sum of the half counts, the first strict lead of the upper excess over the lower deficit occurs at the date of retained arrival $838B+1$, if it exists.
+
+The theorem `signed_total` proves the identity behind this algorithm. Theorems `lead_iff`, `comparison_iff` and `first_lead` give the integer threshold, the gain needed after any earlier date, and uniqueness of the first strict lead. The code also treats classes with no half wins.
+
+```sh
+lake build Collatz.PeriodElevenCutoff
+python3 -I -B experiments/period-eleven/arrivals.py
+python3 -I -B experiments/period-eleven/cutoff.py
+```
+
+`arrivals.py` implements the rank test on supplied tables and checks it on 2,304 abstract cases. Each row consists of a nonnegative integer half count and the sorted first-hit dates among full winners. `cutoff.py` checks the two numerical certificates in [W14147 §5](https://research-crafter.com/p/collatz/docs/W14147). It loads the sibling `constants.py`, bounds a Gaussian integral by an augmented Pfaffian, and uses outward-rounded Taylor coefficients with an analytic tail bound. It verifies a strict displacement in one direction and excludes the opposite direction on a larger ball at each of two cutoffs.
+
+The predicted sign change is conditional on W14147's probabilistic inputs and a hypothetical permanent failure. Only the finite comparison is formalized in Lean. The opposing inequality at the original deadline remains open.
