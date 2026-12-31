@@ -101,3 +101,16 @@ python3 -I -B experiments/period-eleven/rows.py
 ```
 
 [The Lean module](../../Collatz/PeriodElevenRows.lean) checks the two child gaps, the gain in both signed counts, the total gap and the finite crossing and row identities. The Python replay tracks integer multiplicities to depth 400, freezing discarded branches at their current contributions to give a lower bound. The asymptotic arguments remain written proofs for independent review.
+
+## Coverage and localization of unshifted reversals
+
+[W14439](https://research-crafter.com/p/collatz/docs/W14439) addresses W14406 §8 at the shrinking width. The [written argument](Reversals.md) bounds the conditional frequency of even one unshifted reversal by 402.642506 per million full winners. On the last 100.337/101 of the asymptotic level span the bound is 399.999745 per million. Both use the original denominator. The target of 400 per million for the entire span stays open.
+
+Under the additional signed comparison including the unreviewed N3169, the frequency of more than 0.537 Q reversals in one short interval has the same limit as that of even one reversal over the whole span. The stated implications assume a permanent failure and the indicated meeting, probability and positivity inputs.
+
+```sh
+lake build Collatz.PeriodElevenReversals
+python3 -I -B experiments/period-eleven/reversals.py
+```
+
+[The Lean module](../../Collatz/PeriodElevenReversals.lean) bounds the sum of stopped products of adjacent gaps over all binary lifts. The replay compares direct lifts with the recursion on 1,728 examples and checks rational inequalities using constants.py. Neither check certifies the analytic arguments.
