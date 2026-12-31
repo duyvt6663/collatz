@@ -64,3 +64,16 @@ python3 -I -B experiments/period-eleven/retained.py
 - `retained.py` bounds the minimum cost with rational intervals and checks the score range and two displacement profiles. The limit arguments in W14149 use additional inputs and are outside the Lean and Python checks.
 
 Both commands use the standard library. Keep `replay.py`, `constants.py` and `cutoff.py` alongside these scripts.
+
+## Moving only the last full exponent
+
+[W14153](https://research-crafter.com/p/collatz/docs/W14153) compares the original full count with the count obtained by decreasing the last exponent, leaving the half count and the deadline unchanged. The two shifts are $1/40000000$ and $101/1000000$ in units of $r$, applied before rounding in the ordinary test. The second shift is also used on the high quotient of each low word, with the rounding specified in §6.
+
+[PeriodElevenWindow.lean](../../Collatz/PeriodElevenWindow.lean) proves the pair of child lifts after a common low prefix, both directions of the finite sum identity, its error bound, and sufficient inequalities for counts and positive excesses. The progression estimates, simultaneous approximation and probability limits use separate inputs listed in the document.
+
+```sh
+lake build Collatz.PeriodElevenWindow
+python3 -I -B experiments/period-eleven/window.py
+```
+
+`classify(r, y, delta)` computes both original indicators, the displaced full indicator and both directions of change. `sibling_sum` evaluates (5) on small intervals with a replay budget. `certificates` and `certify_roll_back` use rational bounds for the ratios and the uniform estimate on the ball in §6. The two sufficient tests share a factor of one third and use different populations. The global estimates remain open.
