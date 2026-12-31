@@ -79,8 +79,6 @@ jobs:
           stage: 3
           budget-minutes: ${{ env.BUDGET_MINUTES }}
 
-  # To give the build more room, copy this job as build-5 (needs: build-4, stage: 5) and add it to the "needs"
-  # of the job "lean" and to the two lists in its script.
   build-4:
     name: build (stage 4)
     needs: build-3
@@ -97,16 +95,134 @@ jobs:
           stage: 4
           budget-minutes: ${{ env.BUDGET_MINUTES }}
 
+  build-5:
+    name: build (stage 5)
+    needs: build-4
+    if: needs.build-4.outputs.state == 'continue'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      state: ${{ steps.stage.outputs.state }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: stage
+        uses: ./.github/actions/lean-stage
+        with:
+          stage: 5
+          budget-minutes: ${{ env.BUDGET_MINUTES }}
+
+  build-6:
+    name: build (stage 6)
+    needs: build-5
+    if: needs.build-5.outputs.state == 'continue'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      state: ${{ steps.stage.outputs.state }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: stage
+        uses: ./.github/actions/lean-stage
+        with:
+          stage: 6
+          budget-minutes: ${{ env.BUDGET_MINUTES }}
+
+  build-7:
+    name: build (stage 7)
+    needs: build-6
+    if: needs.build-6.outputs.state == 'continue'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      state: ${{ steps.stage.outputs.state }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: stage
+        uses: ./.github/actions/lean-stage
+        with:
+          stage: 7
+          budget-minutes: ${{ env.BUDGET_MINUTES }}
+
+  build-8:
+    name: build (stage 8)
+    needs: build-7
+    if: needs.build-7.outputs.state == 'continue'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      state: ${{ steps.stage.outputs.state }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: stage
+        uses: ./.github/actions/lean-stage
+        with:
+          stage: 8
+          budget-minutes: ${{ env.BUDGET_MINUTES }}
+
+  build-9:
+    name: build (stage 9)
+    needs: build-8
+    if: needs.build-8.outputs.state == 'continue'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      state: ${{ steps.stage.outputs.state }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: stage
+        uses: ./.github/actions/lean-stage
+        with:
+          stage: 9
+          budget-minutes: ${{ env.BUDGET_MINUTES }}
+
+  # To give the build more room, copy this job as build-11 (needs: build-10, stage: 11) and add it to the "needs"
+  # of the job "lean" and to the two lists in its script. A stage that is not needed is skipped and costs nothing.
+  build-10:
+    name: build (stage 10)
+    needs: build-9
+    if: needs.build-9.outputs.state == 'continue'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      state: ${{ steps.stage.outputs.state }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: stage
+        uses: ./.github/actions/lean-stage
+        with:
+          stage: 10
+          budget-minutes: ${{ env.BUDGET_MINUTES }}
+
   lean:
-    needs: [build-1, build-2, build-3, build-4]
+    needs: [build-1, build-2, build-3, build-4, build-5, build-6, build-7, build-8, build-9, build-10]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: The check passed in one of the stages
         env:
-          STATES: ${{ needs.build-1.outputs.state }} ${{ needs.build-2.outputs.state }} ${{ needs.build-3.outputs.state }} ${{ needs.build-4.outputs.state }}
-          RESULTS: ${{ needs.build-1.result }} ${{ needs.build-2.result }} ${{ needs.build-3.result }} ${{ needs.build-4.result }}
+          STATES: >-
+            ${{ needs.build-1.outputs.state }}
+            ${{ needs.build-2.outputs.state }}
+            ${{ needs.build-3.outputs.state }}
+            ${{ needs.build-4.outputs.state }}
+            ${{ needs.build-5.outputs.state }}
+            ${{ needs.build-6.outputs.state }}
+            ${{ needs.build-7.outputs.state }}
+            ${{ needs.build-8.outputs.state }}
+            ${{ needs.build-9.outputs.state }}
+            ${{ needs.build-10.outputs.state }}
+          RESULTS: >-
+            ${{ needs.build-1.result }}
+            ${{ needs.build-2.result }}
+            ${{ needs.build-3.result }}
+            ${{ needs.build-4.result }}
+            ${{ needs.build-5.result }}
+            ${{ needs.build-6.result }}
+            ${{ needs.build-7.result }}
+            ${{ needs.build-8.result }}
+            ${{ needs.build-9.result }}
+            ${{ needs.build-10.result }}
         run: |
           echo "stage results: $RESULTS"
           echo "stage states:  $STATES"
