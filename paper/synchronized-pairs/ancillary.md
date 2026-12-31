@@ -15,6 +15,7 @@ python3 -I -B contacts.py
 python3 -I -B outlets.py
 python3 -I -B dyadic.py
 python3 -I -B check_windows.py
+python3 -I -B meeting_classes.py
 python3 -B -m unittest discover -q
 ```
 
@@ -30,6 +31,9 @@ python3 -B -m unittest discover -q
 | 24 | `dyadic.py` checks the integer inequalities, path bounds and repeated comparisons. `test_dyadic.py` checks parity counts and the first-entry convention. |
 | 25 | `crossings.py` checks the crossing constants, exponents, delay threshold, five supplying-label bounds and two selected-quota bounds. `test_crossings.py` checks collisions, first-entry clocks, finite peaks and retained parity words. |
 | 26 | `contacts.py` checks the upper bounds and signed comparisons. `test_contacts.py` checks the finite optimizations against first entry, subset and tree enumeration. `outlets.py` checks the recurrence, contraction and two 72-bit examples with integers or rational numbers. |
+| Appendix C | `meeting_classes.py` counts progressions of pairs by the initial gap divided by three. `test_meeting_classes.py` compares them with positive trajectories through length twelve. |
+
+For Appendix C, run `python3 -B -m unittest -q test_meeting_classes` to isolate the five tests. The smaller start runs through a full period and the larger one may extend into the next period. The two entries headed `maximal visits` in the main program give the numerator coefficients for six and ten even inputs, indexed by the gap divided by three and the length before restoring stays. No filter for survival is used.
 
 The tests for Section 27 and Appendix A are in `check_windows.py`. The functions `lag_shares` and `persistence_shares` use the values of the two trajectories at time b and the number of steps H minus b. The first takes an odd lag as its last argument. The second takes the first lag of each disjoint block. The fractions refer to the correction on the first trajectory. A visit to the same value at another time is counted separately.
 

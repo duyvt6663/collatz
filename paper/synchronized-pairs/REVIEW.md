@@ -41,6 +41,7 @@ Check which population each proof uses. Marking a starting integer up to one dea
 | Corollary 27.3 | Verify that removing the exceptional times for the largest lag also covers all shorter lags. The growth ratios use a common initial time. Multiplying the ratios would count the same growth more than once. |
 | Appendix A | Check the two limits on $B$ and $G_*$, the treatment of incomplete intervals, and the count of earlier odd inputs for each target. Theorem A.2 assumes a further bound on the multiplicity $\nu$. Check the twelve estimates for the parity counts before using its numerical table. |
 | Section 28 | Check that the population argument required to produce a pair is stated separately from the restrictions on a proposed pair. No finite example or fixed observation time implies the open bound. |
+| Proposed Appendix C | Check the compulsory split before waiting, the strict drop between stationary visits, the two finite transition rows and the final sign. For Corollary C.3, verify that one list determines its partner once the endpoint carries are fixed. Compare the number of progressions of pairs with the number of single words. Several gaps can share one smaller starting residue. |
 
 ## Reproducing the examples
 
@@ -62,10 +63,11 @@ python3 -I -B certify.py --sample 17 67 --height 3
 - The contact tests compare 704 local inverse searches with the full graph, verify the common merger recursion on all 105 binary trees with five labeled leaves, and independently count unexposed labels through 500 on the ordinary cycle. The two high starting integers reach one at steps 477 and 600.
 - The checks for Section 27 and Appendix A include 21,350 inequalities for nested intervals, 3,484 observation windows, 23,480 weighted comparisons, 202 blocks of lags and 54 computations on pairs. The test at the example boundary gives $(17,235)$.
 - The file `test_illustrations.py` checks the numerical examples in the 15 figures and the threshold in Corollary 27.2.
+- The five tests for Appendix C compare ordinary positive trajectories through length twelve with the class counts, including larger starts past the end of the first period. They also check the stationary transitions and the two examples of positive integers.
 
-The ZIP built by `make bundle` contains `main.tex` and an `anc/` directory with instructions and 25 Python files. Extract it in an empty directory. Compile `main.tex` with pdfLaTeX three times and run the commands in `anc/README.md` from `anc/`.
+The ZIP built by `make bundle` contains `main.tex` and an `anc/` directory with instructions and 27 Python files. Extract it in an empty directory. Compile `main.tex` with pdfLaTeX three times and run the commands in `anc/README.md` from `anc/`.
 
-The local build and the independent build from the extracted archive reproduced the same 125-page PDF byte for byte in the same TeX environment. The final pass had no unresolved references or typesetting warnings. All 100 unit tests passed in both locations. The entropy calculations use a numerical tolerance. The joint examples and the thresholds in Section 27 use integers or rational arithmetic. These computations check finite examples. The paper has no Lean formalization.
+The local build and the independent build from the extracted archive reproduced the same 130-page PDF byte for byte in the same TeX environment. The final pass had no unresolved references or typesetting warnings. All 105 unit tests passed in both locations. The entropy calculations use a numerical tolerance. The joint examples and the thresholds in Section 27 use integers or rational arithmetic. These computations check finite examples. The paper has no Lean formalization.
 
 ## Literature and attribution
 
