@@ -4,7 +4,7 @@ Duy Khanh Le, Tu Phan Manh Nguyen, Khanh Linh Nguyen, Hai Nam Duong
 
 Correspondence to Duy Khanh Le at [duyvt6663@gmail.com](mailto:duyvt6663@gmail.com).
 
-Version 1.0, review candidate 3, 23 December 2026 · [Full paper](main.pdf) · [TeX](main.tex) · [Computational guide](ancillary.md)
+Working draft with a proposed Appendix C for review candidate 3, 24 December 2026 · [Full paper](main.pdf) · [TeX](main.tex) · [Computational guide](ancillary.md)
 
 ## Scope of the claim
 
@@ -40,6 +40,7 @@ Check which population each proof uses. Marking a starting integer up to one dea
 | Corollary 27.2 | Verify the cubic bound on the population and the stopping rule. For each disagreement count only intervals containing it. Check both estimates for the ordered values, including multiplicity. In the example check the threshold at 234 and 235 disjoint intervals. |
 | Corollary 27.3 | Verify that removing the exceptional times for the largest lag also covers all shorter lags. The growth ratios use a common initial time. Multiplying the ratios would count the same growth more than once. |
 | Appendix A | Check the two limits on $B$ and $G_*$, the treatment of incomplete intervals, and the count of earlier odd inputs for each target. Theorem A.2 assumes a further bound on the multiplicity $\nu$. Check the twelve estimates for the parity counts before using its numerical table. |
+| Appendix C | Check that the initial odd run fits both durations. Verify uniqueness after removing the initial halvings and the distinction between the two rank hypotheses. The identities concern complete lists of positive integers. |
 | Section 28 | Check that the population argument required to produce a pair is stated separately from the restrictions on a proposed pair. No finite example or fixed observation time implies the open bound. |
 
 ## Reproducing the examples
@@ -65,7 +66,7 @@ python3 -I -B certify.py --sample 17 67 --height 3
 
 The ZIP built by `make bundle` contains `main.tex` and an `anc/` directory with instructions and 25 Python files. Extract it in an empty directory. Compile `main.tex` with pdfLaTeX three times and run the commands in `anc/README.md` from `anc/`.
 
-The local build and the independent build from the extracted archive reproduced the same 125-page PDF byte for byte in the same TeX environment. The final pass had no unresolved references or typesetting warnings. All 100 unit tests passed in both locations. The entropy calculations use a numerical tolerance. The joint examples and the thresholds in Section 27 use integers or rational arithmetic. These computations check finite examples. The paper has no Lean formalization.
+The local build and the independent build from the extracted archive reproduced the same 127-page PDF byte for byte in the same TeX environment. The final pass had no unresolved references or typesetting warnings. All 100 unit tests passed in both locations. The entropy calculations use a numerical tolerance. The joint examples and the thresholds in Section 27 use integers or rational arithmetic. These computations check finite examples. The paper has no Lean formalization.
 
 ## Literature and attribution
 
