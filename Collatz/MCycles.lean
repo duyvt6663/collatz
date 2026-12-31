@@ -14,11 +14,17 @@ import Collatz.MCycles.Through85
 import Collatz.MCycles.Through86
 import Collatz.MCycles.Through88
 import Collatz.MCycles.Through89
+import Collatz.MCycles.Through93
 
 /-!
 # Multi-minimum shortcut cycles (`IsMCycle` / `NoMCyclesUpTo`)
 
 The main results include
+- **Unconditional exclusion through 93 local minima**
+  (`Collatz.MCycles.noMCyclesUpTo_93`), comparing the thirty-three bounds of the 89 result above the
+  verified range below $2^{43}$ (`Collatz.Floor43.verifiedBelow_2pow43`). The packed sieve extends the
+  range below $2^{40}$ one binary order at a time (`Collatz/PackedCoverFrom.lean`): each step takes
+  the range below it as a hypothesis and needs no run for the members below it.
 - **Unconditional exclusion through 89 local minima**
   (`Collatz.MCycles.noMCyclesUpTo_89`), adding to the thirty-two bounds of the 88 result a bound
   on five consecutive rises: from an odd start below $2^{44}$ they have at most 63 odd steps
