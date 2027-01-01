@@ -62,3 +62,33 @@ python3 gen_cover.py 40 12 7 12 4 83 cover40.txt ../.. Floor40 800
 With `lake build` and eight threads the 532 files take 32 minutes: 154 minutes of processor time in user mode and 95 in system mode, at most 110 seconds for one file. A Lean process holds at most 1.6 GiB of its own memory. `leanchecker` accepts every module of the folder.
 
 A plain C loop with no cover finds every start below $2^{40}$ that is $3 \bmod 4$ falling below itself; the longest wait is 550 steps, at 898696369947, and the largest value has 78 bits.
+
+## The ranges below $2^{41}$ to $2^{43}$, and 93 local minima
+
+[PackedCoverFrom.lean](../../Collatz/PackedCoverFrom.lean) lets a verified range grow in steps. `covered_of_runs_from` is `covered_of_runs` with the range below a bound `B0` as a hypothesis. A start below `B0` reaches one, so it joins the orbit of 1 (`hasSmallerJoin_of_reachesOne`) and needs no run; the runs of a class begin at its last member not above `B0`. A step from $2^{K-1}$ to $2^K$ then costs the runs of the upper half only, and no step imports another: `Collatz.Floor41.verifiedBelow_of_floor : VerifiedBelow (2 ^ 40) → VerifiedBelow (2 ^ 41)`, and the same for 42 and 43.
+
+| step | open nodes of the first level | open nodes | runs | kernel evaluations | groups | operations on packed numbers | bits per lane |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| $2^{40}$ to $2^{41}$ | 93 | 20,035 | 67,610 | 24,396 | 23,781,151 | $9.0 \cdot 10^8$ | 83 |
+| $2^{41}$ to $2^{42}$ | 171 | 35,527 | 111,272 | 47,913 | 44,520,391 | $1.7 \cdot 10^9$ | 92 |
+| $2^{42}$ to $2^{43}$ | 290 | 66,237 | 238,646 | 89,356 | 84,536,470 | $3.2 \cdot 10^9$ | 91 |
+
+Every open node has $2^{21}$ members below the upper bound, a run has 4,096 lanes, and a group has four steps. [Floor41.lean](../../Collatz/Floor41.lean), [Floor42.lean](../../Collatz/Floor42.lean) and [Floor43.lean](../../Collatz/Floor43.lean) join the steps to the range below $2^{40}$, up to **`Collatz.Floor43.verifiedBelow_2pow43 : VerifiedBelow (2 ^ 43)`**. No hypothesis.
+
+[Through93.lean](../../Collatz/MCycles/Through93.lean) proves **`Collatz.MCycles.noMCyclesUpTo_93 : NoMCyclesUpTo 93`** from the range below $2^{43}$ with the thirty-three rise bounds and the rows of `noMCyclesUpTo_89`. No hypothesis. The comparison fails at 94 with the heights used (`Floor43Bounds.check94_fails`). Evaluated and not proved: with the thirty-three bounds the ranges below $2^{41}$ and $2^{42}$ give 89, as the range below $2^{40}$ does. Larger cycles and escaping trajectories remain open.
+
+```sh
+cc -O2 -o cover_slab cover_slab.c
+./cover_slab 40 41 9 9 12 4 44000 > cover41.txt
+python3 gen_slab.py 40 41 9 9 12 4 83 cover41.txt ../.. Floor41 1160
+./cover_slab 41 42 10 9 12 4 44000 > cover42.txt
+python3 gen_slab.py 41 42 10 9 12 4 92 cover42.txt ../.. Floor42 1160
+./cover_slab 42 43 11 9 12 4 44000 > cover43.txt
+python3 gen_slab.py 42 43 11 9 12 4 91 cover43.txt ../.. Floor43 1160
+```
+
+The arguments of `cover_slab` are the two exponents, the two numbers of levels, the exponent of the number of lanes, the steps per group and the largest number of operations on packed numbers one run may take; like `cover` it takes `first` and `last` to share the work between processes. `gen_slab.py` takes the first six of these, the bits per lane, the cover, the repository, the folder and the largest number of groups one theorem may evaluate. The files of the three folders are what `gen_slab.py` writes from the covers, byte for byte.
+
+A generated file holds one number for each kernel evaluation: the command `packed_chunks` of `PackedCoverFrom.lean` declares, for every number, a theorem that is `forall_lt_chunk` applied to the theorem before it and one `decide +kernel`.
+
+Compiled with plain `lean`, ten files at a time on a laptop, the three steps took 46, 80 and 133 minutes: 5.7, 10.6 and 19.1 hours of processor time, user and system mode together. A Lean process holds at most 2.6 GiB of its own memory. On a step from $2^{36}$ to $2^{37}$ made the same way Lean rejects a file with one group fewer on one run.

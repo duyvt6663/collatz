@@ -26,6 +26,9 @@ import Collatz.EscapeBlocks
 import Collatz.F2xPolynomial
 import Collatz.Floor36
 import Collatz.Floor40
+import Collatz.Floor41
+import Collatz.Floor42
+import Collatz.Floor43
 import Collatz.FourLagCoverage
 import Collatz.FourStepSeparation
 import Collatz.Fourier
@@ -44,6 +47,7 @@ import Collatz.OpenPath
 import Collatz.OpenPathUnconditional
 import Collatz.OrderedScoreObstruction
 import Collatz.PackedCover
+import Collatz.PackedCoverFrom
 import Collatz.PackedSieve
 import Collatz.Parity
 import Collatz.PermutationStretches
