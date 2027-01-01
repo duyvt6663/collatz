@@ -140,6 +140,18 @@ python3 -I -B experiments/period-eleven/zero.py
 
 [The Lean module](../../Collatz/PeriodElevenZero.lean) checks the finite inequalities. The replay covers the integer constants, translated stops and unequal-date separation on high paired examples. It does not classify any finite miss as permanent. The limit estimates are written arguments for independent review. The optional extra estimates using N3330 retain its review status.
 
+## Counting families across the strip
+
+[W15715](https://research-crafter.com/p/collatz/docs/W15715) addresses the compatible families in [W15651 §8](https://research-crafter.com/p/collatz/docs/W15651). The [argument](Global.md) counts ordered destinations at the initial date on arbitrary rows. Under the uniform lift law every short run uses at most one ordered pair at a later common time, with high probability. A single threshold can still support the required number of formal reversals through half time. Its labels are temporary. The proof of C22 still requires information about the eventual outcomes or a transfer to a winning height.
+
+```sh
+lake build Collatz.PeriodElevenGlobal
+python3 -I -B experiments/period-eleven/global.py
+python3 -I -B experiments/period-eleven/rows.py
+```
+
+[Lean](../../Collatz/PeriodElevenGlobal.lean) checks finite counting, localization and signed inequalities. The new replay includes two examples with 336 starts each and the existing rows program supplies the depth-400 arithmetic certificate. The probability estimates and limiting arguments are written proofs for review.
+
 ## Two rules on the same inputs
 
 [W15609](https://research-crafter.com/p/collatz/docs/W15609) continues [W15245 §7](https://research-crafter.com/p/collatz/docs/W15245). The [argument](Common.md) uses the binary residue classes that can still give a reversal. Each of many classes fixes both early histories and carries a positive share of its lifts. For one final rule per class the lower bound on disjoint pairs gains a factor of $\sqrt P$. The residue modulus changes to the next power of two above the span bound. The group selected at one residue need not be disjoint from the groups at other residues.
