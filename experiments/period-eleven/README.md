@@ -139,3 +139,14 @@ python3 -I -B experiments/period-eleven/zero.py
 ```
 
 [The Lean module](../../Collatz/PeriodElevenZero.lean) checks the finite inequalities. The replay covers the integer constants, translated stops and unequal-date separation on high paired examples. It does not classify any finite miss as permanent. The limit estimates are written arguments for independent review. The optional extra estimates using N3330 retain its review status.
+
+## Two rules on the same inputs
+
+[W15609](https://research-crafter.com/p/collatz/docs/W15609) continues [W15245 §7](https://research-crafter.com/p/collatz/docs/W15245). The [argument](Common.md) uses the binary residue classes that can still give a reversal. Each of many classes fixes both early histories and carries a positive share of its lifts. For one final rule per class the lower bound on disjoint pairs gains a factor of $\sqrt P$. The residue modulus changes to the next power of two above the span bound. The group selected at one residue need not be disjoint from the groups at other residues.
+
+```sh
+lake build Collatz.PeriodElevenCommon
+python3 -I -B experiments/period-eleven/common.py
+```
+
+[The Lean module](../../Collatz/PeriodElevenCommon.lean) checks the finite selections, affine progressions, the injectivity implication and the unequal-date lift. The replay tests finite cases without assigning permanent outcomes. The argument uses W15245 and gives a derivation of N3330's merger estimate. The analytic claims are for independent review. The count at the last stop is a necessary lower bound under the short-run hypothesis. The opposing upper and C22 are open.
