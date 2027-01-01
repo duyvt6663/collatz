@@ -115,6 +115,19 @@ python3 -I -B experiments/period-eleven/reversals.py
 
 [The Lean module](../../Collatz/PeriodElevenReversals.lean) bounds the sum of stopped products of adjacent gaps over all binary lifts. The replay compares direct lifts with the recursion on 1,728 examples and checks rational inequalities using constants.py. Neither check certifies the analytic arguments.
 
+## Shared outcomes on neighboring runs
+
+[W15875](https://research-crafter.com/p/collatz/docs/W15875) follows W15807 §7.1. The [proof and scope](Shared.md) separate an exact obstruction from the conditional limiting laws. In an 824-start strip three full tests can pass at age 1920. Shortening each by two levels at each end restricts simultaneous passes to two. All 824 starts have merged by age 8118.
+
+```sh
+lake build Collatz.PeriodElevenShared
+python3 -I -B experiments/period-eleven/shared.py
+python3 -I -B experiments/period-eleven/shared_lowword.py
+python3 -I -B experiments/period-eleven/rows.py
+```
+
+[Lean](../../Collatz/PeriodElevenShared.lean) checks the finite counting and comparison lemmas. Two integer replays check the example. The growing-row results use existing merger estimates. Sections 4–6 additionally assume the unreviewed N3169. Section 9 uses the failure and fixed-list premises of W14439, including the open C116. Its main surviving case is one change from permanent failure to hit. C22 remains open.
+
 ## The initial strip on a single date
 
 [W14472](https://research-crafter.com/p/collatz/docs/W14472) follows W14439 §8. The [written argument](Strip.md) predicts a sum of separated binomial profiles for the unshifted reversal counts. The error in total absolute count divided by M tends to zero in probability. It uses the pair and progression estimates, including the unreviewed N3169. With the further failure and probability premises, one can replace the count across all dates by a test on date zero in a run of at most $\lfloor 10\sqrt P\rfloor+1$ consecutive levels, keeping the original suffix exclusion and full denominator. The opposing upper of two per million remains open.
