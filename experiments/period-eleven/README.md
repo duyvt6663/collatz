@@ -161,3 +161,14 @@ python3 -I -B experiments/period-eleven/repeat.py
 ```
 
 [The Lean module](../../Collatz/PeriodElevenRepeat.lean) checks the finite shift inequality, equal increments, the unequal-date parity lift, collapse and the residual rank comparison. The replay checks finite arithmetic, including all first crossings in the example. The asymptotic arguments are written proofs for independent review.
+
+## Simultaneous inverse populations
+
+[W15616](https://research-crafter.com/p/collatz/docs/W15616) follows W15612 §7 (14). [The note](Inverse.md) separates the cases of a freely translated family and the prescribed rows. In the finite example three pairs of starts have first arrivals at 52 on the left and 309 on the right. Both sides reach 1.
+
+```sh
+lake build Collatz.PeriodElevenInverse
+python3 -I -B experiments/period-eleven/inverse.py
+```
+
+[The Lean module](../../Collatz/PeriodElevenInverse.lean) proves that a common translation preserves the two records and checks the exact transfer from a successful $v$ and a permanent $3^{m+1}v-1$ given those labels. The completion result assumes the interval hypothesis of §6. The nested counts and common-cutoff comparison are written arguments with the premises stated in §§7–8. The stronger exponent uses W10652 (2). The upper on the prescribed rows and C22 remain open.
