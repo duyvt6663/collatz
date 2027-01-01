@@ -90,3 +90,74 @@ python3 -I -B experiments/period-eleven/moving.py
 ```
 
 [The Lean module](../../Collatz/PeriodElevenMoving.lean) proves the finite floor lift, count transfer, odd-child crossing and signed permutation identity. The probability estimates are outside its scope. The script checks the rational enclosures and lift updates, then tests the signed sum on artificial interior labels. It uses the earlier scripts in this directory and the Python standard library.
+
+## Exact triples and reversals in the moving rows
+
+[W14406](https://research-crafter.com/p/collatz/docs/W14406) continues W14183 §6. [The argument](Rows.md) separates exact triples from the two shifted images. For the conditional population, one block of levels supplies exact triples in every shorter normalized class over a common window. A separate calculation using N3169 predicts more than 2.61 positive and 1.61 negative changes per date-residue path on average. N3169 is still unreviewed. The opposing upper and universal convergence remain open.
+
+```sh
+lake build Collatz.PeriodElevenRows
+python3 -I -B experiments/period-eleven/rows.py
+```
+
+[The Lean module](../../Collatz/PeriodElevenRows.lean) checks the two child gaps, the gain in both signed counts, the total gap and the finite crossing and row identities. The Python replay tracks integer multiplicities to depth 400, freezing discarded branches at their current contributions to give a lower bound. The asymptotic arguments remain written proofs for independent review.
+
+## Coverage and localization of unshifted reversals
+
+[W14439](https://research-crafter.com/p/collatz/docs/W14439) addresses W14406 §8 at the shrinking width. The [written argument](Reversals.md) bounds the conditional frequency of even one unshifted reversal by 402.642506 per million full winners. On the last 100.337/101 of the asymptotic level span the bound is 399.999745 per million. Both use the original denominator. The target of 400 per million for the entire span stays open.
+
+Under the additional signed comparison including the unreviewed N3169, the frequency of more than 0.537 Q reversals in one short interval has the same limit as that of even one reversal over the whole span. The stated implications assume a permanent failure and the indicated meeting, probability and positivity inputs.
+
+```sh
+lake build Collatz.PeriodElevenReversals
+python3 -I -B experiments/period-eleven/reversals.py
+```
+
+[The Lean module](../../Collatz/PeriodElevenReversals.lean) bounds the sum of stopped products of adjacent gaps over all binary lifts. The replay compares direct lifts with the recursion on 1,728 examples and checks rational inequalities using constants.py. Neither check certifies the analytic arguments.
+
+## The initial strip on a single date
+
+[W14472](https://research-crafter.com/p/collatz/docs/W14472) follows W14439 §8. The [written argument](Strip.md) predicts a sum of separated binomial profiles for the unshifted reversal counts. The error in total absolute count divided by M tends to zero in probability. It uses the pair and progression estimates, including the unreviewed N3169. With the further failure and probability premises, one can replace the count across all dates by a test on date zero in a run of at most $\lfloor 10\sqrt P\rfloor+1$ consecutive levels, keeping the original suffix exclusion and full denominator. The opposing upper of two per million remains open.
+
+```sh
+lake build Collatz.PeriodElevenStrip
+python3 -I -B experiments/period-eleven/strip.py
+python3 -I -B experiments/period-eleven/rows.py
+```
+
+[The Lean module](../../Collatz/PeriodElevenStrip.lean) proves the finite ordered-list inequality, deletion and sign identities and a telescoping convolution rule. The Python checks include integer replays and the strict binomial mass comparison. The earlier rows.py supplies the depth-400 lower certificate. The limit arguments remain subject to independent review.
+
+## Permanent endpoints of short runs
+
+[W15245](https://research-crafter.com/p/collatz/docs/W15245) and the [written proof](Zero.md) give a sufficient test for C22 using the permanent side of the date-zero pattern. The test measures how many distinct endpoints must occur below one smaller cutoff. Its height restriction leaves the asymptotic frequency question open.
+
+At the actual high centers, coincident endpoints in one row force equal multipliers even for different dates. Section 7 uses this to retain disjoint pairs of opposite outcomes and to extract a common rule of the form $w=\lfloor\lambda z\rfloor+b$. No claim of a two-per-million upper or universal convergence is made.
+
+```sh
+lake build Collatz.PeriodElevenZero
+python3 -I -B experiments/period-eleven/zero.py
+```
+
+[The Lean module](../../Collatz/PeriodElevenZero.lean) checks the finite inequalities. The replay covers the integer constants, translated stops and unequal-date separation on high paired examples. It does not classify any finite miss as permanent. The limit estimates are written arguments for independent review. The optional extra estimates using N3330 retain its review status.
+
+## Two rules on the same inputs
+
+[W15609](https://research-crafter.com/p/collatz/docs/W15609) continues [W15245 §7](https://research-crafter.com/p/collatz/docs/W15245). The [argument](Common.md) uses the binary residue classes that can still give a reversal. Each of many classes fixes both early histories and carries a positive share of its lifts. For one final rule per class the lower bound on disjoint pairs gains a factor of $\sqrt P$. The residue modulus changes to the next power of two above the span bound. The group selected at one residue need not be disjoint from the groups at other residues.
+
+```sh
+lake build Collatz.PeriodElevenCommon
+python3 -I -B experiments/period-eleven/common.py
+```
+
+[The Lean module](../../Collatz/PeriodElevenCommon.lean) checks the finite selections, affine progressions, the injectivity implication and the unequal-date lift. The replay tests finite cases without assigning permanent outcomes. The argument uses W15245 and gives a derivation of N3330's merger estimate. The analytic claims are for independent review. The count at the last stop is a necessary lower bound under the short-run hypothesis. The opposing upper and C22 are open.
+
+## Nearby repetitions and their later meetings
+
+[W15612](https://research-crafter.com/p/collatz/docs/W15612) follows [W15609 §5](https://research-crafter.com/p/collatz/docs/W15609). The [written argument](Repeat.md) extends the parity comparison to the final stops, counts exact shifts on 32 related inputs and gives a later threshold where large families have to merge separately on each side. The eight-input example illustrates this with two successful destinations, 14 and 49. The opposite-outcome upper and C22 remain open.
+
+```sh
+lake build Collatz.PeriodElevenRepeat
+python3 -I -B experiments/period-eleven/repeat.py
+```
+
+[The Lean module](../../Collatz/PeriodElevenRepeat.lean) checks the finite shift inequality, equal increments, the unequal-date parity lift, collapse and the residual rank comparison. The replay checks finite arithmetic, including all first crossings in the example. The asymptotic arguments are written proofs for independent review.
