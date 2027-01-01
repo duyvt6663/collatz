@@ -150,3 +150,14 @@ python3 -I -B experiments/period-eleven/common.py
 ```
 
 [The Lean module](../../Collatz/PeriodElevenCommon.lean) checks the finite selections, affine progressions, the injectivity implication and the unequal-date lift. The replay tests finite cases without assigning permanent outcomes. The argument uses W15245 and gives a derivation of N3330's merger estimate. The analytic claims are for independent review. The count at the last stop is a necessary lower bound under the short-run hypothesis. The opposing upper and C22 are open.
+
+## Nearby repetitions and their later meetings
+
+[W15612](https://research-crafter.com/p/collatz/docs/W15612) follows [W15609 §5](https://research-crafter.com/p/collatz/docs/W15609). The [written argument](Repeat.md) extends the parity comparison to the final stops, counts exact shifts on 32 related inputs and gives a later threshold where large families have to merge separately on each side. The eight-input example illustrates this with two successful destinations, 14 and 49. The opposite-outcome upper and C22 remain open.
+
+```sh
+lake build Collatz.PeriodElevenRepeat
+python3 -I -B experiments/period-eleven/repeat.py
+```
+
+[The Lean module](../../Collatz/PeriodElevenRepeat.lean) checks the finite shift inequality, equal increments, the unequal-date parity lift, collapse and the residual rank comparison. The replay checks finite arithmetic, including all first crossings in the example. The asymptotic arguments are written proofs for independent review.
