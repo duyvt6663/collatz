@@ -21,3 +21,13 @@ gap lower 22544170802833/1244400000000 late weight < 37/40 generator weight < 11
 W16383 compact-interval audit 9 pieces, maximum 69554795937835763453/205426954327818240000 at 68/75
 R < .960751, C < 4.758, minimum below .959 at d=40
 joint tests, shifts 153 3189
+at least three cube >= 10 q 0 upper < 9/5
+exactly two cube >= 6 q 1 upper < 9/5
+one, then at least four cube >= 25/8 q 1 upper < 9/5
+one, then at most two cube >= 2 q 2 upper < 9/5
+one, three, at most ten cube >= 9/4 q 3 upper < 9/5
+one, three, at least eleven cube >= 157/64 q 2 upper < 9/5
+positive first lag cube >= 8 q 0 upper < 173/100
+zero first lag, singleton cube >= 4 q 1 upper < 173/100
+zero first lag, at least two cube >= 9 q 0 upper < 173/100
+small height later weight < 2270363/2457000 finite .31287, limiting .25721
