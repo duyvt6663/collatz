@@ -140,6 +140,12 @@ python3 -I -B experiments/period-eleven/rows.py
 
 [The Lean module](../../Collatz/PeriodElevenStrip.lean) proves the finite ordered-list inequality, deletion and sign identities and a telescoping convolution rule. The Python checks include integer replays and the strict binomial mass comparison. The earlier rows.py supplies the depth-400 lower certificate. The limit arguments remain subject to independent review.
 
+## The stopped count on one sequence of integers
+
+[Stopped.md](Stopped.md) follows [W15936 §6](https://research-crafter.com/p/collatz/docs/W15936). It compares the weighted count with actual hits on one list of powers of three and derives a necessary packing of synchronized intervals if the proposed upper fails persistently and the retained mass stays bounded below. The upper is open. The written arguments and their inputs are in [W16124](https://research-crafter.com/p/collatz/docs/W16124).
+
+Run `lake build Collatz.PeriodElevenStopped` and `python3 -I -B experiments/period-eleven/stopped.py` for the [finite inequalities](../../Collatz/PeriodElevenStopped.lean) and [exact checks](stopped.py).
+
 ## Permanent endpoints of short runs
 
 [W15245](https://research-crafter.com/p/collatz/docs/W15245) and the [written proof](Zero.md) give a sufficient test for C22 using the permanent side of the date-zero pattern. The test measures how many distinct endpoints must occur below one smaller cutoff. Its height restriction leaves the asymptotic frequency question open.
