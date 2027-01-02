@@ -1,0 +1,29 @@
+p=7 entry=10 period=(2,1) later=677 transferred=561
+p=11 entry=9 period=(2,1) later=617 transferred=534
+p=19 entry=13 period=(2,1) later=744 transferred=554
+p=27 entry=69 period=(2,1) later=1816 transferred=324
+1973 transferred pairs checked, integral constant < 2.603
+495 and 639 first agree at ages 88 and 83, rank 47
+Conditional price thresholds 0.45520 and 0.42552 checked
+1 [1, 3, 5, 7, 9] [1, 1, 1, 2, 2]
+2 [1, 3, 5, 8, 12] [1, 1, 2, 3, 3]
+148 exact integer path checks passed
+D 1 profiles 553 strict upper 1.576
+D 2 profiles 637 strict upper 1.698
+D 3 profiles 664 strict upper 1.713
+D >=4 profiles 664 strict upper 1.722
+control breakpoints 1302 truncated mass 2129303458382421875/1259835816268529664 >1.69
+lower 4 profiles 664 strict upper 1.577
+lower 0 profiles 664 strict upper 1.687
+row 1 increment below 5
+row 2 increment below 8
+row 3 increment below 15
+front 9 28 t >= 9/4 gap > 677
+front 9 29 t >= 9/4 gap > 69
+front 9 30 t >= 1193/512 gap > 2891
+front 9 31 t >= 1227/512 gap > 5264
+front 10 28 t >= 149/64 gap > 1105
+front 10 29 t >= 149/64 gap > 479
+front 10 30 t >= 19/8 gap > 1861
+front 10 31 t >= 1265/512 gap > 5545
+integral upper 1745348004483/1000000000000
