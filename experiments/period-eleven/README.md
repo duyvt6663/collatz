@@ -91,6 +91,12 @@ python3 -I -B experiments/period-eleven/moving.py
 
 [The Lean module](../../Collatz/PeriodElevenMoving.lean) proves the finite floor lift, count transfer, odd-child crossing and signed permutation identity. The probability estimates are outside its scope. The script checks the rational enclosures and lift updates, then tests the signed sum on artificial interior labels. It uses the earlier scripts in this directory and the Python standard library.
 
+## Finite parity bias at the fourth prefix
+
+[Binary.md](Binary.md) follows [W15904 §7](https://research-crafter.com/p/collatz/docs/W15904). It keeps the sampling weights of the five-prefix test and gives a finite comparison using earlier endpoints. Equation (10) holds for any sequence of probabilities. The numerical limit for rare prefixes requires the permanent failure and distributional premises listed in the note. The untrimmed upper remains open.
+
+Run `lake build Collatz.PeriodElevenBinary` and `python3 -I -B experiments/period-eleven/binary.py` for the [finite proof](../../Collatz/PeriodElevenBinary.lean) and [rational checks](binary.py). The map copy is [W15936](https://research-crafter.com/p/collatz/docs/W15936).
+
 ## Exact triples and reversals in the moving rows
 
 [W14406](https://research-crafter.com/p/collatz/docs/W14406) continues W14183 §6. [The argument](Rows.md) separates exact triples from the two shifted images. For the conditional population, one block of levels supplies exact triples in every shorter normalized class over a common window. A separate calculation using N3169 predicts more than 2.61 positive and 1.61 negative changes per date-residue path on average. N3169 is still unreviewed. The opposing upper and universal convergence remain open.
