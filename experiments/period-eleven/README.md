@@ -140,6 +140,17 @@ python3 -I -B experiments/period-eleven/rows.py
 
 [The Lean module](../../Collatz/PeriodElevenStrip.lean) proves the finite ordered-list inequality, deletion and sign identities and a telescoping convolution rule. The Python checks include integer replays and the strict binomial mass comparison. The earlier rows.py supplies the depth-400 lower certificate. The limit arguments remain subject to independent review.
 
+## Common outcomes at different ages
+
+[W15807](https://research-crafter.com/p/collatz/docs/W15807) follows [W15715 §6.3](https://research-crafter.com/p/collatz/docs/W15715). In the [written argument](Genuine.md), §7 gives two explicit strips with 11 and 10 formal reversals. They share a state at ages 901 and 824. At least one must have at most eight genuine reversals. The obstruction extends to infinitely many parameter pairs at width 16.
+
+```sh
+lake build Collatz.PeriodElevenGenuine
+python3 -I -B experiments/period-eleven/genuine.py
+```
+
+[Lean](../../Collatz/PeriodElevenGenuine.lean) proves finite transport and comparison lemmas, including the two-strip bound from the directional counts. The replay verifies the counts and lifted examples. The separate asymptotic comparisons in §2 use W15609 and those in §§3–6 assume the unreviewed N3169 estimate. C22 remains open.
+
 ## The stopped count on one sequence of integers
 
 [Stopped.md](Stopped.md) follows [W15936 §6](https://research-crafter.com/p/collatz/docs/W15936). It compares the weighted count with actual hits on one list of powers of three and derives a necessary packing of synchronized intervals if the proposed upper fails persistently and the retained mass stays bounded below. The upper is open. The written arguments and their inputs are in [W16124](https://research-crafter.com/p/collatz/docs/W16124).
