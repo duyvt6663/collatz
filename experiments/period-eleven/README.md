@@ -181,6 +181,17 @@ python3 -I -B experiments/period-eleven/common.py
 
 [The Lean module](../../Collatz/PeriodElevenCommon.lean) checks the finite selections, affine progressions, the injectivity implication and the unequal-date lift. The replay tests finite cases without assigning permanent outcomes. The argument uses W15245 and gives a derivation of N3330's merger estimate. The analytic claims are for independent review. The count at the last stop is a necessary lower bound under the short-run hypothesis. The opposing upper and C22 are open.
 
+## Joint restrictions on neighboring families
+
+[W15651](https://research-crafter.com/p/collatz/docs/W15651) compares trajectories at their actual locations using the W15609 merger estimate. [The proof](Joint.md) gives two common destinations and entire intervals excluding a second reversal. The case of many well-separated compatible families remains open.
+
+```sh
+lake build Collatz.PeriodElevenJoint
+python3 -I -B experiments/period-eleven/joint.py
+```
+
+[The Lean module](../../Collatz/PeriodElevenJoint.lean) checks the finite gap, rank-cut, recursion and label arguments. The probability and asymptotic estimates are written proofs. The small example has two successful destinations.
+
 ## Nearby repetitions and their later meetings
 
 [W15612](https://research-crafter.com/p/collatz/docs/W15612) follows [W15609 §5](https://research-crafter.com/p/collatz/docs/W15609). The [written argument](Repeat.md) extends the parity comparison to the final stops, counts exact shifts on 32 related inputs and gives a later threshold where large families have to merge separately on each side. The eight-input example illustrates this with two successful destinations, 14 and 49. The opposite-outcome upper and C22 remain open.
