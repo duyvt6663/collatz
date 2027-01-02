@@ -115,6 +115,19 @@ python3 -I -B experiments/period-eleven/reversals.py
 
 [The Lean module](../../Collatz/PeriodElevenReversals.lean) bounds the sum of stopped products of adjacent gaps over all binary lifts. The replay compares direct lifts with the recursion on 1,728 examples and checks rational inequalities using constants.py. Neither check certifies the analytic arguments.
 
+## Shared outcomes on neighboring runs
+
+[W15875](https://research-crafter.com/p/collatz/docs/W15875) follows W15807 §7.1. The [proof and scope](Shared.md) separate an exact obstruction from the conditional limiting laws. In an 824-start strip three full tests can pass at age 1920. Shortening each by two levels at each end restricts simultaneous passes to two. All 824 starts have merged by age 8118.
+
+```sh
+lake build Collatz.PeriodElevenShared
+python3 -I -B experiments/period-eleven/shared.py
+python3 -I -B experiments/period-eleven/shared_lowword.py
+python3 -I -B experiments/period-eleven/rows.py
+```
+
+[Lean](../../Collatz/PeriodElevenShared.lean) checks the finite counting and comparison lemmas. Two integer replays check the example. The growing-row results use existing merger estimates. Sections 4–6 additionally assume the unreviewed N3169. Section 9 uses the failure and fixed-list premises of W14439, including the open C116. Its main surviving case is one change from permanent failure to hit. C22 remains open.
+
 ## The initial strip on a single date
 
 [W14472](https://research-crafter.com/p/collatz/docs/W14472) follows W14439 §8. The [written argument](Strip.md) predicts a sum of separated binomial profiles for the unshifted reversal counts. The error in total absolute count divided by M tends to zero in probability. It uses the pair and progression estimates, including the unreviewed N3169. With the further failure and probability premises, one can replace the count across all dates by a test on date zero in a run of at most $\lfloor 10\sqrt P\rfloor+1$ consecutive levels, keeping the original suffix exclusion and full denominator. The opposing upper of two per million remains open.
@@ -137,6 +150,12 @@ python3 -I -B experiments/period-eleven/genuine.py
 ```
 
 [Lean](../../Collatz/PeriodElevenGenuine.lean) proves finite transport and comparison lemmas, including the two-strip bound from the directional counts. The replay verifies the counts and lifted examples. The separate asymptotic comparisons in §2 use W15609 and those in §§3–6 assume the unreviewed N3169 estimate. C22 remains open.
+
+## The stopped count on one sequence of integers
+
+[Stopped.md](Stopped.md) follows [W15936 §6](https://research-crafter.com/p/collatz/docs/W15936). It compares the weighted count with actual hits on one list of powers of three and derives a necessary packing of synchronized intervals if the proposed upper fails persistently and the retained mass stays bounded below. The upper is open. The written arguments and their inputs are in [W16124](https://research-crafter.com/p/collatz/docs/W16124).
+
+Run `lake build Collatz.PeriodElevenStopped` and `python3 -I -B experiments/period-eleven/stopped.py` for the [finite inequalities](../../Collatz/PeriodElevenStopped.lean) and [exact checks](stopped.py).
 
 ## Permanent endpoints of short runs
 
@@ -172,3 +191,14 @@ python3 -I -B experiments/period-eleven/repeat.py
 ```
 
 [The Lean module](../../Collatz/PeriodElevenRepeat.lean) checks the finite shift inequality, equal increments, the unequal-date parity lift, collapse and the residual rank comparison. The replay checks finite arithmetic, including all first crossings in the example. The asymptotic arguments are written proofs for independent review.
+
+## Simultaneous inverse populations
+
+[W15616](https://research-crafter.com/p/collatz/docs/W15616) follows W15612 §7 (14). [The note](Inverse.md) separates the cases of a freely translated family and the prescribed rows. In the finite example three pairs of starts have first arrivals at 52 on the left and 309 on the right. Both sides reach 1.
+
+```sh
+lake build Collatz.PeriodElevenInverse
+python3 -I -B experiments/period-eleven/inverse.py
+```
+
+[The Lean module](../../Collatz/PeriodElevenInverse.lean) proves that a common translation preserves the two records and checks the exact transfer from a successful $v$ and a permanent $3^{m+1}v-1$ given those labels. The completion result assumes the interval hypothesis of §6. The nested counts and common-cutoff comparison are written arguments with the premises stated in §§7–8. The stronger exponent uses W10652 (2). The upper on the prescribed rows and C22 remain open.
